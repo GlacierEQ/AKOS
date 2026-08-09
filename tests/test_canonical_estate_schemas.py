@@ -103,8 +103,9 @@ def test_cross_schema_foreign_key_surfaces_are_string_identifiers() -> None:
     assert repository["lineage_id"]["type"] == "string"
 
     evidence = _load("evidence")["properties"]
-    for field in ("system_id", "capability_id"):
-        assert evidence[field]["type"] == "string"
+    assert evidence["system_id"]["type"] == "string"
+    assert evidence["capability_ids"]["type"] == "array"
+    assert evidence["capability_ids"]["items"]["type"] == "string"
 
 
 def test_system_schema_preserves_embedded_and_denormalized_graph_edges() -> None:
