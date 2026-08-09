@@ -89,7 +89,6 @@ def test_cross_schema_foreign_key_surfaces_are_string_identifiers() -> None:
             "evidence_ids",
         ),
         "lineage": ("systems", "shared_capabilities"),
-        "system": ("capability_ids", "mechanism_ids", "evidence_ids"),
     }
 
     for schema_name, fields in expected_arrays.items():
@@ -106,3 +105,27 @@ def test_cross_schema_foreign_key_surfaces_are_string_identifiers() -> None:
     evidence = _load("evidence")["properties"]
     for field in ("system_id", "capability_id"):
         assert evidence[field]["type"] == "string"
+
+
+def test_system_schema_preserves_embedded_and_denormalized_graph_edges() -> None:
+    system = _load("system")["properties"]
+
+    capabilities = system["capabilities"]["items"]["properties"]
+    assert capabilities["capability_id"]["type"] == "string"
+    assert capabilities["evidence_ids"]["type"] == "array"
+    assert capabilities["evidence_ids"]["items"]["type"] == "string"
+
+    mechanisms = system["mechanisms"]["items"]["properties"]
+    assert mechanisms["mechanism_id"]["type"] == "string"
+    assert mechanisms["implements_capability_ids"]["type"] == "array"
+    assert mechanisms["implements_capability_ids"]["items"]["type"] == "string"
+
+    repositories = system["repositories"]["items"]["properties"]
+    assert repositories["lineage_id"]["type"] == "string"
+    assert repositories["head_sha"]["type"] == "string"
+
+    dependencies = system["dependencies"]["items"]["properties"]
+    assert dependencies["system_id"]["type"] == "string"
+
+    assert system["evidence"]["type"] == "array"
+    assert system["evidence"]["items"]["type"] == "string"
