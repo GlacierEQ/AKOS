@@ -27,8 +27,9 @@ def _load(name: str) -> dict[str, Any]:
 
 def _patterns(value: Any):
     if isinstance(value, dict):
-        pattern = value.get("pattern")
-        if isinstance(pattern, str):
+        if "pattern" in value:
+            pattern = value["pattern"]
+            assert isinstance(pattern, str), "pattern must be a string"
             yield pattern
         for nested in value.values():
             yield from _patterns(nested)
@@ -37,7 +38,7 @@ def _patterns(value: Any):
             yield from _patterns(nested)
 
 
-def test_canonical_estate_schema_identity_and_fail_closed_shape() -> None:
+def test_canonical_estate_schema_identity_and_root_shape() -> None:
     schemas = {name: _load(name) for name in SCHEMA_NAMES}
     ids = [schema["$id"] for schema in schemas.values()]
 
@@ -48,9 +49,15 @@ def test_canonical_estate_schema_identity_and_fail_closed_shape() -> None:
         assert schema["additionalProperties"] is False
         assert isinstance(schema["title"], str) and schema["title"].strip()
         assert isinstance(schema["description"], str) and schema["description"].strip()
-        assert isinstance(schema["required"], list) and schema["required"]
-        assert set(schema["required"]) <= set(schema["properties"])
-        assert schema["$id"].endswith(f"/schemas/canonical/{name}.schema.json")
+        required = schema["required"]
+        assert isinstance(required, list) and required
+        assert len(required) == len(set(required))
+        assert set(required) <= set(schema["properties"])
+        expected_id = (
+            "https://github.com/GlacierEQ/AKOS/schemas/canonical/"
+            f"{name}.schema.json"
+        )
+        assert schema["$id"] == expected_id
 
 
 def test_all_declared_regex_contracts_compile() -> None:
@@ -66,14 +73,19 @@ def test_capability_proof_and_resume_gates_remain_explicit() -> None:
     properties = capability["properties"]
 
     proven = properties["proven"]
+    assert "proven" in capability["required"]
     assert proven["type"] == "boolean"
-    assert "VERIFIED" in proven["description"]
+    proven_description = proven["description"].casefold()
+    assert "true only when" in proven_description
+    assert "evidence_ids" in proven_description
+    assert "verified evidence" in proven_description
 
     resume_eligible = properties["resume_eligible"]
     assert resume_eligible["type"] == "boolean"
-    description = resume_eligible["description"]
+    description = resume_eligible["description"].casefold()
+    assert "only true when" in description
     assert "proven=true" in description
-    assert "resume_label" in description
+    assert "resume_label is set" in description
 
     for field in ("evidence_ids", "system_ids", "mechanism_ids"):
         assert properties[field]["type"] == "array"
