@@ -32,6 +32,11 @@
       "required_terms": ["engineering", "execution", "verify", "cure"],
       "required_links": ["GlacierEQ/AKOS", "GlacierEQ/aspen-grove-core", "GlacierEQ/apex-boot-core", "GlacierEQ/Pro_Code", "GlacierEQ/the-tower-of-babel"]
     },
+    "GlacierEQ/computer-user": {
+      "role": "governed_computer_execution_kernel",
+      "required_terms": ["computer", "execution", "verification", "receipt"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/monolith", "GlacierEQ/pro-code", "GlacierEQ/Pro_Code"]
+    },
     "GlacierEQ/the-tower-of-babel": {
       "role": "polyglot_placement_interoperability_proof",
       "required_terms": ["technology", "interoperability", "proof", "language"],
