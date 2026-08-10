@@ -1,0 +1,134 @@
+{
+  "schema": "glaciereq.repo-excellence-public-contract.v1",
+  "version": "1.0.0",
+  "projection_role": "public_non_secret_governance_projection",
+  "source_authority": {
+    "repository": "GlacierEQ/monolith",
+    "head_sha": "1fb8f2e45694f295b958095270779fc1127fc230",
+    "state_machine_path": "catalog/repo_excellence_state_machine.json",
+    "state_machine_schema": "glaciereq.repo-excellence.state-machine.v1",
+    "state_machine_version": "1.0.0",
+    "disposition_policy_path": "catalog/repo_excellence_disposition_policy.json",
+    "disposition_policy_blob_sha": "eca1a559eadfe4fd915a5e3d423d3daab40dfe43",
+    "disposition_policy_schema": "glaciereq.repo-excellence.disposition-policy.v1",
+    "disposition_policy_version": "1.0.0"
+  },
+  "truth_boundary": [
+    "This file publishes only the non-secret contract required for cross-repository state analysis.",
+    "Monolith remains the source authority for the projected Repository Excellence contract until an explicit later ownership migration.",
+    "AKOS publication makes the contract reachable to public repositories without granting access to private Monolith.",
+    "A projection is not evidence that any consuming repository satisfies the contract.",
+    "Consumers must record the AKOS commit and this file's blob SHA used for each census or validation run."
+  ],
+  "state_machine": {
+    "law": "A repository never advances because prose sounds finished. It advances because a gate changed state.",
+    "principal_states": [
+      "DISCOVERED",
+      "IDENTITY_RESOLVED",
+      "PROBLEM_VERIFIED",
+      "TARGET_CONTRACTED",
+      "SEEDED",
+      "VERTICAL_SLICE",
+      "IMPLEMENTED",
+      "TESTED",
+      "ADVERSARIAL_VERIFIED",
+      "OPERABLE",
+      "PROOF_REPRODUCED",
+      "PROMOTED",
+      "CANONICAL",
+      "EVOLVING"
+    ],
+    "side_exits": [
+      "BLOCKED",
+      "EXPERIMENT",
+      "REFERENCE",
+      "SUPERSEDED",
+      "RETIREMENT_READY",
+      "QUARANTINE"
+    ],
+    "stage_gates": {
+      "DISCOVERED": null,
+      "IDENTITY_RESOLVED": "IDENTITY_RESOLVED",
+      "PROBLEM_VERIFIED": "PROBLEM_VERIFIED",
+      "TARGET_CONTRACTED": "TARGET_CONTRACT_FROZEN",
+      "SEEDED": "DONOR_PLAN_RESOLVED",
+      "VERTICAL_SLICE": "VERTICAL_SLICE_ALIVE",
+      "IMPLEMENTED": "CENTRAL_MECHANISM_PRESENT",
+      "TESTED": "DETERMINISTIC_PROOF_GREEN",
+      "ADVERSARIAL_VERIFIED": "ADVERSARIAL_SURVIVAL",
+      "OPERABLE": "OPERABLE_AND_OBSERVABLE",
+      "PROOF_REPRODUCED": "PROOF_RECEIPT_BOUND",
+      "PROMOTED": "AUTHORITY_BOUND",
+      "CANONICAL": "CANONICAL_POSITION_RESOLVED",
+      "EVOLVING": "EVOLUTION_CURSOR_DEFINED"
+    },
+    "validation_invariants": [
+      "forward advancement requires the destination gate to be PASS",
+      "a principal state requires every prior stage gate through that state to be PASS",
+      "the first unresolved prerequisite is the next failing gate",
+      "generation or prose cannot advance principal state",
+      "EVOLVING requires a defined evolution cursor"
+    ]
+  },
+  "disposition_policy": {
+    "law": "Repository disposition follows engineering truth, not presentation convenience. Preserve unique value and lineage; prove equivalence before absorption or supersession.",
+    "protected_side_exits": [
+      "SUPERSEDED",
+      "RETIREMENT_READY"
+    ],
+    "protected_novelty_actions": [
+      "DONOR_ONLY",
+      "SUPERSEDE",
+      "RETIRE"
+    ],
+    "forbidden_reason_codes": [
+      "SMALL_REPO",
+      "LOW_LOC",
+      "LOW_FILE_COUNT",
+      "THIN_REPO",
+      "PRESENTATION_SIMPLIFICATION",
+      "RECRUITER_SIMPLICITY",
+      "REDUCE_REPO_COUNT",
+      "CLEANUP_ONLY",
+      "PORTFOLIO_TIDINESS"
+    ],
+    "allowed_reason_codes": [
+      "VERIFIED_EQUIVALENT_SUCCESSOR",
+      "VERIFIED_DUPLICATE",
+      "SECURITY_BOUNDARY",
+      "LEGAL_OR_COMPLIANCE_BOUNDARY",
+      "EXPLICIT_OPERATOR_RETIREMENT"
+    ],
+    "required_true_fields": [
+      "unique_value_assessed",
+      "unique_value_preserved",
+      "lineage_preserved",
+      "presentation_independent",
+      "size_or_loc_not_dispositive"
+    ],
+    "required_nonempty_fields": [
+      "evidence_refs"
+    ],
+    "equivalence_required_reason_codes": [
+      "VERIFIED_EQUIVALENT_SUCCESSOR",
+      "VERIFIED_DUPLICATE"
+    ],
+    "equivalence_required_actions": [
+      "DONOR_ONLY",
+      "SUPERSEDE"
+    ],
+    "equivalence_fields": [
+      "functional_equivalence_verified",
+      "proof_equivalence_verified"
+    ],
+    "rules": [
+      "Young or incomplete repositories default to maturation, not disposal.",
+      "Repository size, LOC, file count, presentation simplicity, recruiter simplicity, or repository-count reduction are never sufficient disposition evidence.",
+      "Unique mechanisms, interfaces, invariants, experiments, proof, and company-specific value must be assessed and preserved before absorption, supersession, or retirement.",
+      "DONOR_ONLY and SUPERSEDE require functional and proof equivalence plus a named successor repository.",
+      "Presentation concerns may change projections but may not choose engineering disposition.",
+      "Retirement requires an evidence-backed reason and preserved lineage; cleanup alone is not a reason.",
+      "All protected dispositions require durable evidence references."
+    ]
+  }
+}
