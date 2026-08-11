@@ -1,7 +1,7 @@
 # Execution-First Operator Contract
 
 **Canonical ID:** AKOS-OPS-EXEC-001  
-**Version:** 1.2.0  
+**Version:** 1.3.0  
 **Status:** active  
 **Owner:** AKOS runtime  
 **Purpose:** Prevent read-only loops, planning theater, and substitute artifacts when an operator requests real work.
@@ -74,7 +74,19 @@ computer / browser / native action
 observation → verification → receipt
 ```
 
-A registry entry or architectural relationship is not proof of live integration. A live AKOS → `computer-user` invocation requires an exact invocation and readback receipt from the owning runtimes.
+### Executable handoff
+
+AKOS owns the client-side acceptance boundary in [`operational_cognition/computer_kernel_client.py`](../operational_cognition/computer_kernel_client.py). A compliant handoff must:
+
+1. submit `glaciereq.computer-kernel.invocation.v1`;
+2. preserve caller, trace, capability, and idempotency identity;
+3. poll the durable task rather than infer completion from HTTP acceptance;
+4. fetch the terminal `glaciereq.computer-kernel.receipt.v1`;
+5. require `executor=GlacierEQ/computer-user`;
+6. require `execution_result=completed` and `verification_result=PASS`;
+7. independently recompute the receipt SHA-256 before AKOS accepts completion.
+
+A registry entry, client implementation, or architectural relationship is not proof of live integration. A live AKOS → `computer-user` claim requires an exact invocation and readback receipt from a running kernel instance.
 
 ## Response format
 
