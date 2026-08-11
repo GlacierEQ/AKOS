@@ -114,6 +114,7 @@ class ComputerKernelClient:
             "status": "VERIFIED",
             "task_id": task_id,
             "trace_id": trace_id,
+            "caller": caller,
             "receipt_sha256": expected_hash,
             "source_sha": receipt.get("source_sha"),
         }
@@ -128,8 +129,11 @@ class ComputerKernelClient:
         submission = self.invoke(envelope)
         task_id = str(submission.get("task_id") or "")
         trace_id = str(envelope.get("trace_id") or "")
+        caller = str(envelope.get("caller") or "").strip()
         if not task_id:
             raise ComputerKernelError(f"kernel invocation not queued: {dict(submission)}")
+        if not caller:
+            raise ComputerKernelError("kernel invocation caller identity is required")
         deadline = time.monotonic() + max(wait_timeout, 0.1)
         while time.monotonic() < deadline:
             task = self.task(task_id)
@@ -139,6 +143,7 @@ class ComputerKernelClient:
                     self.receipt(task_id),
                     task_id=task_id,
                     trace_id=trace_id,
+                    caller=caller,
                 )
             if status in {"failed", "cancelled"}:
                 raise ComputerKernelError(f"kernel task terminal state: {status}")
