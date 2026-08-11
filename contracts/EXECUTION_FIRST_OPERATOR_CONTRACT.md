@@ -1,7 +1,7 @@
 # Execution-First Operator Contract
 
 **Canonical ID:** AKOS-OPS-EXEC-001  
-**Version:** 1.1.0  
+**Version:** 1.3.1  
 **Status:** active  
 **Owner:** AKOS runtime  
 **Purpose:** Prevent read-only loops, planning theater, and substitute artifacts when an operator requests real work.
@@ -45,20 +45,49 @@ A read, inspection, plan, draft, or proposed design is not completion unless the
 - Use existing approved credentials and connections.
 - Do not expose credentials in logs, commits, memory, or chat.
 - Irreversible external actions, legal filings, service, publication, court contact, or law-enforcement contact remain explicit human-approval gates.
+- Standing authority may authorize only bounded recoverable work within its declared scope. It never replaces or bypasses an explicit human-approval gate for an irreversible external action, including an irreversible send, upload, publication, filing, service, deletion, or destructive overwrite.
 - Do not silently substitute documentation for implementation.
 
-## Capability-twin handoff
+## Governed execution-kernel handoff
 
-The computer-user repository is the operational home for connector declarations and execution methodology. AKOS supplies the governing contract; computer-user supplies the capability twin that maps each declared connector to allowed operations, approval gates, verification, and provenance recording.
+`GlacierEQ/computer-user` is the canonical **governed computer execution kernel** for computer, browser, native-application, file, and external-UI actions. AKOS supplies the governing identity, provenance, authority, maturity, and completion contract; `computer-user` resolves the allowed capability/adapter, performs the authorized action, observes the result, verifies target state, and returns the execution receipt.
 
-The twin must:
+The kernel's capability twin must:
 
+- map each declared connector/capability to allowed operations, approval gates, verification, and provenance recording;
 - keep credentials and connection IDs outside source control;
 - default to read-first operation;
-- require explicit approval for writes, sends, creates, updates, and uploads;
+- require explicit approval for writes, sends, creates, updates, and uploads unless standing authority explicitly permits a bounded recoverable action within its declared scope; standing authority never replaces or bypasses an explicit human-approval gate for an irreversible external action;
 - disable delete, move, rename, overwrite, and reset by default;
 - distinguish a proposed plan from an executed and verified result;
-- preserve originals and never promote unverified observations into findings.
+- preserve originals and never promote unverified observations into findings;
+- emit durable receipts bound to the exact action identity and verification result.
+
+Canonical responsibility split:
+
+```text
+AKOS governance / authority
+        ↓
+computer-user execution kernel
+        ↓
+computer / browser / native action
+        ↓
+observation → verification → receipt
+```
+
+### Executable handoff
+
+AKOS owns the client-side acceptance boundary in [`operational_cognition/computer_kernel_client.py`](../operational_cognition/computer_kernel_client.py). A compliant handoff must:
+
+1. submit `glaciereq.computer-kernel.invocation.v1`;
+2. preserve caller, trace, capability, and idempotency identity;
+3. poll the durable task rather than infer completion from HTTP acceptance;
+4. fetch the terminal `glaciereq.computer-kernel.receipt.v1`;
+5. require `executor=GlacierEQ/computer-user`;
+6. require `execution_result=completed` and `verification_result=PASS`;
+7. independently recompute the receipt SHA-256 before AKOS accepts completion.
+
+A registry entry, client implementation, or architectural relationship is not proof of live integration. A live AKOS → `computer-user` claim requires an exact invocation and readback receipt from a running kernel instance.
 
 ## Response format
 
