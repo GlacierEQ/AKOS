@@ -34,6 +34,7 @@
     },
     "GlacierEQ/computer-user": {
       "role": "governed_computer_execution_kernel",
+      "documentation": "governance/nodes/computer-user.md",
       "required_terms": ["computer", "execution", "verification", "receipt"],
       "required_links": ["GlacierEQ/AKOS", "GlacierEQ/monolith", "GlacierEQ/pro-code", "GlacierEQ/Pro_Code"]
     },
