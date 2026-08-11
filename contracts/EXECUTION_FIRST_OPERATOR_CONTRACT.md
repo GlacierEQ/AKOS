@@ -1,7 +1,7 @@
 # Execution-First Operator Contract
 
 **Canonical ID:** AKOS-OPS-EXEC-001  
-**Version:** 1.3.0  
+**Version:** 1.3.1  
 **Status:** active  
 **Owner:** AKOS runtime  
 **Purpose:** Prevent read-only loops, planning theater, and substitute artifacts when an operator requests real work.
@@ -45,6 +45,7 @@ A read, inspection, plan, draft, or proposed design is not completion unless the
 - Use existing approved credentials and connections.
 - Do not expose credentials in logs, commits, memory, or chat.
 - Irreversible external actions, legal filings, service, publication, court contact, or law-enforcement contact remain explicit human-approval gates.
+- Standing authority may authorize only bounded recoverable work within its declared scope. It never replaces or bypasses an explicit human-approval gate for an irreversible external action, including an irreversible send, upload, publication, filing, service, deletion, or destructive overwrite.
 - Do not silently substitute documentation for implementation.
 
 ## Governed execution-kernel handoff
@@ -56,7 +57,7 @@ The kernel's capability twin must:
 - map each declared connector/capability to allowed operations, approval gates, verification, and provenance recording;
 - keep credentials and connection IDs outside source control;
 - default to read-first operation;
-- require explicit approval for writes, sends, creates, updates, and uploads unless standing authority explicitly permits the bounded action;
+- require explicit approval for writes, sends, creates, updates, and uploads unless standing authority explicitly permits a bounded recoverable action within its declared scope; standing authority never replaces or bypasses an explicit human-approval gate for an irreversible external action;
 - disable delete, move, rename, overwrite, and reset by default;
 - distinguish a proposed plan from an executed and verified result;
 - preserve originals and never promote unverified observations into findings;
