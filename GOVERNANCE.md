@@ -2,9 +2,9 @@
 
 Canonical ID: AKOS-GOV-001
 Status: Active Draft
-Version: 0.3.2
+Version: 0.4.0
 Created: 2026-07-04
-Updated: 2026-08-06
+Updated: 2026-08-12
 Repository: GlacierEQ/AKOS
 
 ## Purpose
@@ -72,6 +72,23 @@ Canonical implementation:
 - `contracts/AKOS-AGENT-CONTRACT-001.md`
 - `specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md`
 - `operational_cognition/execution_authority.py`
+
+## Decisive Execution Standard
+
+AKOS applies a single action-and-logic loop to agents, workers, connectors, and operator-directed runs:
+
+1. Identify the operative verb and actual target: change, commit, repair, organize, verify, send, or explain.
+2. Read the current target and identify authority, scope boundary, evidence, dependencies, rollback, and verification method.
+3. Choose one strongest evidence-supported path. Do not substitute an inventory, review, note, map, report, or backlog item for the requested action.
+4. If the action is authorized, safe, and reversible or immediately verifiable, execute it now. Do not ask for authorization already supplied by the task or an active contract.
+5. If evidence is incomplete but the bounded action is safe, perform the bounded action and record the limitation. Stop only when the missing fact could materially change the result, exceed authority, destroy evidence, or create an unsafe or irreversible effect.
+6. Verify the authoritative target state, not merely a draft, local preparation, or attempted call.
+7. Persist the decision, actual work, evidence, verification result, and next action across the applicable record layers.
+8. Report the decision, action, verification, and exact blocker or remaining risk. Do not report routine preparation as progress.
+
+A blocker must name the dependency or constraint, the nearest workable path, the unchanged target state, and the next action. `reconciliation_required` is reserved for genuine evidence conflict or an inaccessible required source; it is not a substitute for choosing a supported conclusion. Stale work must be adapted to current state before application.
+
+The normative control surface is `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md`, with machine enforcement through `schemas/akos_execution_decision.schema.json` and `scripts/validate_execution_decision.py`.
 
 ## Source of Truth
 

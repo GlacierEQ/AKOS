@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "glaciereq.akos.execution-decision.v1",
+  "title": "AKOS Decisive Execution Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "updated_at",
+    "operative_verb",
+    "target",
+    "authority",
+    "constraints",
+    "decision",
+    "rationale",
+    "action_status",
+    "actual_work",
+    "evidence",
+    "verification",
+    "next_action"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operative_verb": {
+      "enum": [
+        "change",
+        "commit",
+        "repair",
+        "organize",
+        "verify",
+        "send",
+        "explain"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraints": {
+      "type": "array"
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_status": {
+      "enum": [
+        "planned",
+        "blocked",
+        "executed",
+        "verified",
+        "failed"
+      ]
+    },
+    "actual_work": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1
+    },
+    "blocker": {
+      "type": "string"
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "status",
+        "method",
+        "result"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "not_run",
+            "blocked",
+            "failed"
+          ]
+        },
+        "method": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "persistence": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "record_id": "EX-YYYYMMDD-001",
+  "updated_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "operative_verb": "change",
+  "target": "Name the actual target.",
+  "authority": "State the authorization and boundary.",
+  "constraints": [
+    "State safety, scope, preservation, rollback, and verification constraints."
+  ],
+  "decision": "Choose one evidence-supported path.",
+  "rationale": "State why this is the shortest sound path.",
+  "action_status": "planned",
+  "actual_work": "State only what actually happened.",
+  "evidence": [
+    {
+      "type": "observation",
+      "ref": "path-or-id",
+      "what": "What this supports."
+    }
+  ],
+  "blocker": "",
+  "next_action": "State the next action, or none.",
+  "verification": {
+    "status": "not_run",
+    "method": "",
+    "result": ""
+  },
+  "persistence": {
+    "detailed_record": "path-or-id",
+    "machine_record": "path-or-id",
+    "append_only_record": "path-or-id",
+    "source_or_backlog": "path-or-id"
+  }
+}

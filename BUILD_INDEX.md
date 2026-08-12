@@ -2,7 +2,7 @@
 
 Status: Active Draft  
 Version: 0.5.1  
-Updated: 2026-07-26
+Updated: 2026-08-12
 
 ## Purpose
 
@@ -56,6 +56,7 @@ This file is the navigation index for the AKOS architecture repository. It recor
 | AKOS-PROCODE-001 | Pro-Code Methodology | `methodologies/pro_code/AKOS-PROCODE-001.md` | working canon |
 | AKOS-AGENT-CONTRACT-001 | Agent Contract | `contracts/AKOS-AGENT-CONTRACT-001.md` | active seed |
 | AKOS-FEDERATION-CONTRACT-001 | CASEBRAIN repository federation | `contracts/AKOS-FEDERATION-CONTRACT-001.md` | review ready |
+| AKOS-EXECUTION-STANDARD-001 | Decisive operation | `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md` | active draft |
 
 ## Operational Cognition Pack
 
@@ -115,6 +116,18 @@ CORRELATED -> DRAFTED -> VERIFIED -> PACKAGED -> STORED -> LOGGED -> READY_FOR_U
 AKOS owns no executable private-repository Actions workflows. Private CI and validation route through the public action face, which performs an allowlisted short-lived checkout and publishes immutable detailed receipts to the private control plane.
 
 A wrong-plane failure is not evidence that the correct execution plane is missing. An available tool is not a verified capability. A good draft is not a completed artifact. Unmeasured maturity remains `UNASSESSED` rather than receiving an invented numeric score.
+
+## Decisive Execution Control Pack
+
+| Artifact | Path | Role |
+|---|---|---|
+| Decisive execution standard | `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md` | Normative action-and-logic loop |
+| Execution decision schema | `schemas/akos_execution_decision.schema.json` | Machine-readable decision and verification contract |
+| Execution decision template | `templates/execution-decision.template.json` | Reusable action record |
+| Execution decision validator | `scripts/validate_execution_decision.py` | Dependency-free enforcement |
+| Hardening receipt | `ledger/2026-08-12_DECISIVE_EXECUTION_HARDENING.md` | Append-only deployment record |
+
+The control pack requires agents and workers to identify the operative verb, choose one supported path, execute authorized safe work, verify the authoritative target, persist the result, and report exact blockers. A review, inventory, draft, or backlog entry is not a substitute for execution.
 
 ## CASEBRAIN Federation Pack
 
