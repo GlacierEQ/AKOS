@@ -2,7 +2,7 @@ canonical_id: SYS-AKOS-001
 family_id: FAM-CASEBRAIN
 name: AKOS
 full_name: Apex Knowledge Operating System
-version: 0.7.0
+version: 0.7.1
 status: active_draft
 created_at: "2026-07-04"
 updated_at: "2026-08-12"
@@ -142,6 +142,9 @@ execution_standard:
   safe_bounded_action_when_incomplete: required
   target_state_verification: required
   blocker_record_requires: [constraint, nearest_workable_path, unchanged_state, next_action]
+  strict_gate: scripts/validate_execution_decision.py
+  strict_rejections: [template_language, passive_substitution, empty_evidence, unverified_execution, incomplete_persistence, unstructured_blocker]
+  positive_and_negative_ci_cases: required
   confirmation_triggers: [destructive, irreversible, material_ambiguity, scope_expansion, objective_change, uncontrolled_external_effect, secret_or_credential, new_charge, service_interruption, missing_rollback_or_verification]
 
 canonical_locations:
