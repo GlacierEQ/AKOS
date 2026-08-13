@@ -1,7 +1,7 @@
 # AKOS Build Index
 
 Status: Active Draft  
-Version: 0.5.1  
+Version: 0.5.2  
 Updated: 2026-08-12
 
 ## Purpose
@@ -126,8 +126,9 @@ A wrong-plane failure is not evidence that the correct execution plane is missin
 | Execution decision template | `templates/execution-decision.template.json` | Reusable action record |
 | Execution decision validator | `scripts/validate_execution_decision.py` | Dependency-free enforcement |
 | Hardening receipt | `ledger/2026-08-12_DECISIVE_EXECUTION_HARDENING.md` | Append-only deployment record |
+| Strict execution gate | `scripts/validate_execution_decision.py` | rejects placeholder, passive, unverified, incomplete, and structurally weak records |
 
-The control pack requires agents and workers to identify the operative verb, choose one supported path, execute authorized safe work, verify the authoritative target, persist the result, and report exact blockers. A review, inventory, draft, or backlog entry is not a substitute for execution.
+The control pack requires agents and workers to identify the operative verb, choose one supported path, execute authorized safe work, verify the authoritative target, persist the result, and report exact blockers. A review, inventory, draft, or backlog entry is not a substitute for execution. The strict gate rejects template language, passive substitution, unverified execution, incomplete persistence, and blockers without a nearest workable path.
 
 ## CASEBRAIN Federation Pack
 
