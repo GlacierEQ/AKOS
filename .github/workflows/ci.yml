@@ -98,3 +98,34 @@ jobs:
           name: akos-verification-py${{ matrix.python-version }}
           path: artifacts/ci/
           if-no-files-found: error
+      - name: Enforce decisive execution with positive and negative cases
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          valid = {
+              "record_id": "EX-CI-001", "updated_at": "2026-08-12T00:00:00Z",
+              "operative_verb": "verify", "target": "AKOS CI execution gate",
+              "authority": "repository CI contract", "constraints": ["preserve evidence"],
+              "decision": "Run the strict execution validator",
+              "rationale": "The gate must prove both acceptance and rejection",
+              "action_status": "verified", "actual_work": "Validator executed against the positive fixture",
+              "evidence": [{"type": "test", "ref": "CI fixture", "what": "The validator accepted the complete record"}],
+              "next_action": "Retain this gate in CI",
+              "verification": {"status": "verified", "method": "validator exit code", "result": "accepted"},
+              "persistence": {"detailed_record": "CI fixture", "machine_record": "CI log", "append_only_record": "commit receipt", "source_or_backlog": "BUILD_INDEX.md"},
+          }
+          with tempfile.TemporaryDirectory() as directory:
+              path = Path(directory) / "valid.json"
+              path.write_text(json.dumps(valid), encoding="utf-8")
+              subprocess.run(["python", "scripts/validate_execution_decision.py", str(path)], check=True)
+              valid["verification"]["status"] = "not_run"
+              path.write_text(json.dumps(valid), encoding="utf-8")
+              rejected = subprocess.run(["python", "scripts/validate_execution_decision.py", str(path)])
+              if rejected.returncode == 0:
+                  raise SystemExit("negative execution-decision case was accepted")
+          PY
+
