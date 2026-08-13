@@ -2,7 +2,7 @@
 
 Canonical ID: AKOS-GOV-001
 Status: Active Draft
-Version: 0.4.0
+Version: 0.5.0
 Created: 2026-07-04
 Updated: 2026-08-12
 Repository: GlacierEQ/AKOS
@@ -89,6 +89,14 @@ AKOS applies a single action-and-logic loop to agents, workers, connectors, and 
 A blocker must name the dependency or constraint, the nearest workable path, the unchanged target state, and the next action. `reconciliation_required` is reserved for genuine evidence conflict or an inaccessible required source; it is not a substitute for choosing a supported conclusion. Stale work must be adapted to current state before application.
 
 The normative control surface is `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md`, with machine enforcement through `schemas/akos_execution_decision.schema.json` and `scripts/validate_execution_decision.py`.
+
+## Hard Enforcement Standard
+
+The decisive-execution control is a gate, not guidance. The dependency-free validator must reject records that contain template language, vague targets, empty evidence, passive substitutes for action, missing verification, incomplete persistence, or an unstructured blocker.
+
+A record with `executed` or `verified` status is invalid unless authoritative verification is `verified`. A `blocked` record is invalid unless it states `constraint=`, `nearest_workable_path=`, `unchanged_state=`, and `next_action=` and carries `verification.status=blocked`. Every record must identify all four persistence layers; omission is a control failure, not a documentation preference.
+
+CI must exercise both a positive record and the rejection path. A green build that skips this gate is not evidence of execution control.
 
 ## Source of Truth
 
