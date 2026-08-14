@@ -1,9 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_id": "glaciereq.nervous-system.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "canonical_repository": "GlacierEQ/AKOS",
   "canonical_path": "governance/glaciereq.nervous-system.v1.json",
+  "masterskill": {
+    "name": "glaciereq-nervous-system",
+    "role": "cross_platform_mission_composition_and_continuation",
+    "canonical_source": "GlacierEQ/antigravity-awesome-skills/skills/glaciereq-nervous-system/SKILL.md",
+    "canonical_commit": "6e3bcf71e8d79c682dbe8993a012b761d0a19390",
+    "composition_sequence": ["discover", "map", "reuse", "extend", "execute", "verify", "persist"],
+    "boot_delegate": "GlacierEQ/apex-boot-core",
+    "technology_placement_delegate": "GlacierEQ/the-tower-of-babel",
+    "projection_rule": "Host projections may adapt paths and invocation syntax but may not redefine the canonical lifecycle or authority boundaries."
+  },
   "operating_sequence": ["memory", "tool", "cure", "innovate", "respond"],
   "completion_rule": "No completion claim without execution evidence, target-state verification, persistence, and a receipt. No failure report before bounded cure, fallback, and rerouting efforts are exhausted or a hard safety boundary applies.",
   "nodes": {
