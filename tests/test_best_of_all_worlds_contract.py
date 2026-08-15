@@ -10,13 +10,14 @@ ECHO_ADR = ROOT / "adr" / "ADR-0012_ECHO_STANDALONE_GOVERNED_PRODUCT.md"
 ECHO_CONTRACT = ROOT / "contracts" / "AKOS-ECHO-001_INTEGRATION_CONTRACT.md"
 
 
-def test_law_017_is_canonical_and_machine_declared() -> None:
+def test_law_017_declares_apex_integration_sequence_and_objective() -> None:
     text = LAW_SPEC.read_text(encoding="utf-8")
 
     assert "## LAW-017 — Best-of-All-Worlds Integration" in text
-    assert "DISCOVER -> COMPARE -> PRESERVE -> COMBINE -> TEST -> PROMOTE -> RETIRE" in text
+    assert "DISCOVER -> COMPARE -> PRESERVE -> RECOMBINE -> EXPERIMENT -> TEST -> SELECT -> INTEGRATE -> RETIRE" in text
     assert "best_of_all_worlds_integration" in text
-    assert "preserve every verified strength while removing every verified weakness" in text
+    assert "preserve every verified strength while creating the greatest coherent new capability" in text
+    assert '"optimization_objective": "maximum_coherent_advance"' in text
 
 
 def test_manifest_enforces_best_of_all_worlds_policy() -> None:
