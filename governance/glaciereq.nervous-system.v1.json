@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "schema_id": "glaciereq.nervous-system.v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "canonical_repository": "GlacierEQ/AKOS",
   "canonical_path": "governance/glaciereq.nervous-system.v1.json",
   "masterskill": {
@@ -13,6 +13,16 @@
     "boot_delegate": "GlacierEQ/apex-boot-core",
     "technology_placement_delegate": "GlacierEQ/the-tower-of-babel",
     "projection_rule": "Host projections may adapt paths and invocation syntax but may not redefine the canonical lifecycle or authority boundaries."
+  },
+  "projection_governance": {
+    "canonical_contract": "GlacierEQ/AKOS/governance/projection_non_interference.v1.json",
+    "law": "Evidence constrains projection claimability; it does not constrain canonical capability existence, experimental implementation, target architecture, or original intent.",
+    "source_mutation_gate": "Only independently proven source_defect classification authorizes canonical or implementation mutation.",
+    "required_planes": ["canonical", "implementation", "evidence", "projection", "target"],
+    "forbid_projection_to_source_promotion": true,
+    "forbid_verified_subset_as_canonical_replacement": true,
+    "preserve_unverified_target_architecture": true,
+    "preserve_experimental_implementation": true
   },
   "operating_sequence": ["memory", "tool", "cure", "innovate", "respond"],
   "completion_rule": "No completion claim without execution evidence, target-state verification, persistence, and a receipt. No failure report before bounded cure, fallback, and rerouting efforts are exhausted or a hard safety boundary applies.",
