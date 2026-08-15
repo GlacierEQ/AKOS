@@ -22,6 +22,19 @@ def test_capability_planes_reinterpret_legacy_truth_ladder_as_evidence_lifecycle
     assert payload["evolution"]["verified_checkpoint_is_preserved_when_advancing"] is True
 
 
+def test_operational_maturity_contract_marks_truth_ladder_as_legacy_semantics() -> None:
+    payload = load("manifests/runtime/AKOS_OPERATIONAL_MATURITY.json")
+    semantics = payload["capability_truth_ladder_semantics"]
+    assert payload["version"] == "0.2.0"
+    assert semantics["status"] == "legacy_name"
+    assert semantics["meaning"] == "connection_and_evidence_lifecycle_only"
+    assert "canonical_capability_identity" in semantics["not_authority_for"]
+    assert "target_architecture" in semantics["not_authority_for"]
+    assert payload["verification_rule"] == (
+        "verification is a preserved evidence checkpoint, not a product or innovation ceiling"
+    )
+
+
 def test_nervous_system_binds_projection_non_interference_as_canonical_governance() -> None:
     payload = load("governance/glaciereq.nervous-system.v1.json")
     projection = payload["projection_governance"]
