@@ -1,0 +1,51 @@
+{
+  "schema": "glaciereq.projection-contamination-recovery-receipt.v1",
+  "repository": "GlacierEQ/spacex-launch-sequencer",
+  "status": "RECOVERED",
+  "classification": "MIXED",
+  "pre_repair_head": "f817ae5d9005e4253fb547d98796ce81ced2b313",
+  "truth_hardening_head": "f931665de0d91b3a5a52748a30a76716d65bbe0a",
+  "recovery_head": "9930573679892655733211e4f20aac293e273f5f",
+  "source_repairs_preserved": [
+    "hold and retry correctness",
+    "callback failure isolation",
+    "stale timing correction",
+    "handler reentrancy protection",
+    "optional-step failure semantics",
+    "repository-owned Python and Go countdown verification"
+  ],
+  "authority_repairs": [
+    "restored machine/target-contract.json as future orchestration architecture rather than verified-subset state",
+    "added machine/capability-planes.json with canonical implementation evidence projection and target planes",
+    "split machine/excellence-state.json into functional product exact-head evidence bounded projection and preserved target state",
+    "kept README and operational source public boundary unchanged"
+  ],
+  "target_material_restored": [
+    "larger multi-subsystem countdown orchestration",
+    "configurable go-no-go quorum consensus and veto-policy composition",
+    "timing-jitter and scheduling benchmark research",
+    "weather-window optimization research",
+    "hold-risk prediction research",
+    "countdown anomaly-detection research",
+    "programmatic countdown-status service",
+    "governed milestone-event publication into an orchestration mesh"
+  ],
+  "public_evidence_boundary": "LOCAL_COUNTDOWN_SIMULATION_NOT_LAUNCH_COMMAND_AUTHORITY",
+  "post_recovery_proof": [
+    {
+      "kind": "github_actions",
+      "name": "CI",
+      "id": 31907569980,
+      "head_sha": "9930573679892655733211e4f20aac293e273f5f",
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions",
+      "name": "Public Countdown Truth Gate",
+      "id": 31907569987,
+      "head_sha": "9930573679892655733211e4f20aac293e273f5f",
+      "conclusion": "success"
+    }
+  ],
+  "result": "countdown/orchestration target depth restored without reviving SpaceX procedure claims, unsupported timing guarantees, launch authority, or live integration claims"
+}
