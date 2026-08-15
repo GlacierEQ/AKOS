@@ -1,7 +1,7 @@
 {
   "canonical_id": "AKOS-OC-005",
   "name": "Estate Projection Contamination Recovery",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "ACTIVE",
   "effective_date": "2026-08-15",
   "authority": "governance/projection_non_interference.v1.json",
@@ -45,39 +45,31 @@
       "status": "RECOVERED",
       "recovery_head": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
       "receipt": "manifests/runtime/recovery_receipts/spacex-orbital-mechanics-2026-08-15.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-launch-sequencer",
+      "status": "RECOVERED",
+      "recovery_head": "9930573679892655733211e4f20aac293e273f5f",
+      "receipt": "manifests/runtime/recovery_receipts/spacex-launch-sequencer-2026-08-15.json"
     }
   ],
   "active_audit": {
-    "repository": "GlacierEQ/spacex-launch-sequencer",
-    "pre_repair_head": "f817ae5d9005e4253fb547d98796ce81ced2b313",
-    "truth_hardening_head": "f931665de0d91b3a5a52748a30a76716d65bbe0a",
-    "current_head_at_audit": "f931665de0d91b3a5a52748a30a76716d65bbe0a",
-    "classification": "MIXED_PENDING_DETAILED_RECOVERY",
-    "source_repairs_to_preserve": [
-      "hold and retry correctness",
-      "callback failure isolation",
-      "stale timing correction",
-      "handler reentrancy protection",
-      "optional-step failure semantics",
-      "repository-owned Python and Go countdown proof"
-    ],
-    "authority_contamination_observed": [
-      "machine/target-contract.json changed from product PROMOTED state into TESTED verified-capability and nonclaim state",
-      "machine/excellence-state.json collapsed product maturity into TESTED and reset proof gates to PENDING despite later exact-head success",
-      "historical orchestration research targets disappeared rather than surviving as explicit target state"
-    ],
-    "historical_target_material_to_recover_as_non_authoritative_target": [
-      "larger multi-subsystem countdown orchestration",
-      "configurable go/no-go consensus and veto policies",
-      "timing-jitter and real-time scheduling benchmark research",
-      "weather-window optimization research",
-      "hold-risk prediction research",
-      "countdown anomaly-detection research",
-      "programmatic countdown-status service",
-      "governed milestone-event publication into an orchestration mesh"
-    ],
-    "public_evidence_boundary_to_preserve": "LOCAL_COUNTDOWN_SIMULATION_NOT_LAUNCH_COMMAND_AUTHORITY",
-    "next_action": "restore five-plane countdown capability and target state without reviving SpaceX procedure claims, launch authority, live integrations, or sub-millisecond performance claims"
+    "repository": "GlacierEQ/spacex-telemetry",
+    "status": "DISCOVERY_PENDING",
+    "classification": "UNCLASSIFIED",
+    "next_action": "locate pre-truth-hardening and current heads, compare source/machine/projection changes, preserve independently proven source fixes, and recover non-source losses into five capability planes before any further source narrowing"
+  },
+  "compiler_migration": {
+    "status": "REQUIRED_BEFORE_OLD_REPAIR_QUEUE_RESUMES",
+    "rule": "Helix and Monolith must compile public admission from evidence plus projection planes while treating canonical implementation and target planes as protected upstream authority.",
+    "required_changes": [
+      "public admission consumes evidence and projection state instead of requiring canonical source to equal the verified subset",
+      "REPAIR_REQUIRED describes evidence or projection debt unless an independent SOURCE_DEFECT is proven",
+      "source-head drift after target-only recovery does not erase prior capability identity; it requires a fresh evidence receipt for the new canonical head",
+      "target architecture is never admission input except to prevent target claims from leaking into projection",
+      "reconciliation may update proof head and receipt without rewriting original intent or target state",
+      "historical audits remain immutable"
+    ]
   },
   "completion_rule": "Recovery is complete only when every affected repository has a source-bound before/after classification, legitimate source fixes are preserved, non-source canonical losses are restored to the proper plane, projections remain evidence-bounded, and the estate compiler refuses future projection-to-source contamination."
 }
