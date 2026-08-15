@@ -117,6 +117,13 @@ jobs:
               "next_action": "Retain this gate in CI",
               "verification": {"status": "verified", "method": "validator exit code", "result": "accepted"},
               "persistence": {"detailed_record": "CI fixture", "machine_record": "CI log", "append_only_record": "commit receipt", "source_or_backlog": "BUILD_INDEX.md"},
+              "progress": {
+                  "mode": "verification_only",
+                  "owner": "AKOS CI",
+                  "evidence_target": "positive and negative decisive-execution validator cases",
+                  "next_action": "Retain this gate in CI",
+                  "retry_or_escalation": "repair fixture-validator contract drift and rerun the matrix"
+              },
           }
           with tempfile.TemporaryDirectory() as directory:
               path = Path(directory) / "valid.json"
