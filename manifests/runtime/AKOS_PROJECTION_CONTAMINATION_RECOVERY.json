@@ -1,24 +1,13 @@
 {
   "canonical_id": "AKOS-OC-005",
   "name": "Estate Projection Contamination Recovery",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "ACTIVE",
   "effective_date": "2026-08-15",
   "authority": "governance/projection_non_interference.v1.json",
   "objective": "Recover canonical capability, experimental mechanisms, original intent, and target architecture that were narrowed or replaced because evidence or public projection constraints escaped their proper plane, while preserving independently proven source fixes and strict projection truth.",
   "freeze_rule": "Until a repository is classified under this recovery program, missing proof or projection risk must not be used as authority to delete, narrow, relabel, or overwrite canonical implementation or target state.",
-  "audit_sequence": [
-    "locate_pre_repair_canonical_head",
-    "locate_current_canonical_head",
-    "diff_all_changed_source_machine_and_projection_surfaces",
-    "recover_original_intent_and_target_state_from_git_history",
-    "classify_each_material_change_by_repair_class",
-    "preserve_source_defect_fixes",
-    "restore_non_source_losses_to_correct_state_plane",
-    "derive_bounded_public_projection_from_evidence",
-    "verify_projection_non_interference",
-    "persist_source_bound_recovery_receipt"
-  ],
+  "audit_sequence": ["locate_pre_repair_canonical_head", "locate_current_canonical_head", "diff_all_changed_source_machine_and_projection_surfaces", "recover_original_intent_and_target_state_from_git_history", "classify_each_material_change_by_repair_class", "preserve_source_defect_fixes", "restore_non_source_losses_to_correct_state_plane", "derive_bounded_public_projection_from_evidence", "verify_projection_non_interference", "persist_source_bound_recovery_receipt"],
   "change_policy": {
     "SOURCE_DEFECT": "preserve corrected source; carry prior intent forward unless separately invalidated",
     "PROOF_DEFECT": "restore canonical/implementation/target losses; repair evidence only",
@@ -36,83 +25,40 @@
       "pre_recovery_parent_head": "878283ace1aae2807ea8179b37aa8c1319f48cdd",
       "recovery_head": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
       "classification": "MIXED",
-      "source_defects_preserved": [
-        "cross-unit health-state contamination repair",
-        "malformed and non-monotonic telemetry validation",
-        "observer failure isolation",
-        "health recovery after transient anomalies",
-        "boolean/string unit identity validation",
-        "profile state-transition consistency",
-        "active threshold-violation diagnostics",
-        "timestamp-aligned correlation",
-        "bounded event histories",
-        "terminal stop transition idempotence",
-        "scheduler and diagnostic cost hardening where implemented"
-      ],
-      "authority_repairs": [
-        "restored machine/target-contract.json as a future target plane instead of a verified-subset container",
-        "added machine/capability-planes.json with separate canonical implementation evidence projection and target state",
-        "split machine/excellence-state.json into product_state evidence_state projection_state and target_state",
-        "preserved bounded machine/capabilities.json as current implemented/projectable capability evidence rather than using it as the whole canonical capability definition",
-        "preserved historical README ambitions only as provenance-bound UNVERIFIED_TARGET or PARTIALLY_IMPLEMENTED_TARGET state"
-      ],
-      "historical_target_material_restored": [
-        "high-channel-count multi-parameter monitoring",
-        "predictive health management beyond current deterministic heuristics",
-        "red/yellow limit and deadband alarm architecture",
-        "propulsion performance computation including Isp/thrust-efficiency style modeling",
-        "MCP-queryable health surface",
-        "governed agent/control-plane event publication architecture",
-        "learned anomaly-detection extension"
-      ],
+      "source_defects_preserved": ["cross-unit health-state contamination repair", "malformed and non-monotonic telemetry validation", "observer failure isolation", "health recovery after transient anomalies", "boolean/string unit identity validation", "profile state-transition consistency", "active threshold-violation diagnostics", "timestamp-aligned correlation", "bounded event histories", "terminal stop transition idempotence", "scheduler and diagnostic cost hardening where implemented"],
+      "authority_repairs": ["restored machine/target-contract.json as a future target plane instead of a verified-subset container", "added machine/capability-planes.json with separate canonical implementation evidence projection and target state", "split machine/excellence-state.json into product_state evidence_state projection_state and target_state", "preserved bounded machine/capabilities.json as current implemented/projectable capability evidence rather than using it as the whole canonical capability definition", "preserved historical README ambitions only as provenance-bound UNVERIFIED_TARGET or PARTIALLY_IMPLEMENTED_TARGET state"],
+      "historical_target_material_restored": ["high-channel-count multi-parameter monitoring", "predictive health management beyond current deterministic heuristics", "red/yellow limit and deadband alarm architecture", "propulsion performance computation including Isp/thrust-efficiency style modeling", "MCP-queryable health surface", "governed agent/control-plane event publication architecture", "learned anomaly-detection extension"],
       "public_evidence_boundary": "LOCAL_PROPULSION_HEALTH_SIMULATION_NOT_FLIGHT_ENGINE_AUTHORITY",
-      "post_recovery_proof": [
-        {
-          "kind": "github_actions",
-          "name": "CI",
-          "id": 31906702493,
-          "head_sha": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
-          "conclusion": "success"
-        },
-        {
-          "kind": "github_actions",
-          "name": "Public Health Simulation Truth Gate",
-          "id": 31906702471,
-          "head_sha": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
-          "conclusion": "success"
-        }
-      ],
+      "post_recovery_proof": [{"kind": "github_actions", "name": "CI", "id": 31906702493, "head_sha": "20f805510eacaaece3285f2c13577e3abe1ad8c0", "conclusion": "success"}, {"kind": "github_actions", "name": "Public Health Simulation Truth Gate", "id": 31906702471, "head_sha": "20f805510eacaaece3285f2c13577e3abe1ad8c0", "conclusion": "success"}],
       "result": "canonical and target depth restored without loosening public truth or reverting source fixes"
+    },
+    {
+      "repository": "GlacierEQ/spacex-pad-weather-gate",
+      "status": "RECOVERED",
+      "pre_repair_head": "e61a8c730ff79250151bd3d233ba819f71d944a4",
+      "truth_hardening_head": "7f8ca0a9d4e346b7350b30e2a9263a10b3baae26",
+      "pre_recovery_parent_head": "7f8ca0a9d4e346b7350b30e2a9263a10b3baae26",
+      "recovery_head": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8",
+      "classification": "MIXED",
+      "source_defects_preserved": ["fail-closed finite and non-negative observation validation", "deterministic environmental-rule evaluation", "bounded margin score instead of probability-like confidence", "synthetic in-memory electric-field aggregation using maximum absolute magnitude", "Go and Python repository-owned tests and exact-head proof"],
+      "authority_repairs": ["restored machine/target-contract.json as future target architecture rather than current verified-subset state", "added machine/capability-planes.json with independent canonical implementation evidence projection and target planes", "split machine/excellence-state.json into functional product exact-head evidence bounded projection and preserved target state", "kept README and source public boundary unchanged"],
+      "historical_target_material_restored": ["larger multi-rule environmental decision engine", "generic triggered-lightning-style environmental constraint architecture", "probabilistic environmental forecasting and ensemble-model integration", "time-window optimization for favorable operating conditions", "programmatic environmental-status query service", "governed environmental-event publication into an orchestration mesh"],
+      "public_evidence_boundary": "LOCAL_ENVIRONMENTAL_RULE_GATE_NOT_LAUNCH_SAFETY_AUTHORITY",
+      "post_recovery_proof": [{"kind": "github_actions", "name": "CI", "id": 31906973693, "head_sha": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8", "conclusion": "success"}, {"kind": "github_actions", "name": "Public Environmental Rule Truth Gate", "id": 31906973714, "head_sha": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8", "conclusion": "success"}],
+      "result": "environmental target depth restored without broadening launch-safety claims or reverting source repairs"
     }
   ],
   "active_audit": {
-    "repository": "GlacierEQ/spacex-pad-weather-gate",
-    "pre_repair_head": "e61a8c730ff79250151bd3d233ba819f71d944a4",
-    "truth_hardening_head": "7f8ca0a9d4e346b7350b30e2a9263a10b3baae26",
-    "current_head_at_audit": "7f8ca0a9d4e346b7350b30e2a9263a10b3baae26",
+    "repository": "GlacierEQ/spacex-orbital-mechanics",
+    "pre_repair_head": "3c37d66ff68846420036a9e714d2e3b2021451db",
+    "truth_hardening_head": "b99a1f7ea0534d3a268f9bea432399c9862bd1e4",
+    "current_head_at_audit": "b99a1f7ea0534d3a268f9bea432399c9862bd1e4",
     "classification": "MIXED_PENDING_DETAILED_RECOVERY",
-    "source_repairs_to_preserve": [
-      "fail-closed finite and non-negative observation validation",
-      "deterministic environmental-rule evaluation",
-      "bounded margin score instead of probability-like confidence",
-      "synthetic in-memory electric-field aggregation using maximum absolute magnitude",
-      "Go and Python repository-owned tests and exact-head proof"
-    ],
-    "authority_contamination_observed": [
-      "machine/target-contract.json changed from product PROMOTED state into TESTED verified-capability and nonclaim state",
-      "machine/excellence-state.json collapsed product maturity into TESTED and reset previously passing product gates to proof-oriented PENDING states",
-      "public README correctly removed unsupported operational claims but no separate target plane preserved weather-forecasting integration and programmatic orchestration ambitions"
-    ],
-    "historical_target_material_to_recover_as_non_authoritative_target": [
-      "larger multi-rule environmental decision engine",
-      "triggered-lightning-style rule architecture as a generic environmental constraint pattern, not official range rules",
-      "probabilistic weather forecasting and ensemble-model integration",
-      "time-window optimization for favorable operating conditions",
-      "programmatic weather-check query service",
-      "governed event publication into an agent/control-plane mesh"
-    ],
-    "public_evidence_boundary_to_preserve": "LOCAL_ENVIRONMENTAL_RULE_GATE_NOT_LAUNCH_SAFETY_AUTHORITY",
-    "next_action": "restore five-plane capability state and target architecture while leaving current source fixes and bounded public README intact"
+    "source_repairs_to_preserve": ["truthful classification of C++ code as classical Hohmann transfer-speed reference rather than Lambert solver", "truthful classification of Julia code as first-order two-body Euler reference rather than N-body high-precision integrator", "repository-owned Python Kepler/state-vector/orbital-element/classical-transfer tests", "strict non-affiliation and no-flight-authority projection boundary"],
+    "authority_contamination_observed": ["machine/target-contract.json changed from generic product PROMOTED state into TESTED verified-capability and nonclaim state", "product maturity and evidence maturity were collapsed", "historical solver/integration/service ambitions disappeared instead of surviving as explicit target-state research goals"],
+    "historical_target_material_to_recover_as_non_authoritative_target": ["real Lambert boundary-value solver", "higher-order or adaptive two-body propagation", "N-body and perturbation modeling", "numerical invariants and long-duration error analysis", "rendezvous and transfer planning workflows", "programmatic orbital-calculation service", "governed event or agent integration", "performance and stability benchmarking"],
+    "public_evidence_boundary_to_preserve": "LOCAL_ORBITAL_MATH_NOT_FLIGHT_DYNAMICS_AUTHORITY",
+    "next_action": "restore five-plane orbital capability and target state while preserving current truthful source classification and public README boundary"
   },
   "completion_rule": "Recovery is complete only when every affected repository has a source-bound before/after classification, legitimate source fixes are preserved, non-source canonical losses are restored to the proper plane, projections remain evidence-bounded, and the estate compiler refuses future projection-to-source contamination."
 }
