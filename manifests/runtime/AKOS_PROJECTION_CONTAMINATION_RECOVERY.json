@@ -1,0 +1,75 @@
+{
+  "canonical_id": "AKOS-OC-005",
+  "name": "Estate Projection Contamination Recovery",
+  "version": "0.5.0",
+  "status": "ACTIVE",
+  "effective_date": "2026-08-15",
+  "authority": "governance/projection_non_interference.v1.json",
+  "objective": "Recover canonical capability, experimental mechanisms, original intent, and target architecture narrowed by escaped evidence/public-projection constraints while preserving independently proven source fixes and strict projection truth.",
+  "freeze_rule": "Until a repository is classified under this recovery program, missing proof or projection risk must not be used as authority to delete, narrow, relabel, or overwrite canonical implementation or target state.",
+  "audit_sequence": [
+    "locate_pre_repair_canonical_head",
+    "locate_current_canonical_head",
+    "diff_all_changed_source_machine_and_projection_surfaces",
+    "recover_original_intent_and_target_state_from_git_history",
+    "classify_each_material_change_by_repair_class",
+    "preserve_source_defect_fixes",
+    "restore_non_source_losses_to_correct_state_plane",
+    "derive_bounded_public_projection_from_evidence",
+    "verify_projection_non_interference",
+    "persist_source_bound_recovery_receipt"
+  ],
+  "change_policy": {
+    "SOURCE_DEFECT": "preserve corrected source; carry prior intent forward unless separately invalidated",
+    "PROOF_DEFECT": "restore canonical/implementation/target losses; repair evidence only",
+    "PROJECTION_DEFECT": "restore canonical/implementation/target losses; keep projection bounded",
+    "METADATA_DEFECT": "restore canonical/implementation/target losses; repair metadata independently",
+    "AUTHORITY_DEFECT": "restore source authority and preserve downstream artifact only as derived evidence"
+  },
+  "required_repo_planes": ["canonical", "implementation", "evidence", "projection", "target"],
+  "recovery_receipts": [
+    {
+      "repository": "GlacierEQ/spacex-propulsion-monitor",
+      "status": "RECOVERED",
+      "recovery_head": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
+      "receipt": "manifests/runtime/recovery_receipts/spacex-propulsion-monitor-2026-08-15.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-pad-weather-gate",
+      "status": "RECOVERED",
+      "recovery_head": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8",
+      "receipt": "manifests/runtime/recovery_receipts/spacex-pad-weather-gate-2026-08-15.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-orbital-mechanics",
+      "status": "RECOVERED",
+      "recovery_head": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
+      "receipt": "manifests/runtime/recovery_receipts/spacex-orbital-mechanics-2026-08-15.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-launch-sequencer",
+      "status": "RECOVERED",
+      "recovery_head": "9930573679892655733211e4f20aac293e273f5f",
+      "receipt": "manifests/runtime/recovery_receipts/spacex-launch-sequencer-2026-08-15.json"
+    }
+  ],
+  "active_audit": {
+    "repository": "GlacierEQ/spacex-telemetry",
+    "status": "DISCOVERY_PENDING",
+    "classification": "UNCLASSIFIED",
+    "next_action": "locate pre-truth-hardening and current heads, compare source/machine/projection changes, preserve independently proven source fixes, and recover non-source losses into five capability planes before any further source narrowing"
+  },
+  "compiler_migration": {
+    "status": "REQUIRED_BEFORE_OLD_REPAIR_QUEUE_RESUMES",
+    "rule": "Helix and Monolith must compile public admission from evidence plus projection planes while treating canonical implementation and target planes as protected upstream authority.",
+    "required_changes": [
+      "public admission consumes evidence and projection state instead of requiring canonical source to equal the verified subset",
+      "REPAIR_REQUIRED describes evidence or projection debt unless an independent SOURCE_DEFECT is proven",
+      "source-head drift after target-only recovery does not erase prior capability identity; it requires a fresh evidence receipt for the new canonical head",
+      "target architecture is never admission input except to prevent target claims from leaking into projection",
+      "reconciliation may update proof head and receipt without rewriting original intent or target state",
+      "historical audits remain immutable"
+    ]
+  },
+  "completion_rule": "Recovery is complete only when every affected repository has a source-bound before/after classification, legitimate source fixes are preserved, non-source canonical losses are restored to the proper plane, projections remain evidence-bounded, and the estate compiler refuses future projection-to-source contamination."
+}

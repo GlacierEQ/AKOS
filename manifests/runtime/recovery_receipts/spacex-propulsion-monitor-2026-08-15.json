@@ -1,0 +1,16 @@
+{
+  "schema": "glaciereq.projection-contamination-recovery-receipt.v1",
+  "repository": "GlacierEQ/spacex-propulsion-monitor",
+  "status": "RECOVERED",
+  "classification": "MIXED",
+  "pre_repair_head": "507a4645ce4c8605d14f470cf6b39799ea5ba58e",
+  "truth_hardening_head": "1903e562e801a6153b0e78b9d236418c849f1867",
+  "pre_recovery_parent_head": "878283ace1aae2807ea8179b37aa8c1319f48cdd",
+  "recovery_head": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
+  "source_repairs_preserved": ["cross-unit health isolation", "malformed and non-monotonic telemetry validation", "observer isolation", "health recovery", "unit identity validation", "profile transition consistency", "active threshold diagnostics", "timestamp-aligned correlation", "bounded histories", "terminal stop idempotence", "diagnostic cost hardening"],
+  "authority_repairs": ["restored target contract as target state", "added five-plane capability record", "split product evidence projection and target state", "kept bounded public capabilities as evidence rather than whole canonical identity", "restored historical ambitions only as target state"],
+  "target_material_restored": ["high-channel-count monitoring", "predictive health beyond deterministic heuristics", "red/yellow/deadband alarm architecture", "propulsion-domain performance modeling", "programmatic health query service", "governed event publication architecture", "learned anomaly-detection extension"],
+  "public_evidence_boundary": "LOCAL_PROPULSION_HEALTH_SIMULATION_NOT_FLIGHT_ENGINE_AUTHORITY",
+  "post_recovery_proof": [{"name":"CI","id":31906702493,"head_sha":"20f805510eacaaece3285f2c13577e3abe1ad8c0","conclusion":"success"},{"name":"Public Health Simulation Truth Gate","id":31906702471,"head_sha":"20f805510eacaaece3285f2c13577e3abe1ad8c0","conclusion":"success"}],
+  "result": "canonical and target depth restored without loosening public truth or reverting source fixes"
+}

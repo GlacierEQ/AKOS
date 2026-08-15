@@ -1,0 +1,15 @@
+{
+  "schema": "glaciereq.projection-contamination-recovery-receipt.v1",
+  "repository": "GlacierEQ/spacex-pad-weather-gate",
+  "status": "RECOVERED",
+  "classification": "MIXED",
+  "pre_repair_head": "e61a8c730ff79250151bd3d233ba819f71d944a4",
+  "truth_hardening_head": "7f8ca0a9d4e346b7350b30e2a9263a10b3baae26",
+  "recovery_head": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8",
+  "source_repairs_preserved": ["finite/non-negative observation validation", "deterministic rule evaluation", "bounded margin score", "synthetic electric-field aggregation", "Python/Go exact-head proof"],
+  "authority_repairs": ["restored target contract as future architecture", "added five-plane capability state", "split product evidence projection and target maturity", "kept README/source public boundary unchanged"],
+  "target_material_restored": ["larger environmental rule engine", "generic triggered-lightning-style constraints", "probabilistic forecasting and ensemble research", "operating-window optimization", "programmatic environmental-status service", "governed event publication mesh"],
+  "public_evidence_boundary": "LOCAL_ENVIRONMENTAL_RULE_GATE_NOT_LAUNCH_SAFETY_AUTHORITY",
+  "post_recovery_proof": [{"name":"CI","id":31906973693,"head_sha":"3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8","conclusion":"success"},{"name":"Public Environmental Rule Truth Gate","id":31906973714,"head_sha":"3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8","conclusion":"success"}],
+  "result": "environmental target depth restored without broadening launch-safety claims or reverting source repairs"
+}

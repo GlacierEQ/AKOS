@@ -1,0 +1,49 @@
+{
+  "schema": "glaciereq.projection-contamination-recovery-receipt.v1",
+  "repository": "GlacierEQ/spacex-orbital-mechanics",
+  "status": "RECOVERED",
+  "classification": "MIXED",
+  "pre_repair_head": "3c37d66ff68846420036a9e714d2e3b2021451db",
+  "truth_hardening_head": "b99a1f7ea0534d3a268f9bea432399c9862bd1e4",
+  "recovery_head": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
+  "source_repairs_preserved": [
+    "C++ historical lambert_solver.cpp remains truthfully classified as a classical Hohmann transfer-speed reference rather than a Lambert solver",
+    "Julia reference remains truthfully classified as first-order two-body Euler rather than N-body or high-precision propagation",
+    "current Python Kepler state-vector orbital-element and classical-transfer mechanisms remain the evidence-backed implementation",
+    "strict SpaceX non-affiliation and no-flight-authority public boundary remains intact"
+  ],
+  "authority_repairs": [
+    "added machine/capability-planes.json with independent canonical implementation evidence projection and target state",
+    "restored machine/target-contract.json as future numerical-method architecture instead of a verified-subset container",
+    "split machine/excellence-state.json into functional product exact-head evidence bounded projection and preserved target state",
+    "kept README and operational source classification unchanged"
+  ],
+  "target_material_restored": [
+    "real Lambert boundary-value solver",
+    "higher-order or adaptive two-body propagation",
+    "N-body and perturbation-aware orbital propagation",
+    "numerical invariants and long-duration error analysis",
+    "rendezvous and transfer-planning workflows",
+    "programmatic orbital-calculation service",
+    "governed orbital-event or agent integration",
+    "performance and stability benchmarking across orbital solvers"
+  ],
+  "public_evidence_boundary": "LOCAL_ORBITAL_MATH_NOT_FLIGHT_DYNAMICS_AUTHORITY",
+  "post_recovery_proof": [
+    {
+      "kind": "github_actions",
+      "name": "CI",
+      "id": 31907232423,
+      "head_sha": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions",
+      "name": "Public Orbital Math Truth Gate",
+      "id": 31907232416,
+      "head_sha": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
+      "conclusion": "success"
+    }
+  ],
+  "result": "orbital research depth restored as explicit target state without reviving disproven implementation claims or weakening public truth"
+}
