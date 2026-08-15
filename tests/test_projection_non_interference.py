@@ -36,6 +36,27 @@ def test_machine_contract_preserves_source_and_target_state() -> None:
     assert contract["projection_rule"]["projection_may_delete_canonical"] is False
 
 
+def test_capability_planes_copy_mutable_inputs_into_immutable_state() -> None:
+    canonical = {"core", "experimental"}
+    implemented = {"core"}
+    verified = {"core"}
+    projected = {"core"}
+    target = {"future"}
+    record = CapabilityPlanes(
+        canonical_claims=canonical,
+        implemented_claims=implemented,
+        verified_claims=verified,
+        projected_claims=projected,
+        target_claims=target,
+    )
+    canonical.add("contamination")
+    implemented.clear()
+    target.clear()
+    assert record.canonical_claims == frozenset({"core", "experimental"})
+    assert record.implemented_claims == frozenset({"core"})
+    assert record.target_claims == frozenset({"future"})
+
+
 def test_projection_can_narrow_without_narrowing_capability() -> None:
     before = planes()
     after = before.with_projection(frozenset())
@@ -61,6 +82,39 @@ def test_proof_regression_can_demote_projection_without_erasing_implementation()
     assert after.projected_claims == frozenset()
     assert after.implemented_claims == before.implemented_claims
     assert after.target_claims == before.target_claims
+
+
+def test_source_defect_can_change_source_but_must_preserve_target_architecture() -> None:
+    before = planes()
+    after = CapabilityPlanes(
+        canonical_claims=frozenset({"core", "replacement"}),
+        implemented_claims=frozenset({"core", "replacement"}),
+        verified_claims=frozenset({"core"}),
+        projected_claims=frozenset({"core"}),
+        target_claims=before.target_claims,
+    )
+    assert_projection_non_interference(
+        before,
+        after,
+        repair_class=RepairClass.SOURCE_DEFECT,
+    )
+
+
+def test_source_defect_cannot_silently_delete_target_architecture() -> None:
+    before = planes()
+    after = CapabilityPlanes(
+        canonical_claims=before.canonical_claims,
+        implemented_claims=before.implemented_claims,
+        verified_claims=before.verified_claims,
+        projected_claims=before.projected_claims,
+        target_claims=frozenset(),
+    )
+    with pytest.raises(ValueError, match="repair changed protected target claims"):
+        assert_projection_non_interference(
+            before,
+            after,
+            repair_class=RepairClass.SOURCE_DEFECT,
+        )
 
 
 def test_projection_repair_cannot_rewrite_canonical_claims() -> None:
@@ -106,7 +160,7 @@ def test_projection_repair_cannot_delete_target_architecture() -> None:
         projected_claims=before.projected_claims,
         target_claims=frozenset(),
     )
-    with pytest.raises(ValueError, match="non-source repair changed target claims"):
+    with pytest.raises(ValueError, match="repair changed protected target claims"):
         assert_projection_non_interference(
             before,
             after,
@@ -114,9 +168,10 @@ def test_projection_repair_cannot_delete_target_architecture() -> None:
         )
 
 
-def test_only_source_defect_authorizes_canonical_source_mutation() -> None:
+def test_every_repair_class_has_explicit_source_mutation_policy() -> None:
     for repair_class in RepairClass:
         directive = classify_repair(repair_class)
+        assert directive.repair_class is repair_class
         assert directive.mutate_canonical_source is (
             repair_class is RepairClass.SOURCE_DEFECT
         )
