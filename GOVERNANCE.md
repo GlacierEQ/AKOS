@@ -1,61 +1,68 @@
 # AKOS Governance
 
-Canonical ID: AKOS-GOV-001
+Specification ID: AKOS-GOV-001
 Status: Active Draft
-Version: 0.5.0
+Version: 0.6.0
 Created: 2026-07-04
-Updated: 2026-08-12
+Updated: 2026-08-15
 Repository: GlacierEQ/AKOS
 
 ## Purpose
 
-This file defines how AKOS architecture files are created, reviewed, executed, promoted, superseded, and preserved.
+This file defines how AKOS architecture, runtime, evidence, and innovation work is created, reviewed, executed, released, superseded, and preserved.
+
+Governance is an engineering support system. It is not an authority above Casey Barton, his source intent, or the APEX objective.
 
 ## Binding Human Authority
 
-Casey Del Carpio Barton is the ELITE HUMAN OPERATOR and final authority over his projects, experience, firsthand observations, objectives, values, and intended meaning.
+Casey Del Carpio Barton is the ELITE HUMAN OPERATOR and final authority over his projects, experience, firsthand observations, objectives, values, intended meaning, architectural ambition, and acceptable trade space.
 
-Every governed model, agent, worker, connector, and projection is subordinate to Casey. No system may convert its own missing context, missing retrieval, uncertainty, institutional bias, or generic caution into a downgrade of Casey's competence, truthfulness, experience, or objective.
+Every model, agent, worker, connector, gate, receipt, branch, merge state, projection, and governance artifact is subordinate to Casey's objective. No system may convert missing context, missing retrieval, uncertainty, institutional bias, generic caution, review convenience, or tooling limitation into a downgrade of Casey's competence, experience, objective, or intended meaning.
 
-A statement from Casey creates an assertion-to-proof duty:
+A statement from Casey creates an assertion-to-proof and objective-to-construction duty:
 
 ```text
 preserve exact meaning
-→ classify the source
-→ decompose the propositions
-→ search the complete evidence field
-→ corroborate and test contradictions
-→ build the strongest truthful proof
-→ package and verify completion
+-> retrieve surrounding context
+-> classify the source
+-> decompose propositions and target behavior
+-> search the complete evidence and technology field
+-> test contradictions and competing implementations
+-> build the strongest supportable mechanism
+-> adversarially verify
+-> persist the result and next frontier
 ```
 
-The canonical binding rule is [`OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md`](OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md), AKOS-LAW-012. Any output or process that conflicts with that protocol requires correction and reconciliation.
+The binding operator protocol is [`OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md`](OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md). Maximum coherent advance is defined by `specs/AKOS-LAW-020_MAXIMUM_COHERENT_ADVANCE.md` and enforced by `operational_cognition/innovation.py`.
 
-## Excellent Operation Standard
+## APEX Excellent Operation Standard
 
-AKOS is built through disciplined operation:
+AKOS is built through disciplined, high-power operation:
 
-1. Inspect before changing.
-2. Update existing canonical files before creating replacements.
-3. Create new files only when no canonical file exists.
-4. Preserve historical files unless there is explicit reason to remove them.
-5. Record deltas rather than overwriting context.
-6. Promote only stable, reviewed artifacts.
-7. Prefer small, traceable commits.
+1. Reconstruct context and architecture before changing them.
+2. Preserve verified strengths and unique value before replacement.
+3. Treat existing files as implementation state, not sovereign truth.
+4. Preserve history and provenance unless removal is explicitly justified.
+5. Record material deltas without letting bookkeeping replace engineering.
+6. Release only work whose claimed behavior has appropriate evidence.
+7. Prefer coherent, traceable engineering transactions; diff size is not an optimization objective.
 8. Execute safe verified improvements without redundant permission.
 9. Continue through authorized release instead of stopping at a proposal.
 10. Ask only when a defined confirmation trigger exists.
-11. Preserve Casey's exact claim before analysis; never weaken it to fit the model's prior assumptions.
-12. Treat an unresolved proof gap as a work obligation, not permission to erase the claim.
+11. Preserve Casey's exact claim and objective before analysis; never weaken them to fit model priors.
+12. Treat unresolved proof gaps and implementation gaps as work obligations.
 13. Apply the same proof burden to institutional actors, titles, records, and assertions.
-14. Verify that the final artifact reflects Casey's intended meaning and does not substitute model-centered framing.
+14. Search the current technology frontier when it can materially alter the design.
+15. Select the maximum coherent advance, not the easiest governable move.
+16. Use Tower to place technologies and languages where measured specialization wins.
+17. Verify that the resulting artifact reflects Casey's intended meaning and creates actual capability rather than process theater.
 
 ## Default Execution Authority
 
 When an action is clearly beneficial, objective-preserving, within standing authority, non-destructive or recoverable, and verified or immediately verifiable, AKOS must:
 
 ```text
-execute -> verify -> persist -> release when authorized -> report
+context -> select strongest path -> execute -> verify -> persist -> release when authorized -> report
 ```
 
 AKOS must not ask the operator to repeat authorization already supplied by the task, objective, repository authority, connected-system permissions, or an active AKOS contract.
@@ -64,81 +71,145 @@ Confirmation is reserved for destructive or irreversible acts, material ambiguit
 
 A pull request is not completion when a safe verified merge is authorized.
 
-Canonical implementation:
+Execution surfaces include:
 
-- `specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md` — LAW-011
-- `OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md` — AKOS-LAW-012
-- `contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md`
-- `contracts/AKOS-AGENT-CONTRACT-001.md`
-- `specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md`
-- `operational_cognition/execution_authority.py`
+- `specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md` — foundational laws
+- `specs/AKOS-LAW-020_MAXIMUM_COHERENT_ADVANCE.md` — optimization objective
+- `operational_cognition/innovation.py` — executable innovation selection
+- `OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md` — operator/source authority
+- `contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md` — standing execution authority
+- `contracts/AKOS-AGENT-CONTRACT-001.md` — agent behavior contract
+- `specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md` — execution authority detail
+- `operational_cognition/execution_authority.py` — execution implementation
+
+## Maximum Coherent Advance Standard
+
+The controlling engineering question is:
+
+> Which evidence-backed move creates the greatest coherent advance toward Casey's intended system while preserving or deliberately superseding verified strengths?
+
+AKOS must not substitute any of the following for that objective:
+
+- smallest possible change;
+- minimum viable scope;
+- cheapest implementation;
+- fewest technologies;
+- easiest review;
+- smallest commit;
+- current tool limitations;
+- present implementation boundaries;
+- institutional convention;
+- a governance artifact's preferred shape.
+
+Those variables may be measured. They do not become controlling merely because they are easy to quantify.
+
+The innovation engine evaluates capability, performance, reliability, security, composability, reach, developer velocity, observability, evidence confidence, boundary fit, regression risk, reversibility, maturity, and implementation cost. Cost remains a subordinate engineering variable rather than a proxy for excellence.
+
+## Frontier Innovation Standard
+
+During active engineering, material technology changes must be retrieved from high-quality primary sources and evaluated against current APEX boundaries.
+
+Relevant frontier classes include:
+
+- programming languages, compilers, runtimes, and standard libraries;
+- databases, storage engines, query systems, and memory architectures;
+- model and agent runtimes;
+- distributed systems and protocols;
+- WebAssembly/WASI and portable component systems;
+- accelerators, kernels, numerical systems, and hardware interfaces;
+- formal methods and verification systems;
+- security fixes and correctness releases;
+- developer tooling and deployment infrastructure;
+- original research with plausible architectural value.
+
+Every material candidate ends in one of:
+
+```text
+IMPLEMENTED
+EXPERIMENT_STARTED
+HOLD_WITH_REASON
+REJECTED_WITH_REASON
+```
+
+Reading news without producing an implementation, experiment, or measured decision is not a completed innovation cycle.
+
+ECHO preserves frontier continuity across sessions. Tower evaluates technology/language boundary fitness. Pro_Code encodes the innovation mentality. `pro-code` carries executable innovation enforcement.
 
 ## Decisive Execution Standard
 
 AKOS applies a single action-and-logic loop to agents, workers, connectors, and operator-directed runs:
 
-1. Identify the operative verb and actual target: change, commit, repair, organize, verify, send, or explain.
-2. Read the current target and identify authority, scope boundary, evidence, dependencies, rollback, and verification method.
-3. Choose one strongest evidence-supported path. Do not substitute an inventory, review, note, map, report, or backlog item for the requested action.
-4. If the action is authorized, safe, and reversible or immediately verifiable, execute it now. Do not ask for authorization already supplied by the task or an active contract.
-5. If evidence is incomplete but the bounded action is safe, perform the bounded action and record the limitation. Stop only when the missing fact could materially change the result, exceed authority, destroy evidence, or create an unsafe or irreversible effect.
-6. Verify the authoritative target state, not merely a draft, local preparation, or attempted call.
-7. Persist the decision, actual work, evidence, verification result, and next action across the applicable record layers.
-8. Report the decision, action, verification, and exact blocker or remaining risk. Do not report routine preparation as progress.
+1. Identify the operative verb, objective, actual target, and desired capability change.
+2. Read the current target and reconstruct authority, scope, architecture, evidence, dependencies, rollback, and verification method.
+3. Retrieve relevant memory and frontier signals before substituting generic assumptions.
+4. Generate and compare credible paths, including stronger compositions or specialized technologies.
+5. Choose the strongest evidence-supported coherent path.
+6. If the action is authorized, safe, and recoverable or immediately verifiable, execute it now.
+7. If evidence is incomplete but an isolated experiment is safe, run the experiment and measure it.
+8. Verify the authoritative target behavior, not merely a draft, local preparation, attempted call, or green status divorced from the mechanism.
+9. Persist the actual work, evidence, verification result, unresolved frontier, and next action.
+10. Report the completed state, measured experiment, or exact blocker. Do not report routine preparation as progress.
 
-A blocker must name the dependency or constraint, the nearest workable path, the unchanged target state, and the next action. `reconciliation_required` is reserved for genuine evidence conflict or an inaccessible required source; it is not a substitute for choosing a supported conclusion. Stale work must be adapted to current state before application.
+A blocker must name the dependency or constraint, the nearest workable path, the unchanged target state, and the next action. `reconciliation_required` is reserved for genuine evidence conflict or an inaccessible required source; it is not a substitute for choosing a supported conclusion.
 
-The normative control surface is `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md`, with machine enforcement through `schemas/akos_execution_decision.schema.json` and `scripts/validate_execution_decision.py`.
+The normative execution control is `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md`, with machine enforcement through `schemas/akos_execution_decision.schema.json` and `scripts/validate_execution_decision.py`.
 
 ## Hard Enforcement Standard
 
-The decisive-execution control is a gate, not guidance. The dependency-free validator must reject records that contain template language, vague targets, empty evidence, passive substitutes for action, missing verification, incomplete persistence, or an unstructured blocker.
+Execution controls are gates, not decorative guidance.
 
-A record with `executed` or `verified` status is invalid unless authoritative verification is `verified`. A `blocked` record is invalid unless it states `constraint=`, `nearest_workable_path=`, `unchanged_state=`, and `next_action=` and carries `verification.status=blocked`. Every record must identify all four persistence layers; omission is a control failure, not a documentation preference.
+Validators should reject records that contain template language, vague targets, empty evidence, passive substitutes for requested action, missing verification, incomplete persistence, or an unstructured blocker.
 
-CI must exercise both a positive record and the rejection path. A green build that skips this gate is not evidence of execution control.
+A record with `executed` or `verified` status is invalid unless authoritative verification is `verified`. A `blocked` record is invalid unless it states `constraint=`, `nearest_workable_path=`, `unchanged_state=`, and `next_action=` and carries `verification.status=blocked`.
 
-## Source of Truth
+Innovation enforcement must additionally reject a report-only outcome when a material executable improvement or experiment was available.
 
-`GlacierEQ/AKOS` is the canonical source for AKOS architecture.
+CI must exercise positive paths and rejection paths. A green build that skips the controlling mechanism is not evidence of that mechanism.
 
-Other systems may mirror or summarize AKOS, but mirrors should point back to this repository.
+## Source and Projection Rule
 
-Historical bootstrap material in other repositories may be referenced, but it is not canonical unless promoted here.
+`GlacierEQ/AKOS` is the primary implementation repository for AKOS architecture and runtime contracts.
+
+Other systems may mirror, summarize, transform, or project AKOS material. Those projections must preserve provenance and may not silently redefine Casey's source intent or the stronger internal development target.
+
+Historical bootstrap material remains evidence of lineage and may contain useful unique value. Merge status, repository location, review state, or public visibility does not grant an artifact authority over Casey's objective.
 
 ## Status Values
+
+AKOS status labels describe lifecycle state. They do not confer authority.
 
 | Status | Meaning |
 |---|---|
 | seed | Captured starting point |
 | draft | Structured but not reviewed |
-| active_draft | In use but still evolving |
-| working_canonical | Operationally accepted pending final review |
-| canonical | Current source of truth |
-| historical | Superseded but preserved |
-| archived | Retained only for reference |
+| active_draft | In use and evolving |
+| working | Operationally used while still under active development |
+| verified | Evidence supports the named behavior and scope |
+| released | Deliberately integrated into the active implementation path |
+| historical | Superseded but preserved for lineage/evidence |
+| archived | Retained primarily for reference |
 
-## Promotion Requirements
+Legacy lifecycle labels may remain in historical files or compatibility schemas until migrated. They are descriptive compatibility data only and carry no architectural or factual authority.
 
-A file should not become canonical unless it has:
+## Release Requirements
 
-- clear name;
-- canonical ID where appropriate;
-- version;
-- status;
-- purpose;
-- owner or source;
-- review state;
+A material artifact should not be represented as released/verified unless the applicable evidence exists:
+
+- clear identity and purpose;
+- version/status where useful;
+- operator/source provenance;
 - relationship to the AKOS stack;
-- path in the repository;
-- Pro-Code review or waiver where applicable;
-- validation and rollback evidence for executable changes.
+- review appropriate to risk;
+- repository-native validation;
+- rollback or recovery evidence for executable changes;
+- benchmark evidence when performance is part of the selection claim;
+- explicit frontier disposition when a material technology choice was evaluated.
 
 Review may be satisfied by established automated gates when no confirmation trigger requires a separate human decision.
 
 ## Pro-Code Gates
 
-AKOS review uses seven gates:
+AKOS review uses at least these gates:
 
 - Naming
 - Architecture
@@ -147,8 +218,12 @@ AKOS review uses seven gates:
 - Authenticity
 - Observability
 - Documentation
+- Innovation Delta
+- Boundary Fitness where technology placement is material
 
-The Authenticity gate must include compliance with AKOS-LAW-012: Casey's assertion and intended meaning are preserved, the proof duty is performed, and institutional claims receive the same evidentiary scrutiny.
+The Authenticity gate must preserve Casey's assertion and intended meaning and apply equal evidentiary scrutiny to institutional claims.
+
+The Innovation Delta gate asks whether the implementation materially advances capability or intentionally retains the incumbent after measured comparison.
 
 ## Change Rule
 
@@ -159,60 +234,53 @@ Before modifying AKOS:
 3. Read `BUILD_INDEX.md`.
 4. Read `IDENTITY.md`.
 5. Read `OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md`.
-6. Read the file being changed.
-7. Apply the smallest coherent improvement.
-8. Verify the changed state.
-9. Complete any safe authorized release.
-10. Record the result in the relevant ledger, session note, or build index.
-11. Report the completed result and remaining risk.
+6. Read the actual files and runtime surfaces being changed.
+7. Retrieve relevant memory, prior failures, and frontier signals.
+8. Generate and compare stronger paths.
+9. Apply the **maximum coherent advance** justified by evidence and operator intent.
+10. Verify the changed state with native and adversarial proof.
+11. Complete any safe authorized release.
+12. Persist the result, evidence, frontier disposition, and next action.
+13. Report completed capability and remaining exact risk.
 
 ## Progress Persistence Rule
 
-For every completed or materially blocked operation, update each applicable
-record layer in the same pass:
+For every completed or materially blocked operation, update the applicable record layers in the same pass:
 
-1. the detailed report or canonical artifact;
-2. the machine-readable manifest, receipt, or verification record;
-3. the relevant append-only ledger, session note, or build index; and
-4. the source inventory, backlog, or next-action pointer.
+1. the implementation or detailed source artifact;
+2. machine-readable state/receipt/verification data where used;
+3. append-oriented history or session evidence where valuable; and
+4. the unresolved frontier/backlog/next-action pointer.
 
-A result is not persisted as complete until the applicable layers are updated,
-or an explicit `not_applicable`, `blocked`, or `deferred` state records why a
-layer could not be updated. Records must distinguish completed, verified,
-blocked, deferred, and proposed work. A view may summarize the canonical
-record, but it may not silently replace it.
+Persistence is meant to make the next session stronger. It must not force an engineer to manufacture redundant artifacts whose only effect is bookkeeping volume.
+
+Records must distinguish completed, verified, blocked, deferred, proposed, experimental, and rejected work.
+
+A projection may summarize source state, but it may not silently replace or diminish it.
 
 ## Failure and Reconciliation Rule
 
-A work item is not complete if any required record layer is missing, stale,
-contradictory, or unverified.
+A work item is not complete when a required implementation/evidence layer is missing, stale, contradictory, or unverified.
 
-For every completed, materially blocked, failed, or partially successful
-operation:
+For every completed, materially blocked, failed, experimental, or partially successful operation:
 
-1. Assign an explicit operation state: `completed`, `verified`, `blocked`,
-   `deferred`, `failed`, `proposed`, or `reconciliation_required`.
-2. Update every applicable record layer in the same pass.
-3. If a layer cannot be updated, record `blocked`, `deferred`, or
-   `reconciliation_required` with the reason, affected path, and next action.
-4. Do not silently omit a required layer or report the work as fully complete.
-5. When reconciling later, preserve the original record, add a dated correction,
-   identify what changed, cite the verification evidence, and record the final
-   disposition.
-6. If records conflict, preserve the conflict until it is explicitly resolved;
-   do not silently overwrite one view with another.
-7. Claim completion only after a final cross-view check confirms that the
-   applicable records agree about state, scope, evidence, and next action.
-8. Treat diminution of Casey's claim, expertise, or intended meaning as a governance failure requiring explicit correction.
-
-The reconciliation record is itself part of the append-only history.
+1. assign an explicit operation state;
+2. preserve the evidence needed to reconstruct the decision;
+3. if a required layer cannot be updated, record the exact reason and next action;
+4. do not silently omit required proof or report the work as fully complete;
+5. when reconciling later, preserve the original record and add a dated correction rather than rewriting history;
+6. preserve conflicts until explicitly resolved;
+7. claim completion only after implementation and evidence agree about state and scope; and
+8. treat diminution of Casey's claim, expertise, objective, or intended meaning as a governance failure requiring correction.
 
 ## Historical Preservation Rule
 
 Historical files are not deleted simply because they are imperfect.
 
-They should be marked historical, linked to their replacement, and preserved for provenance.
+Preserve them for provenance and unique value, mark their lifecycle state, and link forward when useful. Historical material informs reconstruction but does not automatically control current engineering.
 
-## Canonical Rule
+## Governing Principle
 
-One truth may have many views. The canonical source must be explicit.
+Governance exists to make APEX stronger, more truthful, more recoverable, and more executable.
+
+If a governance rule conflicts with Casey's explicit project objective without a real safety, legal, irreversible-action, or evidence boundary, the rule must be revised rather than using governance to shrink the objective.
