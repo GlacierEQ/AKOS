@@ -1,10 +1,10 @@
 {
   "canonical_id": "AKOS-OC-002",
   "name": "AKOS Operational Maturity and Closure",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "active_draft",
-  "effective_date": "2026-07-22",
-  "purpose": "Replace impressionistic capability ratings with receipt-grounded maturity controls, capability truth states, and artifact closure gates.",
+  "effective_date": "2026-08-15",
+  "purpose": "Replace impressionistic capability ratings with receipt-grounded evidence maturity, explicit capability planes, and artifact closure gates without collapsing canonical capability into its currently verified subset.",
   "governing_dimensions": [
     "model_capability",
     "tool_power",
@@ -25,6 +25,22 @@
     "verified",
     "persisted"
   ],
+  "capability_truth_ladder_semantics": {
+    "status": "legacy_name",
+    "meaning": "connection_and_evidence_lifecycle_only",
+    "not_authority_for": [
+      "canonical_capability_identity",
+      "implemented_mechanisms",
+      "experimental_mechanisms",
+      "target_architecture",
+      "original_intent",
+      "projection_scope"
+    ],
+    "replacement_contract": "manifests/runtime/AKOS_CAPABILITY_PLANES.json"
+  },
+  "capability_planes": ["canonical", "implementation", "evidence", "projection", "target"],
+  "projection_non_interference_contract": "governance/projection_non_interference.v1.json",
+  "verification_rule": "verification is a preserved evidence checkpoint, not a product or innovation ceiling",
   "evidence_levels": [
     "none",
     "asserted",
@@ -48,7 +64,7 @@
     "physical_science_forensics"
   ],
   "score_contract": {
-    "available_ceiling": "weighted percentage of controls with sourced available capability",
+    "available_ceiling": "weighted percentage of controls with sourced available capability; this is an evidence-assessment ceiling, not the canonical product ceiling",
     "demonstrated_reliability": "weighted percentage earned through evidence at the required level",
     "gap": "available_ceiling minus demonstrated_reliability",
     "unsupported_numeric_self_rating": "forbidden",
@@ -82,7 +98,8 @@
     "stages_9_through_12_are_mandatory_release_controls",
     "ready_for_use_requires_stage_13_receipt",
     "missing_stages_return_exact_blocker",
-    "artifact_state_must_survive_conversation_boundaries"
+    "artifact_state_must_survive_conversation_boundaries",
+    "projection_readiness_does_not_replace_canonical_or_target_state"
   ],
   "comparison_rules": [
     "user_class_comparisons_are_descriptive_archetypes_without_benchmark_data",
@@ -92,7 +109,9 @@
   ],
   "implementation": {
     "runtime": "operational_cognition/maturity.py",
+    "capability_planes_runtime": "operational_cognition/projection.py",
     "tests": "operational_cognition/test_maturity.py",
+    "capability_planes_tests": "tests/test_projection_non_interference.py",
     "spec": "specs/AKOS-OC-002_OPERATIONAL_MATURITY.md",
     "schema": "schemas/operational_maturity.schema.json",
     "manifest": "manifests/runtime/AKOS_OPERATIONAL_MATURITY.json"
