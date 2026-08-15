@@ -23,6 +23,20 @@ class CapabilityPlanes:
     projected_claims: FrozenSet[str]
     target_claims: FrozenSet[str] = frozenset()
 
+    def __post_init__(self) -> None:
+        for field_name in (
+            "canonical_claims",
+            "implemented_claims",
+            "verified_claims",
+            "projected_claims",
+            "target_claims",
+        ):
+            object.__setattr__(
+                self,
+                field_name,
+                frozenset(getattr(self, field_name)),
+            )
+
     def validate(self) -> None:
         if not self.implemented_claims.issubset(self.canonical_claims):
             raise ValueError("implemented claims must be represented in canonical state")
@@ -61,36 +75,40 @@ class RepairDirective:
     repair_plane: str
 
 
-def classify_repair(repair_class: RepairClass) -> RepairDirective:
-    if repair_class is RepairClass.SOURCE_DEFECT:
-        return RepairDirective(
-            repair_class=repair_class,
-            mutate_canonical_source=True,
-            repair_plane="canonical_or_implementation",
-        )
-    if repair_class is RepairClass.PROOF_DEFECT:
-        return RepairDirective(
-            repair_class=repair_class,
-            mutate_canonical_source=False,
-            repair_plane="evidence",
-        )
-    if repair_class is RepairClass.PROJECTION_DEFECT:
-        return RepairDirective(
-            repair_class=repair_class,
-            mutate_canonical_source=False,
-            repair_plane="projection",
-        )
-    if repair_class is RepairClass.METADATA_DEFECT:
-        return RepairDirective(
-            repair_class=repair_class,
-            mutate_canonical_source=False,
-            repair_plane="metadata",
-        )
-    return RepairDirective(
-        repair_class=repair_class,
+_REPAIR_DIRECTIVES = {
+    RepairClass.SOURCE_DEFECT: RepairDirective(
+        repair_class=RepairClass.SOURCE_DEFECT,
+        mutate_canonical_source=True,
+        repair_plane="canonical_or_implementation",
+    ),
+    RepairClass.PROOF_DEFECT: RepairDirective(
+        repair_class=RepairClass.PROOF_DEFECT,
+        mutate_canonical_source=False,
+        repair_plane="evidence",
+    ),
+    RepairClass.PROJECTION_DEFECT: RepairDirective(
+        repair_class=RepairClass.PROJECTION_DEFECT,
+        mutate_canonical_source=False,
+        repair_plane="projection",
+    ),
+    RepairClass.METADATA_DEFECT: RepairDirective(
+        repair_class=RepairClass.METADATA_DEFECT,
+        mutate_canonical_source=False,
+        repair_plane="metadata",
+    ),
+    RepairClass.AUTHORITY_DEFECT: RepairDirective(
+        repair_class=RepairClass.AUTHORITY_DEFECT,
         mutate_canonical_source=False,
         repair_plane="authority_ordering",
-    )
+    ),
+}
+
+
+def classify_repair(repair_class: RepairClass) -> RepairDirective:
+    try:
+        return _REPAIR_DIRECTIVES[repair_class]
+    except KeyError as exc:
+        raise ValueError(f"unclassified repair class: {repair_class!r}") from exc
 
 
 def assert_projection_non_interference(
@@ -99,16 +117,16 @@ def assert_projection_non_interference(
     *,
     repair_class: RepairClass,
 ) -> None:
-    """Fail if a non-source repair launders a projection constraint into source state."""
+    """Fail if a repair launders projection constraints into protected source planes."""
 
     before.validate()
     after.validate()
     directive = classify_repair(repair_class)
+    if after.target_claims != before.target_claims:
+        raise ValueError("repair changed protected target claims")
     if directive.mutate_canonical_source:
         return
     if after.canonical_claims != before.canonical_claims:
         raise ValueError("non-source repair changed canonical claims")
     if after.implemented_claims != before.implemented_claims:
         raise ValueError("non-source repair changed implemented claims")
-    if after.target_claims != before.target_claims:
-        raise ValueError("non-source repair changed target claims")
