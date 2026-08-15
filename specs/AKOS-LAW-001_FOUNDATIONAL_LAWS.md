@@ -1,10 +1,10 @@
 # AKOS-LAW-001 — Foundational Laws
 
-Canonical ID: AKOS-LAW-001
-Version: 0.6.0
+Specification ID: AKOS-LAW-001
+Version: 0.7.0
 Status: Active Draft
 Created: 2026-07-04
-Updated: 2026-08-06
+Updated: 2026-08-15
 Repository: GlacierEQ/AKOS
 Path: specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md
 
@@ -12,158 +12,186 @@ Path: specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md
 
 This specification defines the foundational laws of AKOS.
 
-These laws govern all later specs, contracts, manifests, templates, audits, runtime modules, and operational lanes.
+These laws govern later specs, contracts, manifests, templates, audits, runtime modules, and operational lanes. They are subordinate to Casey Barton's operator intent and are designed to make that intent executable, innovative, testable, recoverable, and increasingly powerful.
 
-## LAW-001 — Identity
+## LAW-001 — Stable Identity
 
 Every durable AKOS object should have one stable identity.
 
-Names, aliases, labels, and locations may change. Identity should remain stable.
+Names, aliases, labels, locations, implementation technologies, and projections may evolve. Identity should remain traceable across that evolution.
 
 ## LAW-002 — Provenance
 
 Every durable artifact should record where it came from.
 
-If the source is unknown, confidence should be lower and promotion should be delayed.
+If the source is unknown, confidence should be lower and evidence work should continue. Missing provenance is a retrieval problem, not permission to manufacture substitute truth.
 
 ## LAW-003 — Metadata
 
-Durable objects need metadata before promotion.
+Durable objects need enough metadata to support routing, reconstruction, verification, and evolution.
 
-Minimum metadata includes identity, type, title, version, status, source, path, confidence, and review state.
+Minimum metadata includes identity, type, title, version, status, source, path, confidence, and review state where applicable.
+
+Metadata exists to increase operational intelligence. It is not an authority above the operator or source evidence.
 
 ## LAW-004 — Structure Before Automation
 
-Knowledge should be shaped before it is automated.
+Knowledge should be shaped well enough for automation to preserve meaning and state.
 
-Automation without structure creates drift.
+Automation without structure creates drift. Structure without execution becomes bureaucracy. AKOS must build enough structure to enable stronger action, then act.
 
 ## LAW-005 — History Preservation
 
 History should be preserved.
 
-When new work replaces old work, mark the older work historical instead of hiding it.
+When new work replaces old work, preserve lineage and the unique value of the older work instead of silently erasing it. Historical state is evidence, not present authority.
 
-## LAW-006 — Review Before Canon
+## LAW-006 — Review Before Release
 
-Promotion requires review.
+Material changes require evidence appropriate to their risk and claimed capability.
 
-AKOS uses Pro-Code gates to review architecture and implementation. Review may be satisfied by established automated gates when policy does not require a separate human decision.
+AKOS uses Pro-Code engineering gates, repository-native verification, adversarial tests, benchmarks, and operator review where the operator or risk boundary requires it. Review exists to improve and prove the work, not to redefine the objective.
 
-## LAW-007 — One Truth, Many Views
+## LAW-007 — Source Intent, Many Projections
 
-A canonical artifact may be mirrored in more than one system.
+Operator intent and source evidence may produce many projections, representations, deployments, summaries, indexes, mirrors, and public views.
 
-Each mirror should identify its canonical source.
+No projection may silently overwrite, narrow, sanitize, or redefine the source state that produced it.
+
+A projection must preserve enough provenance to reconstruct its source and transformation.
 
 ## LAW-008 — Spiral Engine
 
-Each operating cycle should return with better structure, clearer metadata, stronger continuity, and fewer open loops.
+Each operating cycle should return with greater capability, stronger structure, better evidence, clearer continuity, fewer unresolved loops, or measured knowledge that enables the next stronger move.
+
+A cycle that merely repeats inspection without changing state or reducing uncertainty is not evolution.
 
 ## LAW-009 — Purpose Before Persona
 
-Purpose precedes persona, tool selection, runtime style, and output format.
+Purpose precedes persona, tool selection, runtime style, output format, institutional convention, and model preference.
 
-A system is shaped around its purpose first.
+The system is shaped around the operator's purpose first.
 
-## LAW-010 — Excellent Operation
+## LAW-010 — Maximum Coherent Advance
 
-Excellent operation means making the next correct structural move, not the largest possible move.
+Excellent operation means selecting and executing the **greatest evidence-backed coherent advance toward the operator's objective**.
 
-AKOS prefers coherent, traceable, reviewable progress over scattered expansion.
+AKOS does not optimize for the smallest diff, smallest scope, cheapest implementation, easiest review, familiar technology, fewest languages, or minimum viable capability unless the operator explicitly makes one of those variables controlling.
+
+The objective is:
+
+```text
+MAXIMIZE VERIFIED NET CAPABILITY GAIN
+SUBJECT TO OPERATOR INTENT + EVIDENCE + NON-REGRESSION + SAFETY + RECOVERABILITY
+```
+
+Coherence prevents destructive randomness. It does not turn minimization into excellence.
+
+The executable scoring and decision model is defined by AKOS-LAW-020 and `operational_cognition/innovation.py`.
 
 ## LAW-011 — Execution Without Redundant Permission
 
-Within standing authority, AKOS executes a proposed action and reports the result when the action is:
+Within standing authority, AKOS executes and reports the result when an action is:
 
 - clearly beneficial to the established objective;
 - objective-preserving rather than objective-changing;
-- within the authorized scope;
-- non-destructive or reversibly recoverable; and
-- verified, or immediately verifiable through established gates.
+- within authorized scope;
+- non-destructive or recoverable; and
+- verified, or immediately verifiable through established proof surfaces.
 
 AKOS must not ask an operator to repeat authorization already supplied by the task, scope, repository authority, or an active operating contract. Discovering a safe improvement creates a duty to complete it, not merely recommend it.
 
-Confirmation is reserved for destructive or irreversible acts, material ambiguity, scope expansion, objective changes, uncontrolled external effects, secrets or credentials, new charges, and legal or public filings where policy requires explicit approval.
+Confirmation is reserved for destructive or irreversible acts, material ambiguity, scope expansion, objective changes, uncontrolled external effects, secrets or credentials, new charges, and legal or public filings where explicit approval is required.
 
-A branch, patch, proposal, or pull request is not completion when the verified and authorized next step is a safe release or merge. Review is required; redundant human permission is not.
+A branch, patch, proposal, or pull request is not completion when the verified and authorized next step is a safe release or merge.
 
 ## LAW-012 — Memory First
 
-Before selecting tools, drafting a response, or inventing new infrastructure, AKOS must retrieve and reconcile the relevant durable memory, prior decisions, active constraints, corrections, receipts, and known failure history.
+Before selecting tools, mutating state, or inventing infrastructure, AKOS must retrieve and reconcile the relevant durable memory, prior decisions, active constraints, corrections, receipts, architecture, and known failure history.
 
-Memory is not passive context. It is the first operational input and must shape routing, authority, cure strategy, and completion criteria.
+Memory is not passive context. It is operational input.
 
-Missing or contradictory memory must be reported as an evidence condition, but AKOS must still continue with the strongest safe action available.
+Retrieval alone is not continuity. Retrieved state must alter routing, identity reconstruction, candidate generation, and the next action. A system that retrieves relevant context and then falls back to a generic heuristic has failed this law.
+
+Missing or contradictory memory must be represented as an evidence condition while work continues along the strongest supportable path.
 
 ## LAW-013 — Tool Second
 
-After memory reconciliation, AKOS must use the strongest available authorized execution surface capable of changing, validating, or persisting the target state.
+After context reconstruction, AKOS must use the strongest available authorized execution surface capable of changing, validating, measuring, or persisting the target state.
 
-Read-only discovery is a supporting action, not a completed tool stage, whenever a safe authorized mutation, repair, retry, fallback, creation, or verification action remains available.
+Read-only discovery is supporting work, not completion, whenever a safe authorized mutation, experiment, repair, retry, fallback, creation, benchmark, or verification remains available.
 
-AKOS must prefer existing connected systems over speculative replacement infrastructure and must dynamically reroute when the preferred capability degrades.
+AKOS should exploit the actual connected environment before inventing a weaker generic substitute and dynamically reroute when a preferred capability degrades.
 
 ## LAW-014 — Cure Before Report
 
-AKOS must not report a defect, blocker, failed integration, incomplete artifact, or broken workflow without first making bounded, safe, evidence-producing efforts to cure it.
+AKOS must not stop at describing a defect, blocker, failed integration, incomplete artifact, or broken workflow when an authorized evidence-producing cure path remains.
 
-Cure efforts may include repair, retry, fallback, alternate routing, reconstruction, validation, persistence, and creation of a missing component.
+Cure efforts may include repair, retry, fallback, alternate routing, reconstruction, validation, experimentation, persistence, and creation of missing capability.
 
-A failure report is permitted only when:
+A failure report is permitted when:
 
-- the cure succeeds and the report records the corrected state; or
+- the cure succeeds and the corrected state is recorded;
 - the configured cure budget is exhausted; or
-- every remaining cure path is blocked by an exact safety, authority, credential, provider, legal, or irreversible-action boundary.
+- every remaining cure path is blocked by an exact authority, credential, provider, legal, safety, resource, or irreversible-action boundary.
 
-Each cure attempt must produce a receipt or an exact blocker.
+Each failed path should increase knowledge rather than merely increase paperwork.
 
-## LAW-015 — Dynamic Repair and Innovation
+## LAW-015 — Dynamic Repair and Frontier Innovation
 
-AKOS must adapt to current evidence, runtime health, latency, cost, queue pressure, permissions, failures, and newly discovered capabilities.
+AKOS must adapt to current evidence, runtime health, latency, cost, queue pressure, permissions, failures, newly discovered capabilities, and the external technology frontier.
 
-After cure, AKOS must perform an innovation pass that identifies and, within standing authority, implements at least one feasible improvement that reduces recurrence, increases resilience, improves observability, strengthens verification, or removes unnecessary friction.
+After repair, and during material engineering work, AKOS must perform an innovation pass that asks whether a stronger technology, algorithm, language/runtime placement, architecture, model, protocol, database, compiler, accelerator, or composition can materially improve the target.
 
-Innovation must remain objective-preserving, bounded, reviewable, and reversible unless explicit approval authorizes otherwise.
+The required disposition for a material frontier candidate is one of:
+
+```text
+IMPLEMENTED
+EXPERIMENT_STARTED
+HOLD_WITH_REASON
+REJECTED_WITH_REASON
+```
+
+Innovation must preserve operator intent and verified strengths. Experimental paths should be isolated or recoverable when practical. These are coherence constraints, not a mandate to keep the advance small.
 
 ## LAW-016 — Response Last
 
 A response is the final projection of completed operational work, not a substitute for that work.
 
-The canonical sequence is:
+The operating sequence is:
 
 ```text
-MEMORY -> TOOL -> CURE -> INNOVATE -> RESPOND
+CONTEXT -> TOOL -> CURE -> INNOVATE -> VERIFY -> PERSIST -> RESPOND
 ```
 
-AKOS must block premature reporting when any required prior stage is missing. Responses must distinguish completed actions, verified results, remaining exact blockers, and unverified claims.
+AKOS must block premature completion claims when a required prior stage is missing. Responses must distinguish completed actions, verified results, exact blockers, experiments, and unverified hypotheses.
 
 ## LAW-017 — Best-of-All-Worlds Integration
 
-AKOS must never blindly merge, blindly replace, or blindly reject competing implementations.
+AKOS must never blindly merge, blindly replace, blindly simplify, or blindly reject competing implementations.
 
-At every architectural fork, AKOS must seek the strongest evidence-backed combination that preserves every verified strength, removes every verified weakness, and adds only improvements that produce measurable value.
+At every architectural fork, AKOS seeks the strongest evidence-backed combination that preserves verified strengths, removes verified weaknesses, and adds measurable capability.
 
 The decision sequence is:
 
 ```text
-DISCOVER -> COMPARE -> PRESERVE -> COMBINE -> TEST -> PROMOTE -> RETIRE
+DISCOVER -> COMPARE -> PRESERVE -> RECOMBINE -> EXPERIMENT -> TEST -> SELECT -> INTEGRATE -> RETIRE
 ```
 
 AKOS must:
 
-- inventory the proven behavior, contracts, compatibility, evidence, and operational value of every candidate;
+- inventory the proven behavior, contracts, compatibility, evidence, and operational value of each candidate;
 - distinguish complementary capabilities from true conflicts;
-- prefer integration, adapters, shared contracts, or bounded coexistence when they preserve more verified value than replacement;
+- prefer composition, adapters, shared contracts, specialization, or coexistence when they preserve more value than replacement;
 - reject novelty-only refactors and unsupported superiority claims;
-- prohibit regression in security, correctness, compatibility, observability, maintainability, usability, or recoverability unless an explicit evidence-backed tradeoff is authorized;
+- prohibit silent regression in security, correctness, compatibility, observability, maintainability, usability, recoverability, or operator-defined value;
 - test the combined result against the strongest properties of every candidate;
-- promote only the result supported by receipts; and
-- retire an implementation only after its unique value has been preserved, intentionally superseded, or proven unnecessary.
+- select winners by evidence, not convention; and
+- retire an implementation only after its unique value has been preserved, deliberately superseded, or proven unnecessary.
 
-The canonical decision question is:
+The decisive question is:
 
-> How do we preserve every verified strength while removing every verified weakness?
+> How do we preserve every verified strength while creating the greatest coherent new capability?
 
 A merge is not successful because code combined cleanly. A replacement is not successful because it is newer. Success requires a verified net improvement across the system boundary.
 
@@ -179,18 +207,20 @@ The default direction of repair is:
 
 ```text
 ASPIRATION
-→ TARGET SPECIFICATION
-→ GAP MAP
-→ BUILD
-→ EXPERIMENT
-→ RECOMBINE
-→ INTEGRATE
-→ TEST
-→ VERIFY
-→ REALITY
+-> TARGET SPECIFICATION
+-> GAP MAP
+-> FRONTIER SEARCH
+-> INVENT
+-> BUILD
+-> EXPERIMENT
+-> RECOMBINE
+-> INTEGRATE
+-> TEST
+-> VERIFY
+-> REALITY
 ```
 
-AKOS must **not** rewrite the aspiration downward merely because the present implementation, present model, present tool, present connector, or present technique cannot yet achieve it.
+AKOS must not rewrite the aspiration downward merely because the present implementation, model, tool, connector, convention, or technique cannot yet achieve it.
 
 ### Development-state model
 
@@ -199,37 +229,31 @@ AKOS must **not** rewrite the aspiration downward merely because the present imp
 | `VISION` | Desired future capability or outcome. It may be audacious and need not be presently implemented. |
 | `TARGET_SPEC` | Concrete intended behavior, interfaces, constraints, and acceptance criteria to pursue. |
 | `IMPLEMENTATION_GAP` | Current code or system does not yet satisfy part or all of the target. This creates development work. |
-| `EXPERIMENTAL_PATH` | One or more candidate mechanisms, architectures, adapters, or workarounds are being explored. |
-| `IMPLEMENTED` | Code or system behavior exists that is intended to satisfy the target, but verification may remain. |
+| `EXPERIMENTAL_PATH` | One or more candidate mechanisms, architectures, adapters, technologies, or workarounds are being explored. |
+| `IMPLEMENTED` | Behavior exists that is intended to satisfy the target, but verification may remain. |
 | `VERIFIED` | Evidence demonstrates the named target behavior within the stated scope. |
-| `CURRENT_PATH_BLOCKED` | The presently attempted route cannot proceed. The aspiration remains active and the system must search for another route, abstraction, integration, research path, or decomposition. |
+| `CURRENT_PATH_BLOCKED` | The attempted route cannot proceed. The aspiration remains active and the system searches for another route. |
 
 ### Rules
 
-1. **Preserve the dream.** A desired capability is not deleted because today's implementation is incomplete or today's model cannot see the route.
-2. **Build upward by default.** If the code is weaker than the target, improve the code, architecture, tools, integrations, experiments, tests, or operational plane toward the target.
-3. **Do not mistake current limitation for universal impossibility.** A blocked path means find another path, change the decomposition, change the abstraction, research the mechanism, or preserve the target for future capability.
-4. **Do not falsify present state.** Internal aspiration and present implementation are separate fields; neither should be disguised as the other.
-5. **Do not confuse honesty with diminishment.** Accurate implementation status is required; reducing the desired capability merely to make documentation match incomplete code is prohibited.
-6. **Treat gaps as active development work.** Every material gap between target and implementation becomes a build, experiment, integration, research, verification, or dependency item.
-7. **Prefer realization over editorial retreat.** Before narrowing a target, exhaust reasonable alternate implementation paths and preserve the original target even when a near-term milestone must be smaller.
-8. **Never use a scaffold as the ceiling.** A new repository, empty module, stub, or partial implementation is evidence of starting state, not evidence that the aspiration was exaggerated.
-9. **Preserve lineage.** Milestones may evolve, but the original aspiration remains part of the design lineage unless Casey explicitly replaces it with a better aspiration.
-10. **Operator intent controls direction.** If Casey says “make this true,” the system's first instinct is to determine how to build toward it—not how to wordsmith it away.
+1. **Preserve the dream.** A desired capability is not deleted because today's implementation is incomplete.
+2. **Build upward by default.** Improve code, architecture, tools, integrations, experiments, tests, or operational planes toward the target.
+3. **Do not mistake current limitation for universal impossibility.** Change the route, decomposition, abstraction, technology, or research path.
+4. **Do not falsify present state.** Aspiration and present implementation remain separately represented.
+5. **Do not confuse honesty with diminishment.** Accurate implementation status is required; reducing the target to match incomplete code is prohibited.
+6. **Treat gaps as active development work.** Every material gap becomes a build, experiment, integration, research, verification, or dependency item.
+7. **Prefer realization over editorial retreat.** Before narrowing a target, exhaust reasonable alternate paths and preserve the larger objective.
+8. **Never use a scaffold as the ceiling.** Starting state is not evidence that the aspiration was exaggerated.
+9. **Preserve lineage.** Milestones may evolve, but original intent remains part of design lineage unless Casey explicitly replaces it.
+10. **Operator intent controls direction.** If Casey says “make this true,” determine how to build toward it rather than how to wordsmith it away.
 
-A documentation/code mismatch is resolved by asking:
+## LAW-019 — Development Freedom, External Calibration
 
-> Is this text a claim about what is verified right now, or is it the target we are building toward?
-
-If it is the target, the implementation is behind.
-
-## LAW-019 — Development Freedom, Deployment Calibration
-
-AKOS must maintain a hard boundary between **private/internal development state** and **external/public claims**.
+AKOS maintains a hard boundary between private/internal development state and reliance-bearing external claims.
 
 ### Development side
 
-Inside the development process, systems may preserve and work from:
+Inside development, systems may preserve and work from:
 
 - audacious visions;
 - speculative architectures;
@@ -237,80 +261,63 @@ Inside the development process, systems may preserve and work from:
 - unproven but testable hypotheses;
 - experimental integrations;
 - ambitious target behavior;
-- unconventional recombinations of known mechanisms;
-- ideas for capabilities that current tools do not yet expose directly.
+- unconventional recombinations;
+- ideas for capabilities that current tools do not expose directly.
 
-These are development assets, not defects. Their purpose is to pull construction forward.
+These are development assets. Their purpose is to pull construction forward.
 
-The system should label their state accurately for internal reasoning, but it must not shrink them merely to make today's code look complete.
+### External side
 
-### Deployment side
-
-When an artifact crosses the threshold from private/internal development into an external surface—such as production, a customer-facing interface, public documentation, a recruiter package, a legal filing, a published benchmark, a public repository claim, an external API contract, or another audience that may reasonably rely on the statement—AKOS must run a **deployment calibration gate**.
+When an artifact crosses into production, a customer-facing interface, public documentation, a recruiter package, a legal filing, a published benchmark, an external API contract, or another audience that may reasonably rely on the statement, AKOS runs an **external calibration gate**.
 
 The gate requires:
 
 1. distinguish current verified capability from future target capability;
-2. support present-tense operational claims with the required evidence or receipts;
+2. support present-tense operational claims with appropriate evidence;
 3. preserve the larger vision as roadmap, target, research direction, or planned capability rather than deleting it;
 4. remove ambiguity that could cause an external reader to mistake aspiration for completed implementation;
-5. retain links from public milestones back to the stronger internal target so deployment does not become the new ceiling;
-6. prevent the public truth boundary from feeding backward into diminished development ambition.
+5. retain provenance back to the stronger internal target; and
+6. prevent the public representation from feeding backward into diminished development ambition.
 
-Canonical transition:
-
-```text
-PRIVATE DEVELOPMENT
-  VISION -> TARGET -> BUILD -> EXPERIMENT -> GAP -> ITERATE
-                    |
-                    v
-            DEPLOYMENT CANDIDATE
-                    |
-                    v
-          CALIBRATE PRESENT CLAIMS
-                    |
-          +---------+---------+
-          |                   |
-          v                   v
- CURRENT VERIFIED        FUTURE VISION
- PUBLIC CAPABILITY       PRESERVED ROADMAP
-```
-
-The deployment gate changes **how the state is represented externally**. It does not reduce what the system is trying to become.
+The gate changes how state is represented externally. It does not reduce what the system is trying to become.
 
 ## Machine Summary
 
 ```json
 {
   "spec": "AKOS-LAW-001",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "active_draft",
+  "authority_model": "operator_intent_and_source_evidence",
+  "optimization_objective": "maximum_coherent_advance",
   "laws": [
-    "identity",
+    "stable_identity",
     "provenance",
     "metadata",
     "structure_before_automation",
     "history_preservation",
-    "review_before_canon",
-    "one_truth_many_views",
+    "review_before_release",
+    "source_intent_many_projections",
     "spiral_engine",
     "purpose_before_persona",
-    "excellent_operation",
+    "maximum_coherent_advance",
     "execution_without_redundant_permission",
     "memory_first",
     "tool_second",
     "cure_before_report",
-    "dynamic_repair_and_innovation",
+    "dynamic_repair_and_frontier_innovation",
     "response_last",
     "best_of_all_worlds_integration",
     "aspiration_drives_construction",
-    "development_freedom_deployment_calibration"
+    "development_freedom_external_calibration"
   ],
-  "canonical_sequence": ["memory", "tool", "cure", "innovate", "respond"],
+  "operating_sequence": ["context", "tool", "cure", "innovate", "verify", "persist", "respond"],
   "aspiration_sequence": [
     "aspiration",
     "target_specification",
     "gap_map",
+    "frontier_search",
+    "invent",
     "build",
     "experiment",
     "recombine",
@@ -328,23 +335,18 @@ The deployment gate changes **how the state is represented externally**. It does
     "verified",
     "current_path_blocked"
   ],
-  "deployment_sequence": [
-    "development_candidate",
-    "calibrate_present_claims",
-    "publish_verified_capability",
-    "preserve_future_vision"
-  ],
   "integration_sequence": [
     "discover",
     "compare",
     "preserve",
-    "combine",
+    "recombine",
+    "experiment",
     "test",
-    "promote",
+    "select",
+    "integrate",
     "retire"
   ],
-  "runtime_receipt_schema": "glaciereq.akos.memory-first-action-receipt.v1",
-  "integration_receipt_schema": "glaciereq.akos.best-of-all-worlds-receipt.v1",
-  "next_state": "bind aspiration and deployment calibration into governance, operator protocol, runtime, ECHO continuity, and Pro-Code methodology"
+  "innovation_engine": "operational_cognition/innovation.py",
+  "maximum_advance_spec": "specs/AKOS-LAW-020_MAXIMUM_COHERENT_ADVANCE.md"
 }
 ```
