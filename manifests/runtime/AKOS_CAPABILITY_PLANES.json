@@ -1,0 +1,57 @@
+{
+  "canonical_id": "AKOS-OC-004",
+  "name": "AKOS Capability Planes and Projection Separation",
+  "version": "0.1.0",
+  "status": "active",
+  "effective_date": "2026-08-15",
+  "purpose": "Prevent evidence and projection constraints from collapsing canonical capability, implemented mechanisms, experiments, or target architecture.",
+  "planes": {
+    "canonical": {
+      "authority": "source",
+      "contains": ["identity", "lineage", "original_intent", "architecture", "capability_definitions", "design_constraints"]
+    },
+    "implementation": {
+      "authority": "operative_artifacts",
+      "contains": ["implemented", "experimental", "partial", "prototype", "integration_scaffolding"]
+    },
+    "evidence": {
+      "authority": "receipts_and_observations",
+      "contains": ["asserted", "observed", "provider_receipt", "verified", "persisted"]
+    },
+    "projection": {
+      "authority": "derived_only",
+      "contains": ["audience_claims", "qualifications", "redactions", "sanitized_views"],
+      "may_overwrite_source": false
+    },
+    "target": {
+      "authority": "explicit_future_state",
+      "contains": ["intended_capability", "research_direction", "unbuilt_architecture", "next_integration", "performance_target"]
+    }
+  },
+  "legacy_compatibility": {
+    "capability_state_ladder": ["declared", "discovered", "connected", "authenticated", "authorized", "invoked", "returned", "verified", "persisted"],
+    "reinterpretation": "connection_and_evidence_lifecycle_only",
+    "must_not_mean": "complete_description_of_capability_or_product_state"
+  },
+  "repair_policy": {
+    "classify_before_mutation": true,
+    "source_defect_can_change_source": true,
+    "proof_defect_can_change_source": false,
+    "projection_defect_can_change_source": false,
+    "metadata_defect_can_change_source": false,
+    "authority_defect_can_change_source": false,
+    "missing_proof_may_reduce_projection": true,
+    "missing_proof_may_erase_implementation": false,
+    "missing_proof_may_erase_target": false
+  },
+  "evolution": {
+    "verification_is_checkpoint_not_ceiling": true,
+    "post_verification_frontiers": ["broader_tests", "integration", "hardening", "performance", "deployment", "research", "target_realization"],
+    "verified_checkpoint_is_preserved_when_advancing": true
+  },
+  "implementation": {
+    "runtime": "operational_cognition/projection.py",
+    "contract": "governance/projection_non_interference.v1.json",
+    "tests": "tests/test_projection_non_interference.py"
+  }
+}
