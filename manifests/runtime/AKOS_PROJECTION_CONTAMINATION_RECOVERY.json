@@ -1,0 +1,90 @@
+{
+  "canonical_id": "AKOS-OC-005",
+  "name": "Estate Projection Contamination Recovery",
+  "version": "0.1.0",
+  "status": "ACTIVE",
+  "effective_date": "2026-08-15",
+  "authority": "governance/projection_non_interference.v1.json",
+  "objective": "Recover canonical capability, experimental mechanisms, original intent, and target architecture that were narrowed or replaced because evidence or public projection constraints escaped their proper plane, while preserving independently proven source fixes and strict projection truth.",
+  "freeze_rule": "Until a repository is classified under this recovery program, missing proof or projection risk must not be used as authority to delete, narrow, relabel, or overwrite canonical implementation or target state.",
+  "audit_sequence": [
+    "locate_pre_repair_canonical_head",
+    "locate_current_canonical_head",
+    "diff_all_changed_source_machine_and_projection_surfaces",
+    "recover_original_intent_and_target_state_from_git_history",
+    "classify_each_material_change_by_repair_class",
+    "preserve_source_defect_fixes",
+    "restore_non_source_losses_to_correct_state_plane",
+    "derive_bounded_public_projection_from_evidence",
+    "verify_projection_non_interference",
+    "persist_source_bound_recovery_receipt"
+  ],
+  "change_policy": {
+    "SOURCE_DEFECT": "preserve_corrected_source; carry prior intent forward unless separately invalidated",
+    "PROOF_DEFECT": "restore canonical/implementation/target losses; repair evidence only",
+    "PROJECTION_DEFECT": "restore canonical/implementation/target losses; keep projection bounded",
+    "METADATA_DEFECT": "restore canonical/implementation/target losses; repair metadata independently",
+    "AUTHORITY_DEFECT": "restore source authority and preserve downstream artifact only as derived evidence"
+  },
+  "required_repo_planes": [
+    "canonical",
+    "implementation",
+    "evidence",
+    "projection",
+    "target"
+  ],
+  "first_audit": {
+    "repository": "GlacierEQ/spacex-propulsion-monitor",
+    "pre_repair_head": "507a4645ce4c8605d14f470cf6b39799ea5ba58e",
+    "truth_hardening_head": "1903e562e801a6153b0e78b9d236418c849f1867",
+    "current_head_at_audit": "878283ace1aae2807ea8179b37aa8c1319f48cdd",
+    "classification": "MIXED",
+    "source_defects_to_preserve": [
+      "cross-unit health-state contamination repair",
+      "malformed and non-monotonic telemetry validation",
+      "observer failure isolation",
+      "health recovery after transient anomalies",
+      "boolean/string unit identity validation",
+      "profile state-transition consistency",
+      "active threshold-violation diagnostics",
+      "timestamp-aligned correlation",
+      "bounded event histories",
+      "terminal stop transition idempotence",
+      "scheduler and diagnostic cost hardening where implemented"
+    ],
+    "non_source_contamination_candidates": [
+      {
+        "surface": "machine/target-contract.json",
+        "class": "AUTHORITY_DEFECT",
+        "finding": "target contract was repurposed to encode the currently verified public capability and nonclaims instead of preserving a distinct future target architecture"
+      },
+      {
+        "surface": "machine/excellence-state.json",
+        "class": "AUTHORITY_DEFECT",
+        "finding": "promotion/product state was demoted to proof-oriented TESTED/PENDING semantics as part of a public truth repair; evidence state and product/canonical state were collapsed"
+      },
+      {
+        "surface": "machine/capabilities.json",
+        "class": "PROJECTION_DEFECT",
+        "finding": "capability registry became the exact admitted/verified subset; a distinct canonical and target capability plane is required so unverified experimental or intended mechanisms are not erased"
+      },
+      {
+        "surface": "README.md",
+        "class": "PROJECTION_DEFECT",
+        "finding": "public front door was correctly bounded for evidence but historical architecture and aspirations disappeared rather than surviving as explicitly labeled target state"
+      }
+    ],
+    "historical_target_material_to_preserve_as_unverified_target_not_current_fact": [
+      "high-channel-count multi-parameter monitoring",
+      "predictive health management beyond current deterministic heuristics",
+      "red/yellow limit and deadband alarm architecture",
+      "propulsion performance computation including Isp/thrust-efficiency style modeling",
+      "MCP-queryable health surface",
+      "Mastermind/APEX event publication architecture",
+      "learned anomaly-detection extension"
+    ],
+    "current_evidence_boundary_to_preserve": "LOCAL_PROPULSION_HEALTH_SIMULATION_NOT_FLIGHT_ENGINE_AUTHORITY",
+    "next_action": "create a repository capability-plane record that restores historical target architecture as explicitly unverified target state while preserving current implementation, evidence, public projection, and all legitimate source fixes"
+  },
+  "completion_rule": "Recovery is complete only when every affected repository has a source-bound before/after classification, legitimate source fixes are preserved, non-source canonical losses are restored to the proper plane, projections remain evidence-bounded, and the estate compiler refuses future projection-to-source contamination."
+}
