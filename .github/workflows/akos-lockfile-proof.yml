@@ -30,24 +30,45 @@ jobs:
         with:
           node-version: 24
 
-      - name: Record toolchain
+      - name: Record exact toolchain and npm lock configuration
+        shell: bash
         run: |
+          set -euo pipefail
           node --version
           npm --version
+          printf 'npm package-lock config: '
+          npm config get package-lock
+          printf 'npm prefix: '
+          npm prefix
 
-      - name: Generate lockfile without executing package scripts
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Generate exact Node 24 lockfile without package scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f package-lock.json
+          npm install --package-lock=true --package-lock-only --ignore-scripts --no-audit --no-fund
+          test -s package-lock.json
+          node -e "const p=require('./package-lock.json'); if (p.lockfileVersion !== 3) throw new Error('expected npm lockfileVersion 3'); console.log('lockfileVersion', p.lockfileVersion)"
 
       - name: Prove clean deterministic install from generated lock
+        shell: bash
         run: |
+          set -euo pipefail
           rm -rf node_modules
           npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Execute runtime verification
-        run: npm run ci
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run ci
 
       - name: Hash generated lockfile
-        run: sha256sum package-lock.json | tee package-lock.sha256
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum package-lock.json | tee package-lock.sha256
+          test -s package-lock.sha256
 
       - name: Upload generated lockfile proof
         uses: actions/upload-artifact@v4
