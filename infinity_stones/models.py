@@ -37,6 +37,7 @@ class StoneManifest:
     domain: str
     status: str
     aliases: tuple[str, ...]
+    owns: tuple[str, ...]
     skills: tuple[str, ...]
     protocols: tuple[str, ...]
     governing_laws: tuple[str, ...]
@@ -44,7 +45,9 @@ class StoneManifest:
     compatible_stones: tuple[str, ...]
     incompatible_stones: tuple[str, ...]
     compatible_upgrades: tuple[str, ...]
+    inputs: tuple[str, ...]
     outputs: tuple[str, ...]
+    tools: tuple[str, ...]
     source_path: str
 
     @classmethod
@@ -52,6 +55,7 @@ class StoneManifest:
         identity = data.get("identity")
         if not isinstance(identity, dict):
             raise ManifestError("identity must be an object")
+        purpose = data.get("purpose", {})
         activation = data.get("activation", {})
         capabilities = data.get("capabilities", {})
         judgment = data.get("judgment", {})
@@ -59,7 +63,13 @@ class StoneManifest:
         composition = data.get("composition", {})
         interfaces = data.get("interfaces", {})
         if any(not isinstance(section, dict) for section in (
-            activation, capabilities, judgment, boundaries, composition, interfaces
+            purpose,
+            activation,
+            capabilities,
+            judgment,
+            boundaries,
+            composition,
+            interfaces,
         )):
             raise ManifestError("manifest sections must be objects")
 
@@ -70,6 +80,7 @@ class StoneManifest:
             domain=_require_nonempty_string(identity.get("domain"), "identity.domain"),
             status=_require_nonempty_string(data.get("status"), "status"),
             aliases=_string_tuple(activation.get("aliases"), "activation.aliases"),
+            owns=_string_tuple(purpose.get("owns"), "purpose.owns"),
             skills=_string_tuple(capabilities.get("skills"), "capabilities.skills"),
             protocols=_string_tuple(capabilities.get("protocols"), "capabilities.protocols"),
             governing_laws=_string_tuple(judgment.get("governing_laws"), "judgment.governing_laws"),
@@ -83,7 +94,9 @@ class StoneManifest:
             compatible_upgrades=_string_tuple(
                 composition.get("compatible_upgrades"), "composition.compatible_upgrades"
             ),
+            inputs=_string_tuple(interfaces.get("inputs"), "interfaces.inputs"),
             outputs=_string_tuple(interfaces.get("outputs"), "interfaces.outputs"),
+            tools=_string_tuple(interfaces.get("tools"), "interfaces.tools"),
             source_path=source_path,
         )
         if not manifest.skills:
@@ -93,6 +106,18 @@ class StoneManifest:
         if set(manifest.compatible_stones) & set(manifest.incompatible_stones):
             raise ManifestError("a stone cannot mark the same stone compatible and incompatible")
         return manifest
+
+    @property
+    def capability_signals(self) -> tuple[str, ...]:
+        """Return unique power-bearing signals exposed by the stone contract."""
+
+        return tuple(dict.fromkeys((
+            *self.owns,
+            *self.skills,
+            *self.protocols,
+            *self.outputs,
+            *self.tools,
+        )))
 
 
 @dataclass(frozen=True)
@@ -137,6 +162,10 @@ class UpgradeManifest:
         if not manifest.invariants:
             raise ManifestError("an upgrade must declare invariants")
         return manifest
+
+    @property
+    def capability_signals(self) -> tuple[str, ...]:
+        return tuple(dict.fromkeys((*self.protocol, *self.invariants)))
 
 
 @dataclass(frozen=True)
