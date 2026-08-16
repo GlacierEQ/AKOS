@@ -305,6 +305,18 @@ class SystemFirstOrchestrator:
                 mode=InfrastructureMode.DISCOVER,
             )
 
+        if route.reason == "invalid_architecture_snapshot":
+            return InfrastructureDecision(
+                allowed=False,
+                reason="invalid_architecture_snapshot",
+                required_action=(
+                    route.exact_blocker
+                    or "repair and re-verify the topology before architecture decisions"
+                ),
+                route=route,
+                mode=InfrastructureMode.BLOCKED,
+            )
+
         if proposal == ProposalKind.PRIVATE_WORKFLOW and route.execution_node:
             return InfrastructureDecision(
                 allowed=False,
