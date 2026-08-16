@@ -2,12 +2,12 @@ canonical_id: SYS-AKOS-RUNTIME-003
 name: AKOS Runtime Core
 version: 0.3.0
 release_channel: release_candidate
-status: pending_ci_and_review
+status: verified_on_main
 created_at: "2026-07-11"
 updated_at: "2026-08-16"
 owner: GlacierEQ
 repository: GlacierEQ/AKOS
-branch: runtime-v0.3-promotion
+branch: main
 path: runtime/
 
 purpose: >
@@ -51,14 +51,22 @@ implemented_surfaces:
   - POST /execute
 
 validation:
-  typecheck: pending_ci
-  tests: pending_ci
-  build: pending_ci
-  deterministic_install: pending_ci
-  docker_build: pending_ci
-  container_health: pending_ci
+  source_commit: 8dcf268907f62053c9df88cf037a7eb25cdd7aef
+  typecheck: verified
+  tests: verified
+  build: verified
+  deterministic_install: verified
+  docker_build: verified
+  container_health: verified
+  estate_non_regression: verified
   test_count_declared: 9
-  success_claim: false
+  success_claim: true
+  receipt: ../apex_receipts/runtime_node24_determinism_2026-08-16.yaml
+  workflow_runs:
+    akos_integrity_gate: 31973098782
+    apex_estate_non_regression: 31973099162
+    akos_runtime_ci: 31973098842
+    akos_verification: 31973098772
 
 connector_boundary:
   github_adapter: not_in_this_candidate
@@ -82,11 +90,12 @@ relationships:
   supersedes: []
 
 review:
-  verification_status: review_pending
-  required_before_merge:
+  verification_status: verified
+  verified_source_commit: 8dcf268907f62053c9df88cf037a7eb25cdd7aef
+  completed_checks:
     - GitHub Actions validation passes on Node 24 LTS
     - root workspace package lock is consumed with npm ci
     - production Node 24 container build consumes the same lock
     - production Node 24 container smoke test passes
-    - pull request audit completed
-    - root manifest and build index reviewed
+    - post-merge integrity gate passes
+    - post-merge estate non-regression passes
