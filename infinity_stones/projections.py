@@ -1,4 +1,4 @@
-"""Deterministic audience and machine projections for canonical Infinity Stones."""
+"""Deterministic audience and machine projections for Infinity Stones."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from .receipts import canonical_json, digest
 
 
 class ProjectionLayer(StrEnum):
-    """Supported views over one canonical Stone truth record."""
+    """Supported views over one Stone truth record."""
 
     RECRUITER = "recruiter"
     MASTER = "master"
@@ -21,7 +21,7 @@ class ProjectionLayer(StrEnum):
 
 @dataclass(frozen=True)
 class StoneProjection:
-    """One traceable projection derived from a canonical Stone manifest."""
+    """One traceable projection derived from one Stone manifest."""
 
     layer: ProjectionLayer
     stone_id: str
@@ -54,6 +54,7 @@ def canonical_stone_payload(manifest: StoneManifest) -> dict[str, Any]:
         },
         "status": manifest.status,
         "activation": {"aliases": list(manifest.aliases)},
+        "purpose": {"owns": list(manifest.owns)},
         "capabilities": {
             "skills": list(manifest.skills),
             "protocols": list(manifest.protocols),
@@ -65,7 +66,11 @@ def canonical_stone_payload(manifest: StoneManifest) -> dict[str, Any]:
             "incompatible_stones": list(manifest.incompatible_stones),
             "compatible_upgrades": list(manifest.compatible_upgrades),
         },
-        "interfaces": {"outputs": list(manifest.outputs)},
+        "interfaces": {
+            "inputs": list(manifest.inputs),
+            "outputs": list(manifest.outputs),
+            "tools": list(manifest.tools),
+        },
         "source": {"path": manifest.source_path},
     }
 
@@ -104,7 +109,7 @@ def build_projection(
 
 
 def build_projection_bundle(manifest: StoneManifest) -> dict[str, Any]:
-    """Build all four projections and bind them to one canonical digest."""
+    """Build all four projections and bind them to one truth digest."""
 
     projections = {
         layer.value: build_projection(manifest, layer).as_dict()
@@ -154,6 +159,7 @@ def _recruiter_payload(
         "decision_summary": (
             f"{manifest.name} is a {manifest.status} specialization for {manifest.domain}."
         ),
+        "owns": list(manifest.owns),
         "skills": list(manifest.skills),
         "outputs": list(manifest.outputs),
         "boundaries": list(manifest.forbidden),
@@ -169,8 +175,12 @@ def _master_payload(
     return {
         "canonical_manifest": canonical,
         "architecture": {
+            "owns": list(manifest.owns),
             "governing_laws": list(manifest.governing_laws),
             "protocols": list(manifest.protocols),
+            "inputs": list(manifest.inputs),
+            "outputs": list(manifest.outputs),
+            "tools": list(manifest.tools),
             "compatible_stones": list(manifest.compatible_stones),
             "incompatible_stones": list(manifest.incompatible_stones),
             "compatible_upgrades": list(manifest.compatible_upgrades),
@@ -220,11 +230,14 @@ def _mesh_payload(
     ]
 
     relationship_groups = (
+        ("owned-capability", manifest.owns, "owns"),
         ("skill", manifest.skills, "provides"),
         ("protocol", manifest.protocols, "implements"),
         ("law", manifest.governing_laws, "governed-by"),
         ("boundary", manifest.forbidden, "forbids"),
+        ("input", manifest.inputs, "consumes"),
         ("output", manifest.outputs, "emits"),
+        ("tool", manifest.tools, "uses"),
         ("stone", manifest.compatible_stones, "compatible-with"),
         ("stone", manifest.incompatible_stones, "incompatible-with"),
         ("upgrade", manifest.compatible_upgrades, "accepts-upgrade"),
