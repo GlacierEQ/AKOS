@@ -30,6 +30,42 @@ def test_ceiling_engine_targets_largest_high_leverage_gap():
     assert plan.unrealized_power == 0.65
 
 
+def test_duplicate_dimensions_consolidate_without_double_counting_power():
+    plan = CeilingEngine().plan(
+        [
+            CeilingObservation(
+                PowerDimension.CAPABILITY,
+                realized=0.45,
+                available_ceiling=0.80,
+                confidence=0.90,
+                leverage=0.50,
+                unlocks=("federation",),
+                constraints=("low_confidence",),
+                evidence_refs=("receipt-a",),
+            ),
+            CeilingObservation(
+                PowerDimension.CAPABILITY,
+                realized=0.50,
+                available_ceiling=0.95,
+                confidence=0.70,
+                leverage=1.0,
+                unlocks=("composition",),
+                constraints=("performance_unknown",),
+                evidence_refs=("receipt-b",),
+            ),
+        ]
+    )
+    assert len(plan.targets) == 1
+    assert plan.covered_dimensions == (PowerDimension.CAPABILITY,)
+    assert plan.unrealized_power == 0.45
+    target = plan.targets[0]
+    assert target.realized == 0.50
+    assert target.available_ceiling == 0.95
+    assert target.unlocks == ("federation", "composition")
+    assert target.constraints == ("low_confidence", "performance_unknown")
+    assert target.evidence_refs == ("receipt-a", "receipt-b")
+
+
 def test_constraints_generate_experiments_instead_of_terminal_hold():
     plan = CeilingEngine().plan(
         [
