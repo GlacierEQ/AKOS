@@ -1,6 +1,13 @@
-"""AKOS Infinity Stone Forge runtime primitives."""
+"""AKOS Infinity Stone Capability Forge runtime primitives."""
 
 from .composition import compose_loadout
+from .forge import (
+    CapabilityForge,
+    ForgeObjective,
+    ForgeResult,
+    ForgedLoadout,
+    InterfaceLink,
+)
 from .models import (
     AudienceContext,
     CalibrationProfile,
@@ -21,7 +28,12 @@ from .registry import StoneRegistry
 __all__ = [
     "AudienceContext",
     "CalibrationProfile",
+    "CapabilityForge",
     "CompositionPlan",
+    "ForgeObjective",
+    "ForgeResult",
+    "ForgedLoadout",
+    "InterfaceLink",
     "ProjectionLayer",
     "StoneManifest",
     "StoneProjection",
