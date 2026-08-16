@@ -31,6 +31,7 @@ class ForgeObjective:
     max_stones: int = 4
     max_upgrades: int = 2
     node_limit: int = 16
+    upgrade_limit: int = 8
     candidate_limit: int = 24
 
     def validate(self) -> None:
@@ -50,7 +51,7 @@ class ForgeObjective:
             positive += weight
         if positive <= 0:
             raise ValueError("forge objective requires positive capability power")
-        for name in ("max_stones", "node_limit", "candidate_limit"):
+        for name in ("max_stones", "node_limit", "upgrade_limit", "candidate_limit"):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive")
         if self.max_upgrades < 0:
@@ -164,19 +165,22 @@ class CapabilityForge:
         objective_total = sum(objective.signal_weights.values())
 
         selected_stones = self._select_stones(objective_map, objective.node_limit)
-        search_truncated = len(self.registry.stones) > len(selected_stones)
-        upgrade_manifests = tuple(
-            sorted(self.registry.upgrades.values(), key=lambda item: item.id)
+        selected_upgrades, upgrades_truncated = self._select_upgrades(
+            objective_map,
+            objective.upgrade_limit,
+        )
+        search_truncated = (
+            len(self.registry.stones) > len(selected_stones) or upgrades_truncated
         )
 
         candidates: list[ForgedLoadout] = []
         invalid = 0
         max_stones = min(objective.max_stones, len(selected_stones))
-        max_upgrades = min(objective.max_upgrades, len(upgrade_manifests))
+        max_upgrades = min(objective.max_upgrades, len(selected_upgrades))
 
         upgrade_sets: list[tuple[UpgradeManifest, ...]] = [()]
         for upgrade_count in range(1, max_upgrades + 1):
-            upgrade_sets.extend(combinations(upgrade_manifests, upgrade_count))
+            upgrade_sets.extend(combinations(selected_upgrades, upgrade_count))
 
         for stone_count in range(1, max_stones + 1):
             for stones in combinations(selected_stones, stone_count):
@@ -239,6 +243,24 @@ class CapabilityForge:
             potentials.append((direct + relational, direct, stone.id, stone))
         potentials.sort(key=lambda item: (-item[0], -item[1], item[2]))
         return tuple(item[3] for item in potentials[:node_limit])
+
+    def _select_upgrades(
+        self,
+        objective_map: Mapping[str, tuple[str, float]],
+        upgrade_limit: int,
+    ) -> tuple[tuple[UpgradeManifest, ...], bool]:
+        relevant = [
+            (
+                self._matched_power(upgrade.capability_signals, objective_map),
+                upgrade.id,
+                upgrade,
+            )
+            for upgrade in self.registry.upgrades.values()
+            if self._matched_power(upgrade.capability_signals, objective_map) > 0.0
+        ]
+        relevant.sort(key=lambda item: (-item[0], item[1]))
+        truncated = len(relevant) > upgrade_limit
+        return tuple(item[2] for item in relevant[:upgrade_limit]), truncated
 
     def _candidate(
         self,
