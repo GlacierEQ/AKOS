@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from itertools import combinations
-import re
+from math import isfinite
+from numbers import Real
+from re import findall
 
 from .composition import compose_loadout
 from .models import ManifestError, StoneManifest, UpgradeManifest
@@ -20,7 +22,7 @@ _STATUS_EVIDENCE = {
 
 
 def _normalize_signal(value: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+    return " ".join(findall(r"[a-z0-9]+", value.casefold()))
 
 
 @dataclass(frozen=True)
@@ -40,22 +42,32 @@ class ForgeObjective:
         normalized: set[str] = set()
         positive = 0.0
         for signal, weight in self.signal_weights.items():
-            if not signal.strip():
-                raise ValueError("forge objective signals cannot be empty")
-            if weight < 0:
+            if not isinstance(signal, str) or not signal.strip():
+                raise ValueError("forge objective signals must be non-empty strings")
+            if isinstance(weight, bool) or not isinstance(weight, Real):
+                raise ValueError("forge objective weights must be finite numbers")
+            numeric_weight = float(weight)
+            if not isfinite(numeric_weight):
+                raise ValueError("forge objective weights must be finite numbers")
+            if numeric_weight < 0:
                 raise ValueError("forge objective weights must be non-negative")
             key = _normalize_signal(signal)
             if key in normalized:
                 raise ValueError("forge objective contains duplicate normalized signals")
             normalized.add(key)
-            positive += weight
+            positive += numeric_weight
         if positive <= 0:
             raise ValueError("forge objective requires positive capability power")
         for name in ("max_stones", "node_limit", "upgrade_limit", "candidate_limit"):
-            if getattr(self, name) <= 0:
-                raise ValueError(f"{name} must be positive")
-        if self.max_upgrades < 0:
-            raise ValueError("max_upgrades must be non-negative")
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ValueError(f"{name} must be a positive integer")
+        if (
+            isinstance(self.max_upgrades, bool)
+            or not isinstance(self.max_upgrades, int)
+            or self.max_upgrades < 0
+        ):
+            raise ValueError("max_upgrades must be a non-negative integer")
 
 
 @dataclass(frozen=True)
@@ -119,24 +131,39 @@ class ForgedLoadout:
 
 @dataclass(frozen=True)
 class ForgeResult:
-    """Ranked search plus non-dominated loadouts and unresolved objective power."""
+    """Ranked bounded search with explicit authority over optimum claims."""
 
     ranked: tuple[ForgedLoadout, ...]
     frontier: tuple[ForgedLoadout, ...]
     unresolved_signals: tuple[str, ...]
+    deferred_signals: tuple[str, ...]
     search_truncated: bool
     invalid_loadouts_skipped: int
 
     @property
+    def complete_search(self) -> bool:
+        return not self.search_truncated
+
+    @property
     def primary(self) -> ForgedLoadout | None:
+        """Return a global best only when the bounded registry search was complete."""
+
+        return self.ranked[0] if self.complete_search and self.ranked else None
+
+    @property
+    def best_known(self) -> ForgedLoadout | None:
+        """Return the strongest candidate observed, without claiming global optimality."""
+
         return self.ranked[0] if self.ranked else None
 
     def as_dict(self) -> Mapping[str, object]:
         return {
             "schema": "glaciereq.akos.infinity-capability-forge.v1",
+            "complete_search": self.complete_search,
             "ranked": [item.as_dict() for item in self.ranked],
             "frontier": [item.as_dict() for item in self.frontier],
             "unresolved_signals": list(self.unresolved_signals),
+            "deferred_signals": list(self.deferred_signals),
             "search_truncated": self.search_truncated,
             "invalid_loadouts_skipped": self.invalid_loadouts_skipped,
         }
@@ -147,10 +174,8 @@ class CapabilityForge:
 
     Objective power comes only from unique requested capability signals exposed
     by selected stones or valid upgrades. More stones, laws, manifests, or
-    components receive no automatic credit. Declared output-to-input links and
-    evidence status remain separate dimensions so a more ambitious candidate
-    does not erase a better-proven specialist, and a better-proven specialist
-    does not erase a higher-ceiling candidate.
+    components receive no automatic credit. When the search is intentionally
+    bounded, candidates remain useful but cannot masquerade as a global optimum.
     """
 
     def __init__(self, registry: StoneRegistry) -> None:
@@ -159,19 +184,18 @@ class CapabilityForge:
     def search(self, objective: ForgeObjective) -> ForgeResult:
         objective.validate()
         objective_map = {
-            _normalize_signal(signal): (signal, weight)
+            _normalize_signal(signal): (signal, float(weight))
             for signal, weight in objective.signal_weights.items()
         }
-        objective_total = sum(objective.signal_weights.values())
+        objective_total = sum(weight for _signal, weight in objective_map.values())
 
         selected_stones = self._select_stones(objective_map, objective.node_limit)
         selected_upgrades, upgrades_truncated = self._select_upgrades(
             objective_map,
             objective.upgrade_limit,
         )
-        search_truncated = (
-            len(self.registry.stones) > len(selected_stones) or upgrades_truncated
-        )
+        stones_truncated = len(self.registry.stones) > len(selected_stones)
+        search_truncated = stones_truncated or upgrades_truncated
 
         candidates: list[ForgedLoadout] = []
         invalid = 0
@@ -206,15 +230,25 @@ class CapabilityForge:
             for candidate in candidates
             for signal in candidate.matched_signals
         }
-        unresolved = tuple(
+        registry_signals = self._registry_capability_signals()
+        deferred = tuple(
             original
             for normalized, (original, _weight) in objective_map.items()
             if normalized not in matched_any
+            and search_truncated
+            and normalized in registry_signals
+        )
+        deferred_normalized = {_normalize_signal(item) for item in deferred}
+        unresolved = tuple(
+            original
+            for normalized, (original, _weight) in objective_map.items()
+            if normalized not in matched_any and normalized not in deferred_normalized
         )
         return ForgeResult(
             ranked=ranked,
             frontier=frontier,
             unresolved_signals=unresolved,
+            deferred_signals=deferred,
             search_truncated=search_truncated,
             invalid_loadouts_skipped=invalid,
         )
@@ -304,20 +338,14 @@ class CapabilityForge:
             ),
             default=0.0,
         )
-        composition_lift = round(
-            max(0.0, stone_power - strongest_single),
-            6,
-        )
+        composition_lift = round(max(0.0, stone_power - strongest_single), 6)
         stone_normalized = {_normalize_signal(signal) for signal in stone_signals}
         upgrade_only = tuple(
             signal
             for signal in upgrade_signals
             if _normalize_signal(signal) not in stone_normalized
         )
-        upgrade_lift = round(
-            self._matched_power(upgrade_only, objective_map),
-            6,
-        )
+        upgrade_lift = round(self._matched_power(upgrade_only, objective_map), 6)
 
         statuses = tuple(
             sorted(
@@ -353,6 +381,19 @@ class CapabilityForge:
             status_profile=statuses,
             source_paths=source_paths,
         )
+
+    def _registry_capability_signals(self) -> frozenset[str]:
+        signals = [
+            signal
+            for stone in self.registry.stones.values()
+            for signal in stone.capability_signals
+        ]
+        signals.extend(
+            signal
+            for upgrade in self.registry.upgrades.values()
+            for signal in upgrade.capability_signals
+        )
+        return frozenset(_normalize_signal(signal) for signal in signals)
 
     @staticmethod
     def _matched_originals(
