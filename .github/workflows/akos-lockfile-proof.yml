@@ -5,6 +5,7 @@ on:
     branches:
       - apex/dependency-determinism-node24-20260816
     paths:
+      - "package.json"
       - "runtime/package.json"
       - ".github/workflows/akos-lockfile-proof.yml"
   workflow_dispatch:
@@ -16,48 +17,45 @@ jobs:
   generate-and-prove:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: runtime
     steps:
       - name: Check out exact branch head
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Set up Node.js 24
+      - name: Set up exact Node.js 24 lock-generation toolchain
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.19.0
 
-      - name: Record exact toolchain and npm lock configuration
+      - name: Record exact workspace toolchain
         shell: bash
         run: |
           set -euo pipefail
           node --version
           npm --version
-          printf 'npm package-lock config: '
-          npm config get package-lock
-          printf 'npm prefix: '
-          npm prefix
+          test "$(node --version)" = "v24.19.0"
+          test "$(npm --version)" = "11.17.0"
+          node -e "const p=require('./package.json'); if (p.packageManager !== 'npm@11.17.0') throw new Error('packageManager drift')"
+          node -e "const p=require('./package.json'); if (!Array.isArray(p.workspaces) || !p.workspaces.includes('runtime')) throw new Error('runtime workspace missing')"
 
-      - name: Generate exact Node 24 lockfile without package scripts
+      - name: Generate root workspace lock without package scripts
         shell: bash
         run: |
           set -euo pipefail
           rm -f package-lock.json
           npm install --package-lock=true --package-lock-only --ignore-scripts --no-audit --no-fund
           test -s package-lock.json
-          node -e "const p=require('./package-lock.json'); if (p.lockfileVersion !== 3) throw new Error('expected npm lockfileVersion 3'); console.log('lockfileVersion', p.lockfileVersion)"
+          node -e "const p=require('./package-lock.json'); if (p.lockfileVersion !== 3) throw new Error('expected npm lockfileVersion 3'); if (!p.packages?.['runtime']) throw new Error('runtime workspace absent from lock'); console.log('lockfileVersion', p.lockfileVersion)"
 
-      - name: Prove clean deterministic install from generated lock
+      - name: Prove clean deterministic workspace install
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf node_modules
+          rm -rf node_modules runtime/node_modules
           npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Execute runtime verification
+      - name: Execute root and runtime verification
         shell: bash
         run: |
           set -euo pipefail
@@ -70,12 +68,12 @@ jobs:
           sha256sum package-lock.json | tee package-lock.sha256
           test -s package-lock.sha256
 
-      - name: Upload generated lockfile proof
+      - name: Upload generated workspace lock proof
         uses: actions/upload-artifact@v4
         with:
           name: akos-node24-package-lock
           path: |
-            runtime/package-lock.json
-            runtime/package-lock.sha256
+            package-lock.json
+            package-lock.sha256
           if-no-files-found: error
           retention-days: 7
