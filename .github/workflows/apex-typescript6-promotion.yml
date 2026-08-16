@@ -6,6 +6,7 @@ on:
       - apex/typescript6-promote-20260816
     paths:
       - "runtime/package.json"
+      - "runtime/tsconfig.json"
       - ".github/workflows/apex-typescript6-promotion.yml"
 
 permissions:
