@@ -7,15 +7,13 @@
     "runtime"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=24 <25"
   },
   "scripts": {
-    "pretypecheck": "npm install --ignore-scripts",
     "typecheck": "npm --workspace @glaciereq/akos-runtime run typecheck",
-    "pretest": "npm install --ignore-scripts",
     "test": "npm --workspace @glaciereq/akos-runtime test",
-    "prebuild": "npm install --ignore-scripts",
     "build": "npm --workspace @glaciereq/akos-runtime run build",
-    "ci": "npm install --ignore-scripts && npm run typecheck && npm test && npm run build"
+    "verify": "npm run typecheck && npm test && npm run build",
+    "ci": "npm ci --ignore-scripts --no-audit --no-fund && npm run verify"
   }
 }
