@@ -89,6 +89,8 @@ class PossibilityObjective:
                 raise ValueError("objective dimensions cannot be empty")
             if value < 0:
                 raise ValueError("objective weights must be non-negative")
+        if sum(self.capability_weights.values()) <= 0:
+            raise ValueError("objective requires positive capability power")
         for value in (self.synergy_weight, self.unlock_weight):
             if value < 0:
                 raise ValueError("composition weights must be non-negative")
@@ -270,7 +272,7 @@ class PossibilityGraph:
         objective_capabilities = tuple(
             sorted(set(objective.capability_weights) & capability_union)
         )
-        objective_total = sum(objective.capability_weights.values()) or 1.0
+        objective_total = sum(objective.capability_weights.values())
         covered_power = sum(
             objective.capability_weights[capability]
             for capability in objective_capabilities
