@@ -27,17 +27,22 @@ jobs:
         with:
           node-version: 24
 
-      - name: Benchmark incumbent TypeScript 5.7.2 typecheck
-        run: /usr/bin/time -v npx --yes --package typescript@5.7.2 tsc -p runtime/tsconfig.json --noEmit
-
-      - name: Resolve experiment lock from declared TypeScript 6 input
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
-      - name: Clean deterministic install
-        run: npm ci --ignore-scripts --no-audit --no-fund
-
-      - name: Capture compiler lane
+      - name: Prepare incumbent TypeScript 5.7.2 lane
         run: |
+          cp runtime/package.json /tmp/runtime-package.candidate.json
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('runtime/package.json','utf8'));p.devDependencies.typescript='5.7.2';fs.writeFileSync('runtime/package.json',JSON.stringify(p,null,2)+'\n')"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx tsc --version
+
+      - name: Benchmark incumbent TypeScript 5.7.2 typecheck
+        run: /usr/bin/time -v npm run typecheck
+
+      - name: Prepare candidate TypeScript 6.0.3 lane
+        run: |
+          cp /tmp/runtime-package.candidate.json runtime/package.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           node --version
           npm --version
           npx tsc --version
