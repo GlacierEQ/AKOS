@@ -10,7 +10,7 @@ on:
       - "runtime/package.json"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   bootstrap:
@@ -19,8 +19,6 @@ jobs:
     steps:
       - name: Check out branch
         uses: actions/checkout@v4
-        with:
-          persist-credentials: false
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
@@ -41,14 +39,14 @@ jobs:
           node --version
           npm --version
           npm ls --depth=0
-          sha256sum package-lock.json | tee package-lock.sha256
+          sha256sum package-lock.json
 
-      - name: Upload lockfile receipt
-        uses: actions/upload-artifact@v4
-        with:
-          name: akos-workspace-lockfile
-          path: |
-            package-lock.json
-            package-lock.sha256
-          if-no-files-found: error
-          retention-days: 7
+      - name: Persist generated lockfile
+        run: |
+          git config user.name "GlacierEQ APEX"
+          git config user.email "GLACIER.EQUILIBRIUM@GMAIL.COM"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "build: lock AKOS Node 24 workspace dependencies"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
