@@ -6,6 +6,7 @@ on:
       - apex/node24-lockfile-determinism-20260816
     paths:
       - ".github/workflows/apex-lockfile-bootstrap.yml"
+      - "package.json"
       - "runtime/package.json"
 
 permissions:
@@ -15,9 +16,6 @@ jobs:
   bootstrap:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: runtime
     steps:
       - name: Check out branch
         uses: actions/checkout@v4
@@ -29,14 +27,14 @@ jobs:
         with:
           node-version: 24
 
-      - name: Generate lockfile from pinned inputs
+      - name: Generate workspace lockfile from pinned inputs
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Prove deterministic clean install
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Run runtime proof
-        run: npm run ci
+      - name: Run workspace proof
+        run: npm run verify
 
       - name: Capture resolution receipt
         run: |
@@ -48,9 +46,9 @@ jobs:
       - name: Upload lockfile receipt
         uses: actions/upload-artifact@v4
         with:
-          name: akos-runtime-lockfile
+          name: akos-workspace-lockfile
           path: |
-            runtime/package-lock.json
-            runtime/package-lock.sha256
+            package-lock.json
+            package-lock.sha256
           if-no-files-found: error
           retention-days: 7
