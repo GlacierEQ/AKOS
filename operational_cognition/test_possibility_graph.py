@@ -86,3 +86,30 @@ def test_graph_requires_existing_endpoints_before_relation():
         assert "endpoints" in str(exc)
     else:
         raise AssertionError("missing endpoint must be rejected")
+
+
+def test_duplicate_structure_does_not_create_fake_power():
+    g = PossibilityGraph(
+        [
+            CapabilityNode(
+                "reasoner-a",
+                CapabilityNodeKind.MODEL,
+                frozenset({"reasoning"}),
+                strengths={"intelligence": 0.9},
+            ),
+            CapabilityNode(
+                "reasoner-b",
+                CapabilityNodeKind.MODEL,
+                frozenset({"reasoning"}),
+                strengths={"intelligence": 0.9},
+            ),
+        ]
+    )
+    objective = PossibilityObjective(
+        capability_weights={"reasoning": 1.0},
+        strength_weights={"intelligence": 0.5},
+    )
+    candidates = g.search_compositions(objective, max_size=2)
+    assert len(candidates[0].node_ids) == 1
+    frontier = g.pareto_frontier(candidates)
+    assert all(len(item.node_ids) == 1 for item in frontier)
