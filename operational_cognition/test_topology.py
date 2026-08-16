@@ -33,6 +33,7 @@ def canonical_snapshot(
     execution_systems: frozenset[str] = frozenset(
         {"github_actions.private_workload_ci"}
     ),
+    include_control: bool = True,
     include_execution: bool = True,
     include_receipt: bool = True,
     verified: bool = True,
@@ -46,16 +47,19 @@ def canonical_snapshot(
             private=True,
             authoritative_for=frozenset({"akos_policy"}),
             source_ref="AKOS_MANIFEST.yaml",
-        ),
-        SystemNode(
-            name="GlacierEQ/llm-runner-teams",
-            roles=frozenset({SystemRole.CONTROL_PLANE}),
-            systems=frozenset({"github_actions.private_workload_ci"}),
-            operations=ALL_OPERATIONS,
-            private=True,
-            source_ref="policy/no-private-actions.json",
-        ),
+        )
     ]
+    if include_control:
+        nodes.append(
+            SystemNode(
+                name="GlacierEQ/llm-runner-teams",
+                roles=frozenset({SystemRole.CONTROL_PLANE}),
+                systems=frozenset({"github_actions.private_workload_ci"}),
+                operations=ALL_OPERATIONS,
+                private=True,
+                source_ref="policy/no-private-actions.json",
+            )
+        )
     if include_execution:
         nodes.append(
             SystemNode(
@@ -132,7 +136,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
             "private_workflow_duplicates_existing_execution_plane",
         )
         self.assertEqual(decision.mode, InfrastructureMode.USE_EXISTING)
-        self.assertIn("isolated challenger", decision.required_action)
+        self.assertIn("isolated execution challenger", decision.required_action)
 
     def test_existing_runner_is_benchmark_not_veto_for_new_runner(self):
         decision = self.orchestrator.evaluate_proposal(
@@ -143,14 +147,15 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertTrue(decision.allowed)
         self.assertEqual(
             decision.reason,
-            "challenger_experiment_allowed_against_incumbent",
+            "execution_challenger_allowed_against_incumbent",
         )
         self.assertEqual(decision.mode, InfrastructureMode.CHALLENGE)
-        self.assertFalse(decision.production_cutover_allowed)
+        self.assertEqual(decision.challenger_role, SystemRole.EXECUTION_PLANE)
         self.assertEqual(
-            decision.route.execution_node,
+            decision.incumbent_node,
             "GlacierEQ/public-actions-runner-host",
         )
+        self.assertFalse(decision.production_cutover_allowed)
         self.assertIn("race it against", decision.required_action)
         self.assertTrue(
             any(
@@ -160,10 +165,36 @@ class SystemFirstTopologyTests(unittest.TestCase):
         )
         self.assertTrue(
             any(
-                "retain both implementations" in obligation
+                "retain both execution paths" in obligation
                 for obligation in decision.comparison_obligations
             )
         )
+        self.assertTrue(decision.promotion_requirements)
+
+    def test_control_plane_challenger_competes_with_control_incumbent(self):
+        decision = self.orchestrator.evaluate_proposal(
+            work(),
+            canonical_snapshot(),
+            ProposalKind.NEW_CONTROL_PLANE,
+        )
+        self.assertTrue(decision.allowed)
+        self.assertEqual(
+            decision.reason,
+            "control_challenger_allowed_against_incumbent",
+        )
+        self.assertEqual(decision.challenger_role, SystemRole.CONTROL_PLANE)
+        self.assertEqual(decision.incumbent_node, "GlacierEQ/llm-runner-teams")
+        self.assertNotEqual(
+            decision.incumbent_node,
+            "GlacierEQ/public-actions-runner-host",
+        )
+        self.assertTrue(
+            any(
+                "routing and authority decisions" in obligation
+                for obligation in decision.comparison_obligations
+            )
+        )
+        self.assertFalse(decision.production_cutover_allowed)
 
     def test_unregistered_route_allows_extension_and_challenger_race(self):
         target = work("document_packaging.private_workload")
@@ -182,6 +213,8 @@ class SystemFirstTopologyTests(unittest.TestCase):
         )
         self.assertTrue(catalog.allowed)
         self.assertEqual(catalog.mode, InfrastructureMode.EXTEND)
+        self.assertFalse(catalog.production_cutover_allowed)
+        self.assertTrue(catalog.promotion_requirements)
 
         runner = self.orchestrator.evaluate_proposal(
             target,
@@ -192,11 +225,24 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertEqual(runner.mode, InfrastructureMode.CHALLENGE)
         self.assertFalse(runner.production_cutover_allowed)
 
-    def test_execution_without_receipt_plane_remains_executable_with_telemetry_gap(self):
-        route = self.orchestrator.resolve(
+    def test_ready_route_can_stage_improvement_without_false_cutover(self):
+        decision = self.orchestrator.evaluate_proposal(
             work(),
-            canonical_snapshot(include_receipt=False),
+            canonical_snapshot(),
+            ProposalKind.ADAPTER,
         )
+        self.assertTrue(decision.allowed)
+        self.assertEqual(decision.mode, InfrastructureMode.EXTEND)
+        self.assertEqual(
+            decision.reason,
+            "measured_extension_allowed_against_ready_baseline",
+        )
+        self.assertFalse(decision.production_cutover_allowed)
+        self.assertIn("measure", decision.required_action)
+
+    def test_execution_without_receipt_plane_stays_live_and_repairable(self):
+        snapshot = canonical_snapshot(include_receipt=False)
+        route = self.orchestrator.resolve(work(), snapshot)
         self.assertEqual(route.state, RouteState.DEGRADED_READY)
         self.assertEqual(
             route.reason,
@@ -206,8 +252,22 @@ class SystemFirstTopologyTests(unittest.TestCase):
             route.execution_node,
             "GlacierEQ/public-actions-runner-host",
         )
-        self.assertEqual(route.telemetry_gap, "no active receipt plane is bound")
+        self.assertEqual(
+            route.telemetry_gap,
+            "no supporting receipt plane is bound",
+        )
         self.assertIn("do not confuse", route.next_action)
+
+        repair = self.orchestrator.evaluate_proposal(
+            work(),
+            snapshot,
+            ProposalKind.ROUTE_BINDING,
+        )
+        self.assertTrue(repair.allowed)
+        self.assertEqual(repair.mode, InfrastructureMode.EXTEND)
+        self.assertEqual(repair.reason, "telemetry_repair_extension_allowed")
+        self.assertFalse(repair.production_cutover_allowed)
+        self.assertIn("verification telemetry", repair.required_action)
 
     def test_verified_absence_allows_new_execution_plane_without_false_cutover(self):
         snapshot = canonical_snapshot(include_execution=False)
@@ -222,8 +282,37 @@ class SystemFirstTopologyTests(unittest.TestCase):
         )
         self.assertTrue(decision.allowed)
         self.assertEqual(decision.mode, InfrastructureMode.BUILD_NEW)
+        self.assertEqual(decision.challenger_role, SystemRole.EXECUTION_PLANE)
         self.assertFalse(decision.production_cutover_allowed)
-        self.assertIn("build the missing plane", decision.required_action)
+        self.assertIn("missing execution plane", decision.required_action)
+
+    def test_control_challenge_does_not_claim_to_fix_missing_execution(self):
+        snapshot = canonical_snapshot(include_execution=False)
+        decision = self.orchestrator.evaluate_proposal(
+            work(),
+            snapshot,
+            ProposalKind.NEW_CONTROL_PLANE,
+        )
+        self.assertTrue(decision.allowed)
+        self.assertEqual(decision.mode, InfrastructureMode.CHALLENGE)
+        self.assertEqual(decision.challenger_role, SystemRole.CONTROL_PLANE)
+        self.assertEqual(decision.incumbent_node, "GlacierEQ/llm-runner-teams")
+        self.assertIn("execution-plane blocker remains", decision.required_action)
+        self.assertFalse(decision.production_cutover_allowed)
+
+    def test_missing_control_plane_gets_role_correct_build_contract(self):
+        snapshot = canonical_snapshot(include_control=False)
+        decision = self.orchestrator.evaluate_proposal(
+            work(),
+            snapshot,
+            ProposalKind.NEW_CONTROL_PLANE,
+        )
+        self.assertTrue(decision.allowed)
+        self.assertEqual(decision.mode, InfrastructureMode.BUILD_NEW)
+        self.assertEqual(decision.challenger_role, SystemRole.CONTROL_PLANE)
+        self.assertIsNone(decision.incumbent_node)
+        self.assertIn("routing and authority decisions", decision.required_action)
+        self.assertFalse(decision.production_cutover_allowed)
 
     def test_duplicate_architecture_nodes_are_rejected(self):
         snapshot = canonical_snapshot()
