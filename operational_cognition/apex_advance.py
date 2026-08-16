@@ -87,6 +87,10 @@ class APEXAdvanceEngine:
 
     def decide(self, candidates: Iterable[FrontierCandidate]) -> APEXDecision:
         items = tuple(candidates)
+        candidate_ids = [item.candidate_id for item in items]
+        if len(candidate_ids) != len(set(candidate_ids)):
+            raise ValueError("frontier candidate IDs must be unique")
+
         base_decision = self.base.decide(items)
         direct_id = (
             base_decision.selected.candidate.candidate_id
