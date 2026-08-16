@@ -1,0 +1,60 @@
+name: AKOS Node 24 Dependency Lock Proof
+
+on:
+  push:
+    branches:
+      - apex/dependency-determinism-node24-20260816
+    paths:
+      - "runtime/package.json"
+      - ".github/workflows/akos-lockfile-proof.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: runtime
+    steps:
+      - name: Check out exact branch head
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Record toolchain
+        run: |
+          node --version
+          npm --version
+
+      - name: Generate lockfile without executing package scripts
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Prove clean deterministic install from generated lock
+        run: |
+          rm -rf node_modules
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Execute runtime verification
+        run: npm run ci
+
+      - name: Hash generated lockfile
+        run: sha256sum package-lock.json | tee package-lock.sha256
+
+      - name: Upload generated lockfile proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: akos-node24-package-lock
+          path: |
+            runtime/package-lock.json
+            runtime/package-lock.sha256
+          if-no-files-found: error
+          retention-days: 7
