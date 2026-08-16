@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Iterable, Mapping
 
 from .ceiling import (
@@ -34,6 +34,11 @@ class AscentExperiment:
                 "node_ids": list(self.composition.node_ids),
                 "score": self.composition.score,
                 "objective_coverage": self.composition.objective_coverage,
+                "objective_capabilities": list(
+                    self.composition.objective_capabilities
+                ),
+                "strength_vector": dict(self.composition.strength_vector),
+                "boundary_match": self.composition.boundary_match,
                 "synergy": self.composition.synergy,
                 "unlocked_capabilities": list(
                     self.composition.unlocked_capabilities
@@ -89,7 +94,6 @@ class AscentPortfolio:
 class AscentPolicy:
     candidates_per_target: int = 3
     max_composition_size: int = 4
-    search_candidate_limit: int = 24
     search_node_limit: int = 20
     baseline_obligation: str = (
         "benchmark the candidate against the strongest current implementation"
@@ -105,7 +109,6 @@ class AscentPolicy:
         for name in (
             "candidates_per_target",
             "max_composition_size",
-            "search_candidate_limit",
             "search_node_limit",
         ):
             if getattr(self, name) <= 0:
@@ -122,10 +125,9 @@ class AscentPolicy:
 class ApexAscentEngine:
     """Convert measured unrealized power into a diversified experiment portfolio.
 
-    The engine does not choose one globally 'correct' implementation. It attacks
-    multiple high-value ceiling gaps, searches the estate for compound solutions,
-    preserves the Pareto frontier, and emits experiments that can be dispatched
-    to an execution plane such as ECHO.
+    The engine attacks multiple ceiling gaps, computes the true Pareto frontier
+    of each bounded possibility search, and samples that frontier for distinct
+    capability/unlock vectors rather than collapsing immediately to one winner.
     """
 
     def __init__(
@@ -166,10 +168,13 @@ class ApexAscentEngine:
             candidates = graph.search_compositions(
                 objective,
                 max_size=self.policy.max_composition_size,
-                candidate_limit=self.policy.search_candidate_limit,
                 node_limit=self.policy.search_node_limit,
             )
-            frontier = graph.pareto_frontier(candidates)
+            frontier = tuple(
+                candidate
+                for candidate in graph.pareto_frontier(candidates)
+                if candidate.objective_coverage > 0.0
+            )
             if not frontier:
                 unresolved.append(
                     UnresolvedAscentTarget(
@@ -183,7 +188,8 @@ class ApexAscentEngine:
                 )
                 continue
 
-            for candidate in frontier[: self.policy.candidates_per_target]:
+            selected = self._diversify_frontier(frontier, objective)
+            for candidate in selected:
                 experiments.append(self._experiment(target, candidate))
 
         experiments.sort(
@@ -200,6 +206,48 @@ class ApexAscentEngine:
             unresolved_targets=tuple(unresolved),
         )
 
+    def _diversify_frontier(
+        self,
+        frontier: tuple[CompositionCandidate, ...],
+        objective: PossibilityObjective,
+    ) -> tuple[CompositionCandidate, ...]:
+        remaining = list(frontier)
+        selected: list[CompositionCandidate] = []
+        covered: set[str] = set()
+        unlocked: set[str] = set()
+
+        while remaining and len(selected) < self.policy.candidates_per_target:
+            def diversity_key(
+                candidate: CompositionCandidate,
+            ) -> tuple[float, float, float, int, tuple[str, ...]]:
+                new_capability_power = sum(
+                    objective.capability_weights[capability]
+                    for capability in candidate.objective_capabilities
+                    if capability not in covered
+                )
+                new_unlocks = len(
+                    set(candidate.unlocked_capabilities) - unlocked
+                )
+                novelty = (
+                    new_capability_power
+                    + objective.unlock_weight * new_unlocks
+                )
+                return (
+                    novelty,
+                    candidate.score,
+                    candidate.objective_coverage,
+                    -len(candidate.node_ids),
+                    tuple(reversed(candidate.node_ids)),
+                )
+
+            winner = max(remaining, key=diversity_key)
+            selected.append(winner)
+            covered.update(winner.objective_capabilities)
+            unlocked.update(winner.unlocked_capabilities)
+            remaining.remove(winner)
+
+        return tuple(selected)
+
     def _experiment(
         self,
         target: AscentTarget,
@@ -214,7 +262,6 @@ class ApexAscentEngine:
             obligations.append(self.policy.composition_obligation)
         obligations = list(dict.fromkeys(obligations))
 
-        # This is a search-order heuristic, not a claim of realized power.
         exploration_priority = round(
             target.priority
             * (1.0 + candidate.objective_coverage)
