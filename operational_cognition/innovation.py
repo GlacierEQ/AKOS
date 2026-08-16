@@ -17,8 +17,23 @@ class FrontierMaturity(str, Enum):
 class InnovationAction(str, Enum):
     IMPLEMENT = "implement"
     EXPERIMENT = "experiment"
+    RECOVER = "recover"
+    RECOVER_AND_SURPASS = "recover_and_surpass"
     HOLD = "hold"
     REJECT = "reject"
+
+
+class TargetEffect(str, Enum):
+    PRESERVE = "preserve"
+    EXPAND = "expand"
+    SHRINK = "shrink"
+
+
+class RecoveryMode(str, Enum):
+    NONE = "none"
+    RECOVER = "recover"
+    RECOVER_AND_SURPASS = "recover_and_surpass"
+    IGNORE = "ignore"
 
 
 _MATURITY_FACTOR = {
@@ -60,6 +75,68 @@ class GainVector:
 
 
 @dataclass(frozen=True)
+class CounterengineeringState:
+    contraction_detected: bool = False
+    displaced_capability: float = 0.0
+    lineage_value: float = 0.0
+    ceiling_alignment: float = 0.0
+    composition_leverage: float = 0.0
+    recovery_confidence: float = 0.0
+    surpass_potential: float = 0.0
+    target_effect: TargetEffect = TargetEffect.PRESERVE
+    recovery_mode: RecoveryMode = RecoveryMode.NONE
+    real_constraint_requires_reduction: bool = False
+    verification_defines_target: bool = False
+    local_block_globalized: bool = False
+    destroys_unique_lineage: bool = False
+
+    def validate(self) -> None:
+        for name in (
+            "displaced_capability",
+            "lineage_value",
+            "ceiling_alignment",
+            "composition_leverage",
+            "recovery_confidence",
+            "surpass_potential",
+        ):
+            value = getattr(self, name)
+            if not 0.0 <= value <= 1.0:
+                raise ValueError(f"counterengineering.{name} must be between 0.0 and 1.0")
+
+    def blockers(self) -> tuple[str, ...]:
+        blockers: list[str] = []
+        if self.target_effect is TargetEffect.SHRINK and not self.real_constraint_requires_reduction:
+            blockers.append("artificial_target_shrink")
+        if self.verification_defines_target:
+            blockers.append("verification_scope_defines_target")
+        if self.local_block_globalized:
+            blockers.append("local_block_generalized_to_global")
+        if self.destroys_unique_lineage:
+            blockers.append("unique_lineage_value_destroyed")
+        if self.contraction_detected and self.recovery_mode is RecoveryMode.IGNORE:
+            blockers.append("known_contraction_ignored")
+        return tuple(blockers)
+
+    @property
+    def recovery_value(self) -> float:
+        return self.displaced_capability * max(self.lineage_value, self.recovery_confidence)
+
+    @property
+    def composition_recovery_value(self) -> float:
+        return self.composition_leverage * self.surpass_potential
+
+    @property
+    def under_recovery_risk(self) -> float:
+        if (
+            self.contraction_detected
+            and self.recovery_mode is RecoveryMode.RECOVER
+            and self.surpass_potential > 0.5
+        ):
+            return self.surpass_potential
+        return 0.0
+
+
+@dataclass(frozen=True)
 class FrontierCandidate:
     candidate_id: str
     technology: str
@@ -76,6 +153,7 @@ class FrontierCandidate:
     reversibility: float = 1.0
     novelty: float = 0.0
     already_present: bool = False
+    counterengineering: CounterengineeringState = field(default_factory=CounterengineeringState)
 
     def validate(self) -> None:
         if not self.candidate_id.strip():
@@ -90,6 +168,7 @@ class FrontierCandidate:
             raise ValueError("summary must not be empty")
         datetime.fromisoformat(self.published_at.replace("Z", "+00:00"))
         self.gain.validate()
+        self.counterengineering.validate()
         for name in (
             "evidence_confidence",
             "boundary_fit",
@@ -127,6 +206,10 @@ class InnovationPolicy:
     cost_penalty: float = 0.04
     novelty_bonus: float = 0.10
     boundary_bonus: float = 0.18
+    ceiling_bonus: float = 0.14
+    recovery_bonus: float = 0.18
+    recovery_composition_bonus: float = 0.12
+    under_recovery_penalty: float = 0.10
 
     def validate(self) -> None:
         expected = set(GainVector().as_dict())
@@ -141,6 +224,10 @@ class InnovationPolicy:
             "minimum_boundary_fit",
             "maximum_regression_risk",
             "minimum_reversibility_for_preview",
+            "ceiling_bonus",
+            "recovery_bonus",
+            "recovery_composition_bonus",
+            "under_recovery_penalty",
         ):
             value = getattr(self, name)
             if not 0.0 <= value <= 1.0:
@@ -157,6 +244,9 @@ class RankedInnovation:
     score: float
     coherent: bool
     blockers: tuple[str, ...]
+    recovery_value: float = 0.0
+    composition_recovery_value: float = 0.0
+    under_recovery_risk: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -168,7 +258,8 @@ class InnovationDecision:
 
     def as_dict(self) -> Mapping[str, object]:
         return {
-            "schema": "glaciereq.akos.maximum-coherent-advance.v1",
+            "schema": "glaciereq.akos.maximum-coherent-advance.v2",
+            "orientation": "CEILING_FIRST",
             "action": self.action.value,
             "reason": self.reason,
             "selected_candidate": self.selected.candidate.candidate_id if self.selected else None,
@@ -179,6 +270,9 @@ class InnovationDecision:
                     "score": item.score,
                     "coherent": item.coherent,
                     "blockers": list(item.blockers),
+                    "recovery_value": item.recovery_value,
+                    "composition_recovery_value": item.composition_recovery_value,
+                    "under_recovery_risk": item.under_recovery_risk,
                 }
                 for item in self.ranked
             ],
@@ -186,12 +280,13 @@ class InnovationDecision:
 
 
 class MaximumCoherentAdvanceEngine:
-    """Rank frontier changes by net capability gain without making smallness the objective.
+    """Choose the strongest coherent advance from the ceiling, not the smallest floor move.
 
-    Risk, evidence and reversibility determine whether an advance is coherent.
-    Once coherent, the engine selects the highest gain-dominant score.  Cost is
-    intentionally a weak term: a more powerful implementation should not lose
-    merely because a weaker implementation is cheaper or smaller.
+    Current implementation and proof measure the gap. They do not define the
+    target ceiling. The engine treats detected capability contraction as an
+    engineering input: recover displaced value, preserve unique lineage, compose
+    compatible later gains, and prefer recovery-and-surpass when evidence supports
+    a stronger coherent result than parity-only restoration.
     """
 
     def __init__(self, policy: InnovationPolicy | None = None) -> None:
@@ -213,17 +308,25 @@ class MaximumCoherentAdvanceEngine:
             and candidate.reversibility < p.minimum_reversibility_for_preview
         ):
             blockers.append("experimental_path_not_reversible_enough")
+        blockers.extend(candidate.counterengineering.blockers())
 
         weighted_gain = sum(
             candidate.gain.as_dict()[name] * weight
             for name, weight in p.gain_weights.items()
         )
+        recovery_value = candidate.counterengineering.recovery_value
+        composition_recovery_value = candidate.counterengineering.composition_recovery_value
+        under_recovery_risk = candidate.counterengineering.under_recovery_risk
         score = (
             weighted_gain
             * candidate.evidence_confidence
             * _MATURITY_FACTOR[candidate.maturity]
             + p.boundary_bonus * candidate.boundary_fit
             + p.novelty_bonus * candidate.novelty
+            + p.ceiling_bonus * candidate.counterengineering.ceiling_alignment
+            + p.recovery_bonus * recovery_value
+            + p.recovery_composition_bonus * composition_recovery_value
+            - p.under_recovery_penalty * under_recovery_risk
             - p.risk_penalty * candidate.regression_risk
             - p.cost_penalty * candidate.implementation_cost
         )
@@ -234,13 +337,21 @@ class MaximumCoherentAdvanceEngine:
             score=round(score, 6),
             coherent=not blockers,
             blockers=tuple(blockers),
+            recovery_value=round(recovery_value, 6),
+            composition_recovery_value=round(composition_recovery_value, 6),
+            under_recovery_risk=round(under_recovery_risk, 6),
         )
 
     def decide(self, candidates: Iterable[FrontierCandidate]) -> InnovationDecision:
         ranked = tuple(
             sorted(
                 (self.rank(candidate) for candidate in candidates),
-                key=lambda item: (-item.score, item.candidate.candidate_id),
+                key=lambda item: (
+                    -item.score,
+                    -item.composition_recovery_value,
+                    -item.recovery_value,
+                    item.candidate.candidate_id,
+                ),
             )
         )
         coherent = [item for item in ranked if item.coherent]
@@ -254,10 +365,40 @@ class MaximumCoherentAdvanceEngine:
 
         selected = coherent[0]
         maturity = selected.candidate.maturity
+        recovery = selected.candidate.counterengineering
+        stable = maturity in {FrontierMaturity.STABLE, FrontierMaturity.SECURITY}
+
         if (
-            selected.score >= self.policy.implementation_threshold
-            and maturity in {FrontierMaturity.STABLE, FrontierMaturity.SECURITY}
+            recovery.contraction_detected
+            and recovery.recovery_mode is RecoveryMode.RECOVER_AND_SURPASS
+            and selected.score >= self.policy.experiment_threshold
         ):
+            return InnovationDecision(
+                InnovationAction.RECOVER_AND_SURPASS if stable else InnovationAction.EXPERIMENT,
+                selected,
+                ranked,
+                (
+                    "highest-scoring coherent advance restores displaced capability and surpasses the recovered ceiling"
+                    if stable
+                    else "recovery-and-surpass candidate requires measured reversible experiment"
+                ),
+            )
+        if (
+            recovery.contraction_detected
+            and recovery.recovery_mode is RecoveryMode.RECOVER
+            and selected.score >= self.policy.experiment_threshold
+        ):
+            return InnovationDecision(
+                InnovationAction.RECOVER if stable else InnovationAction.EXPERIMENT,
+                selected,
+                ranked,
+                (
+                    "highest-scoring coherent advance restores displaced capability"
+                    if stable
+                    else "recovery candidate requires measured reversible experiment"
+                ),
+            )
+        if selected.score >= self.policy.implementation_threshold and stable:
             return InnovationDecision(
                 InnovationAction.IMPLEMENT,
                 selected,
