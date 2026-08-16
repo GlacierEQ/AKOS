@@ -3,6 +3,8 @@ name: AKOS Runtime CI
 on:
   pull_request:
     paths:
+      - "package.json"
+      - "package-lock.json"
       - "runtime/**"
       - ".github/workflows/akos-runtime-ci.yml"
       - "AKOS_MANIFEST.yaml"
@@ -12,6 +14,8 @@ on:
       - main
       - runtime-v0.3-promotion
     paths:
+      - "package.json"
+      - "package-lock.json"
       - "runtime/**"
       - ".github/workflows/akos-runtime-ci.yml"
       - "AKOS_MANIFEST.yaml"
@@ -30,10 +34,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    defaults:
-      run:
-        working-directory: runtime
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -45,16 +45,16 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: runtime/package.json
+          cache-dependency-path: package-lock.json
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install exact workspace dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Run strict validation
-        run: npm run ci
+        run: npm run verify
 
-      - name: Build production container
-        run: docker build --tag akos-runtime:${{ github.sha }} .
+      - name: Build production container from locked workspace
+        run: docker build --file runtime/Dockerfile --tag akos-runtime:${{ github.sha }} .
 
       - name: Smoke-test container health
         run: |
