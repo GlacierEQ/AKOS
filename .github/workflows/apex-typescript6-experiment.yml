@@ -1,0 +1,65 @@
+name: APEX TypeScript 6 Compiler Experiment
+
+on:
+  push:
+    branches:
+      - apex/typescript6-compiler-experiment-20260816
+    paths:
+      - "runtime/package.json"
+      - "runtime/tsconfig.json"
+      - ".github/workflows/apex-typescript6-experiment.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out experiment
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Resolve experiment lock from declared TypeScript 6 input
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Clean deterministic install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Capture compiler lane
+        run: |
+          node --version
+          npm --version
+          npx tsc --version
+          npm ls typescript @types/node --depth=1
+
+      - name: Measure strict typecheck
+        run: /usr/bin/time -v npm run typecheck
+
+      - name: Run runtime tests
+        run: npm test
+
+      - name: Measure production build
+        run: /usr/bin/time -v npm run build
+
+      - name: Verify generated runtime starts
+        run: |
+          node runtime/dist/src/index.js >/tmp/akos-ts6.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8787/health >/tmp/akos-ts6-health.json; then
+              cat /tmp/akos-ts6-health.json
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/akos-ts6.log
+          exit 1
