@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from itertools import combinations
-from typing import Iterable, Mapping
 
 from .composition import compose_loadout
 from .models import ManifestError, StoneManifest, UpgradeManifest
