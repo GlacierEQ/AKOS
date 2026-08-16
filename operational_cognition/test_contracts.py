@@ -127,6 +127,47 @@ def test_repository_workflows_are_read_only_verification_only() -> None:
         )
 
 
+def test_node24_workspace_dependencies_are_lock_bound() -> None:
+    root_package_path = ROOT / "package.json"
+    runtime_package_path = ROOT / "runtime" / "package.json"
+    lock_path = ROOT / "package-lock.json"
+    runtime_ci_path = ROOT / ".github" / "workflows" / "akos-runtime-ci.yml"
+    dockerfile_path = ROOT / "runtime" / "Dockerfile"
+    runtime_manifest_path = ROOT / "runtime" / "RUNTIME_MANIFEST.yaml"
+
+    root_package = json.loads(root_package_path.read_text(encoding="utf-8"))
+    runtime_package = json.loads(runtime_package_path.read_text(encoding="utf-8"))
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    runtime_ci = runtime_ci_path.read_text(encoding="utf-8")
+    dockerfile = dockerfile_path.read_text(encoding="utf-8")
+    runtime_manifest = yaml.safe_load(runtime_manifest_path.read_text(encoding="utf-8"))
+
+    assert root_package["workspaces"] == ["runtime"]
+    assert root_package["engines"] == {"node": ">=24 <25", "npm": ">=11 <12"}
+    assert root_package["packageManager"] == "npm@11.17.0"
+    assert all("npm install" not in command for command in root_package["scripts"].values())
+
+    assert runtime_package["engines"]["node"] == ">=24 <25"
+    assert runtime_package["devDependencies"]["@types/node"].startswith("^24.")
+
+    assert lock["lockfileVersion"] == 3
+    assert lock["packages"][""]["workspaces"] == ["runtime"]
+    assert lock["packages"][""]["engines"] == {"node": ">=24 <25", "npm": ">=11 <12"}
+    assert lock["packages"]["runtime"]["engines"]["node"] == ">=24 <25"
+    assert lock["packages"]["runtime"]["devDependencies"]["@types/node"].startswith("^24.")
+
+    assert "npm ci --ignore-scripts --no-audit --no-fund" in runtime_ci
+    assert "cache-dependency-path: package-lock.json" in runtime_ci
+    assert "npm install" not in runtime_ci
+
+    assert "COPY package.json package-lock.json ./" in dockerfile
+    assert "npm ci --ignore-scripts --no-audit --no-fund" in dockerfile
+    assert "npm install" not in dockerfile
+
+    assert runtime_manifest["runtime"]["lock_authority"] == "../package-lock.json"
+    assert runtime_manifest["runtime"]["install_semantics"] == "npm_ci_from_root_workspace_lock"
+
+
 def test_verified_reversible_improvements_execute_without_redundant_permission() -> None:
     path = ROOT / "manifests/runtime/AKOS_OPERATIONAL_COGNITION.json"
     with path.open("r", encoding="utf-8") as handle:
