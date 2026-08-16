@@ -2,14 +2,15 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install --no-audit --no-fund
+COPY package.json package-lock.json ./
+COPY runtime/package.json ./runtime/package.json
+RUN npm ci --ignore-scripts --no-audit --no-fund
 
-COPY tsconfig.json ./
-COPY src ./src
-COPY tests ./tests
+COPY runtime/tsconfig.json ./runtime/tsconfig.json
+COPY runtime/src ./runtime/src
+COPY runtime/tests ./runtime/tests
 
-RUN npm run ci
+RUN npm --workspace @glaciereq/akos-runtime run ci
 
 FROM node:24-alpine AS runtime
 
@@ -18,8 +19,8 @@ ENV PORT=8787
 
 WORKDIR /app
 
-COPY --from=build --chown=node:node /app/package.json ./package.json
-COPY --from=build --chown=node:node /app/dist ./dist
+COPY --from=build --chown=node:node /app/runtime/package.json ./package.json
+COPY --from=build --chown=node:node /app/runtime/dist ./dist
 
 USER node
 

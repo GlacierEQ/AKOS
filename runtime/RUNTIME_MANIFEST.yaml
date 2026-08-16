@@ -21,6 +21,9 @@ runtime:
   node_placement_reason: >
     Node 20 is end-of-life. Node 24 is the maintained Active LTS line and is
     preferred over the newer Current line for this reliability-sensitive runtime.
+  npm: ">=11 <12"
+  lock_authority: ../package-lock.json
+  install_semantics: npm_ci_from_root_workspace_lock
   module_system: ESM
   port: 8787
   body_limit_bytes: 1048576
@@ -51,6 +54,7 @@ validation:
   typecheck: pending_ci
   tests: pending_ci
   build: pending_ci
+  deterministic_install: pending_ci
   docker_build: pending_ci
   container_health: pending_ci
   test_count_declared: 9
@@ -81,6 +85,8 @@ review:
   verification_status: review_pending
   required_before_merge:
     - GitHub Actions validation passes on Node 24 LTS
+    - root workspace package lock is consumed with npm ci
+    - production Node 24 container build consumes the same lock
     - production Node 24 container smoke test passes
     - pull request audit completed
     - root manifest and build index reviewed
