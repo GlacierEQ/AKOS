@@ -20,6 +20,7 @@ class SystemRole(str, Enum):
 class RouteState(str, Enum):
     DISCOVER = "discover"
     READY = "ready"
+    DEGRADED_READY = "degraded_ready"
     EXTEND_EXISTING = "extend_existing"
     BLOCKED = "blocked"
 
@@ -31,6 +32,15 @@ class ProposalKind(str, Enum):
     CATALOG_ACTION = "catalog_action"
     ADAPTER = "adapter"
     ROUTE_BINDING = "route_binding"
+
+
+class InfrastructureMode(str, Enum):
+    DISCOVER = "discover"
+    USE_EXISTING = "use_existing"
+    EXTEND = "extend"
+    CHALLENGE = "challenge"
+    BUILD_NEW = "build_new"
+    BLOCKED = "blocked"
 
 
 @dataclass(frozen=True)
@@ -105,6 +115,7 @@ class ExecutionRoute:
     receipt_node: str | None = None
     next_action: str | None = None
     exact_blocker: str | None = None
+    telemetry_gap: str | None = None
 
     @property
     def path(self) -> tuple[str, ...]:
@@ -126,10 +137,57 @@ class InfrastructureDecision:
     reason: str
     required_action: str
     route: ExecutionRoute
+    mode: InfrastructureMode = InfrastructureMode.BLOCKED
+    production_cutover_allowed: bool = False
+    challenger_role: SystemRole | None = None
+    incumbent_node: str | None = None
+    comparison_obligations: tuple[str, ...] = ()
+    promotion_requirements: tuple[str, ...] = ()
 
 
 class SystemFirstOrchestrator:
-    """Resolve existing architecture before diagnosing absence or building anew."""
+    """Use existing architecture as baseline and evidence, never as monopoly.
+
+    Experiment permission and production promotion are separate. Challengers
+    compete only with incumbents of the same architectural role. Missing
+    telemetry degrades proof, not execution capability, and the repair path is
+    itself executable through the proposal API.
+    """
+
+    _CHALLENGER_PROMOTION_REQUIREMENTS = (
+        "exercise representative workloads",
+        "verify the claimed capability delta",
+        "measure regressions against the incumbent",
+        "preserve non-dominated incumbent strengths",
+        "record the operator-selected trade when strengths conflict",
+    )
+    _NEW_ROLE_PROMOTION_REQUIREMENTS = (
+        "exercise representative workloads",
+        "verify the claimed capability against the target objective",
+        "compare against the strongest available prior path or reference baseline",
+        "measure failure, recovery, and integration behavior",
+        "record the operator-selected trade before replacing any adjacent capability",
+    )
+    _EXECUTION_CHALLENGE_OBLIGATIONS = (
+        "preserve the incumbent execution path during challenger evaluation",
+        "run identical representative workloads through both execution paths",
+        "compare capability, performance, reliability, autonomy, and security",
+        "measure failure recovery and composability in both directions",
+        "retain both execution paths when neither dominates the other",
+    )
+    _CONTROL_CHALLENGE_OBLIGATIONS = (
+        "preserve the incumbent control policy during challenger evaluation",
+        "replay identical routing and authority decisions through both control planes",
+        "compare policy correctness, coordination, latency, recovery, and explainability",
+        "measure authority, routing, and policy regressions in both directions",
+        "retain both control planes when they provide non-dominated specializations",
+    )
+    _EXTENSION_OBLIGATIONS = (
+        "preserve the pre-extension baseline",
+        "exercise the changed boundary on representative workloads",
+        "measure the intended gain and regressions",
+        "keep production promotion separate from experiment permission",
+    )
 
     def resolve(
         self,
@@ -141,8 +199,8 @@ class SystemFirstOrchestrator:
                 state=RouteState.DISCOVER,
                 reason="authoritative_topology_required",
                 next_action=(
-                    "inspect canonical manifests, execution catalogs, workflows, "
-                    "open pull requests, and receipt stores before declaring a blocker"
+                    "inspect manifests, execution catalogs, workflows, open pull "
+                    "requests, and receipt stores before declaring architecture absent"
                 ),
             )
 
@@ -159,8 +217,8 @@ class SystemFirstOrchestrator:
             SystemRole.EXECUTION_PLANE,
             work,
         )
-        control_nodes = snapshot.nodes_for_role(SystemRole.CONTROL_PLANE)
-        receipt_nodes = snapshot.nodes_for_role(SystemRole.RECEIPT_PLANE)
+        control_nodes = snapshot.supporting_nodes(SystemRole.CONTROL_PLANE, work)
+        receipt_nodes = snapshot.supporting_nodes(SystemRole.RECEIPT_PLANE, work)
         source_nodes = snapshot.supporting_nodes(SystemRole.SOURCE, work)
         canonical_nodes = snapshot.nodes_for_role(SystemRole.CANONICAL)
 
@@ -168,8 +226,8 @@ class SystemFirstOrchestrator:
             source_nodes or canonical_nodes,
             work.target_system,
         )
-        control = self._first(control_nodes)
-        receipt = self._first(receipt_nodes)
+        control = self._prefer_authoritative(control_nodes, work.target_system)
+        receipt = self._prefer_authoritative(receipt_nodes, work.target_system)
 
         if execution_nodes:
             execution = self._prefer_authoritative(
@@ -178,14 +236,17 @@ class SystemFirstOrchestrator:
             )
             if receipt is None:
                 return ExecutionRoute(
-                    state=RouteState.BLOCKED,
-                    reason="receipt_plane_missing",
+                    state=RouteState.DEGRADED_READY,
+                    reason="existing_route_resolved_with_telemetry_gap",
                     source_node=source.name if source else None,
                     execution_node=execution.name if execution else None,
                     control_node=control.name if control else None,
-                    exact_blocker=(
-                        "an execution path exists but no active receipt plane is bound"
+                    next_action=(
+                        f"execute through {execution.name} while binding or emitting "
+                        "verification telemetry in parallel; do not confuse the "
+                        "telemetry gap with absence of execution capability"
                     ),
+                    telemetry_gap="no supporting receipt plane is bound",
                 )
             return ExecutionRoute(
                 state=RouteState.READY,
@@ -195,9 +256,9 @@ class SystemFirstOrchestrator:
                 control_node=control.name if control else None,
                 receipt_node=receipt.name,
                 next_action=(
-                    f"route the bounded workload through {execution.name}; preserve "
-                    f"policy in {control.name if control else 'the canonical control plane'} "
-                    f"and publish the immutable receipt to {receipt.name}"
+                    f"route the workload through {execution.name}; preserve policy in "
+                    f"{control.name if control else 'the control plane'} and publish "
+                    f"execution evidence to {receipt.name}"
                 ),
             )
 
@@ -217,8 +278,9 @@ class SystemFirstOrchestrator:
                 control_node=control.name if control else None,
                 receipt_node=receipt.name if receipt else None,
                 next_action=(
-                    f"extend {execution.name} with one bounded catalog action, adapter, "
-                    "or route binding; do not create a private workflow or replacement runner"
+                    f"treat {execution.name} as the incumbent baseline: compare a "
+                    "direct extension against challenger execution architectures "
+                    "that may produce a materially stronger boundary"
                 ),
             )
 
@@ -244,9 +306,22 @@ class SystemFirstOrchestrator:
         if route.state == RouteState.DISCOVER:
             return InfrastructureDecision(
                 allowed=False,
-                reason="discovery_precedes_infrastructure_change",
+                reason="discovery_precedes_architecture_claims",
                 required_action=route.next_action or "discover existing architecture",
                 route=route,
+                mode=InfrastructureMode.DISCOVER,
+            )
+
+        if route.reason == "invalid_architecture_snapshot":
+            return InfrastructureDecision(
+                allowed=False,
+                reason="invalid_architecture_snapshot",
+                required_action=(
+                    route.exact_blocker
+                    or "repair and re-verify the topology before architecture decisions"
+                ),
+                route=route,
+                mode=InfrastructureMode.BLOCKED,
             )
 
         if proposal == ProposalKind.PRIVATE_WORKFLOW and route.execution_node:
@@ -254,65 +329,174 @@ class SystemFirstOrchestrator:
                 allowed=False,
                 reason="private_workflow_duplicates_existing_execution_plane",
                 required_action=(
-                    f"dispatch metadata-only work to {route.execution_node}"
+                    f"use {route.execution_node} for immediate work; if the proposed "
+                    "workflow has material capability advantage, express it as an "
+                    "isolated execution challenger rather than a hidden duplicate"
                 ),
                 route=route,
+                mode=InfrastructureMode.USE_EXISTING,
             )
 
-        if proposal in {
-            ProposalKind.NEW_RUNNER,
-            ProposalKind.NEW_CONTROL_PLANE,
-        } and route.state in {RouteState.READY, RouteState.EXTEND_EXISTING}:
-            return InfrastructureDecision(
-                allowed=False,
-                reason="existing_architecture_must_be_reused",
-                required_action=(
-                    route.next_action
-                    or "bind the workload to the existing architecture"
-                ),
-                route=route,
-            )
+        if proposal == ProposalKind.NEW_RUNNER:
+            return self._evaluate_execution_challenger(route)
+
+        if proposal == ProposalKind.NEW_CONTROL_PLANE:
+            return self._evaluate_control_challenger(route, snapshot, work)
 
         if proposal in {
             ProposalKind.CATALOG_ACTION,
             ProposalKind.ADAPTER,
             ProposalKind.ROUTE_BINDING,
         }:
-            allowed = route.state == RouteState.EXTEND_EXISTING
+            return self._evaluate_extension(route, proposal)
+
+        return InfrastructureDecision(
+            allowed=False,
+            reason="proposal_does_not_improve_the_resolved_architecture",
+            required_action=(
+                route.next_action
+                or route.exact_blocker
+                or "use the strongest resolved route"
+            ),
+            route=route,
+            mode=InfrastructureMode.BLOCKED,
+        )
+
+    def _evaluate_execution_challenger(
+        self,
+        route: ExecutionRoute,
+    ) -> InfrastructureDecision:
+        if route.execution_node:
             return InfrastructureDecision(
-                allowed=allowed,
-                reason=(
-                    "bounded_extension_matches_existing_architecture"
-                    if allowed
-                    else "extension_not_required_for_resolved_route"
-                ),
+                allowed=True,
+                reason="execution_challenger_allowed_against_incumbent",
                 required_action=(
-                    route.next_action
-                    if allowed
-                    else "use the already resolved route without expansion"
-                )
-                or "use the resolved route",
+                    "build the new runner as an isolated challenger; race it against "
+                    f"{route.execution_node} and preserve non-dominated strengths"
+                ),
                 route=route,
+                mode=InfrastructureMode.CHALLENGE,
+                challenger_role=SystemRole.EXECUTION_PLANE,
+                incumbent_node=route.execution_node,
+                comparison_obligations=self._EXECUTION_CHALLENGE_OBLIGATIONS,
+                promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
+            )
+        if route.state == RouteState.BLOCKED:
+            return InfrastructureDecision(
+                allowed=True,
+                reason="new_execution_plane_fills_verified_capability_absence",
+                required_action=(
+                    "build the missing execution plane, exercise representative "
+                    "workloads, and promote only after the execution boundary is "
+                    "demonstrated"
+                ),
+                route=route,
+                mode=InfrastructureMode.BUILD_NEW,
+                challenger_role=SystemRole.EXECUTION_PLANE,
+                promotion_requirements=self._NEW_ROLE_PROMOTION_REQUIREMENTS,
+            )
+        return InfrastructureDecision(
+            allowed=False,
+            reason="execution_challenger_requires_resolved_or_absent_execution_plane",
+            required_action=route.next_action or "resolve the execution topology",
+            route=route,
+            mode=InfrastructureMode.BLOCKED,
+        )
+
+    def _evaluate_control_challenger(
+        self,
+        route: ExecutionRoute,
+        snapshot: ArchitectureSnapshot | None,
+        work: WorkItem,
+    ) -> InfrastructureDecision:
+        control_nodes = (
+            snapshot.supporting_nodes(SystemRole.CONTROL_PLANE, work)
+            if snapshot is not None
+            else ()
+        )
+        incumbent = self._prefer_authoritative(control_nodes, work.target_system)
+        if incumbent:
+            suffix = (
+                " The execution-plane blocker remains independent and must be "
+                "resolved separately."
+                if route.state == RouteState.BLOCKED
+                else ""
+            )
+            return InfrastructureDecision(
+                allowed=True,
+                reason="control_challenger_allowed_against_incumbent",
+                required_action=(
+                    "build the control plane as an isolated challenger; replay the "
+                    f"same policy decisions against {incumbent.name}.{suffix}"
+                ),
+                route=route,
+                mode=InfrastructureMode.CHALLENGE,
+                challenger_role=SystemRole.CONTROL_PLANE,
+                incumbent_node=incumbent.name,
+                comparison_obligations=self._CONTROL_CHALLENGE_OBLIGATIONS,
+                promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
+            )
+        return InfrastructureDecision(
+            allowed=True,
+            reason="new_control_plane_fills_verified_control_capability_absence",
+            required_action=(
+                "build and exercise the missing control plane against representative "
+                "routing and authority decisions; do not treat it as remediation for "
+                "a separate execution-plane gap"
+            ),
+            route=route,
+            mode=InfrastructureMode.BUILD_NEW,
+            challenger_role=SystemRole.CONTROL_PLANE,
+            promotion_requirements=self._NEW_ROLE_PROMOTION_REQUIREMENTS,
+        )
+
+    def _evaluate_extension(
+        self,
+        route: ExecutionRoute,
+        proposal: ProposalKind,
+    ) -> InfrastructureDecision:
+        if route.state not in {
+            RouteState.READY,
+            RouteState.DEGRADED_READY,
+            RouteState.EXTEND_EXISTING,
+        }:
+            return InfrastructureDecision(
+                allowed=False,
+                reason="extension_requires_existing_execution_capability",
+                required_action=route.exact_blocker or "build the execution plane first",
+                route=route,
+                mode=InfrastructureMode.BLOCKED,
+            )
+
+        if route.state == RouteState.DEGRADED_READY:
+            reason = "telemetry_repair_extension_allowed"
+            required_action = (
+                f"use {proposal.value} to repair or augment verification telemetry; "
+                "exercise the route before any production promotion"
+            )
+        elif route.state == RouteState.EXTEND_EXISTING:
+            reason = "extension_is_one_valid_ascent_candidate"
+            required_action = route.next_action or (
+                "extend the incumbent and measure the capability delta"
+            )
+        else:
+            reason = "measured_extension_allowed_against_ready_baseline"
+            required_action = (
+                f"stage the {proposal.value} against the ready baseline and measure "
+                "whether it produces a material capability gain"
             )
 
         return InfrastructureDecision(
-            allowed=route.state == RouteState.BLOCKED,
-            reason=(
-                "new_infrastructure_requires_verified_absence"
-                if route.state == RouteState.BLOCKED
-                else "reuse_existing_architecture"
-            ),
-            required_action=(
-                route.exact_blocker
-                or route.next_action
-                or "use the verified existing route"
-            ),
+            allowed=True,
+            reason=reason,
+            required_action=required_action,
             route=route,
+            mode=InfrastructureMode.EXTEND,
+            production_cutover_allowed=False,
+            incumbent_node=route.execution_node,
+            comparison_obligations=self._EXTENSION_OBLIGATIONS,
+            promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
         )
-
-    @staticmethod
-    def _first(nodes: Iterable[SystemNode]) -> SystemNode | None:
-        return next(iter(nodes), None)
 
     @staticmethod
     def _prefer_authoritative(
