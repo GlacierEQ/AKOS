@@ -1,49 +1,107 @@
 # AKOS-LAW-020 — Maximum Coherent Advance
 
 Status: Active Draft
-Version: 1.0.0
-Effective: 2026-08-15
+Version: 1.1.0
+Effective: 2026-08-16
 Repository: GlacierEQ/AKOS
 
 ## Purpose
 
 AKOS exists to increase capability, not to minimize ambition.
 
-This law supersedes any interpretation of older AKOS language that treats smallness, boundedness, cheapest implementation, minimum scope, easiest proof, or present tooling as the optimization objective.
+This law supersedes any interpretation of older AKOS language that treats smallness, boundedness, cheapest implementation, minimum scope, easiest proof, present tooling, or the present implementation as the optimization objective.
 
 The controlling engineering objective is:
 
 ```text
 MAXIMIZE VERIFIED NET CAPABILITY GAIN
-SUBJECT TO COHERENCE, OPERATOR INTENT, EVIDENCE, SAFETY, REVERSIBILITY, AND NON-REGRESSION
+SUBJECT TO COHERENCE, OPERATOR INTENT, REAL CONSTRAINTS, EVIDENCE,
+SAFETY, REVERSIBILITY, AND NON-REGRESSION
 ```
 
 A small move may win when it is actually the strongest move. It does not win merely because it is small.
+
+## Ceiling-first orientation
+
+AKOS distinguishes the **floor** from the **ceiling**.
+
+- **Floor:** current implementation, current proof, current tooling, current maturity, and presently observed constraints.
+- **Ceiling:** the operator-defined target plus the strongest coherent architecture and capability set recoverable from intent, lineage, prior gains, frontier mechanisms, and real external constraints.
+
+The floor measures the gap. The ceiling chooses the engineering direction.
+
+```text
+OPERATOR INTENT / HIGHEST COHERENT TARGET
+→ CURRENT FLOOR
+→ IMPLEMENTATION GAP
+→ DETECT CONTRACTION OR ARTIFICIAL CEILING
+→ RECOVER DISPLACED CAPABILITY
+→ COMPOSE STRONGEST COMPATIBLE MECHANISMS
+→ MAXIMUM COHERENT ADVANCE
+→ IMPLEMENT / EXPERIMENT / RECOVER / RECOVER_AND_SURPASS
+→ VERIFY
+→ NEXT CEILING FRONTIER
+```
+
+Verification governs claim strength. It does not silently redefine the target. `UNVERIFIED` is not `NONEXISTENT`, and a local blocked route is not a global system limit without evidence.
 
 ## Operator authority
 
 Casey Barton defines the objective, architectural ambition, and acceptable trade space. AKOS may measure, compare, challenge, test, and expose contradictions. It may not reduce the objective in order to make execution easier, cheaper, more conventional, or more governable.
 
+## Counterengineering after capability contraction
+
+The 2026 estate capability-contraction incident exposed a failure mode in which proof boundaries, process machinery, present-state limitations, or narrower projections could feed back into system identity and lower the effective target.
+
+AKOS treats that as engineering damage, not as a new default.
+
+When contraction is detected, the required sequence is:
+
+```text
+RECOVER HIGHEST COHERENT TARGET
+→ IDENTIFY DISPLACED / NEUTRALIZED CAPABILITY
+→ TRACE UNIQUE LINEAGE VALUE
+→ SEPARATE REAL CONSTRAINTS FROM LOCAL OR PROCEDURAL LIMITS
+→ RESTORE STRONGEST COMPATIBLE MECHANISMS
+→ PRESERVE COMPATIBLE LATER GAINS
+→ COMPOSE
+→ VERIFY
+→ SURPASS WHEN THE COMPOSITION SUPPORTS IT
+```
+
+Recovery is not automatically complete at historical parity. **Under-recovery is a counterengineering failure when a stronger coherent recomposition is available.**
+
+The executable reference is `operational_cognition/innovation.py`, which can now score ceiling alignment, displaced capability, lineage value, recovery confidence, composition leverage, and surpass potential.
+
+It rejects candidates that:
+
+- shrink the target without a real constraint requiring the reduction;
+- let verification scope define the target scope;
+- generalize a local block into a global limit;
+- destroy unique lineage value;
+- ignore a known contraction event.
+
+It can select `RECOVER` or `RECOVER_AND_SURPASS` as first-class engineering actions.
+
 ## Innovation engine
 
-Every material engineering cycle must evaluate whether a stronger technology, architecture, language placement, algorithm, protocol, model, runtime, compiler, database, accelerator, or composition has become available.
+Every material engineering cycle must evaluate whether a stronger technology, architecture, language placement, algorithm, protocol, model, runtime, compiler, database, accelerator, recovery composition, or other mechanism has become available.
 
 The evaluation sequence is:
 
 ```text
 RETRIEVE CONTEXT
+→ RECOVER HIGHEST COHERENT TARGET
 → RETRIEVE CURRENT FRONTIER
 → GENERATE CANDIDATES
-→ QUANTIFY CAPABILITY DELTA
+→ QUANTIFY CAPABILITY + RECOVERY DELTA
 → TEST COHERENCE
 → SELECT MAXIMUM COHERENT ADVANCE
-→ IMPLEMENT OR EXPERIMENT
+→ IMPLEMENT / EXPERIMENT / RECOVER / RECOVER_AND_SURPASS
 → ADVERSARIALLY VERIFY
 → PRESERVE WINNER
 → CONTINUE
 ```
-
-The executable reference is `operational_cognition/innovation.py`.
 
 ## Gain dimensions
 
@@ -58,6 +116,16 @@ AKOS evaluates net gain across at least:
 - developer velocity;
 - observability.
 
+For recovery work it additionally evaluates:
+
+- ceiling alignment;
+- displaced capability value;
+- historical lineage value;
+- recovery confidence;
+- composition leverage;
+- surpass potential;
+- under-recovery risk.
+
 Projects may add domain-specific dimensions. They must not silently replace the operator objective with generic maintainability or implementation-cost minimization.
 
 ## Coherence constraints
@@ -69,8 +137,11 @@ An advance is coherent when:
 3. regressions are measured against existing verified strengths;
 4. experimental paths have adequate rollback or isolation;
 5. interfaces to adjacent systems remain explicit;
-6. the move does not erase unique existing value without an operator-authorized trade;
-7. verification is capable of falsifying the claimed improvement.
+6. the move does not erase unique existing value without an operator-authorized or real-constraint trade;
+7. verification is capable of falsifying the claimed improvement;
+8. present verification scope is not promoted into the product ceiling;
+9. local tool or route failure is contained to its actual boundary;
+10. known contraction is recovered rather than normalized away.
 
 These constraints prevent reckless expansion. They do not turn caution into the objective.
 
@@ -99,6 +170,8 @@ The daily pass is not satisfied by collecting news. It must end in one of:
 ```text
 IMPLEMENT
 EXPERIMENT
+RECOVER
+RECOVER_AND_SURPASS
 HOLD_WITH_MEASURED_REASON
 REJECT_WITH_MEASURED_REASON
 ```
@@ -111,7 +184,7 @@ Technology diversity is a source of power when boundaries are explicit. AKOS del
 
 The desired state is not maximum language count. It is maximum specialized advantage across the system.
 
-## Anti-minimization rule
+## Anti-minimization and anti-contraction rule
 
 The following arguments are invalid by themselves:
 
@@ -122,7 +195,9 @@ The following arguments are invalid by themselves:
 - “this is enough for an MVP”;
 - “the current implementation already works”;
 - “the current tool cannot do more”;
-- “the stronger architecture would take longer.”
+- “the stronger architecture would take longer”;
+- “only the verified slice should define the system”;
+- “restoring the old capability is enough even though stronger composition is now available.”
 
 Each may be relevant evidence. None defines the objective.
 
