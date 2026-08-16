@@ -1,0 +1,61 @@
+name: APEX TypeScript 6 Promotion Proof
+
+on:
+  push:
+    branches:
+      - apex/typescript6-promote-20260816
+    paths:
+      - "runtime/package.json"
+      - ".github/workflows/apex-typescript6-promotion.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Regenerate workspace lock for candidate compiler
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Deterministic clean install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Prove compiler and runtime suite
+        run: |
+          node --version
+          npm --version
+          npx tsc --version
+          npm run ci
+      - name: Build production image from candidate lock
+        run: docker build --file runtime/Dockerfile --tag akos-ts6:${{ github.sha }} .
+      - name: Observe runtime health
+        run: |
+          docker run --detach --rm --name akos-ts6 -p 8787:8787 akos-ts6:${{ github.sha }}
+          trap 'docker stop akos-ts6 >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8787/health | tee /tmp/health.json; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs akos-ts6
+          exit 1
+      - name: Capture exact lock receipt
+        run: sha256sum package-lock.json > package-lock.sha256
+      - name: Upload proven lock graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: akos-typescript6-lock
+          path: |
+            package-lock.json
+            package-lock.sha256
+          if-no-files-found: error
+          retention-days: 7
