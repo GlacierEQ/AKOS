@@ -18,6 +18,7 @@ from .adaptation import (
     RankedCapability,
     RuntimeSignal,
 )
+from .apex_advance import APEXAdvanceEngine, APEXDecision, ExperimentDirective
 from .ascent import (
     ApexAscentEngine,
     AscentExperiment,
@@ -125,6 +126,8 @@ __all__ = [
     "AdaptationPolicy",
     "AdaptationReason",
     "AdaptationReceipt",
+    "APEXAdvanceEngine",
+    "APEXDecision",
     "ApexAscentEngine",
     "ArchitectureSnapshot",
     "ArtifactClosureGate",
@@ -171,6 +174,7 @@ __all__ = [
     "ExecutionAuthorityContext",
     "ExecutionAuthorityDecision",
     "ExecutionRoute",
+    "ExperimentDirective",
     "ExtinctionGateResult",
     "ExtinctionReceipt",
     "InfrastructureDecision",
