@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Benchmark incumbent TypeScript 5.7.2 typecheck
+        run: /usr/bin/time -v npx --yes --package typescript@5.7.2 tsc -p runtime/tsconfig.json --noEmit
+
       - name: Resolve experiment lock from declared TypeScript 6 input
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
@@ -40,13 +43,13 @@ jobs:
           npx tsc --version
           npm ls typescript @types/node --depth=1
 
-      - name: Measure strict typecheck
+      - name: Benchmark candidate TypeScript 6.0.3 typecheck
         run: /usr/bin/time -v npm run typecheck
 
       - name: Run runtime tests
         run: npm test
 
-      - name: Measure production build
+      - name: Measure candidate production build
         run: /usr/bin/time -v npm run build
 
       - name: Verify generated runtime starts
