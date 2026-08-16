@@ -154,12 +154,19 @@ class SystemFirstOrchestrator:
     itself executable through the proposal API.
     """
 
-    _PROMOTION_REQUIREMENTS = (
+    _CHALLENGER_PROMOTION_REQUIREMENTS = (
         "exercise representative workloads",
         "verify the claimed capability delta",
         "measure regressions against the incumbent",
         "preserve non-dominated incumbent strengths",
         "record the operator-selected trade when strengths conflict",
+    )
+    _NEW_ROLE_PROMOTION_REQUIREMENTS = (
+        "exercise representative workloads",
+        "verify the claimed capability against the target objective",
+        "compare against the strongest available prior path or reference baseline",
+        "measure failure, recovery, and integration behavior",
+        "record the operator-selected trade before replacing any adjacent capability",
     )
     _EXECUTION_CHALLENGE_OBLIGATIONS = (
         "preserve the incumbent execution path during challenger evaluation",
@@ -372,7 +379,7 @@ class SystemFirstOrchestrator:
                 challenger_role=SystemRole.EXECUTION_PLANE,
                 incumbent_node=route.execution_node,
                 comparison_obligations=self._EXECUTION_CHALLENGE_OBLIGATIONS,
-                promotion_requirements=self._PROMOTION_REQUIREMENTS,
+                promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
             )
         if route.state == RouteState.BLOCKED:
             return InfrastructureDecision(
@@ -386,7 +393,7 @@ class SystemFirstOrchestrator:
                 route=route,
                 mode=InfrastructureMode.BUILD_NEW,
                 challenger_role=SystemRole.EXECUTION_PLANE,
-                promotion_requirements=self._PROMOTION_REQUIREMENTS,
+                promotion_requirements=self._NEW_ROLE_PROMOTION_REQUIREMENTS,
             )
         return InfrastructureDecision(
             allowed=False,
@@ -427,7 +434,7 @@ class SystemFirstOrchestrator:
                 challenger_role=SystemRole.CONTROL_PLANE,
                 incumbent_node=incumbent.name,
                 comparison_obligations=self._CONTROL_CHALLENGE_OBLIGATIONS,
-                promotion_requirements=self._PROMOTION_REQUIREMENTS,
+                promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
             )
         return InfrastructureDecision(
             allowed=True,
@@ -440,7 +447,7 @@ class SystemFirstOrchestrator:
             route=route,
             mode=InfrastructureMode.BUILD_NEW,
             challenger_role=SystemRole.CONTROL_PLANE,
-            promotion_requirements=self._PROMOTION_REQUIREMENTS,
+            promotion_requirements=self._NEW_ROLE_PROMOTION_REQUIREMENTS,
         )
 
     def _evaluate_extension(
@@ -488,7 +495,7 @@ class SystemFirstOrchestrator:
             production_cutover_allowed=False,
             incumbent_node=route.execution_node,
             comparison_obligations=self._EXTENSION_OBLIGATIONS,
-            promotion_requirements=self._PROMOTION_REQUIREMENTS,
+            promotion_requirements=self._CHALLENGER_PROMOTION_REQUIREMENTS,
         )
 
     @staticmethod
