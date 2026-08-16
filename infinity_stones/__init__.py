@@ -3,9 +3,9 @@
 from .composition import compose_loadout
 from .forge import (
     CapabilityForge,
+    ForgedLoadout,
     ForgeObjective,
     ForgeResult,
-    ForgedLoadout,
     InterfaceLink,
 )
 from .models import (
