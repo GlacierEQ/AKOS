@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from itertools import combinations
 from typing import Iterable, Mapping
 
@@ -174,11 +174,12 @@ class CapabilityForge:
         max_stones = min(objective.max_stones, len(selected_stones))
         max_upgrades = min(objective.max_upgrades, len(upgrade_manifests))
 
+        upgrade_sets: list[tuple[UpgradeManifest, ...]] = [()]
+        for upgrade_count in range(1, max_upgrades + 1):
+            upgrade_sets.extend(combinations(upgrade_manifests, upgrade_count))
+
         for stone_count in range(1, max_stones + 1):
             for stones in combinations(selected_stones, stone_count):
-                upgrade_sets = [()]
-                for upgrade_count in range(1, max_upgrades + 1):
-                    upgrade_sets.extend(combinations(upgrade_manifests, upgrade_count))
                 for upgrades in upgrade_sets:
                     try:
                         candidate = self._candidate(
@@ -273,6 +274,7 @@ class CapabilityForge:
         )
         coverage = round(power / objective_total, 6)
 
+        stone_power = self._matched_power(stone_signals, objective_map)
         strongest_single = max(
             (
                 self._matched_power(stone.capability_signals, objective_map)
@@ -280,7 +282,10 @@ class CapabilityForge:
             ),
             default=0.0,
         )
-        composition_lift = round(max(0.0, power - strongest_single), 6)
+        composition_lift = round(
+            max(0.0, stone_power - strongest_single),
+            6,
+        )
         stone_normalized = {_normalize_signal(signal) for signal in stone_signals}
         upgrade_only = tuple(
             signal
@@ -434,13 +439,12 @@ class CapabilityForge:
     @staticmethod
     def _sort_key(
         item: ForgedLoadout,
-    ) -> tuple[float, float, float, int, int, int, tuple[str, ...], tuple[str, ...]]:
+    ) -> tuple[float, float, float, int, int, tuple[str, ...], tuple[str, ...]]:
         return (
             -item.weighted_power,
             -item.composition_lift,
             -item.upgrade_lift,
             -item.evidence_floor,
-            -len(item.interface_links),
             item.component_count,
             item.stones,
             item.upgrades,
