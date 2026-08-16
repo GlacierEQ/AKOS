@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   apex-non-regression:
-    uses: GlacierEQ/apex-control-plane/.github/workflows/estate-non-regression.yml@main
+    uses: GlacierEQ/apex-control-plane/.github/workflows/estate-non-regression.yml@7061944a1e28c2ffde7194da0fefa0939a7944b9
