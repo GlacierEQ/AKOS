@@ -99,6 +99,9 @@ class CompositionCandidate:
     node_ids: tuple[str, ...]
     score: float
     objective_coverage: float
+    objective_capabilities: tuple[str, ...]
+    strength_vector: tuple[tuple[str, float], ...]
+    boundary_match: bool
     synergy: float
     unlocked_capabilities: tuple[str, ...]
     capability_union: tuple[str, ...]
@@ -108,9 +111,10 @@ class CompositionCandidate:
 class PossibilityGraph:
     """Search the estate for latent compound capability, not one 'correct' node.
 
-    Structure has no intrinsic score. A larger composition beats a smaller one
-    only when it adds objective coverage, stronger demonstrated capability,
-    measured synergy, or newly unlocked capability.
+    Structure has no intrinsic score. Emergent edge capabilities count as real
+    candidate capability, bounded node selection includes relational potential,
+    and search never truncates candidates before a caller can compute the true
+    Pareto frontier of the bounded search space.
     """
 
     def __init__(
@@ -153,36 +157,24 @@ class PossibilityGraph:
         objective: PossibilityObjective,
         *,
         max_size: int = 4,
-        candidate_limit: int = 12,
         node_limit: int = 16,
     ) -> tuple[CompositionCandidate, ...]:
+        """Return every ranked composition in the bounded node search space."""
         objective.validate()
         if max_size <= 0:
             raise ValueError("max_size must be positive")
-        if candidate_limit <= 0 or node_limit <= 0:
-            raise ValueError("candidate_limit and node_limit must be positive")
+        if node_limit <= 0:
+            raise ValueError("node_limit must be positive")
 
-        active = [node for node in self._nodes.values() if node.active]
-        ranked_nodes = sorted(
-            active,
-            key=lambda node: (-self._node_score(node, objective), node.node_id),
-        )[:node_limit]
-
+        ranked_nodes = self._select_nodes(objective, node_limit=node_limit)
         candidates: list[CompositionCandidate] = []
         upper = min(max_size, len(ranked_nodes))
         for size in range(1, upper + 1):
             for group in combinations(ranked_nodes, size):
                 candidates.append(self._composition(group, objective))
 
-        candidates.sort(
-            key=lambda item: (
-                -item.score,
-                -item.objective_coverage,
-                len(item.node_ids),
-                item.node_ids,
-            )
-        )
-        return tuple(candidates[:candidate_limit])
+        candidates.sort(key=self._candidate_sort_key)
+        return tuple(candidates)
 
     def pareto_frontier(
         self,
@@ -191,72 +183,113 @@ class PossibilityGraph:
         items = tuple(candidates)
         frontier: list[CompositionCandidate] = []
         for candidate in items:
-            dominated = False
-            for other in items:
-                if other is candidate:
-                    continue
-                no_worse = (
-                    other.objective_coverage >= candidate.objective_coverage
-                    and other.synergy >= candidate.synergy
-                    and len(other.unlocked_capabilities)
-                    >= len(candidate.unlocked_capabilities)
-                )
-                strictly_better = (
-                    other.objective_coverage > candidate.objective_coverage
-                    or other.synergy > candidate.synergy
-                    or len(other.unlocked_capabilities)
-                    > len(candidate.unlocked_capabilities)
-                )
-                same_power_less_structure = (
-                    other.objective_coverage == candidate.objective_coverage
-                    and other.synergy == candidate.synergy
-                    and len(other.unlocked_capabilities)
-                    == len(candidate.unlocked_capabilities)
-                    and other.score >= candidate.score
-                    and len(other.node_ids) < len(candidate.node_ids)
-                )
-                if no_worse and (strictly_better or same_power_less_structure):
-                    dominated = True
-                    break
-            if not dominated:
+            if not any(
+                self._dominates(other, candidate)
+                for other in items
+                if other is not candidate
+            ):
                 frontier.append(candidate)
-        frontier.sort(
-            key=lambda item: (-item.score, len(item.node_ids), item.node_ids)
-        )
+        frontier.sort(key=self._candidate_sort_key)
         return tuple(frontier)
+
+    def _select_nodes(
+        self,
+        objective: PossibilityObjective,
+        *,
+        node_limit: int,
+    ) -> tuple[CapabilityNode, ...]:
+        active = tuple(node for node in self._nodes.values() if node.active)
+        if len(active) <= node_limit:
+            return tuple(
+                sorted(
+                    active,
+                    key=lambda node: (
+                        -self._node_potential(node, objective),
+                        node.node_id,
+                    ),
+                )
+            )
+        return tuple(
+            sorted(
+                active,
+                key=lambda node: (
+                    -self._node_potential(node, objective),
+                    -self._node_score(node, objective),
+                    node.node_id,
+                ),
+            )[:node_limit]
+        )
+
+    def _node_potential(
+        self,
+        node: CapabilityNode,
+        objective: PossibilityObjective,
+    ) -> float:
+        relational = max(
+            (
+                self._edge_potential(edge, objective)
+                for edge in self._edges.values()
+                if edge.source == node.node_id or edge.target == node.node_id
+            ),
+            default=0.0,
+        )
+        return self._node_score(node, objective) + relational
+
+    @staticmethod
+    def _edge_potential(
+        edge: PossibilityEdge,
+        objective: PossibilityObjective,
+    ) -> float:
+        target_unlock_power = sum(
+            objective.capability_weights.get(capability, 0.0)
+            for capability in edge.unlocked_capabilities
+        )
+        return (
+            objective.synergy_weight * max(0.0, edge.synergy)
+            + target_unlock_power
+            + objective.unlock_weight * len(edge.unlocked_capabilities)
+        )
 
     def _composition(
         self,
         nodes: tuple[CapabilityNode, ...],
         objective: PossibilityObjective,
     ) -> CompositionCandidate:
-        capability_union = frozenset().union(*(node.capabilities for node in nodes))
-        objective_total = sum(objective.capability_weights.values()) or 1.0
-        covered_power = sum(
-            weight
-            for capability, weight in objective.capability_weights.items()
-            if capability in capability_union
-        )
-        objective_coverage = covered_power / objective_total
-
-        strength_power = sum(
-            weight * max(node.strengths.get(name, 0.0) for node in nodes)
-            for name, weight in objective.strength_weights.items()
-        )
-        boundary_power = (
-            0.15
-            if objective.boundary
-            and any(objective.boundary in node.boundaries for node in nodes)
-            else 0.0
-        )
-
+        ids = {node.node_id for node in nodes}
         synergy = 0.0
         unlocked: set[str] = set()
-        ids = {node.node_id for node in nodes}
         for edge in self._edges.values():
             if edge.source in ids and edge.target in ids:
                 synergy += edge.synergy
                 unlocked.update(edge.unlocked_capabilities)
+
+        base_capabilities = frozenset().union(
+            *(node.capabilities for node in nodes)
+        )
+        capability_union = base_capabilities | frozenset(unlocked)
+        objective_capabilities = tuple(
+            sorted(set(objective.capability_weights) & capability_union)
+        )
+        objective_total = sum(objective.capability_weights.values()) or 1.0
+        covered_power = sum(
+            objective.capability_weights[capability]
+            for capability in objective_capabilities
+        )
+        objective_coverage = covered_power / objective_total
+
+        strengths = {
+            name: max(node.strengths.get(name, 0.0) for node in nodes)
+            for name in objective.strength_weights
+        }
+        strength_power = sum(
+            objective.strength_weights[name] * value
+            for name, value in strengths.items()
+        )
+        boundary_match = bool(
+            objective.boundary
+            and any(objective.boundary in node.boundaries for node in nodes)
+        )
+        boundary_power = 0.15 if boundary_match else 0.0
 
         score = (
             covered_power
@@ -269,12 +302,72 @@ class PossibilityGraph:
             node_ids=tuple(sorted(ids)),
             score=round(score, 6),
             objective_coverage=round(objective_coverage, 6),
+            objective_capabilities=objective_capabilities,
+            strength_vector=tuple(sorted(strengths.items())),
+            boundary_match=boundary_match,
             synergy=round(synergy, 6),
             unlocked_capabilities=tuple(sorted(unlocked)),
             capability_union=tuple(sorted(capability_union)),
             source_refs=tuple(
                 sorted({node.source_ref for node in nodes if node.source_ref})
             ),
+        )
+
+    @staticmethod
+    def _dominates(
+        other: CompositionCandidate,
+        candidate: CompositionCandidate,
+    ) -> bool:
+        other_caps = set(other.objective_capabilities)
+        candidate_caps = set(candidate.objective_capabilities)
+        other_unlocks = set(other.unlocked_capabilities)
+        candidate_unlocks = set(candidate.unlocked_capabilities)
+        other_strengths = dict(other.strength_vector)
+        candidate_strengths = dict(candidate.strength_vector)
+
+        strengths_no_worse = all(
+            other_strengths.get(name, 0.0) >= value
+            for name, value in candidate_strengths.items()
+        )
+        no_worse = (
+            other_caps.issuperset(candidate_caps)
+            and other_unlocks.issuperset(candidate_unlocks)
+            and strengths_no_worse
+            and other.synergy >= candidate.synergy
+            and (other.boundary_match or not candidate.boundary_match)
+        )
+        if not no_worse:
+            return False
+
+        strictly_better = (
+            other_caps > candidate_caps
+            or other_unlocks > candidate_unlocks
+            or any(
+                other_strengths.get(name, 0.0) > value
+                for name, value in candidate_strengths.items()
+            )
+            or other.synergy > candidate.synergy
+            or (other.boundary_match and not candidate.boundary_match)
+        )
+        same_power_less_structure = (
+            other_caps == candidate_caps
+            and other_unlocks == candidate_unlocks
+            and other.strength_vector == candidate.strength_vector
+            and other.synergy == candidate.synergy
+            and other.boundary_match == candidate.boundary_match
+            and len(other.node_ids) < len(candidate.node_ids)
+        )
+        return strictly_better or same_power_less_structure
+
+    @staticmethod
+    def _candidate_sort_key(
+        item: CompositionCandidate,
+    ) -> tuple[float, float, int, tuple[str, ...]]:
+        return (
+            -item.score,
+            -item.objective_coverage,
+            len(item.node_ids),
+            item.node_ids,
         )
 
     @staticmethod
