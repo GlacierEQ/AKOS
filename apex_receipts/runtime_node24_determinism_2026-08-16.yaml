@@ -1,0 +1,47 @@
+receipt_id: AKOS-RUNTIME-NODE24-DETERMINISM-2026-08-16
+repository: GlacierEQ/AKOS
+source_commit: 8dcf268907f62053c9df88cf037a7eb25cdd7aef
+observed_on_main: true
+observation_date: "2026-08-16"
+architecture_lane: runtime_toolchain_dependency_determinism
+proof:
+  akos_integrity_gate:
+    run_id: 31973098782
+    conclusion: success
+  apex_estate_non_regression:
+    run_id: 31973099162
+    conclusion: success
+    control_plane_sha: 7061944a1e28c2ffde7194da0fefa0939a7944b9
+  akos_runtime_ci:
+    run_id: 31973098842
+    conclusion: success
+    observed:
+      deterministic_root_workspace_install: true
+      node_lane: ">=24 <25"
+      npm_lane: ">=11 <12"
+      install_semantics: npm_ci_from_root_workspace_lock
+      typecheck: success
+      tests: success
+      declared_test_count: 9
+      build: success
+      docker_build: success
+      container_health: success
+  akos_verification:
+    run_id: 31973098772
+    conclusion: success
+claims:
+  dependency_resolution_deterministic_at_root_workspace: VERIFIED
+  runtime_ci_green_on_exact_main_commit: VERIFIED
+  container_build_consumes_root_lock: VERIFIED
+  container_health_smoke_test: VERIFIED
+  estate_non_regression: VERIFIED
+prior_gain_preservation:
+  runtime_endpoints_removed: false
+  pistons_removed: false
+  promotion_gates_removed: false
+  connector_boundaries_expanded: false
+rollback:
+  method: revert_manifest_reconciliation_merge
+next_cursor:
+  - evaluate TypeScript 6.0.3 compatibility and performance as a bounded reversible compiler-lane experiment
+  - preserve TypeScript 5.7.2 incumbent until experiment proof is complete
