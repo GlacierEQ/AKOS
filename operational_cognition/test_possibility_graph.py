@@ -124,7 +124,7 @@ def test_relational_potential_preserves_low_standalone_synergy_node():
     )
     assert any(
         item.node_ids == ("anchor", "latent")
-        and item.objective_coverage == 3.0 / 3.9
+        and item.objective_coverage == round(3.0 / 3.9, 6)
         for item in candidates
     )
 
