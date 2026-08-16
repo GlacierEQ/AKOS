@@ -105,9 +105,15 @@ class CeilingPolicy:
     constraint_experiment_map: Mapping[str, str] = field(
         default_factory=lambda: {
             "low_confidence": "run an evidence-acquisition experiment",
-            "high_regression_risk": "run shadow execution and differential regression measurement",
-            "irreversible": "build a disposable replica or simulator before touching durable state",
-            "unknown_compatibility": "build an adapter laboratory and compatibility matrix",
+            "high_regression_risk": (
+                "run shadow execution and differential regression measurement"
+            ),
+            "irreversible": (
+                "build a disposable replica or simulator before touching durable state"
+            ),
+            "unknown_compatibility": (
+                "build an adapter laboratory and compatibility matrix"
+            ),
             "performance_unknown": "run representative load and latency races",
             "security_unknown": "run adversarial and fault-injection harnesses",
             "architecture_conflict": (
@@ -137,9 +143,10 @@ class CeilingPolicy:
 class CeilingEngine:
     """Turn unrealized capability into an ordered ascent portfolio.
 
-    This engine deliberately treats constraints as experiment generators instead
-    of terminal gates. The objective is to attack the largest high-leverage gaps
-    while preserving a portfolio wide enough to avoid one-path local optima.
+    Constraints generate experiments instead of terminal gates. Multiple
+    observations of one power dimension are consolidated into one evidence
+    envelope before gaps are counted, preventing duplicate portfolio slots and
+    false inflation of unrealized power.
     """
 
     def __init__(self, policy: CeilingPolicy | None = None) -> None:
@@ -150,12 +157,19 @@ class CeilingEngine:
         items = tuple(observations)
         for item in items:
             item.validate()
+        consolidated = self._consolidate(items)
 
-        targets = [self._target(item) for item in items if item.gap >= self.policy.minimum_gap]
-        targets.sort(key=lambda item: (-item.priority, -item.gap, item.dimension.value))
+        targets = [
+            self._target(item)
+            for item in consolidated
+            if item.gap >= self.policy.minimum_gap
+        ]
+        targets.sort(
+            key=lambda item: (-item.priority, -item.gap, item.dimension.value)
+        )
         selected = tuple(targets[: self.policy.portfolio_width])
 
-        unrealized_power = round(sum(item.gap for item in items), 6)
+        unrealized_power = round(sum(item.gap for item in consolidated), 6)
         portfolio_power = round(sum(item.priority for item in selected), 6)
         return CeilingPlan(
             targets=selected,
@@ -164,16 +178,56 @@ class CeilingEngine:
             covered_dimensions=tuple(item.dimension for item in selected),
         )
 
+    def _consolidate(
+        self,
+        observations: tuple[CeilingObservation, ...],
+    ) -> tuple[CeilingObservation, ...]:
+        by_dimension: dict[PowerDimension, CeilingObservation] = {}
+        order: list[PowerDimension] = []
+        for item in observations:
+            previous = by_dimension.get(item.dimension)
+            if previous is None:
+                by_dimension[item.dimension] = item
+                order.append(item.dimension)
+                continue
+            by_dimension[item.dimension] = CeilingObservation(
+                dimension=item.dimension,
+                realized=max(previous.realized, item.realized),
+                available_ceiling=max(
+                    previous.available_ceiling,
+                    item.available_ceiling,
+                ),
+                confidence=min(previous.confidence, item.confidence),
+                leverage=max(previous.leverage, item.leverage),
+                unlocks=self._ordered_union(previous.unlocks, item.unlocks),
+                constraints=self._ordered_union(
+                    previous.constraints,
+                    item.constraints,
+                ),
+                evidence_refs=self._ordered_union(
+                    previous.evidence_refs,
+                    item.evidence_refs,
+                ),
+            )
+        return tuple(by_dimension[dimension] for dimension in order)
+
     def _target(self, item: CeilingObservation) -> AscentTarget:
         p = self.policy
         leverage_multiplier = 1.0 + p.leverage_weight * item.leverage
-        confidence_multiplier = 1.0 - p.confidence_weight + p.confidence_weight * item.confidence
+        confidence_multiplier = (
+            1.0 - p.confidence_weight + p.confidence_weight * item.confidence
+        )
         unlock_multiplier = 1.0 + p.unlock_bonus * len(item.unlocks)
         priority = round(
-            item.gap * leverage_multiplier * confidence_multiplier * unlock_multiplier,
+            item.gap
+            * leverage_multiplier
+            * confidence_multiplier
+            * unlock_multiplier,
             6,
         )
-        obligations = tuple(self._obligation(constraint) for constraint in item.constraints)
+        obligations = tuple(
+            self._obligation(constraint) for constraint in item.constraints
+        )
         return AscentTarget(
             dimension=item.dimension,
             gap=item.gap,
@@ -191,3 +245,7 @@ class CeilingEngine:
         if mapped:
             return mapped
         return f"design an isolated experiment that resolves constraint: {constraint}"
+
+    @staticmethod
+    def _ordered_union(left: tuple[str, ...], right: tuple[str, ...]) -> tuple[str, ...]:
+        return tuple(dict.fromkeys((*left, *right)))
