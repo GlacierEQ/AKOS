@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -63,6 +64,9 @@ def test_repository_workflows_are_read_only_verification_only() -> None:
     )
     assert workflows, "AKOS should own repository-local verification workflows"
 
+    trusted_reusable_prefix = "GlacierEQ/apex-control-plane/.github/workflows/"
+    pinned_ref = re.compile(r"^[0-9a-f]{40}$")
+
     for path in workflows:
         text = path.read_text(encoding="utf-8")
         payload = yaml.safe_load(text)
@@ -83,8 +87,26 @@ def test_repository_workflows_are_read_only_verification_only() -> None:
         jobs = payload.get("jobs")
         assert isinstance(jobs, dict) and jobs, f"workflow has no jobs: {path}"
         checkout_steps = []
+        reusable_jobs = []
         for job in jobs.values():
             assert isinstance(job, dict), f"workflow job is not a mapping: {path}"
+
+            reusable = job.get("uses")
+            if reusable is not None:
+                assert "steps" not in job, f"reusable workflow job must not mix steps: {path}"
+                assert "secrets" not in job, f"reusable workflow must not inherit secrets: {path}"
+                reusable_text = str(reusable)
+                assert reusable_text.startswith(trusted_reusable_prefix), (
+                    f"reusable workflow must stay inside the trusted APEX execution plane: {path}"
+                )
+                assert "@" in reusable_text, f"reusable workflow must pin a source ref: {path}"
+                ref = reusable_text.rsplit("@", 1)[1]
+                assert pinned_ref.fullmatch(ref), (
+                    f"reusable workflow must use an immutable 40-hex commit SHA: {path}"
+                )
+                reusable_jobs.append(job)
+                continue
+
             steps = job.get("steps")
             assert isinstance(steps, list) and steps, f"workflow job has no steps: {path}"
             for step in steps:
@@ -100,7 +122,9 @@ def test_repository_workflows_are_read_only_verification_only() -> None:
                         "verification workflows must not checkout "
                         f"another repository: {path}"
                     )
-        assert checkout_steps, f"workflow does not establish a checked-out source: {path}"
+        assert checkout_steps or reusable_jobs, (
+            f"workflow establishes neither local checkout nor trusted reusable verification: {path}"
+        )
 
 
 def test_verified_reversible_improvements_execute_without_redundant_permission() -> None:
