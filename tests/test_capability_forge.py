@@ -18,7 +18,10 @@ def registry() -> StoneRegistry:
 def test_manifest_runtime_preserves_power_bearing_interfaces() -> None:
     manifest = registry().stone("web design pro")
 
-    assert "multidimensional information architecture for recruiter, technical, executive, learning, and machine surfaces" in manifest.owns
+    assert (
+        "multidimensional information architecture for recruiter, technical, "
+        "executive, learning, and machine surfaces"
+    ) in manifest.owns
     assert "canonical resume master" in manifest.inputs
     assert "multidimensional-experience-graph" in manifest.outputs
     assert "experience-graph-compiler" in manifest.tools
@@ -70,7 +73,10 @@ def test_upgrade_power_is_attributed_to_upgrade_not_composition_lift() -> None:
         ForgeObjective(
             signal_weights={
                 "resume-fact-graph-reconciliation": 1.0,
-                "identify the highest-value recruiter, ATS, technical, or web-design improvement": 1.0,
+                (
+                    "identify the highest-value recruiter, ATS, technical, or "
+                    "web-design improvement"
+                ): 1.0,
             },
             max_stones=1,
             max_upgrades=1,
@@ -107,7 +113,7 @@ def test_declared_output_input_wiring_is_discovered_without_becoming_score() -> 
     )
 
 
-def test_pareto_frontier_preserves_verified_specialist_and_higher_ceiling_candidate() -> None:
+def test_pareto_frontier_preserves_evidence_and_ceiling_tradeoff() -> None:
     result = CapabilityForge(registry()).search(
         ForgeObjective(
             signal_weights={
@@ -174,9 +180,38 @@ def test_invalid_compositions_are_skipped_not_promoted() -> None:
     )
 
 
+def test_upgrade_search_is_bounded_by_relevance_and_reports_truncation() -> None:
+    resume_signal = (
+        "identify the highest-value recruiter, ATS, technical, or "
+        "web-design improvement"
+    )
+    generic_signal = (
+        "identify the single highest-value improvement after a successful pass"
+    )
+    result = CapabilityForge(registry()).search(
+        ForgeObjective(
+            signal_weights={resume_signal: 2.0, generic_signal: 1.0},
+            max_stones=1,
+            max_upgrades=1,
+            upgrade_limit=1,
+        )
+    )
+
+    assert result.search_truncated is True
+    assert resume_signal not in result.unresolved_signals
+    assert generic_signal in result.unresolved_signals
+    assert all(
+        candidate.upgrades in {(), ("upgrade-resume-do-it-again",)}
+        for candidate in result.ranked
+    )
+
+
 def test_zero_power_and_duplicate_normalized_objectives_are_rejected() -> None:
     for objective, message in (
-        (ForgeObjective(signal_weights={"capability": 0.0}), "positive capability power"),
+        (
+            ForgeObjective(signal_weights={"capability": 0.0}),
+            "positive capability power",
+        ),
         (
             ForgeObjective(
                 signal_weights={
