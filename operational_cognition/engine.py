@@ -68,6 +68,17 @@ class SourceKind(str, Enum):
     LOCAL_RUNTIME = "local_runtime"
 
 
+class QualityLevel(str, Enum):
+    BASELINE = "baseline"
+    TOP_TIER = "top_tier"
+
+
+class QualityDisposition(str, Enum):
+    PASS = "pass"
+    NOT_APPLICABLE = "not_applicable"
+    FAIL = "fail"
+
+
 SENSITIVE_OPERATIONS = {
     OperationClass.MUTATE_IRREVERSIBLE,
     OperationClass.EXTERNAL_SEND,
@@ -83,6 +94,20 @@ WRITE_OPERATIONS = {
 
 PIPELINE_ORDER = {phase: index for index, phase in enumerate(PipelinePhase)}
 ARTIFACT_ORDER = {stage: index for index, stage in enumerate(ArtifactStage)}
+
+TOP_TIER_QUALITY_CRITERIA = frozenset(
+    {
+        "architecture",
+        "correctness",
+        "maintainability",
+        "failure_handling",
+        "security",
+        "testing",
+        "integration",
+        "documentation",
+        "operational_completeness",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -162,6 +187,8 @@ class WorkItem:
     explicit_approval: bool = False
     requires_persistence: bool = True
     requires_verification: bool = True
+    operator_intent_preserved: bool = True
+    objective_changed_by_system: bool = False
 
     def validate(self) -> None:
         fields = {
@@ -173,6 +200,68 @@ class WorkItem:
         missing = [name for name, value in fields.items() if not value.strip()]
         if missing:
             raise ValueError(f"missing required work fields: {', '.join(missing)}")
+
+
+@dataclass(frozen=True)
+class AdvanceReceipt:
+    """Proof that a mutation created progress at the required quality ceiling."""
+
+    progress_delta: tuple[str, ...]
+    quality_level: QualityLevel
+    criteria: Mapping[str, QualityDisposition]
+    evidence_refs: tuple[str, ...]
+    operator_intent_preserved: bool = True
+    prior_gains_preserved: bool = True
+    quality_ceiling_assessed: bool = True
+    known_stronger_path_ignored: bool = False
+    known_blockers: tuple[str, ...] = ()
+
+    def blockers(self) -> tuple[str, ...]:
+        blockers: list[str] = []
+
+        if not self.operator_intent_preserved:
+            blockers.append("operator_intent_not_preserved")
+        if not self.prior_gains_preserved:
+            blockers.append("prior_verified_gains_not_preserved")
+        if not self.progress_delta or any(not item.strip() for item in self.progress_delta):
+            blockers.append("positive_forward_progress_delta_missing")
+        if self.quality_level != QualityLevel.TOP_TIER:
+            blockers.append("quality_level_below_top_tier")
+        if not self.quality_ceiling_assessed:
+            blockers.append("quality_ceiling_not_assessed")
+        if self.known_stronger_path_ignored:
+            blockers.append("known_stronger_feasible_path_ignored")
+        if not self.evidence_refs or any(not item.strip() for item in self.evidence_refs):
+            blockers.append("excellence_evidence_missing")
+        if self.known_blockers:
+            blockers.append("material_quality_blocker_unresolved")
+
+        missing_criteria = TOP_TIER_QUALITY_CRITERIA - set(self.criteria)
+        if missing_criteria:
+            blockers.append(
+                "quality_criteria_missing:" + ",".join(sorted(missing_criteria))
+            )
+
+        unknown_criteria = set(self.criteria) - TOP_TIER_QUALITY_CRITERIA
+        if unknown_criteria:
+            blockers.append(
+                "quality_criteria_unknown:" + ",".join(sorted(unknown_criteria))
+            )
+
+        for name in sorted(TOP_TIER_QUALITY_CRITERIA & set(self.criteria)):
+            disposition = self.criteria[name]
+            if disposition == QualityDisposition.FAIL:
+                blockers.append(f"quality_criterion_failed:{name}")
+            elif disposition not in {
+                QualityDisposition.PASS,
+                QualityDisposition.NOT_APPLICABLE,
+            }:
+                blockers.append(f"quality_criterion_invalid:{name}")
+
+        return tuple(blockers)
+
+    def is_top_tier(self) -> bool:
+        return not self.blockers()
 
 
 @dataclass(frozen=True)
@@ -215,6 +304,7 @@ class CognitionRecord:
     claims: list[Claim] = field(default_factory=list)
     phase_receipts: dict[PipelinePhase, PhaseReceipt] = field(default_factory=dict)
     artifact_receipts: dict[ArtifactStage, ArtifactReceipt] = field(default_factory=dict)
+    advance_receipt: AdvanceReceipt | None = None
 
     def register_claim(
         self,
@@ -257,6 +347,11 @@ class CognitionRecord:
             )
         self.artifact_receipts[receipt.stage] = receipt
 
+    def record_advance(self, receipt: AdvanceReceipt) -> None:
+        if self.advance_receipt is not None:
+            raise ValueError("advance receipt already recorded")
+        self.advance_receipt = receipt
+
     def has_verified_execution(self) -> bool:
         receipt = self.phase_receipts.get(PipelinePhase.VALIDATE)
         return bool(receipt and receipt.verified and receipt.provider_receipt)
@@ -274,7 +369,7 @@ class CognitionRecord:
 
 
 class OperationalCognitionEngine:
-    """Deterministic policy engine for execution-first AKOS cognition."""
+    """Deterministic execution engine: progress, top-tier excellence, proof, governance."""
 
     def select_capability(
         self,
@@ -312,6 +407,19 @@ class OperationalCognitionEngine:
                 state=DecisionState.BLOCKED,
                 reason="invalid_work_item",
                 exact_blocker=str(exc),
+            )
+
+        if (
+            not record.work.operator_intent_preserved
+            or record.work.objective_changed_by_system
+        ):
+            return Decision(
+                state=DecisionState.BLOCKED,
+                reason="operator_authority_violation",
+                exact_blocker=(
+                    "operator intent must control the objective; a model, agent, tool, "
+                    "repository, gate, or generated artifact may not silently revise it"
+                ),
             )
 
         capability = self.select_capability(record.work, capabilities)
@@ -357,8 +465,9 @@ class OperationalCognitionEngine:
                 reason="target_action_not_yet_executed",
                 capability=capability.name,
                 next_action=(
-                    f"use {capability.name} to perform the smallest target-system "
-                    f"action that produces: {record.work.expected_outcome}"
+                    f"use {capability.name} to perform the strongest coherent target-system "
+                    f"action that advances the operator objective toward: "
+                    f"{record.work.expected_outcome}"
                 ),
             )
 
@@ -383,6 +492,38 @@ class OperationalCognitionEngine:
                 ),
             )
 
+        if record.work.operation in WRITE_OPERATIONS:
+            advance = record.advance_receipt
+            if advance is None:
+                return Decision(
+                    state=DecisionState.EXECUTE,
+                    reason="progress_and_excellence_proof_required",
+                    capability=capability.name,
+                    next_action=(
+                        "prove a positive forward delta and record TOP_TIER quality evidence "
+                        "before persistence or completion"
+                    ),
+                )
+
+            blockers = advance.blockers()
+            if blockers:
+                if "operator_intent_not_preserved" in blockers:
+                    return Decision(
+                        state=DecisionState.BLOCKED,
+                        reason="operator_authority_violation",
+                        capability=capability.name,
+                        exact_blocker="advance receipt shows operator intent was not preserved",
+                    )
+                return Decision(
+                    state=DecisionState.EXECUTE,
+                    reason="progress_or_excellence_below_top_tier",
+                    capability=capability.name,
+                    next_action=(
+                        "continue engineering until the forward delta and TOP_TIER quality "
+                        "contract pass: " + "; ".join(blockers)
+                    ),
+                )
+
         if record.work.requires_persistence and not record.has_persisted_ledger():
             return Decision(
                 state=DecisionState.EXECUTE,
@@ -390,19 +531,19 @@ class OperationalCognitionEngine:
                 capability=capability.name,
                 next_action=(
                     "persist the execution receipt, artifact pointer, and handoff "
-                    "in the canonical ledger"
+                    "without substituting bookkeeping for the completed advance"
                 ),
             )
 
         return Decision(
             state=DecisionState.COMPLETE,
-            reason="verified_and_persisted",
+            reason="progress_top_tier_excellence_verified_and_persisted",
             capability=capability.name,
         )
 
 
 def route_source(kind: SourceKind) -> str:
-    """Return the canonical source-selection rule for a request."""
+    """Return the source-selection rule for a request."""
     return {
         SourceKind.PRIVATE_CONNECTED: "connected_private_source",
         SourceKind.CONVERSATION_FILE: "files_surface",
@@ -417,6 +558,7 @@ def completion_summary(
     decision: Decision,
 ) -> Mapping[str, object]:
     """Return the minimum machine-readable operator summary."""
+    advance = record.advance_receipt
     return {
         "work_id": record.work.work_id,
         "state": decision.state.value,
@@ -425,6 +567,20 @@ def completion_summary(
         "capability": decision.capability,
         "next_action": decision.next_action,
         "exact_blocker": decision.exact_blocker,
+        "operator_intent_preserved": record.work.operator_intent_preserved,
+        "objective_changed_by_system": record.work.objective_changed_by_system,
+        "advance": None
+        if advance is None
+        else {
+            "progress_delta": list(advance.progress_delta),
+            "quality_level": advance.quality_level.value,
+            "quality_blockers": list(advance.blockers()),
+            "operator_intent_preserved": advance.operator_intent_preserved,
+            "prior_gains_preserved": advance.prior_gains_preserved,
+            "quality_ceiling_assessed": advance.quality_ceiling_assessed,
+            "known_stronger_path_ignored": advance.known_stronger_path_ignored,
+            "evidence_refs": list(advance.evidence_refs),
+        },
         "claims": [
             {
                 "text": claim.text,
