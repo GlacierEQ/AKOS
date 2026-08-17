@@ -239,9 +239,10 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
         "operational_completeness",
     }
 
-    assert "no_governance_substitution_for_progress" in payload["anti_loop_rules"]
-    assert "no_completion_below_top_tier_quality" in payload["anti_loop_rules"]
-    assert "no_model_or_generated_artifact_override_of_operator_intent" in payload["anti_loop_rules"]
+    anti_loop_rules = payload["anti_loop_rules"]
+    assert "no_governance_substitution_for_progress" in anti_loop_rules
+    assert "no_completion_below_top_tier_quality" in anti_loop_rules
+    assert "no_model_or_generated_artifact_override_of_operator_intent" in anti_loop_rules
     assert payload["promotion_gate"]["operator_intent_preserved"] == "required"
     assert payload["promotion_gate"]["positive_progress_delta_for_mutation"] == "required"
     assert payload["promotion_gate"]["top_tier_excellence_for_mutation"] == "required"
