@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/GlacierEQ/AKOS/main/schemas/operational_cognition.schema.json",
   "title": "AKOS-OC-001 Operational Cognition Record",
-  "description": "Machine-readable contract for AKOS operator-bound work, progress, top-tier excellence, claims, capability selection, receipts, and completion status.",
+  "description": "Machine contract for immutable operator intent, evidence-bound progress, top-tier excellence, receipts, and completion status.",
   "type": "object",
   "required": [
     "work",
@@ -21,6 +21,7 @@
         "operation",
         "source_kind",
         "expected_outcome",
+        "intent_binding",
         "operator_authorized",
         "explicit_approval"
       ],
@@ -50,11 +51,11 @@
           ]
         },
         "expected_outcome": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "intent_binding": {"$ref": "#/definitions/operatorIntentBinding"},
         "operator_authorized": {"type": "boolean"},
         "explicit_approval": {"type": "boolean"},
         "requires_verification": {"type": "boolean", "default": true},
         "requires_persistence": {"type": "boolean", "default": true},
-        "operator_intent_preserved": {"type": "boolean", "default": true},
         "objective_changed_by_system": {"type": "boolean", "default": false}
       },
       "additionalProperties": false
@@ -72,69 +73,14 @@
       "additionalProperties": false
     },
     "advance": {
-      "type": ["object", "null"],
-      "properties": {
-        "progress_delta": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"type": "string", "minLength": 1}
-        },
-        "quality_level": {
-          "type": "string",
-          "enum": ["baseline", "top_tier"]
-        },
-        "criteria": {
-          "type": "object",
-          "required": [
-            "architecture",
-            "correctness",
-            "maintainability",
-            "failure_handling",
-            "security",
-            "testing",
-            "integration",
-            "documentation",
-            "operational_completeness"
-          ],
-          "properties": {
-            "architecture": {"$ref": "#/definitions/qualityDisposition"},
-            "correctness": {"$ref": "#/definitions/qualityDisposition"},
-            "maintainability": {"$ref": "#/definitions/qualityDisposition"},
-            "failure_handling": {"$ref": "#/definitions/qualityDisposition"},
-            "security": {"$ref": "#/definitions/qualityDisposition"},
-            "testing": {"$ref": "#/definitions/qualityDisposition"},
-            "integration": {"$ref": "#/definitions/qualityDisposition"},
-            "documentation": {"$ref": "#/definitions/qualityDisposition"},
-            "operational_completeness": {"$ref": "#/definitions/qualityDisposition"}
-          },
-          "additionalProperties": false
-        },
-        "evidence_refs": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"type": "string", "minLength": 1}
-        },
-        "operator_intent_preserved": {"type": "boolean"},
-        "prior_gains_preserved": {"type": "boolean"},
-        "quality_ceiling_assessed": {"type": "boolean"},
-        "known_stronger_path_ignored": {"type": "boolean"},
-        "known_blockers": {
-          "type": "array",
-          "items": {"type": "string", "minLength": 1}
-        }
-      },
-      "required": [
-        "progress_delta",
-        "quality_level",
-        "criteria",
-        "evidence_refs",
-        "operator_intent_preserved",
-        "prior_gains_preserved",
-        "quality_ceiling_assessed",
-        "known_stronger_path_ignored",
-        "known_blockers"
-      ],
-      "additionalProperties": false
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/definitions/advanceReceipt"}
+      ]
+    },
+    "advance_history": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/advanceReceipt"}
     },
     "claims": {
       "type": "array",
@@ -234,9 +180,161 @@
     }
   },
   "definitions": {
-    "qualityDisposition": {
-      "type": "string",
-      "enum": ["pass", "not_applicable", "fail"]
+    "operatorIntentBinding": {
+      "type": "object",
+      "required": [
+        "intent_id",
+        "source_ref",
+        "goal",
+        "expected_outcome",
+        "content_hash",
+        "bound_at"
+      ],
+      "properties": {
+        "intent_id": {"type": "string", "minLength": 1},
+        "source_ref": {"type": "string", "minLength": 1},
+        "goal": {"type": "string", "minLength": 1},
+        "expected_outcome": {"type": "string", "minLength": 1},
+        "content_hash": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "bound_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "progressDelta": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "description",
+        "before_state_ref",
+        "after_state_ref",
+        "provider_receipt"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "capability",
+            "reliability",
+            "performance",
+            "security",
+            "composability",
+            "operational_reach",
+            "user_value",
+            "developer_velocity",
+            "observability",
+            "evidence_strength",
+            "recovery_strength",
+            "integration_depth"
+          ]
+        },
+        "description": {"type": "string", "minLength": 1},
+        "before_state_ref": {"type": "string", "minLength": 1},
+        "after_state_ref": {"type": "string", "minLength": 1},
+        "provider_receipt": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "qualityCriterionAssessment": {
+      "type": "object",
+      "required": ["disposition", "evidence_refs"],
+      "properties": {
+        "disposition": {
+          "type": "string",
+          "enum": ["pass", "not_applicable", "fail"]
+        },
+        "rationale": {"type": ["string", "null"]},
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"disposition": {"const": "not_applicable"}},
+            "required": ["disposition"]
+          },
+          "then": {
+            "required": ["rationale"],
+            "properties": {
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "advanceReceipt": {
+      "type": "object",
+      "required": [
+        "revision",
+        "intent_hash",
+        "progress_delta",
+        "quality_level",
+        "criteria",
+        "validation_receipt",
+        "evidence_refs",
+        "prior_gains_preserved",
+        "quality_ceiling_assessed",
+        "known_stronger_path_ignored",
+        "known_blockers"
+      ],
+      "properties": {
+        "revision": {"type": "integer", "minimum": 1},
+        "intent_hash": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "progress_delta": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/progressDelta"}
+        },
+        "quality_level": {
+          "type": "string",
+          "enum": ["baseline", "top_tier"]
+        },
+        "criteria": {
+          "type": "object",
+          "required": [
+            "architecture",
+            "correctness",
+            "maintainability",
+            "failure_handling",
+            "security",
+            "testing",
+            "integration",
+            "documentation",
+            "operational_completeness"
+          ],
+          "properties": {
+            "architecture": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "correctness": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "maintainability": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "failure_handling": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "security": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "testing": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "integration": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "documentation": {"$ref": "#/definitions/qualityCriterionAssessment"},
+            "operational_completeness": {
+              "$ref": "#/definitions/qualityCriterionAssessment"
+            }
+          },
+          "additionalProperties": false
+        },
+        "validation_receipt": {"type": "string", "minLength": 1},
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "prior_gains_preserved": {"type": "boolean"},
+        "quality_ceiling_assessed": {"type": "boolean"},
+        "known_stronger_path_ignored": {"type": "boolean"},
+        "known_blockers": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
