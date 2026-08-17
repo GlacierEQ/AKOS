@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-from operational_cognition.engine import OperationClass, SourceKind, WorkItem
+from operational_cognition.engine import (
+    OperationClass,
+    OperatorIntentBinding,
+    SourceKind,
+    WorkItem,
+)
 from operational_cognition.topology import (
     ArchitectureSnapshot,
     InfrastructureMode,
@@ -18,13 +23,22 @@ ALL_OPERATIONS = frozenset(OperationClass)
 
 
 def work(target_system: str = "github_actions.private_workload_ci") -> WorkItem:
+    goal = "Validate a private AKOS workload"
+    expected_outcome = "a receipt-backed test result"
+    binding = OperatorIntentBinding.bind(
+        intent_id="AKOS-TOPOLOGY-INTENT-001",
+        source_ref="test://operator/topology-intent",
+        goal=goal,
+        expected_outcome=expected_outcome,
+    )
     return WorkItem(
         work_id="AKOS-TOPOLOGY-001",
-        goal="Validate a private AKOS workload",
+        goal=goal,
         target_system=target_system,
         operation=OperationClass.ANALYZE,
         source_kind=SourceKind.PRIVATE_CONNECTED,
-        expected_outcome="a receipt-backed test result",
+        expected_outcome=expected_outcome,
+        intent_binding=binding,
     )
 
 

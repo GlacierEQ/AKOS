@@ -1,12 +1,22 @@
 {
   "canonical_id": "AKOS-OC-001",
   "name": "AKOS Operational Cognition",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "status": "active_draft",
   "owner": "AKOS Cognitive Kernel and Colossal Orchestrator",
-  "effective_date": "2026-07-28",
-  "purpose": "Convert model capability, tool power, tool literacy, architecture literacy, orchestration, verification, persistence, and standing authority into receipt-backed completed work without redundant permission loops.",
+  "final_human_authority": "Casey Del Carpio Barton",
+  "effective_date": "2026-08-17",
+  "purpose": "Convert operator intent, model capability, tool power, architecture literacy, orchestration, verification, persistence, and standing authority into maximum coherent forward progress at top-tier engineering quality with receipt-backed completed work.",
+  "priority_order": [
+    "progress",
+    "excellence",
+    "proof",
+    "governance"
+  ],
   "dimensions": [
+    "progress",
+    "excellence",
+    "operator_authority",
     "model_capability",
     "tool_power",
     "tool_literacy",
@@ -16,6 +26,101 @@
     "persistence",
     "execution_authority"
   ],
+  "operator_authority": {
+    "final_human_authority": "Casey Del Carpio Barton",
+    "model_role": "subordinate_execution_instrument",
+    "operator_controls": [
+      "project_objective",
+      "intended_meaning",
+      "architecture_ambition",
+      "priority",
+      "acceptable_trade_space"
+    ],
+    "generated_artifact_override": "forbidden",
+    "repository_or_gate_override": "forbidden",
+    "system_objective_change_without_operator_authority": "forbidden",
+    "operator_intent_preservation": "required",
+    "truth_state_promotion": "evidence_bound",
+    "intent_binding": {
+      "required_at_intake": true,
+      "immutable_fields": [
+        "intent_id",
+        "source_ref",
+        "goal",
+        "expected_outcome",
+        "content_hash"
+      ],
+      "hash_algorithm": "sha256",
+      "work_goal_must_match_binding": true,
+      "work_expected_outcome_must_match_binding": true,
+      "advance_receipt_must_match_intent_hash": true,
+      "self_attested_preserved_boolean_is_sufficient": false
+    }
+  },
+  "progress_standard": {
+    "mutation_forward_delta": "required",
+    "acceptable_delta_dimensions": [
+      "capability",
+      "reliability",
+      "performance",
+      "security",
+      "composability",
+      "operational_reach",
+      "user_value",
+      "developer_velocity",
+      "observability",
+      "evidence_strength",
+      "recovery_strength",
+      "integration_depth"
+    ],
+    "delta_contract": {
+      "before_state_ref": "required",
+      "after_state_ref": "required",
+      "before_and_after_must_differ": true,
+      "provider_receipt": "required",
+      "provider_receipt_must_be_authoritative_for_active_record": true,
+      "plain_text_assertion_is_sufficient": false
+    },
+    "smallest_change_as_default": "forbidden",
+    "minimum_viable_scope_as_default": "forbidden",
+    "report_only_without_delta": "forbidden_except_audit_investigation_or_evidence_recovery",
+    "selection_rule": "strongest_coherent_advance_under_operator_intent"
+  },
+  "excellence_standard": {
+    "completion_level": "top_tier",
+    "definition": "strongest professional engineering quality reasonably achievable for the active scope and constraints",
+    "required_dimensions": [
+      "architecture",
+      "correctness",
+      "maintainability",
+      "failure_handling",
+      "security",
+      "testing",
+      "integration",
+      "documentation",
+      "operational_completeness"
+    ],
+    "criterion_contract": {
+      "disposition": "required",
+      "evidence_refs": "required",
+      "evidence_must_bind_to_authoritative_record_receipt": true,
+      "not_applicable_requires_nonempty_rationale": true,
+      "applicable_failed_dimension_at_completion": "forbidden"
+    },
+    "prior_verified_gains_preserved_or_deliberately_superseded": "required",
+    "quality_ceiling_assessed": "required",
+    "known_stronger_feasible_path_ignored": "forbidden",
+    "authoritative_validation_receipt": "required_for_mutation",
+    "material_quality_blocker_at_completion": "forbidden"
+  },
+  "advance_receipt_lifecycle": {
+    "revisioned": true,
+    "first_revision": 1,
+    "replacement_rule": "append_next_revision",
+    "superseded_receipts_preserved": true,
+    "decision_uses": "latest_revision",
+    "history_may_be_discarded_for_repair": false
+  },
   "pipeline": [
     "intake",
     "bind",
@@ -90,6 +195,7 @@
   },
   "execution_authority": {
     "default_mode": "execute_verify_persist_report",
+    "final_human_authority": "Casey Del Carpio Barton",
     "standing_authority_sources": [
       "operator_task",
       "established_objective",
@@ -121,12 +227,15 @@
     "pr_is_completion_when_safe_release_remains": false
   },
   "completion_requirements": [
+    "immutable_operator_intent_binding_matches_work_and_advance",
     "verified_architecture_discovered_or_absence_established",
     "requested_action_executed_in_correct_plane",
+    "evidence_bound_positive_forward_progress_delta_for_mutating_work",
+    "top_tier_excellence_receipt_for_mutating_work",
     "safe_verified_change_released_not_merely_proposed",
     "provider_receipt_recorded",
-    "authoritative_validation_completed",
-    "result_and_provenance_persisted",
+    "authoritative_validation_completed_for_every_mutation",
+    "result_and_provenance_persisted_when_required",
     "artifact_or_changed_state_handed_off"
   ],
   "mutation_gates": {
@@ -136,13 +245,26 @@
     "merge_verified_change": "auto_execute_if_authorized_green_and_recoverable",
     "mutate_irreversible": "explicit_approval",
     "external_send": "explicit_approval_unless_already_requested",
-    "legal_file": "explicit_approval"
+    "legal_file": "explicit_approval",
+    "mutation_verification_bypass": "forbidden"
   },
   "anti_loop_rules": [
     "no_plan_substitution_for_execution",
+    "no_smallest_change_as_default_objective",
+    "no_minimum_viable_scope_as_default_objective",
+    "no_governance_substitution_for_progress",
+    "no_completion_without_evidence_bound_positive_mutation_delta",
+    "no_completion_below_top_tier_quality",
+    "no_self_attested_operator_intent_as_sole_authority",
+    "no_model_or_generated_artifact_override_of_operator_intent",
+    "no_system_objective_change_without_operator_authority",
+    "no_known_stronger_feasible_path_ignored_for_convenience",
+    "no_fabricated_or_unbound_excellence_evidence",
+    "no_mutation_verification_bypass",
+    "no_discarding_advance_receipt_history_during_repair",
     "no_completion_without_architecture_discovery",
     "no_completion_without_verification",
-    "no_completion_without_persistence",
+    "no_completion_without_required_persistence",
     "no_retry_without_changed_condition",
     "no_memory_substitution_for_available_authoritative_source",
     "no_institutional_title_as_automatic_truth",
@@ -157,10 +279,13 @@
   ],
   "implementation": {
     "runtime": "operational_cognition/engine.py",
+    "public_api": "operational_cognition/__init__.py",
+    "progress_excellence_authority_law": "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md",
     "execution_authority_runtime": "operational_cognition/execution_authority.py",
     "topology_runtime": "operational_cognition/topology.py",
     "tests": [
       "operational_cognition/test_engine.py",
+      "operational_cognition/test_excellence_enforcement.py",
       "operational_cognition/test_execution_authority.py",
       "operational_cognition/test_topology.py",
       "operational_cognition/test_contracts.py"
@@ -180,13 +305,17 @@
     "private_receipt_repo": "GlacierEQ/llm-runner-teams"
   },
   "promotion_gate": {
+    "immutable_operator_intent_binding": "required",
+    "evidence_bound_positive_progress_delta_for_mutation": "required",
+    "top_tier_excellence_for_mutation": "required",
+    "authoritative_mutation_validation": "required",
     "topology_tests": "required",
     "public_runner_test_receipt": "required",
     "unit_tests": "required",
     "read_only_connector_probe": "required",
     "reversible_write_probe": "required",
     "provider_receipt": "required",
-    "ledger_receipt": "required",
+    "ledger_receipt": "required_when_persistence_required",
     "human_review": "required_only_when_confirmation_triggered"
   }
 }
