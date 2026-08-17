@@ -225,7 +225,10 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert progress["minimum_viable_scope_as_default"] == "forbidden"
     assert progress["selection_rule"] == "strongest_coherent_advance_under_operator_intent"
     assert progress["delta_contract"]["before_and_after_must_differ"] is True
-    assert progress["delta_contract"]["provider_receipt_must_be_authoritative_for_active_record"] is True
+    assert (
+        progress["delta_contract"]["provider_receipt_must_be_authoritative_for_active_record"]
+        is True
+    )
     assert progress["delta_contract"]["plain_text_assertion_is_sufficient"] is False
 
     excellence = payload["excellence_standard"]
@@ -234,7 +237,10 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert excellence["quality_ceiling_assessed"] == "required"
     assert excellence["material_quality_blocker_at_completion"] == "forbidden"
     assert excellence["criterion_contract"]["not_applicable_requires_nonempty_rationale"] is True
-    assert excellence["criterion_contract"]["evidence_must_bind_to_authoritative_record_receipt"] is True
+    assert (
+        excellence["criterion_contract"]["evidence_must_bind_to_authoritative_record_receipt"]
+        is True
+    )
     assert set(excellence["required_dimensions"]) == {
         "architecture",
         "correctness",
