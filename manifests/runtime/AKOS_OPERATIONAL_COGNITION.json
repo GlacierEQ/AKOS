@@ -1,12 +1,22 @@
 {
   "canonical_id": "AKOS-OC-001",
   "name": "AKOS Operational Cognition",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "active_draft",
   "owner": "AKOS Cognitive Kernel and Colossal Orchestrator",
-  "effective_date": "2026-07-28",
-  "purpose": "Convert model capability, tool power, tool literacy, architecture literacy, orchestration, verification, persistence, and standing authority into receipt-backed completed work without redundant permission loops.",
+  "final_human_authority": "Casey Del Carpio Barton",
+  "effective_date": "2026-08-17",
+  "purpose": "Convert operator intent, model capability, tool power, architecture literacy, orchestration, verification, persistence, and standing authority into maximum coherent forward progress at top-tier engineering quality with receipt-backed completed work.",
+  "priority_order": [
+    "progress",
+    "excellence",
+    "proof",
+    "governance"
+  ],
   "dimensions": [
+    "progress",
+    "excellence",
+    "operator_authority",
     "model_capability",
     "tool_power",
     "tool_literacy",
@@ -16,6 +26,66 @@
     "persistence",
     "execution_authority"
   ],
+  "operator_authority": {
+    "final_human_authority": "Casey Del Carpio Barton",
+    "model_role": "subordinate_execution_instrument",
+    "operator_controls": [
+      "project_objective",
+      "intended_meaning",
+      "architecture_ambition",
+      "priority",
+      "acceptable_trade_space"
+    ],
+    "generated_artifact_override": "forbidden",
+    "repository_or_gate_override": "forbidden",
+    "system_objective_change_without_operator_authority": "forbidden",
+    "operator_intent_preservation": "required",
+    "truth_state_promotion": "evidence_bound"
+  },
+  "progress_standard": {
+    "mutation_forward_delta": "required",
+    "acceptable_delta_dimensions": [
+      "capability",
+      "reliability",
+      "performance",
+      "security",
+      "composability",
+      "operational_reach",
+      "user_value",
+      "developer_velocity",
+      "observability",
+      "evidence_strength",
+      "recovery_strength",
+      "integration_depth"
+    ],
+    "smallest_change_as_default": "forbidden",
+    "minimum_viable_scope_as_default": "forbidden",
+    "report_only_without_delta": "forbidden_except_audit_investigation_or_evidence_recovery",
+    "selection_rule": "strongest_coherent_advance_under_operator_intent"
+  },
+  "excellence_standard": {
+    "completion_level": "top_tier",
+    "definition": "strongest professional engineering quality reasonably achievable for the active scope and constraints",
+    "required_dimensions": [
+      "architecture",
+      "correctness",
+      "maintainability",
+      "failure_handling",
+      "security",
+      "testing",
+      "integration",
+      "documentation",
+      "operational_completeness"
+    ],
+    "applicable_failed_dimension_at_completion": "forbidden",
+    "not_applicable_requires_real_scope_basis": true,
+    "operator_intent_preserved": "required",
+    "prior_verified_gains_preserved_or_deliberately_superseded": "required",
+    "quality_ceiling_assessed": "required",
+    "known_stronger_feasible_path_ignored": "forbidden",
+    "evidence_refs": "required",
+    "material_quality_blocker_at_completion": "forbidden"
+  },
   "pipeline": [
     "intake",
     "bind",
@@ -90,6 +160,7 @@
   },
   "execution_authority": {
     "default_mode": "execute_verify_persist_report",
+    "final_human_authority": "Casey Del Carpio Barton",
     "standing_authority_sources": [
       "operator_task",
       "established_objective",
@@ -121,8 +192,11 @@
     "pr_is_completion_when_safe_release_remains": false
   },
   "completion_requirements": [
+    "operator_intent_preserved",
     "verified_architecture_discovered_or_absence_established",
     "requested_action_executed_in_correct_plane",
+    "positive_forward_progress_delta_for_mutating_work",
+    "top_tier_excellence_receipt_for_mutating_work",
     "safe_verified_change_released_not_merely_proposed",
     "provider_receipt_recorded",
     "authoritative_validation_completed",
@@ -140,6 +214,14 @@
   },
   "anti_loop_rules": [
     "no_plan_substitution_for_execution",
+    "no_smallest_change_as_default_objective",
+    "no_minimum_viable_scope_as_default_objective",
+    "no_governance_substitution_for_progress",
+    "no_completion_without_positive_mutation_delta",
+    "no_completion_below_top_tier_quality",
+    "no_model_or_generated_artifact_override_of_operator_intent",
+    "no_system_objective_change_without_operator_authority",
+    "no_known_stronger_feasible_path_ignored_for_convenience",
     "no_completion_without_architecture_discovery",
     "no_completion_without_verification",
     "no_completion_without_persistence",
@@ -157,6 +239,7 @@
   ],
   "implementation": {
     "runtime": "operational_cognition/engine.py",
+    "progress_excellence_authority_law": "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md",
     "execution_authority_runtime": "operational_cognition/execution_authority.py",
     "topology_runtime": "operational_cognition/topology.py",
     "tests": [
@@ -180,6 +263,9 @@
     "private_receipt_repo": "GlacierEQ/llm-runner-teams"
   },
   "promotion_gate": {
+    "operator_intent_preserved": "required",
+    "positive_progress_delta_for_mutation": "required",
+    "top_tier_excellence_for_mutation": "required",
     "topology_tests": "required",
     "public_runner_test_receipt": "required",
     "unit_tests": "required",
