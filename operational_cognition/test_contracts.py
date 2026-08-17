@@ -194,3 +194,58 @@ def test_verified_reversible_improvements_execute_without_redundant_permission()
     assert payload["promotion_gate"]["human_review"] == (
         "required_only_when_confirmation_triggered"
     )
+
+
+def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
+    path = ROOT / "manifests/runtime/AKOS_OPERATIONAL_COGNITION.json"
+    with path.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+
+    assert payload["priority_order"] == [
+        "progress",
+        "excellence",
+        "proof",
+        "governance",
+    ]
+
+    authority = payload["operator_authority"]
+    assert authority["final_human_authority"] == "Casey Del Carpio Barton"
+    assert authority["model_role"] == "subordinate_execution_instrument"
+    assert authority["generated_artifact_override"] == "forbidden"
+    assert authority["repository_or_gate_override"] == "forbidden"
+    assert authority["system_objective_change_without_operator_authority"] == "forbidden"
+    assert authority["operator_intent_preservation"] == "required"
+
+    progress = payload["progress_standard"]
+    assert progress["mutation_forward_delta"] == "required"
+    assert progress["smallest_change_as_default"] == "forbidden"
+    assert progress["minimum_viable_scope_as_default"] == "forbidden"
+    assert progress["selection_rule"] == "strongest_coherent_advance_under_operator_intent"
+
+    excellence = payload["excellence_standard"]
+    assert excellence["completion_level"] == "top_tier"
+    assert excellence["known_stronger_feasible_path_ignored"] == "forbidden"
+    assert excellence["quality_ceiling_assessed"] == "required"
+    assert excellence["material_quality_blocker_at_completion"] == "forbidden"
+    assert set(excellence["required_dimensions"]) == {
+        "architecture",
+        "correctness",
+        "maintainability",
+        "failure_handling",
+        "security",
+        "testing",
+        "integration",
+        "documentation",
+        "operational_completeness",
+    }
+
+    assert "no_governance_substitution_for_progress" in payload["anti_loop_rules"]
+    assert "no_completion_below_top_tier_quality" in payload["anti_loop_rules"]
+    assert "no_model_or_generated_artifact_override_of_operator_intent" in payload["anti_loop_rules"]
+    assert payload["promotion_gate"]["operator_intent_preserved"] == "required"
+    assert payload["promotion_gate"]["positive_progress_delta_for_mutation"] == "required"
+    assert payload["promotion_gate"]["top_tier_excellence_for_mutation"] == "required"
+
+    law = (ROOT / "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md").read_text(encoding="utf-8")
+    assert "PROGRESS -> EXCELLENCE -> PROOF -> GOVERNANCE" in law
+    assert "EXCELLENCE` has one accepted completion level: `top_tier`" in law
