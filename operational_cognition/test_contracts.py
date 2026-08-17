@@ -189,6 +189,7 @@ def test_verified_reversible_improvements_execute_without_redundant_permission()
     assert payload["mutation_gates"]["merge_verified_change"] == (
         "auto_execute_if_authorized_green_and_recoverable"
     )
+    assert payload["mutation_gates"]["mutation_verification_bypass"] == "forbidden"
     assert "no_redundant_confirmation_after_green_gates" in payload["anti_loop_rules"]
     assert "no_pr_as_completion_when_safe_merge_is_authorized" in payload["anti_loop_rules"]
     assert payload["promotion_gate"]["human_review"] == (
@@ -215,18 +216,25 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert authority["repository_or_gate_override"] == "forbidden"
     assert authority["system_objective_change_without_operator_authority"] == "forbidden"
     assert authority["operator_intent_preservation"] == "required"
+    assert authority["intent_binding"]["required_at_intake"] is True
+    assert authority["intent_binding"]["self_attested_preserved_boolean_is_sufficient"] is False
 
     progress = payload["progress_standard"]
     assert progress["mutation_forward_delta"] == "required"
     assert progress["smallest_change_as_default"] == "forbidden"
     assert progress["minimum_viable_scope_as_default"] == "forbidden"
     assert progress["selection_rule"] == "strongest_coherent_advance_under_operator_intent"
+    assert progress["delta_contract"]["before_and_after_must_differ"] is True
+    assert progress["delta_contract"]["provider_receipt_must_be_authoritative_for_active_record"] is True
+    assert progress["delta_contract"]["plain_text_assertion_is_sufficient"] is False
 
     excellence = payload["excellence_standard"]
     assert excellence["completion_level"] == "top_tier"
     assert excellence["known_stronger_feasible_path_ignored"] == "forbidden"
     assert excellence["quality_ceiling_assessed"] == "required"
     assert excellence["material_quality_blocker_at_completion"] == "forbidden"
+    assert excellence["criterion_contract"]["not_applicable_requires_nonempty_rationale"] is True
+    assert excellence["criterion_contract"]["evidence_must_bind_to_authoritative_record_receipt"] is True
     assert set(excellence["required_dimensions"]) == {
         "architecture",
         "correctness",
@@ -239,13 +247,25 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
         "operational_completeness",
     }
 
+    lifecycle = payload["advance_receipt_lifecycle"]
+    assert lifecycle["revisioned"] is True
+    assert lifecycle["superseded_receipts_preserved"] is True
+    assert lifecycle["decision_uses"] == "latest_revision"
+
     anti_loop_rules = payload["anti_loop_rules"]
     assert "no_governance_substitution_for_progress" in anti_loop_rules
     assert "no_completion_below_top_tier_quality" in anti_loop_rules
+    assert "no_self_attested_operator_intent_as_sole_authority" in anti_loop_rules
     assert "no_model_or_generated_artifact_override_of_operator_intent" in anti_loop_rules
-    assert payload["promotion_gate"]["operator_intent_preserved"] == "required"
-    assert payload["promotion_gate"]["positive_progress_delta_for_mutation"] == "required"
-    assert payload["promotion_gate"]["top_tier_excellence_for_mutation"] == "required"
+    assert "no_fabricated_or_unbound_excellence_evidence" in anti_loop_rules
+    assert "no_mutation_verification_bypass" in anti_loop_rules
+    assert "no_discarding_advance_receipt_history_during_repair" in anti_loop_rules
+
+    promotion = payload["promotion_gate"]
+    assert promotion["immutable_operator_intent_binding"] == "required"
+    assert promotion["evidence_bound_positive_progress_delta_for_mutation"] == "required"
+    assert promotion["top_tier_excellence_for_mutation"] == "required"
+    assert promotion["authoritative_mutation_validation"] == "required"
 
     law = (ROOT / "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md").read_text(encoding="utf-8")
     assert "PROGRESS -> EXCELLENCE -> PROOF -> GOVERNANCE" in law
