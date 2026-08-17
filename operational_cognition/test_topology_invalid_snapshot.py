@@ -1,4 +1,9 @@
-from operational_cognition.engine import OperationClass, SourceKind, WorkItem
+from operational_cognition.engine import (
+    OperationClass,
+    OperatorIntentBinding,
+    SourceKind,
+    WorkItem,
+)
 from operational_cognition.topology import (
     ArchitectureSnapshot,
     InfrastructureMode,
@@ -10,13 +15,21 @@ from operational_cognition.topology import (
 
 
 def test_invalid_topology_cannot_authorize_new_execution_plane():
+    goal = "exercise invalid topology handling"
+    expected_outcome = "no architecture mutation authorization"
     work = WorkItem(
         work_id="AKOS-TOPOLOGY-INVALID-001",
-        goal="exercise invalid topology handling",
+        goal=goal,
         target_system="example.target",
         operation=OperationClass.ANALYZE,
         source_kind=SourceKind.PRIVATE_CONNECTED,
-        expected_outcome="no architecture mutation authorization",
+        expected_outcome=expected_outcome,
+        intent_binding=OperatorIntentBinding.bind(
+            intent_id="AKOS-TOPOLOGY-INVALID-INTENT-001",
+            source_ref="test://operator/invalid-topology-intent",
+            goal=goal,
+            expected_outcome=expected_outcome,
+        ),
     )
     duplicate = SystemNode(
         name="duplicate",
