@@ -252,10 +252,16 @@ class AdvanceReceipt:
             disposition = self.criteria[name]
             if disposition == QualityDisposition.FAIL:
                 blockers.append(f"quality_criterion_failed:{name}")
-            elif disposition not in {
-                QualityDisposition.PASS,
-                QualityDisposition.NOT_APPLICABLE,
-            }:
+            elif disposition == QualityDisposition.NOT_APPLICABLE:
+                reason_prefix = f"not_applicable:{name}:"
+                has_reason = any(
+                    reference.startswith(reason_prefix)
+                    and reference[len(reason_prefix) :].strip()
+                    for reference in self.evidence_refs
+                )
+                if not has_reason:
+                    blockers.append(f"not_applicable_reason_missing:{name}")
+            elif disposition != QualityDisposition.PASS:
                 blockers.append(f"quality_criterion_invalid:{name}")
 
         return tuple(blockers)
