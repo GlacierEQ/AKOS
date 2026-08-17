@@ -1,4 +1,9 @@
-from operational_cognition.engine import OperationClass, SourceKind, WorkItem
+from operational_cognition.engine import (
+    OperationClass,
+    OperatorIntentBinding,
+    SourceKind,
+    WorkItem,
+)
 from operational_cognition.topology import (
     ArchitectureSnapshot,
     InfrastructureMode,
@@ -10,13 +15,21 @@ from operational_cognition.topology import (
 
 
 def _work() -> WorkItem:
+    goal = "build a missing execution boundary"
+    expected_outcome = "measured new capability"
     return WorkItem(
         work_id="AKOS-TOPOLOGY-NEW-ROLE-001",
-        goal="build a missing execution boundary",
+        goal=goal,
         target_system="new.target",
         operation=OperationClass.ANALYZE,
         source_kind=SourceKind.PRIVATE_CONNECTED,
-        expected_outcome="measured new capability",
+        expected_outcome=expected_outcome,
+        intent_binding=OperatorIntentBinding.bind(
+            intent_id="AKOS-TOPOLOGY-NEW-ROLE-INTENT-001",
+            source_ref="test://operator/new-role-intent",
+            goal=goal,
+            expected_outcome=expected_outcome,
+        ),
     )
 
 
