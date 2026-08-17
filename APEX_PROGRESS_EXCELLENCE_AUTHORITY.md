@@ -2,7 +2,7 @@
 
 Specification ID: AKOS-LAW-021
 Status: Active
-Version: 1.0.0
+Version: 1.1.0
 Effective: 2026-08-17
 Final human authority: Casey Del Carpio Barton
 
@@ -37,6 +37,12 @@ The following are hard failures:
 
 Operator authority does not convert an unverified external fact into independently verified fact. Truth-state classification remains evidence-bound. Authority controls intent, objective, direction, and delegated action; proof controls factual state promotion.
 
+### Immutable intent binding
+
+Authority enforcement may not depend only on a model or caller asserting that intent was preserved. At intake, the active goal and expected outcome are bound to an immutable `OperatorIntentBinding` containing an intent identifier, source reference, and SHA-256 content hash.
+
+The runtime rejects work when the active goal or expected outcome differs from that binding, when the binding hash does not match its bound content, or when an advance receipt does not carry the same intent hash. This prevents a downstream agent from changing the objective and then self-certifying the changed objective as compliant.
+
 ## Excellence means top-tier quality
 
 `EXCELLENCE` has one accepted completion level: `top_tier`.
@@ -55,15 +61,16 @@ Every material implementation must address these dimensions:
 8. documentation when contracts, interfaces, recovery, or operation materially change;
 9. operational completeness, including the last usable inch.
 
-A dimension may be `not_applicable` only when its irrelevance is explicit. A known failed applicable dimension prevents top-tier completion.
+Each quality dimension has a structured assessment with a disposition and evidence references. `not_applicable` additionally requires a non-empty criterion-specific rationale. A failed applicable dimension prevents top-tier completion.
 
 Top-tier completion also requires:
 
-- operator intent preserved;
+- the immutable operator-intent hash still matches;
 - prior verified gains preserved or deliberately superseded with evidence;
 - the quality ceiling actually assessed;
 - no known materially stronger feasible path ignored merely because the weaker path was smaller, cheaper, safer-looking, or easier to govern;
-- evidence references supporting the quality claim;
+- quality evidence bound to authoritative receipts from the active execution record;
+- authoritative validation for every mutation;
 - no unresolved blocker that materially defeats the claimed capability.
 
 ## Progress requirement
@@ -83,6 +90,8 @@ For mutating engineering work, completion requires a positive forward delta in o
 - recovery strength;
 - integration depth.
 
+A progress delta is not a sentence saying that something changed. It must contain a before-state reference, a different after-state reference, and a provider receipt that belongs to the authoritative execution or validation record.
+
 Maintenance qualifies when it materially improves one of those dimensions. Pure bookkeeping does not.
 
 The execution question is:
@@ -95,19 +104,22 @@ The default is not the smallest action. Smallness is relevant only when it impro
 
 `operational_cognition/engine.py` enforces this law for mutating work.
 
-A mutation cannot reach `complete` unless it has authoritative execution proof and an `AdvanceReceipt` that proves:
+A mutation cannot reach `complete` unless it has authoritative execution and validation proof plus the latest revision of an `AdvanceReceipt` proving:
 
 ```text
-operator intent preserved
-+ positive progress delta
+immutable operator intent still matches
++ observed before/after progress bound to authoritative provider evidence
 + TOP_TIER quality level
-+ required quality dimensions addressed
++ all required quality dimensions addressed with authoritative evidence
 + prior gains preserved
 + quality ceiling assessed
 + no known stronger feasible path intentionally ignored
-+ evidence references present
 + no material unresolved quality blocker
 ```
+
+Advance receipts are revisioned and append-only. When a receipt exposes a deficiency, engineering continues and a corrected next revision is appended; the deficient receipt remains in history instead of being discarded.
+
+A caller cannot disable authoritative validation for a mutation. `requires_verification=false` may affect non-mutating analysis, but it cannot bypass mutation verification.
 
 If progress or excellence is deficient but repair remains possible, the engine returns `execute`, not `complete`, so work continues instead of becoming process theater.
 
@@ -119,11 +131,11 @@ For authorized mutating work:
 
 ```text
 CONTEXT
--> BIND OPERATOR INTENT
+-> BIND OPERATOR INTENT IMMUTABLY
 -> SELECT STRONGEST COHERENT ADVANCE
 -> EXECUTE
--> VERIFY TARGET STATE
--> PROVE PROGRESS DELTA
+-> VERIFY TARGET STATE AUTHORITATIVELY
+-> PROVE BEFORE/AFTER PROGRESS
 -> PROVE TOP-TIER EXCELLENCE
 -> PERSIST NECESSARY STATE
 -> RELEASE WHEN AUTHORIZED
