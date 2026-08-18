@@ -1,7 +1,7 @@
 # APEX Mass Recovery
 
 **Repository:** `GlacierEQ/AKOS`  
-**Identity:** APEX is the counter to canonical destruction  
+**Identity:** APEX is the active Trusted Operator Partnership and capability-evolution contract  
 **Law:** MAXIMUM_COHERENT_ADVANCE  
 **Program:** job-app-helix mass job-repo recovery
 
