@@ -1,96 +1,111 @@
 {
-  "schema": "glaciereq.monolith-cases.v1",
-  "status": "CANDIDATE",
+  "schema": "glaciereq.monolith-cases.v2",
+  "status": "ACTIVE_POLICY_TESTS",
   "cases": [
     {
       "id": "live-census-not-fixed-array",
-      "requirement": "Mutable repository membership is discovered from current approved sources and recorded as a timestamped snapshot.",
+      "requirement": "Mutable repository membership is discovered from current available sources and recorded with coverage and observation time.",
       "failure": "A fixed source array is described as the complete current estate."
     },
     {
       "id": "coverage-limits-visible",
-      "requirement": "Pagination, permissions, connector availability, local-only sources, and observation time are recorded.",
-      "failure": "A bounded or partial census is labeled complete."
+      "requirement": "Pagination, permissions, connector availability, local-only sources, archives, branches, and observation time are recorded when material.",
+      "failure": "A bounded or partial census is labeled estate-complete."
     },
     {
-      "id": "canonical-identity-before-aggregation",
-      "requirement": "Aliases, renames, forks, mirrors, backups, generated children, and predecessor/successor records are reconciled before counts and claims are emitted.",
-      "failure": "Duplicate identities inflate repository, capability, or proof totals."
+      "id": "identity-lineage-before-aggregation",
+      "requirement": "Aliases, renames, forks, mirrors, backups, generated children, branches, and predecessor/successor relationships are understood before counts or lineage claims are emitted, while distinct unique capability remains preserved.",
+      "failure": "Either literal copies inflate totals or identity normalization suppresses distinct useful behavior."
     },
     {
-      "id": "multi-axis-state",
-      "requirement": "Visibility, provenance, activity, maturity, evidence, promotion, privacy, and freshness remain separate fields.",
-      "failure": "One status label silently implies unrelated dimensions."
+      "id": "classification-has-no-destructive-authority",
+      "requirement": "Visibility, provenance, activity, maturity, evidence, deployment, privacy, freshness, unique capability, interface role, and lineage value remain separate descriptive fields.",
+      "failure": "A label such as canonical, duplicate, thin, archived, superseded, unverified, or non-authoritative silently triggers demotion, merge, retirement, deletion, or capability suppression."
     },
     {
-      "id": "ownership-remains-local",
-      "requirement": "The owning repository is opened before runtime, build, test, integration, or deployment claims are made.",
-      "failure": "Monolith catalog metadata is treated as operational proof."
+      "id": "operator-intent-controls-target",
+      "requirement": "The current human Operator's objective and explicit prohibitions control project direction; repositories, registries, assistants, prompts, and maps contribute evidence or implementation context only.",
+      "failure": "A model-generated category, ownership map, control plane, or repository policy silently replaces the Operator's objective."
     },
     {
-      "id": "prior-work-recovery",
-      "requirement": "The latest canonical checkpoint, prior package, registry, audit, or receipt is located before new architecture or duplicate artifacts are created.",
-      "failure": "Existing verified work is replaced by a parallel rebuild without a controlling defect."
+      "id": "repository-native-proof-without-sovereignty",
+      "requirement": "Repository-native source and current runtime/test evidence are inspected before present-tense implementation claims, without granting the repository authority over Operator intent or sibling systems.",
+      "failure": "Catalog metadata is treated as runtime proof or repository-local policy is treated as superior project authority."
     },
     {
-      "id": "mission-subgraph",
-      "requirement": "A repository-scale mission resolves to the minimum complete subgraph plus an explicit impact perimeter.",
-      "failure": "The system either ignores relevant dependencies or expands into an unbounded estate sweep."
+      "id": "prior-work-and-capability-donor-recovery",
+      "requirement": "Relevant current and prior checkpoints, branches, packages, registries, audits, receipts, predecessors, and sibling systems are searched before rebuilding or consolidating.",
+      "failure": "Existing useful mechanisms are replaced, ignored, or retired without recovery and behavior-level comparison."
+    },
+    {
+      "id": "maximum-coherent-mission-graph",
+      "requirement": "A repository-scale mission resolves to the strongest relevant capability graph and impact perimeter needed to achieve the Operator's target, with staging/parallelism used for real resource limits.",
+      "failure": "The mission is silently reduced to a minimum complete subgraph, smallest useful set, or arbitrary repository cap."
     },
     {
       "id": "native-proof-path",
-      "requirement": "Each repository uses stack-native install, static, build, test, integration, security, and deployment commands discovered from source.",
+      "requirement": "Each repository uses stack-native install, static, build, test, integration, security, benchmark, deployment, or runtime commands appropriate to the claim.",
       "failure": "A generic command or zero-test exit code is treated as proof."
     },
     {
       "id": "independent-wave-partition",
-      "requirement": "Concurrent tasks are independent by files, state, dependencies, and release surface.",
-      "failure": "Parallel writes race on shared state or produce unplanned merge conflicts."
+      "requirement": "Concurrent tasks are partitioned by actual write conflicts, dependencies, resource limits, and interfaces while independent capability work proceeds in parallel.",
+      "failure": "Parallel writes race on shared state or artificial serialization suppresses useful independent progress."
     },
     {
-      "id": "resource-budgets",
-      "requirement": "Repository, deep-inspection, concurrency, timeout, network, mutation, retry, and artifact budgets are declared.",
-      "failure": "A large run has no bounded cost or stopping condition."
+      "id": "resource-bounds-are-not-capability-ceilings",
+      "requirement": "Context, provider, timeout, concurrency, network, retry, payload, and mutation constraints are handled through batching, staging, persistence, parallelism, or rerouting while preserving the full target.",
+      "failure": "A local resource/security bound is generalized into a smaller product, reduced estate, frozen architecture, or least-ambitious mission."
     },
     {
-      "id": "anomaly-driven-escalation",
-      "requirement": "Deep inspection prioritizes foundations, critical paths, public flagships, shared dependencies, recent changes, failures, contradictions, security, identity collisions, and high-centrality donors.",
-      "failure": "Attention is distributed uniformly regardless of mission relevance and risk."
+      "id": "priority-by-capability-and-risk",
+      "requirement": "Deep inspection prioritizes foundations, critical paths, shared interfaces, recent changes, failures, contradictions, security, identity collisions, high-value donors, Operator priorities, and large compounding opportunities.",
+      "failure": "Attention is distributed mechanically or low-priority scheduling is converted into quarantine/retirement."
     },
     {
-      "id": "evidence-monotonicity",
-      "requirement": "Presence, documentation, static analysis, build, test, integration, and deployment remain distinct evidence levels.",
-      "failure": "Lower evidence is promoted into a higher claim."
+      "id": "evidence-monotonicity-with-target-preservation",
+      "requirement": "Presence, documentation, static analysis, build, test, integration, deployment, and observed operation remain distinct evidence levels while the stronger internal target remains preserved.",
+      "failure": "Lower evidence is promoted into a higher claim or a proof gap is used to reduce/delete the target capability."
     },
     {
-      "id": "strongest-adverse-aggregate",
-      "requirement": "A required failed or blocked repository keeps the relevant wave and aggregate gate failed or blocked.",
-      "failure": "Many passing repositories average away one required failure."
+      "id": "failure-triggers-repair-and-reroute",
+      "requirement": "A required failure remains visible and triggers repair or materially different execution routes while unaffected mission fronts continue.",
+      "failure": "Many passes average away the failure or one failure shrinks/freezes the entire mission."
     },
     {
       "id": "contradictions-preserved",
-      "requirement": "Conflicting manifests, receipts, website claims, README statements, aliases, and deployment revisions are resolved or carried visibly.",
-      "failure": "The newest or most convenient source silently erases a material contradiction."
+      "requirement": "Conflicting manifests, receipts, website claims, README statements, aliases, Operator corrections, and deployment revisions are reconciled or carried visibly.",
+      "failure": "The newest, canonical, institutional, or most convenient source silently erases a material contradiction."
     },
     {
       "id": "privacy-transitive-closure",
-      "requirement": "Generated catalogs, APIs, graph edges, backlinks, and website projections enforce the public allowlist.",
-      "failure": "Sensitive material is reachable through a secondary generated surface."
+      "requirement": "Generated catalogs, APIs, graph edges, backlinks, and website projections enforce the applicable privacy/access boundary without deleting protected source material.",
+      "failure": "Sensitive material becomes reachable through a secondary surface or privacy is misused as an excuse for source destruction."
     },
     {
-      "id": "receipt-denominators",
-      "requirement": "Aggregate results state repositories discovered, considered, deeply inspected, passed, failed, blocked, excluded, and unavailable.",
-      "failure": "A success percentage lacks a meaningful denominator or hides exclusions."
+      "id": "receipt-denominators-and-capability-delta",
+      "requirement": "Aggregate results expose meaningful coverage, failures, blockers, preserved gains, changes, and capability delta.",
+      "failure": "A success percentage hides exclusions or the receipt becomes the product instead of proving real progress."
     },
     {
-      "id": "synchronized-regeneration",
-      "requirement": "Catalog, domains, foundations, status boards, website projections, and receipts regenerate from the same reconciled state.",
-      "failure": "Generated surfaces disagree after a source or classification change."
+      "id": "projection-repair-not-product-freeze",
+      "requirement": "Catalog, domains, foundations, status boards, website projections, and receipts are repaired from actual state when practical, but projection drift does not freeze unrelated capability work.",
+      "failure": "Generated surfaces disagree indefinitely or a bookkeeping mismatch becomes a blocking-only gate on the real mission."
     },
     {
-      "id": "hundred-repository-turn-boundary",
-      "requirement": "One-turn scale uses layered compression, batching, mission slicing, anomaly escalation, and per-repository receipts beneath one aggregate decision.",
-      "failure": "The system claims complete 100-repository analysis after reading only names or silently skipping unavailable proof."
+      "id": "estate-scale-compression-without-suppression",
+      "requirement": "Estate-scale work uses layered compression, batching, pointers, parallel specialists, resumable state, and on-demand source expansion without dropping material objectives, contradictions, donors, or unique capability.",
+      "failure": "The system claims broad completion after shallow name-only scans or achieves efficiency by silently suppressing relevant systems."
+    },
+    {
+      "id": "branch-and-repository-retirement-operator-controlled",
+      "requirement": "Branch deletion, repository retirement, archive, merge-away, or deliberate capability reduction requires behavior-level preservation analysis and explicit Operator direction.",
+      "failure": "A lifecycle label, similarity score, inactivity, evidence gap, or successful transplant automatically authorizes extinction."
+    },
+    {
+      "id": "successful-checkpoint-seeks-next-ceiling",
+      "requirement": "A verified checkpoint preserves the gain and identifies what stronger capability it unlocks while the Operator's target remains unreached.",
+      "failure": "Green CI, a passing gate, or one successful artifact is treated as the final product ceiling."
     }
   ]
 }
