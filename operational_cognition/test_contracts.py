@@ -286,5 +286,5 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert "EXCELLENCE` has one accepted completion level: `top_tier`" in law
     assert "Authority is a decision-rights contract, not a status hierarchy." in law
     assert "Authority is a decision-rights contract, not a status hierarchy." in agent_contract
-    assert "subordinate execution instrument" not in law.lower()
-    assert "subordinate execution instrument" not in agent_contract.lower()
+    assert "subordinate" not in law.lower()
+    assert "subordinate" not in agent_contract.lower()
