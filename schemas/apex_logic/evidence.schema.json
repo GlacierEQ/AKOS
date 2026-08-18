@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GlacierEQ/AKOS/schemas/apex_logic/evidence.schema.json",
+  "title": "Evidence",
+  "description": "A first-class, pinned, reproducible proof object. APEX LOGIC selections must resolve material claims to evidence objects. Evidence may be extended, superseded, refuted, or become stale; historical designations never substitute for proof.",
+  "type": "object",
+  "required": ["claim_id", "system_id", "claim", "status", "source_head", "verified_at"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "claim_id": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+    "system_id": {"type": "string"},
+    "capability_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "claim": {"type": "string", "description": "Plain-language falsifiable statement."},
+    "status": {"type": "string", "enum": ["UNVERIFIED", "IN_PROGRESS", "VERIFIED", "REFUTED", "SUPERSEDED", "STALE"]},
+    "mechanism": {"type": "string"},
+    "implementation": {"type": "array", "items": {"type": "string", "pattern": "^.+:\\d+(-\\d+)?$"}, "default": []},
+    "verification": {"type": "array", "items": {"type": "string"}, "default": []},
+    "commands": {"type": "array", "items": {"type": "string"}, "default": []},
+    "measured_results": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "properties": {
+            "metric": {"type": "string"},
+            "value": {"type": "number"},
+            "unit": {"type": "string"},
+            "baseline": {"type": "number"},
+            "improvement_pct": {"type": "number"},
+            "environment": {"type": "string"}
+          },
+          "required": ["metric", "value", "unit"],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}, "default": []},
+    "source_head": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "repository": {"type": "string"},
+    "verified_at": {"type": "string", "format": "date-time"},
+    "verified_by": {"type": "string"},
+    "staleness_threshold_days": {"type": "integer", "default": 90},
+    "superseded_by": {"type": "string"},
+    "engineering_run_id": {"type": "string"},
+    "selection_impact": {"type": "string", "enum": ["none", "supports-selected", "supports-challenger", "requires-re-evaluation", "disqualifies-candidate"], "description": "How this evidence affects APEX LOGIC selection."},
+    "tags": {"type": "array", "items": {"type": "string"}, "default": []}
+  }
+}
