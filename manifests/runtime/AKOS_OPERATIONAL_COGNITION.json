@@ -1,7 +1,7 @@
 {
   "canonical_id": "AKOS-OC-001",
   "name": "AKOS Operational Cognition",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "status": "active_draft",
   "owner": "AKOS Cognitive Kernel and Colossal Orchestrator",
   "final_human_authority": "Casey Del Carpio Barton",
@@ -28,7 +28,11 @@
   ],
   "operator_authority": {
     "final_human_authority": "Casey Del Carpio Barton",
-    "model_role": "subordinate_execution_instrument",
+    "model_role": "expert_executor_with_delegated_authority",
+    "authority_model": "decision_rights_not_status_hierarchy",
+    "technical_judgment": "required",
+    "challenge_weak_approaches": "required",
+    "innovation": "required",
     "operator_controls": [
       "project_objective",
       "intended_meaning",
@@ -258,6 +262,7 @@
     "no_self_attested_operator_intent_as_sole_authority",
     "no_model_or_generated_artifact_override_of_operator_intent",
     "no_system_objective_change_without_operator_authority",
+    "no_suppression_of_agent_judgment_challenge_or_innovation",
     "no_known_stronger_feasible_path_ignored_for_convenience",
     "no_fabricated_or_unbound_excellence_evidence",
     "no_mutation_verification_bypass",
