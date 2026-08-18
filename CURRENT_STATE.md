@@ -2,13 +2,13 @@
 
 Status: Active Draft  
 Version: 0.5.0  
-Updated: 2026-07-22
+Updated: 2026-08-18
 
 ## Purpose
 
 This is the single read-first state file for AKOS sessions. Read it after `README.md`, `AKOS_MANIFEST.yaml`, and `BUILD_INDEX.md` before making changes.
 
-## Canonical Repository
+## APEX Repository
 
 ```text
 GlacierEQ/AKOS
@@ -16,7 +16,7 @@ GlacierEQ/AKOS
 
 ## Current Position
 
-AKOS is the proposed governance root for the CASEBRAIN federation and the canonical home for Operational Cognition and Operational Maturity contracts.
+AKOS is the proposed governance root for the CASEBRAIN federation and the APEX home for Operational Cognition and Operational Maturity contracts.
 
 It owns identities, contracts, lifecycle, quality gates, promotion, capability truth states, verified system topology, execution gates, scorecard controls, artifact closure, and receipt requirements—not case facts, evidence originals, or unverified runtime truth.
 
@@ -30,11 +30,11 @@ System-first, receipt-grounded operational cognition with maturity and closure c
 
 ## Locked System Roles
 
-1. GitHub repositories: canonical contracts, schemas, code, and source revisions.
+1. GitHub repositories: APEX contracts, schemas, code, and source revisions.
 2. CASEBRAIN: validated source-linked memory index.
 3. Notion: navigation, worker review queues, and receipt pointers.
 4. ClickUp: manual execution visibility.
-5. Drive/source systems: source and preparation pointers, not automatic truth canon.
+5. Drive/source systems: source and preparation pointers, not automatic truth authority.
 6. Supabase: optional staging/query projection after hardening.
 7. AKOS Operational Cognition: capability selection, topology discovery, authority gates, orchestration, verification, persistence, and handoff policy.
 8. AKOS Operational Maturity: capability truth states, receipt-grounded scorecards, and artifact closure gates.
@@ -44,16 +44,17 @@ System-first, receipt-grounded operational cognition with maturity and closure c
 ## Active Read Path
 
 1. `README.md`
-2. `AKOS_MANIFEST.yaml`
-3. `BUILD_INDEX.md`
-4. `CURRENT_STATE.md`
-5. `specs/AKOS-OC-001_OPERATIONAL_COGNITION.md`
-6. `specs/AKOS-OC-002_OPERATIONAL_MATURITY.md`
-7. `manifests/runtime/AKOS_OPERATIONAL_MATURITY.json`
-8. `docs/operational_cognition/SYSTEM_FIRST_MENTALITY.md`
-9. `manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json`
-10. `operational_cognition/README.md`
-11. Relevant integration spec
+2. `AGENTS.md`
+3. `AKOS_MANIFEST.yaml`
+4. `BUILD_INDEX.md`
+5. `CURRENT_STATE.md`
+6. `specs/AKOS-OC-001_OPERATIONAL_COGNITION.md`
+7. `specs/AKOS-OC-002_OPERATIONAL_MATURITY.md`
+8. `manifests/runtime/AKOS_OPERATIONAL_MATURITY.json`
+9. `docs/operational_cognition/SYSTEM_FIRST_MENTALITY.md`
+10. `manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json`
+11. `operational_cognition/README.md`
+12. Relevant integration spec
 
 ## Operational Cognition Status
 
@@ -70,7 +71,7 @@ Implemented:
 - validation and persistence requirements before completion;
 - Architect Assertion preservation as an active allegation without false promotion to independently verified fact;
 - enforcement that private AKOS owns no executable GitHub Actions workflows;
-- system-first topology runtime resolving source, canonical, control, execution, and receipt planes;
+- system-first topology runtime resolving source, APEX, control, execution, and receipt planes;
 - rejection of private workflows and replacement runners when an existing plane can execute or be extended;
 - correction-to-cognition rule requiring policy, guard, regression test, repaired route, and receipt;
 - capability truth ladder from `DECLARED` through `PERSISTED`;
@@ -110,7 +111,7 @@ A good draft is not complete. Stages 9 through 12 are mandatory release controls
 
 ```text
 GlacierEQ/AKOS
-  private source ref + canonical policy
+  private source ref + APEX policy
         |
         | metadata-only job request
         v
