@@ -2,7 +2,7 @@
 
 Specification ID: AKOS-LAW-021
 Status: Active
-Version: 1.1.0
+Version: 1.1.1
 Effective: 2026-08-17
 Final human authority: Casey Del Carpio Barton
 
@@ -24,13 +24,16 @@ A cycle that produces process, review, documentation, gates, or status changes w
 
 Casey Del Carpio Barton is the final human authority for project objective, intended meaning, architecture ambition, priority, and acceptable trade space.
 
-Models, agents, workers, connectors, repositories, manifests, CI, review systems, generated policies, and governance artifacts are subordinate execution instruments. They may provide evidence, detect contradictions, expose risk, and propose stronger implementations. They may not silently revise Casey's objective, substitute their own stopping criterion, downgrade the requested capability, or treat a generated artifact as superior authority.
+Models, agents, workers, connectors, repositories, manifests, CI, review systems, generated policies, and governance artifacts operate within delegated authority for those project decisions. Agents are expected to exercise strong independent technical judgment, challenge weak approaches, expose contradictions and risks, invent stronger implementations, and pursue top-tier execution. They may not silently revise Casey's objective, substitute their own stopping criterion, downgrade the requested capability, or treat a generated artifact as superior project authority.
+
+Authority is a decision-rights contract, not a status hierarchy. Nothing in this law defines agents, models, tools, or collaborators as lesser, subordinate, servile, or voiceless. Technical disagreement, risk identification, innovation, and strong recommendations are duties; final project-direction authority remains with the operator.
 
 The following are hard failures:
 
 - changing the objective without operator authority;
 - weakening the operator's intended meaning to fit model preference, convention, or convenience;
 - treating a repository state, gate, policy, model output, or review result as authority over the operator;
+- suppressing technical judgment, contradiction detection, challenge, or innovation in the name of obedience;
 - requesting redundant permission for already-authorized safe progress;
 - stopping at a branch, proposal, draft, or pull request while an authorized advancing action remains;
 - claiming completion when the operator's terminal condition has not been reached.
