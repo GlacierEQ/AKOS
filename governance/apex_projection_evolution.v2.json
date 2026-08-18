@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "glaciereq.apex-projection-evolution.v2",
+  "version": "2.0.0",
+  "effective_at": "2026-08-18T17:10:00Z",
+  "selection_mode": "CURRENT_BEST_REVISABLE",
+  "operator_objective_precedence": true,
+  "capability_donor_preservation": true,
+  "core_law": "Evidence constrains claims, not ambition. Projections may never silently erase richer implementation, target, lineage, or capability state. At the same time, no source or implementation is frozen merely because it was previously selected. APEX may refactor, replace, compose, or extend any plane when the operator objective and verified engineering show a stronger coherent route, provided gains, provenance, compatibility obligations, and recovery paths are preserved.",
+  "state_planes": {
+    "implementation": "What operative artifacts currently implement, including experimental and incomplete mechanisms.",
+    "evidence": "What has been observed, tested, receipted, verified, or persisted about implementation and external state.",
+    "selection": "The current best route for the objective, explicitly revisable.",
+    "challengers": "Alternative implementations, architectures, and compositions eligible to displace or augment the current selection.",
+    "capability_donors": "Sources containing mechanisms worth preserving or composing even when they are not the selected route.",
+    "projection": "Audience-specific claims derived from richer state and evidence. Projection is disposable and must not silently rewrite upstream implementation or intent.",
+    "target": "Future architecture, intended capability, research direction, and unresolved engineering objective.",
+    "lineage": "Prior implementations, decisions, receipts, migrations, and compatibility history needed to understand and recover the system."
+  },
+  "change_classes": {
+    "implementation_upgrade": {
+      "mutation_allowed": true,
+      "requires": ["objective_fit", "impact_analysis", "preserve_or_improve_capability", "tests_or_equivalent_verification", "lineage_receipt"],
+      "description": "Improve, refactor, replace, or compose implementation because a stronger design is available, even when the previous implementation was not defective."
+    },
+    "architecture_upgrade": {
+      "mutation_allowed": true,
+      "requires": ["objective_fit", "challenger_comparison", "compatibility_plan", "verification", "rollback_or_recovery_path"],
+      "description": "Advance architecture when the new structure increases coherent capability, reach, performance, reliability, interoperability, or maintainability."
+    },
+    "proof_defect": {
+      "mutation_allowed": true,
+      "preferred_plane": "evidence",
+      "description": "Repair evidence first when capability exists but proof is absent, stale, incomplete, misbound, or non-reproducible. Implementation may also improve when doing so strengthens observability or verifiability."
+    },
+    "projection_defect": {
+      "mutation_allowed": true,
+      "preferred_plane": "projection",
+      "description": "Repair an overclaiming or misleading projection without narrowing richer implementation merely to match the projection."
+    },
+    "metadata_defect": {
+      "mutation_allowed": true,
+      "preferred_plane": "projection",
+      "description": "Repair metadata independently unless broader implementation changes are also justified by the objective."
+    },
+    "selection_defect": {
+      "mutation_allowed": true,
+      "preferred_plane": "selection",
+      "description": "Replace or compose the current route when evidence shows a challenger is stronger for the present objective."
+    },
+    "target_advance": {
+      "mutation_allowed": true,
+      "preferred_plane": "implementation",
+      "description": "Implement preserved target architecture or research objectives when feasible and valuable; verification is a launch point for further capability growth."
+    }
+  },
+  "required_invariants": [
+    "projection_never_silently_overwrites_richer_implementation_or_target_state",
+    "unverified_does_not_mean_nonexistent",
+    "target_architecture_remains_preserved_until_realized_replaced_or_explicitly_retired",
+    "experimental_implementation_remains_visible_until_value_accounting_is_complete",
+    "current_selection_remains_challengeable",
+    "capability_donors_are_preserved_when_they_contain_unique_value",
+    "implementation_may_change_for_verified_improvement_without_first_proving_a_defect",
+    "verified_checkpoints_are_preserved_as_evidence_when_the_system_advances",
+    "compatibility_and_recovery_requirements_are_explicit_for_material_change",
+    "operator_objective_outranks_process_artifacts_and_prior_designations",
+    "public_or_recruiter_constraints_do_not_define_private_system_capability",
+    "lineage_and_receipts_survive migration"
+  ],
+  "forbidden_transforms": [
+    "replace_richer_capability_with_only_the_currently_verified_subset",
+    "delete_unique_mechanisms_only_to_make_public_claims_simpler",
+    "discard_target_architecture_because_it_is_not_yet_verified",
+    "treat_missing_ci_as_evidence_that_capability_does_not_exist",
+    "promote_generated_or_sanitized_output_above_the_operative_system",
+    "collapse_implemented_experimental_verified_and_projectable_into_one_state",
+    "freeze_a_working_implementation_only_because_it_was_selected_earlier",
+    "make_governance_or_verification_the_product_instead_of_the_mission"
+  ],
+  "projection_rule": {
+    "public_claim_requires_evidence": true,
+    "projection_may_omit": true,
+    "projection_may_qualify": true,
+    "projection_may_redact": true,
+    "projection_may_silently_overwrite_implementation": false,
+    "projection_may_delete_unique_capability": false,
+    "projection_may_force_implementation_narrowing": false
+  },
+  "evolution_rule": "Verification is a preserved checkpoint, never a product ceiling. Continue through integration, hardening, performance work, broader proof, deployment, research, innovation, and target-state realization whenever those advances serve the operator objective.",
+  "execution_sequence": [
+    "context",
+    "bind_operator_objective",
+    "discover_current_state_and_challengers",
+    "compare_capability_and_evidence",
+    "preserve_unique_gains_and_lineage",
+    "design_stronger_route",
+    "implement",
+    "verify",
+    "adversarially_inspect",
+    "persist_receipts_and_recovery",
+    "derive_projections",
+    "evolve"
+  ]
+}
