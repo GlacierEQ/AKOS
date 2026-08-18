@@ -1,16 +1,14 @@
-name: Aspen Grove Manifest
+name: Aspen Grove APEX Manifest
 
 on:
   push:
     paths:
-      - governance/glaciereq.aspen-grove-constellation.v1.json
-      - governance/schemas/glaciereq.aspen-grove-constellation.v1.schema.json
+      - governance/glaciereq.aspen-grove-constellation.v2.json
       - .github/workflows/aspen-grove-manifest.yml
       - .github/workflows/aspen-grove-contract-reusable.yml
   pull_request:
     paths:
-      - governance/glaciereq.aspen-grove-constellation.v1.json
-      - governance/schemas/glaciereq.aspen-grove-constellation.v1.schema.json
+      - governance/glaciereq.aspen-grove-constellation.v2.json
       - .github/workflows/aspen-grove-manifest.yml
       - .github/workflows/aspen-grove-contract-reusable.yml
   workflow_dispatch:
@@ -26,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate canonical constellation graph
+      - name: Validate APEX constellation graph
         run: |
           python - <<'PY'
           from __future__ import annotations
@@ -35,35 +33,36 @@ jobs:
           from pathlib import Path
           import sys
 
-          path = Path('governance/glaciereq.aspen-grove-constellation.v1.json')
+          path = Path('governance/glaciereq.aspen-grove-constellation.v2.json')
           manifest = json.loads(path.read_text(encoding='utf-8'))
           errors: list[str] = []
 
-          if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v1':
+          if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v2':
               errors.append('schema_id mismatch')
-          if manifest.get('version') != '1.0.0':
-              errors.append('unexpected major contract version')
-          if manifest.get('operating_sequence') != ['memory', 'tool', 'cure', 'innovate', 'respond']:
+          if manifest.get('version') != '2.0.0':
+              errors.append('unexpected contract version')
+          expected_sequence = ['context', 'discover', 'compare', 'cure', 'innovate', 'execute', 'verify', 'persist', 'evolve']
+          if manifest.get('operating_sequence') != expected_sequence:
               errors.append('operating sequence drift')
 
-          expected_nervous_system = {
-              'governance': 'GlacierEQ/AKOS',
-              'memory_context': 'GlacierEQ/aspen-grove-core',
-              'boot': 'GlacierEQ/apex-boot-core',
+          apex = manifest.get('apex_logic', {})
+          if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
+              errors.append('selection mode must remain revisable')
+          if apex.get('challengeable') is not True:
+              errors.append('current selections must remain challengeable')
+          if apex.get('capability_donor_preservation') is not True:
+              errors.append('capability donor preservation must remain enabled')
+
+          expected_mesh = {
+              'coordination_context': 'GlacierEQ/aspen-grove-core',
+              'architecture_and_evolution': 'GlacierEQ/AKOS',
+              'boot_and_runtime': 'GlacierEQ/apex-boot-core',
               'engineering_doctrine': 'GlacierEQ/Pro_Code',
               'engineering_execution': 'GlacierEQ/pro-code',
-              'polyglot_governor': 'GlacierEQ/the-tower-of-babel',
+              'polyglot_engineering': 'GlacierEQ/the-tower-of-babel',
           }
-          if manifest.get('nervous_system') != expected_nervous_system:
-              errors.append('nervous-system inheritance map drift')
-
-          roots = manifest.get('root_semantics', {})
-          if roots.get('canonical_operational_root') != 'GlacierEQ/aspen-grove-core':
-              errors.append('canonical operational root drift')
-          if roots.get('governance_authority') != 'GlacierEQ/AKOS':
-              errors.append('governance authority drift')
-          if roots.get('integrated_runtime_projection') != 'GlacierEQ/aspen-grove-apex-unified-v9':
-              errors.append('integrated runtime projection drift')
+          if manifest.get('mesh') != expected_mesh:
+              errors.append('APEX mesh map drift')
 
           nodes = manifest.get('nodes', [])
           ids = [node.get('id') for node in nodes]
@@ -84,8 +83,11 @@ jobs:
               errors.append('grove_entrypoints do not exactly match nodes')
 
           for node in nodes:
-              if node.get('contract_path') != '.glaciereq/aspen-grove.node.json':
-                  errors.append(f"invalid contract path for {node.get('id')}")
+              state = node.get('selection_state', {})
+              if state.get('challengeable') is not True:
+                  errors.append(f"node is not challengeable: {node.get('id')}")
+              if not node.get('apex_role'):
+                  errors.append(f"missing apex_role for {node.get('id')}")
               for dependency in node.get('dependencies', []):
                   if dependency not in id_set:
                       errors.append(f"unknown dependency {dependency} in {node.get('id')}")
@@ -103,8 +105,9 @@ jobs:
                   errors.append(f'missing routing relation from {source}')
 
           receipt = {
-              'schema_id': 'glaciereq.aspen-grove-manifest-receipt.v1',
+              'schema_id': 'glaciereq.aspen-grove-manifest-receipt.v2',
               'version': manifest.get('version'),
+              'selection_mode': apex.get('selection_mode'),
               'node_count': len(nodes),
               'routing_edge_count': len(manifest.get('routing_edges', [])),
               'status': 'PASS' if not errors else 'FAIL',
