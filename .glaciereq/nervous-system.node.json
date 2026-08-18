@@ -1,7 +1,13 @@
 {
-  "schema_id": "glaciereq.nervous-system.v1",
+  "schema_id": "glaciereq.nervous-system-node.v2",
+  "nervous_system_schema_id": "glaciereq.nervous-system.v2",
   "repository": "GlacierEQ/AKOS",
-  "role": "governance_authority_evidence_completion",
-  "canonical_manifest": "GlacierEQ/AKOS/governance/glaciereq.nervous-system.v1.json",
-  "operating_sequence": ["memory", "tool", "cure", "innovate", "respond"]
+  "role": "architecture_evidence_adjustment_evolution",
+  "apex_role": "ACTIVE_ARCHITECTURE_AND_EVOLUTION_ROUTE",
+  "apex_manifest": "https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.nervous-system.v2.json",
+  "selection_mode": "CURRENT_BEST_REVISABLE",
+  "challengeable": true,
+  "capability_donor_preservation": true,
+  "operator_objective_precedence": true,
+  "operating_sequence": ["context", "discover", "compare", "cure", "innovate", "execute", "verify", "persist", "evolve"]
 }
