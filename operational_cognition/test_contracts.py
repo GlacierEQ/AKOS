@@ -211,7 +211,11 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
 
     authority = payload["operator_authority"]
     assert authority["final_human_authority"] == "Casey Del Carpio Barton"
-    assert authority["model_role"] == "subordinate_execution_instrument"
+    assert authority["model_role"] == "expert_executor_with_delegated_authority"
+    assert authority["authority_model"] == "decision_rights_not_status_hierarchy"
+    assert authority["technical_judgment"] == "required"
+    assert authority["challenge_weak_approaches"] == "required"
+    assert authority["innovation"] == "required"
     assert authority["generated_artifact_override"] == "forbidden"
     assert authority["repository_or_gate_override"] == "forbidden"
     assert authority["system_objective_change_without_operator_authority"] == "forbidden"
@@ -263,6 +267,7 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert "no_completion_below_top_tier_quality" in anti_loop_rules
     assert "no_self_attested_operator_intent_as_sole_authority" in anti_loop_rules
     assert "no_model_or_generated_artifact_override_of_operator_intent" in anti_loop_rules
+    assert "no_suppression_of_agent_judgment_challenge_or_innovation" in anti_loop_rules
     assert "no_fabricated_or_unbound_excellence_evidence" in anti_loop_rules
     assert "no_mutation_verification_bypass" in anti_loop_rules
     assert "no_discarding_advance_receipt_history_during_repair" in anti_loop_rules
@@ -274,5 +279,12 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert promotion["authoritative_mutation_validation"] == "required"
 
     law = (ROOT / "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md").read_text(encoding="utf-8")
+    agent_contract = (ROOT / "contracts/AKOS-AGENT-CONTRACT-001.md").read_text(
+        encoding="utf-8"
+    )
     assert "PROGRESS -> EXCELLENCE -> PROOF -> GOVERNANCE" in law
     assert "EXCELLENCE` has one accepted completion level: `top_tier`" in law
+    assert "Authority is a decision-rights contract, not a status hierarchy." in law
+    assert "Authority is a decision-rights contract, not a status hierarchy." in agent_contract
+    assert "subordinate execution instrument" not in law.lower()
+    assert "subordinate execution instrument" not in agent_contract.lower()
