@@ -1,10 +1,10 @@
 # AKOS Roadmap
 
-Canonical ID: AKOS-ROADMAP-001
+APEX ID: AKOS-ROADMAP-001
 Status: Active Draft
 Version: 0.1.1
 Created: 2026-07-04
-Updated: 2026-07-04
+Updated: 2026-08-18
 Repository: GlacierEQ/AKOS
 
 ## Purpose
@@ -20,6 +20,7 @@ Goal: make the repository navigable, governed, and bootable.
 Deliverables:
 
 - README.md
+- AGENTS.md
 - AKOS_MANIFEST.yaml
 - BUILD_INDEX.md
 - GOVERNANCE.md
@@ -29,7 +30,7 @@ Exit criteria:
 
 - Root files exist.
 - Root files agree with each other.
-- Historical context is preserved without being confused for canon.
+- Historical context is preserved without being confused for active APEX state.
 
 ## Phase 1 — Foundation Specs
 
@@ -39,7 +40,7 @@ Deliverables:
 
 - AKOS-LAW-001 Foundational Laws
 - AKOS-CK-001 Cognitive Kernel
-- AKOS-COM-001 Canonical Object Model
+- AKOS-COM-001 APEX Object Model
 - AKOS-META-001 Metadata Standard
 
 Exit criteria:
@@ -74,7 +75,7 @@ Deliverables:
 
 Exit criteria:
 
-- Canonical promotion requires review or waiver.
+- APEX promotion requires review or waiver.
 
 ## Phase 4 — Family Manifests
 
