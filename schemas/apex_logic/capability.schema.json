@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GlacierEQ/AKOS/schemas/apex_logic/capability.schema.json",
+  "title": "Capability",
+  "description": "A named, falsifiable function that one or more systems can perform. A capability is proven only when VERIFIED evidence supports it. APEX LOGIC uses capability evidence as a major input when comparing selected implementations and challengers.",
+  "type": "object",
+  "required": ["capability_id", "name", "domain", "proven"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "capability_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "domain": {"type": "string", "enum": ["agent-orchestration", "mcp-infrastructure", "ci-cd-automation", "document-processing", "memory-intelligence", "legal-automation", "data-pipeline", "api-integration", "devops-tooling", "career-intelligence", "security", "concurrency", "distributed-systems", "performance", "other"]},
+    "proven": {"type": "boolean", "description": "Computed: true only when evidence_ids contains at least one VERIFIED evidence object."},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "system_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "mechanism_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "projection_label": {"type": "string", "description": "Exact evidence-safe phrase for external portfolio/resume projection."},
+    "projection_eligible": {"type": "boolean", "description": "true only when proven=true and projection_label is set.", "default": false},
+    "present_in_lineages": {"type": "array", "description": "Lineages containing equivalent or related implementations. This is a composition and comparison signal, not an automatic consolidation command.", "items": {"type": "string"}, "default": []},
+    "maturity": {"type": "string", "enum": ["experimental", "functional", "verified", "production-grade"]},
+    "selection_weight": {"type": "number", "description": "Optional APEX LOGIC weight reflecting how materially this capability advances the current objective.", "minimum": 0, "maximum": 100},
+    "tags": {"type": "array", "items": {"type": "string"}, "default": []},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
