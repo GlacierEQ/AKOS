@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GlacierEQ/AKOS/schemas/apex_logic/repository.schema.json",
+  "title": "Repository",
+  "description": "A GitHub repository observation evaluated within the APEX LOGIC estate. Repositories are candidate realizations of systems; selection is evidence-driven and revisable rather than permanently assigned by label.",
+  "type": "object",
+  "required": ["repo", "system_id", "role", "inspection_state"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "repo": {"type": "string", "description": "owner/repo slug", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "system_id": {"type": "string", "description": "The system this repository realizes. FK -> system.schema.json"},
+    "lineage_id": {"type": "string", "description": "FK -> lineage.schema.json"},
+    "role": {
+      "type": "string",
+      "enum": ["selected", "challenger", "backup", "experiment", "deprecated"],
+      "description": "selected = current APEX LOGIC winner for the relevant responsibility; challenger = viable alternative. Selection is revisable and must remain evidence-supported."
+    },
+    "selection_fitness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 100},
+        "objective_alignment": {"type": "number", "minimum": 0, "maximum": 100},
+        "evidence_strength": {"type": "number", "minimum": 0, "maximum": 100},
+        "verified_correctness": {"type": "number", "minimum": 0, "maximum": 100},
+        "operational_effectiveness": {"type": "number", "minimum": 0, "maximum": 100},
+        "capability_gain": {"type": "number", "minimum": 0, "maximum": 100},
+        "compatibility": {"type": "number", "minimum": 0, "maximum": 100},
+        "recoverability": {"type": "number", "minimum": 0, "maximum": 100},
+        "observability": {"type": "number", "minimum": 0, "maximum": 100},
+        "maintainability": {"type": "number", "minimum": 0, "maximum": 100},
+        "security": {"type": "number", "minimum": 0, "maximum": 100},
+        "lineage_integrity": {"type": "number", "minimum": 0, "maximum": 100},
+        "freshness": {"type": "number", "minimum": 0, "maximum": 100},
+        "regression_risk": {"type": "number", "minimum": 0, "maximum": 100},
+        "unsupported_assumption": {"type": "number", "minimum": 0, "maximum": 100},
+        "destructive_cost": {"type": "number", "minimum": 0, "maximum": 100},
+        "complexity_without_leverage": {"type": "number", "minimum": 0, "maximum": 100},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "evaluated_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "github": {
+      "type": "object",
+      "description": "Snapshot of GitHub metadata at last inspection. Always re-fetch material state before acting.",
+      "additionalProperties": false,
+      "properties": {
+        "github_id": {"type": "integer"},
+        "default_branch": {"type": "string"},
+        "language": {"type": "string"},
+        "topics": {"type": "array", "items": {"type": "string"}},
+        "private": {"type": "boolean"},
+        "archived": {"type": "boolean"},
+        "fork": {"type": "boolean"},
+        "stars": {"type": "integer"},
+        "open_issues": {"type": "integer"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "pushed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "inspection_state": {
+      "type": "object",
+      "required": ["head_sha", "inspected_at", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "head_sha": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "inspected_at": {"type": "string", "format": "date-time"},
+        "status": {"type": "string", "enum": ["uninspected", "baseline-complete", "bottleneck-identified", "experiment-active", "verified", "stale"]},
+        "stale_after_days": {"type": "integer", "default": 30},
+        "baseline_summary": {"type": "string"},
+        "active_bottleneck_id": {"type": "string"},
+        "active_experiment_id": {"type": "string"},
+        "last_engineering_run_id": {"type": "string"}
+      }
+    },
+    "capabilities_claimed": {"type": "array", "items": {"type": "string"}, "default": []},
+    "capabilities_proven": {"type": "array", "items": {"type": "string"}, "default": []},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "value_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "technical_debt_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["signal", "severity"],
+        "properties": {
+          "signal": {"type": "string"},
+          "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+          "notes": {"type": "string"}
+        }
+      },
+      "default": []
+    },
+    "re_evaluate_on": {"type": "array", "description": "Events or evidence changes that force APEX LOGIC re-evaluation.", "items": {"type": "string"}, "default": []},
+    "tags": {"type": "array", "items": {"type": "string"}, "default": []},
+    "notes": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
