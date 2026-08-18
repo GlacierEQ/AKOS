@@ -1,129 +1,134 @@
 # AKOS-PROCODE-001 — Pro-Code Methodology
 
-Canonical ID: AKOS-PROCODE-001
-Version: 0.2.0
-Status: Active Draft
-Created: 2026-07-04
-Updated: 2026-07-04
-Repository: GlacierEQ/AKOS
-Path: methodologies/pro_code/AKOS-PROCODE-001.md
+Canonical ID: AKOS-PROCODE-001  
+Version: 0.3.0  
+Status: Active Draft  
+Created: 2026-07-04  
+Updated: 2026-08-17  
+Repository: GlacierEQ/AKOS  
+Path: methodologies/pro_code/AKOS-PROCODE-001.md  
 Depends On: AKOS-LAW-001, AKOS-CK-001, AKOS-COM-001, AKOS-META-001
 
 ## Purpose
 
-Pro-Code is the AKOS quality methodology.
+Pro-Code is the AKOS engineering-quality and capability-elevation methodology.
 
-It prevents architecture from remaining only conceptual by requiring artifacts to pass disciplined review gates before promotion.
+It prevents architecture from remaining conceptual **and** prevents implementation discipline from becoming an excuse to shrink the architecture.
 
 ## Core Rule
 
-No artifact is canonical until it is reviewable.
+An artifact is excellent when it materially fulfills its intended responsibility at professional quality and survives appropriate proof.
 
-No artifact is elite until it can survive chunked construction, gate review, and future maintenance.
+Reviewability, smallness, a “canonical” label, clean CI, or governance conformance are not substitutes for capability.
 
-## Seven Gates
+## Gates
 
 | Gate | Review Question |
 |---|---|
-| Naming | Is the artifact named clearly? |
-| Architecture | Are boundaries and interfaces clear? |
-| Failure Handling | Are failure paths considered? |
-| Maintainability | Can a future operator understand it? |
-| Authenticity | Does it honestly match its stated purpose? |
-| Observability | Can status and health be inspected? |
-| Documentation | Does the documentation live with the work? |
+| Naming | Is the artifact named clearly enough for its real role? |
+| Architecture | Do boundaries and interfaces support the intended capability? |
+| Capability | Does the central mechanism actually exist and materially advance the goal? |
+| Preservation | Were prior useful gains and lineage preserved or improved? |
+| Composition | Were complementary donors/specialists connected where useful without flattening them? |
+| Failure Handling | Are material failure and recovery paths implemented? |
+| Maintainability | Can a strong future maintainer understand and evolve it? |
+| Authenticity | Does it honestly match its stated behavior and scope? |
+| Observability | Can material runtime state and health be inspected where appropriate? |
+| Documentation | Does documentation match the actual system? |
+| Innovation Delta | Was a stronger feasible path ignored without reason? |
+| Boundary Fitness | Are languages/runtimes/databases/tools placed where they provide real technical advantage? |
+| Operational Completeness | Is the natural package/integration/deployment path complete for the checkpoint? |
 
-## Chunk Power
+## Coherent Tranche Power
 
-Chunk Power is the Pro-Code execution method for building complex AKOS systems without drift.
+The legacy “Chunk Power” name remains part of lineage, but the active method is **Coherent Tranche Power**.
 
-A chunk is the smallest coherent unit of build work that can be reviewed, committed, and understood independently.
+A tranche is the largest coherent executable and verifiable unit justified by the architecture, authority, tools, and available parallelism.
 
-## Chunk Rules
+A tranche may be one focused patch. It may also be a multi-file feature, cross-repository integration, polyglot subsystem, recovery-plus-modernization operation, or complete deployable slice. **Scope is determined by functional coherence, not an intrinsic preference for smallness.**
 
-1. One chunk should have one primary purpose.
-2. One chunk should produce one inspectable delta.
-3. One chunk should be small enough to review fully.
-4. One chunk should pass Pro-Code gates before promotion.
-5. One chunk should leave the system more navigable than before.
-6. One chunk should never hide uncertainty.
-7. One chunk should record what changed and why.
+## Tranche Rules
 
-## Chunk Lifecycle
+1. Every tranche binds to the full OPERATOR outcome.
+2. Every tranche produces a meaningful capability delta.
+3. Prior gains and relevant lineage are inspected before replacement.
+4. Similar systems are compared for unique and complementary value before any collapse decision.
+5. The tranche includes all material functions needed for its named checkpoint.
+6. Independent fronts run in parallel when their interfaces are understood.
+7. Verification is proportionate to the capability claim.
+8. Authorized integration/release/deployment is completed rather than left as a plan.
+9. The next frontier points toward a higher ceiling, not merely another small task.
+
+## Active Lifecycle
 
 ```text
-Select
-Scope
-Build
-Review
-Commit
-Record
-Promote or Hold
+Bind Intent
+→ Reconstruct
+→ Recover
+→ Architect
+→ Compose
+→ Build
+→ Exercise
+→ Adversarially Verify
+→ Integrate / Release / Deploy
+→ Record Capability Delta
+→ Expand Frontier
 ```
 
-## Chunk Types
+## Work Types
 
 | Type | Purpose |
 |---|---|
-| spec_chunk | Adds or improves a formal specification |
-| contract_chunk | Adds or improves a compatibility contract |
-| schema_chunk | Adds or improves machine-readable structure |
-| manifest_chunk | Adds or improves metadata declarations |
-| audit_chunk | Reviews artifact quality |
-| adoption_chunk | Adds AKOS compatibility to another repo |
-| cleanup_chunk | Clarifies, deduplicates, or marks historical material |
-| ledger_chunk | Records movement, promotion, or synchronization |
+| architecture | define/strengthen real system boundaries and interfaces |
+| implementation | complete material system behavior |
+| recovery | restore useful historical or displaced capability |
+| composition | connect complementary specialist systems |
+| integration | establish exercised cross-system boundaries |
+| proof | deterministic/adversarial/runtime validation of real behavior |
+| deployment | deliver operational/package/release state |
+| projection | derive recruiter/expert/AI/public views from real capability |
+| research | resolve a material technical uncertainty and feed implementation |
+
+`cleanup` is not a standalone excellence objective. Cleanup is justified only when it increases function, reliability, maintainability, security, performance, or future evolution leverage without losing useful capability.
 
 ## Elite Build Standard
 
-Elite AKOS build means:
+Elite AKOS engineering means:
 
-- inspect first
-- avoid duplicate canon
-- build in coherent chunks
-- preserve history
-- mark uncertainty
-- bind work to metadata
-- pass Pro-Code gates
-- commit with traceable purpose
-- promote only after review
+- bind OPERATOR intent;
+- reconstruct current and historical capability;
+- preserve unique value;
+- recover displaced mechanisms;
+- select the strongest coherent architecture;
+- exploit fit-for-purpose technology boundaries;
+- build real central mechanisms;
+- connect complementary systems;
+- implement material failure/recovery behavior;
+- verify real execution;
+- ship/package/deploy when appropriate;
+- maintain truthful projections;
+- preserve a high-quality continuation frontier.
 
-## Promotion Levels
+## Lifecycle and “Canonical” Language
 
-| Level | Meaning |
-|---|---|
-| Draft | Created but not reviewed |
-| Gate Checked | Reviewed against Pro-Code gates |
-| Working Canonical | Operationally accepted but evolving |
-| Canonical | Current source of truth |
-| Historical | Superseded but preserved |
+Where `canonical` is retained for compatibility, it means an exact source or integration anchor for a named capability. It does not make sibling repositories disposable and it does not outrank OPERATOR intent.
+
+Historical `superseded`, `retirement_ready`, or similar lifecycle labels are provenance only. Active engineering routes them to recovery/composition analysis rather than automatic disposal.
+
+Repository/branch retirement is outside Pro-Code automatic execution and requires explicit OPERATOR authority after verified capability preservation.
 
 ## Machine Summary
 
 ```json
 {
   "spec": "AKOS-PROCODE-001",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "active_draft",
-  "method": "Pro-Code plus Chunk Power",
-  "gates": [
-    "naming",
-    "architecture",
-    "failure_handling",
-    "maintainability",
-    "authenticity",
-    "observability",
-    "documentation"
-  ],
-  "chunk_lifecycle": [
-    "select",
-    "scope",
-    "build",
-    "review",
-    "commit",
-    "record",
-    "promote_or_hold"
-  ],
-  "next_state": "create chunk template and build ledger format"
+  "direction": "MAXIMUM_COHERENT_ADVANCE",
+  "method": "Pro-Code plus Coherent Tranche Power",
+  "smallest_change_default": false,
+  "minimum_viable_scope_default": false,
+  "cleanup_as_primary_objective": false,
+  "retirement_requires_operator_authorization": true
 }
 ```
