@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GlacierEQ/AKOS/schemas/apex_logic/mechanism.schema.json",
+  "title": "Mechanism",
+  "description": "A named technical building block that implements one or more capabilities. APEX LOGIC treats mechanisms as composable capability donors: useful primitives may be extracted or combined across repository challengers instead of being discarded merely because their repository is not selected.",
+  "type": "object",
+  "required": ["mechanism_id", "name", "pattern_class"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "mechanism_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "pattern_class": {"type": "string", "enum": ["consensus", "fencing", "caching", "indexing", "routing", "orchestration", "transformation", "validation", "authentication", "authorization", "retry-backoff", "circuit-breaker", "event-sourcing", "cqrs", "streaming", "batching", "embedding", "retrieval", "agent-delegation", "tool-dispatch", "schema-enforcement", "state-machine", "other"]},
+    "implements_capability_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "system_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "implementation_refs": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{7,40}:.+:\\d+(-\\d+)?$"}, "default": []},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+    "reuse_count": {"type": "integer", "minimum": 0, "default": 0},
+    "capability_donor": {"type": "boolean", "description": "true when this mechanism can materially strengthen another candidate or selected system.", "default": false},
+    "composition_priority": {"type": "number", "description": "APEX LOGIC priority for testing this mechanism in a stronger composition.", "minimum": 0, "maximum": 100},
+    "language": {"type": "string"},
+    "complexity": {"type": "string", "enum": ["trivial", "low", "medium", "high", "research-grade"]},
+    "tags": {"type": "array", "items": {"type": "string"}, "default": []},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
