@@ -1,0 +1,48 @@
+name: APEX Logic Eradication
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apex-logic-eradication-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  eradicate-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full tree
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Apply APEX LOGIC migration
+        if: github.event_name != 'pull_request'
+        run: python scripts/apex_logic_purge.py --apply
+
+      - name: Verify zero residue
+        run: python scripts/apex_logic_purge.py --check
+
+      - name: Preserve migration on main
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "APEX tree already clean."
+            exit 0
+          fi
+          git config user.name "apex-logic-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "APEX: eradicate frozen-authority residue"
+          git push
+
+      - name: Final clean-tree verification
+        run: python scripts/apex_logic_purge.py --check
