@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 API_ROOT = "https://api.github.com"
-DEFAULT_MANIFEST = Path("governance/glaciereq.aspen-grove-constellation.v1.json")
+DEFAULT_MANIFEST = Path("governance/glaciereq.aspen-grove-constellation.v2.json")
 DEFAULT_CHECK = "Aspen Grove Contract / validate"
 
 
@@ -32,7 +32,7 @@ def request_json(url: str, token: str, method: str, body: dict[str, Any] | None 
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {token}",
             "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "GlacierEQ-Aspen-Grove-Protection/1.0",
+            "User-Agent": "GlacierEQ-APEX-Grove-Protection/2.0",
             "Content-Type": "application/json",
         },
     )
@@ -74,7 +74,7 @@ def protection_payload(required_check: str) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Apply required Aspen Grove Contract protection to every active Grove.")
+    parser = argparse.ArgumentParser(description="Apply the APEX Aspen Grove verification check to registered Groves.")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--branch", default="main")
     parser.add_argument("--required-check", default=os.getenv("ASPEN_GROVE_REQUIRED_CHECK", DEFAULT_CHECK))
@@ -88,6 +88,9 @@ def main() -> int:
         return 2
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if manifest.get("schema_id") != "glaciereq.aspen-grove-constellation.v2":
+        print("APEX Aspen Grove constellation v2 is required.", file=sys.stderr)
+        return 2
     repositories = [node["repository"] for node in manifest["nodes"]]
     results: list[Result] = []
 
@@ -109,7 +112,9 @@ def main() -> int:
             results.append(Result(repository, "FAILED", f"HTTP {status}: {payload}"))
 
     receipt = {
-        "schema_id": "glaciereq.aspen-grove-branch-protection-receipt.v1",
+        "schema_id": "glaciereq.aspen-grove-branch-protection-receipt.v2",
+        "constellation_schema_id": manifest.get("schema_id"),
+        "selection_mode": manifest.get("apex_logic", {}).get("selection_mode"),
         "branch": args.branch,
         "required_check": args.required_check,
         "dry_run": args.dry_run,
