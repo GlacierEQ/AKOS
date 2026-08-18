@@ -1,102 +1,159 @@
 # AKOS-RUNTIME-CONTRACT-001 — Runtime Execution Contract
 
-Status: Active Draft
-Version: 0.1.0
-Created: 2026-07-07
+Status: Active Draft  
+Version: 0.2.0  
+Created: 2026-07-07  
+Updated: 2026-08-17
 
 ## Purpose
 
-This contract defines the minimum execution path for AKOS runtime actions.
+This contract defines the runtime execution path for AKOS actions.
 
-It turns architecture into controlled action without losing source, boundary, validation, or ledger continuity.
+It turns operator intent and architecture into **maximum coherent forward action** without losing source, boundaries, prior gains, validation, or ledger continuity.
 
 ## Runtime Sequence
 
-Input -> Decision -> Action -> Validation -> Ledger Entry
+`Input → Context Reconstruction → Decision → Action / Composition → Validation → Ledger Entry → Next Frontier`
 
 ## 1. Input
 
-Every runtime action must begin with a clear input.
+Every runtime action begins with a concrete operator goal and expected outcome.
 
-The input should identify:
+Capture:
 
-- requested goal
-- source object or source file
-- actor
-- target system
-- expected result
+- requested goal;
+- expected outcome;
+- source object or source file;
+- actor;
+- target system;
+- relevant standing authority;
+- material constraints.
 
-## 2. Decision
+The input objective is binding. A later model-generated category, gate, or convenience heuristic may not silently narrow it.
 
-Before action, AKOS must decide whether the action is allowed, blocked, deferred, or requires review.
+## 2. Context Reconstruction
 
-Decision should check:
+Before material mutation, reconstruct enough of the active system to avoid destroying prior gains or solving the wrong problem.
 
-- identity
-- source
-- boundary
-- status
-- risk
-- review path
+Inspect as relevant:
 
-## 3. Action
+- current implementation;
+- prior verified gains;
+- repository/branch lineage;
+- sibling and donor capabilities;
+- dependencies and consumers;
+- available tools/connectors;
+- failures and corrections;
+- applicable recovery and verification paths.
 
-The action should be the smallest useful step that advances the goal.
+Context reconstruction is not a permission to stall in read-only analysis. It exists to unlock a stronger action.
 
-The action must not exceed the declared boundary.
+## 3. Decision
 
-## 4. Validation
+Select the action or coherent tranche that creates the **greatest evidence-supported advance toward the operator's intended result**.
 
-Every action needs validation.
+Decision checks may include:
 
-Validation should answer:
+- identity and provenance;
+- source and target;
+- authority and boundaries;
+- current capability and gaps;
+- recovery opportunities;
+- composition opportunities;
+- regression risk;
+- verification path;
+- reversibility where material.
 
-- Did the action happen?
-- Did it happen in the right place?
-- Did it preserve source context?
-- Did it create drift?
-- What is the next action?
+Smallness, minimum scope, easiest review, or governance convenience are not default optimization targets.
 
-## 5. Ledger Entry
+## 4. Action / Composition
 
-Every meaningful action should leave a record.
+Execute the strongest coherent authorized move the current context supports.
 
-The ledger entry should include:
+That may be one action, a multi-file feature, a cross-repository integration, a recovery-plus-modernization operation, a complete functional checkpoint, or a parallel batch with explicit interfaces.
 
-- timestamp
-- actor
-- action
-- source
-- target
-- result
-- validation
-- next action
+A local boundary may constrain *how* an action executes. It must not silently redefine *what the system is trying to become*.
 
-## Stop Rule
+Preserve and compose useful prior capability. Do not collapse distinct systems because they look similar or are inconvenient to govern.
 
-Stop or escalate when:
+## 5. Validation
 
-- source is missing
-- boundary is unclear
-- target is unknown
-- action could overwrite canon
-- validation cannot be performed
+Validate the actual changed behavior and intended capability delta.
+
+Validation asks:
+
+- Did the requested action happen?
+- Did it happen in the correct target?
+- Did the resulting system move materially toward the operator objective?
+- Were prior useful gains preserved or deliberately improved?
+- Did composition introduce regression or conflict?
+- Does the evidence support the claimed state?
+- What is the strongest coherent next frontier?
+
+## 6. Ledger Entry
+
+Material actions should leave enough durable evidence to continue intelligently without turning bookkeeping into the mission.
+
+Record as useful:
+
+- timestamp;
+- operator intent binding;
+- actor/executor;
+- action or tranche;
+- source and target;
+- before/after state;
+- preserved/recovered capability;
+- result and verification;
+- receipt/hash/provider identifier;
+- unresolved blocker or next frontier.
+
+## Blocker Rule
+
+Do not convert a blocker into a smaller objective.
+
+When the primary path is blocked:
+
+1. name the exact blocking condition;
+2. preserve the unchanged target objective;
+3. evaluate alternate routes, parallel work, recovery lanes, and condition-changing actions;
+4. execute the highest-leverage authorized action that materially changes the blocked condition or advances an independent mission front;
+5. leave a precise handoff only when the available execution boundary is genuinely exhausted.
+
+## Destructive Boundary
+
+Repository deletion, archive, merge-away, branch deletion, destructive overwrite, history rewrite, and other irreversible reductions require explicit operator authorization. Similarity, low proof, age, “canonical” identity, or successor existence cannot supply that authorization.
 
 ## Pro-Code Alignment
 
 | Gate | Runtime Requirement |
 |---|---|
-| Naming | Action and object are named clearly |
-| Architecture | Input, decision, action, validation, and ledger are separated |
-| Failure Handling | Stop rule exists |
-| Maintainability | Runtime record is readable |
-| Authenticity | Result does not claim more than occurred |
-| Observability | Validation and ledger are visible |
-| Documentation | Contract lives with AKOS architecture |
+| Naming | Actions and objects are named clearly |
+| Architecture | Context, decision, action, validation, and persistence remain distinguishable |
+| Capability | The operation materially advances intended function |
+| Preservation | Prior useful gains and lineage are not silently lost |
+| Failure Handling | Blockers route to leverage, not objective reduction |
+| Maintainability | Runtime result is understandable and operable |
+| Authenticity | Result claims no more than occurred |
+| Observability | Material verification is visible |
+| Innovation | Stronger feasible paths are evaluated where relevant |
+| Documentation | Contract and public projection match actual behavior |
 
 ## Machine Summary
 
-Document: AKOS-RUNTIME-CONTRACT-001
-Version: 0.1.0
-Status: Active Draft
-Sequence: Input, Decision, Action, Validation, Ledger Entry
+```yaml
+document: AKOS-RUNTIME-CONTRACT-001
+version: 0.2.0
+status: active_draft
+direction: MAXIMUM_COHERENT_ADVANCE
+sequence:
+  - Input
+  - Context Reconstruction
+  - Decision
+  - Action / Composition
+  - Validation
+  - Ledger Entry
+  - Next Frontier
+smallest_change_as_default: forbidden
+minimum_viable_scope_as_default: forbidden
+retirement_requires_operator_authorization: true
+```
