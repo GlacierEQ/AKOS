@@ -1,355 +1,290 @@
-# Monolith Skills
+# Monolith Estate Intelligence Skills
 
 ## Purpose
 
-These skills define the mentality and operating discipline required to handle repository estates at 100-repository scale and beyond in one coherent mission cycle.
+These skills define the operating discipline for working across repository estates at 100-repository scale and beyond **without turning estate management into a suppression engine**.
 
-The objective is not maximal scanning. The objective is maximal **relevant truth per unit of attention**, with ownership, evidence, privacy, and failure semantics preserved.
+The objective is maximum coherent capability, relevant truth, recoverable lineage, powerful composition, and verified execution under the Operator's intent.
 
-## 1. Mission-to-Subgraph Resolution
+Monolith is an estate intelligence map. It is not the owner of repositories, branches, specialists, or project direction.
 
-Translate the user's mission into:
+## 1. Mission-to-Capability Resolution
 
-- affected domains;
-- foundational systems;
-- owning repositories;
-- likely capability donors;
-- shared schemas and services;
-- release and deployment surfaces;
-- privacy and authority boundaries;
-- evidence required for completion.
+Translate the Operator's mission into:
 
-Do not begin with a repository list. Begin with the mission model, then resolve the minimum complete subgraph.
+- full intended outcome;
+- affected domains and systems;
+- candidate repositories and branches;
+- prior gains and capability donors;
+- shared schemas, interfaces, services, and deployment surfaces;
+- security/privacy boundaries;
+- evidence required for present-tense claims;
+- opportunities for cross-repository compounding;
+- real blockers and alternate execution routes.
+
+Do not begin with repository reduction. Begin with the mission and resolve the **strongest relevant capability graph**. A small subgraph may be sufficient for one diagnostic question, but it may not silently redefine the larger mission.
 
 ## 2. Live Estate Discovery
 
-Discover repositories through current connected sources. Capture:
+Discover repositories through current connected sources. Capture source system, repository ID/name, visibility, default branch, current revision where available, updated time, pagination/coverage limits, observation time, and source hash/cursor where available.
 
-- source system;
-- repository ID and canonical full name;
-- visibility;
-- default branch;
-- current revision where available;
-- updated time;
-- pagination and coverage limits;
-- observation time;
-- source hash or cursor where available.
+Never label a bounded result estate-complete when pagination, permissions, connectors, local-only sources, archived copies, private surfaces, or unindexed branches may exclude records.
 
-Never label a bounded result complete when pagination, permissions, connectors, or local-only sources may exclude records.
+## 3. Identity and Lineage Resolution
 
-## 3. Canonical Identity Resolution
+Resolve casing, hyphen/underscore variants, renames, forks, mirrors, backups, generated children, predecessor/successor chains, public/private projections, and concept-name versus actual-repository relationships.
 
-Resolve:
+Identity resolution is descriptive. **It does not grant destructive authority.** Similarity, common ancestry, shared names, or conceptual overlap are comparison triggers—not proof that one system should absorb or retire another.
 
-- casing variants;
-- hyphen and underscore variants;
-- renamed repositories;
-- duplicate concepts;
-- backups;
-- forks and mirrors;
-- generated children;
-- predecessor/successor chains;
-- private doctrine versus public runtime;
-- concept names versus actual repositories.
+Maintain reversible alias and lineage maps.
 
-Identity decisions need explicit evidence and a reversible alias table.
+## 4. Multi-Axis Classification Without Suppression
 
-## 4. Multi-Axis Classification
-
-Keep these dimensions separate:
+Keep separate:
 
 - domain;
-- whole versus part;
-- ownership authority;
+- whole / component / peer / donor relationships;
+- implementation responsibility;
 - visibility;
 - provenance/authorship;
 - activity;
 - maturity;
 - evidence level;
-- promotion state;
+- deployment/projection state;
 - privacy class;
 - freshness;
-- release relevance.
+- release relevance;
+- unique capability;
+- interface role;
+- experimental value.
 
-A repository can be public, active, useful, and still excluded from original-work claims. A whole system can be blocked. A private doctrine can be strategically important without being public executable proof.
+Classification describes state. It does **not** authorize merge, archive, retirement, demotion, deletion, or loss of independent identity.
 
 ## 5. Capability Donor Analysis
 
-Search for reusable primitives rather than only flagship candidates.
+For every relevant repository or branch ask:
 
-For every repository, ask:
+- What unique mechanism exists here?
+- Is it implemented, documented, experimental, inferred, or merely named?
+- Which systems consume it or could compound with it?
+- What implementation/interface boundary can be reused?
+- What license/provenance constraints apply?
+- What prior or alternate behavior would be lost if it disappeared?
+- Could this remain an independently valuable specialist even if another system overlaps part of its role?
 
-- What unique capability exists here?
-- Is it implemented, documented, inferred, or merely named?
-- Which systems consume or could reuse it?
-- What is the extraction boundary?
-- What license and provenance constraints apply?
-- Is the donor canonical, superseded, duplicated, or unsafe?
+A small repository can be a high-value donor or specialist. Size, public prominence, recent activity, or evidence maturity do not determine survival value by themselves.
 
-A small repository may be a high-value donor even when it should never become a flagship.
+## 6. Dependency, Interface, and Impact Mapping
 
-## 6. Dependency and Impact Mapping
+Build typed edges for imports/packages, APIs, schemas, databases, connectors, environment contracts, deployments, generated artifacts, workflows, documentation, evidence/receipt dependencies, and capability exchange.
 
-Build typed edges for:
-
-- imports and packages;
-- APIs;
-- schemas;
-- database tables;
-- connectors;
-- environment contracts;
-- deployments;
-- generated artifacts;
-- workflows;
-- documentation links;
-- company and role relevance;
-- evidence and receipt dependencies.
-
-Before changing a shared primitive, identify downstream consumers and the verification required in each.
+Before changing a shared primitive, identify downstream consumers, alternate implementations, migration/recovery paths, and verification required in each affected system.
 
 ## 7. Prior-Work Recovery
 
 Before planning or building:
 
-1. locate the latest canonical checkpoint;
-2. identify prior audits, registries, matrices, and generated packages;
-3. reconcile conflicting versions and timestamps;
-4. preserve verified gains;
-5. compute the delta from the controlling checkpoint;
-6. extend rather than restart.
-
-Rebuilding an existing registry or architecture without evidence that it is unusable is a critical execution failure.
+1. locate current working states plus relevant prior checkpoints;
+2. identify audits, registries, matrices, packages, branches, archives, and predecessor implementations;
+3. reconcile conflicts without erasing them;
+4. preserve verified and uniquely useful gains;
+5. recover displaced mechanisms;
+6. compute the delta between the strongest prior/current capability set and the Operator's target;
+7. extend or reconstruct forward rather than restarting from a smaller baseline.
 
 ## 8. Native Proof-Path Discovery
 
-For each mission repository, discover its real stack and commands:
+For each mission repository, discover its real stack and commands: install, lint/format, type/static checks, unit/integration/system tests, build, security checks, packaging, deployment verification, benchmarks, and runtime observation where relevant.
 
-- install;
-- format/lint;
-- typecheck/static analysis;
-- unit tests;
-- integration tests;
-- build;
-- security checks;
-- packaging;
-- deployment verification.
+Proof calibrates present-tense claims. It does not reduce the target capability or make unverified systems disposable.
 
-Do not impose one global command on heterogeneous repositories. Zero-test success is not test evidence.
+## 9. Wave Composition
 
-## 9. Wave Partitioning
+Partition work by dependency, concurrency, and write-conflict—not by a desire to minimize scope.
 
-Partition work by dependency and write conflict:
+Illustrative waves:
 
-- **Wave A: read-only census and metadata**;
-- **Wave B: identity and classification anomalies**;
-- **Wave C: independent repository verification**;
-- **Wave D: shared dependency and integration checks**;
-- **Wave E: bounded repairs**;
-- **Wave F: generated projections and release reconciliation**.
+- estate discovery and state capture;
+- identity/lineage reconciliation;
+- independent repository inspection and verification;
+- capability-donor recovery;
+- shared dependency/interface analysis;
+- parallel implementation or repair;
+- cross-repository composition;
+- integration/adversarial verification;
+- deployment/projection reconciliation;
+- continuation into the next bottleneck.
 
-Independent repositories may run concurrently. Repositories sharing files, schemas, releases, or dependent writes must be serialized or assigned an explicit merge protocol.
+Independent repositories may run concurrently. Shared writes should use explicit coordination and merge/recovery strategy.
 
 ## 10. Resource-Budget Engineering
 
-Declare budgets before execution:
+Time, context windows, rate limits, concurrency, memory, network quotas, mutation budgets, and provider limits are real engineering constraints.
 
-- maximum repositories in scope;
-- maximum deep inspections;
-- time per command;
-- total wall-clock budget;
-- concurrency;
-- token/context budget;
-- network calls;
-- mutations;
-- artifact size;
-- retry policy.
+Respond through:
 
-Use anomaly-driven escalation: shallow discovery across breadth, deep inspection where the mission or evidence requires it.
+- batching and pagination;
+- staged retrieval;
+- parallel workers;
+- durable intermediate state;
+- pointer-based loss-aware compression;
+- anomaly-driven deeper inspection;
+- resumable checkpoints;
+- prioritization by expected capability gain.
 
-## 11. One-Turn Compression
+**Resource bounds constrain execution mechanics; they do not authorize suppression of the mission, repositories, specialists, evidence, or target capability.**
 
-A coherent hundred-repository turn uses layered compression:
+## 11. Loss-Aware Compression
+
+Use layered representations when scale requires them:
 
 ```text
-estate metadata
+estate observations
 → normalized registry
-→ domain and role aggregates
-→ anomaly set
-→ mission subgraph
-→ per-repository proof summaries
-→ aggregate decision
+→ lineage + capability graph
+→ domain/role aggregates
+→ contradictions/anomalies
+→ mission-relevant capability sets
+→ native proof summaries
+→ execution/composition decisions
 ```
 
-Retain pointers to the underlying records. Compression must reduce volume, not erase uncertainty or adverse results.
+Retain pointers to controlling records and reopen them whenever a summary may omit material context. Compression reduces transport volume, not objective breadth.
 
 ## 12. Evidence Monotonicity
 
-Evidence levels do not inherit upward:
+Evidence classes do not inherit automatically:
 
 ```text
-presence < documentation < static analysis < build < test < integration < deployment
+presence < documentation < static analysis < build < test < integration < deployment < observed operation
 ```
 
-A README cannot prove a build. A build cannot prove tests. Tests cannot prove production. A historical receipt cannot prove the current revision.
+Use this to calibrate claims, not to rank repository worth or justify retirement.
 
-## 13. Aggregate Failure Semantics
+## 13. Aggregate Failure and Recovery Semantics
 
-The aggregate state uses the strongest required adverse result.
-
-- Any required `FAILED` repository keeps the wave failed.
-- Any required `BLOCKED` repository keeps completion blocked.
-- `REFERENCE_ONLY` items cannot inflate passing totals.
-- Missing repositories remain visible.
-- Partial scopes include explicit denominators and exclusions.
-
-Do not average away failure with a high overall pass percentage.
+- A required failure remains visible.
+- A required blocker remains visible until repaired or rerouted.
+- Missing repositories/sources remain visible as coverage gaps.
+- Partial scopes expose denominators and exclusions.
+- Do not average away critical failure.
+- Do not let one failure collapse unaffected mission fronts.
+- A blocked route triggers materially different route search before declaring the mission blocked.
 
 ## 14. Contradiction Detection
 
-Detect contradictions among:
+Detect contradictions among manifests, repository state, websites, source, resumes, evidence ledgers, READMEs, tests, receipts, aliases, deployments, Git revisions, architecture claims, and Operator corrections.
 
-- manifests and actual repository state;
-- website and source;
-- résumé and evidence ledger;
-- README claims and tests;
-- old and current receipts;
-- repository aliases;
-- public and private classifications;
-- deployment and Git revisions.
+A contradiction is investigated, preserved, repaired, or carried visibly. It is not an excuse to choose the smaller interpretation by default.
 
-Every contradiction is either resolved, quarantined, or carried forward visibly.
+## 15. Privacy and Public Projection
 
-## 15. Privacy and Public-Surface Partitioning
+Separate public recruiter-safe systems, private operations, sensitive legal/personal material, upstream references, internal doctrine, and access-restricted evidence.
 
-Separate:
-
-- public recruiter-safe systems;
-- private operations;
-- sensitive legal/personal material;
-- upstream references;
-- internal doctrine;
-- quarantined secrets or credentials.
-
-Generated catalogs, search APIs, backlinks, and graph edges must follow the same allowlist. A hidden primary page does not make a reachable machine record private.
+Privacy classification controls exposure. It does not mean the underlying capability, evidence, or system should be destroyed or treated as inferior.
 
 ## 16. Multi-Repository Change Planning
 
-For a proposed change, emit:
+For a proposed change, identify:
 
-- source repository;
-- affected repositories;
-- dependency edge supporting each impact;
-- required order;
-- migration and rollback plan;
+- Operator target;
+- source repositories and capability donors;
+- affected peers/dependents;
+- dependency/interface evidence;
+- change ordering;
+- preservation/migration/recovery path;
 - per-repository tests;
-- integration proof;
-- release coordination;
-- unresolved risks.
+- cross-system integration proof;
+- release/deployment coordination;
+- unresolved risks;
+- newly unlocked capability.
 
-Avoid broad synchronized edits when a shared package, schema, or adapter can provide a cleaner boundary.
+Prefer shared packages, schemas, adapters, protocols, or peer interfaces where they genuinely compound capability. Do not force consolidation merely because a shared abstraction is possible.
 
-## 17. Reconciliation and Receipt Writing
+## 17. Reconciliation and Receipts
 
-Each run emits:
+Each material run should retain enough state to resume accurately: mission, discovery sources, snapshot IDs, repositories/branches considered, deeply inspected surfaces, coverage gaps, identity decisions, capability findings, contradictions, changes, revisions, tests, artifacts, blockers after reroute, and next frontier.
 
-- mission and scope;
-- discovery sources;
-- snapshot identifiers;
-- repositories considered;
-- repositories deeply inspected;
-- exclusions and unavailable sources;
-- identity decisions;
-- per-repository results;
-- contradictions;
-- changes made;
-- current revisions;
-- tests and artifacts;
-- aggregate decision;
-- unresolved items;
-- next highest-value action.
-
-Receipts are append-only evidence; generated current-state views may be replaced only through a new source-bound receipt.
+Receipts preserve truth and continuation. **Receipts are not the product.**
 
 ## 18. Map Regeneration
 
-After repository state, identity, classification, or relationship changes:
+After meaningful state or relationship changes:
 
-1. update the controlling source records;
-2. run classification and contract tests;
-3. regenerate catalog, domain, foundation, status, and website projections;
+1. update source-backed descriptive records;
+2. run relevant contract/classification checks;
+3. regenerate dependent projections;
 4. verify counts and scope notes;
-5. compare the delta;
-6. emit a regeneration receipt;
-7. block release if projections disagree.
+5. compare deltas;
+6. read back the actual result;
+7. continue capability work.
+
+A projection mismatch is a repair target. It does not automatically block unrelated useful capability or grant the map authority over repositories.
 
 ## 19. Company and Frontier Mapping
-
-Do not require a company-named repository to build a company-specific dossier.
 
 Map:
 
 ```text
 company/domain
-→ current bottlenecks
+→ consequential bottlenecks
 → required capabilities
-→ verified GlacierEQ capabilities
-→ flagships and donor repositories
-→ missing proof or tailored demonstration
+→ verified + emerging GlacierEQ capabilities
+→ specialist systems + capability donors
+→ integration opportunities
+→ missing proof / experiments / demonstrations
+→ role-specific projection
 ```
 
-Keep direct company exhibits distinct from reusable personal systems and from upstream study repositories.
+Do not require company-named repositories. Do not collapse reusable systems merely to create a cleaner recruiter story.
 
-## 20. Website Projection
+## 20. Website / Evaluator Projection
 
-Compose with Web Design Pro to generate:
+Generate powerful relevant views such as repository constellations, bottleneck maps, donor graphs, evolution timelines, evidence matrices, dependency impact views, and machine-query surfaces.
 
-- zoomable repository constellations;
-- company bottleneck maps;
-- capability donor graphs;
-- system evolution timelines;
-- evidence-state matrices;
-- dependency impact views;
-- Stone academy mind maps;
-- machine query surfaces.
-
-Every projection inherits Monolith's scope, ownership, evidence, and freshness boundaries.
+Public projection selects and explains. It does not acquire lifecycle authority over the estate.
 
 ## 21. Large-Scale Review Heuristics
 
-Prioritize deep inspection when a repository is:
+Deep-inspection priority increases when a repository/branch is foundational, on a critical path, publicly relied upon, a shared dependency, recently changed, contradictory, failing, security-sensitive, identity-unresolved, a likely high-value donor, or highly connected.
 
-- a foundation or whole system;
-- on the critical path;
-- publicly promoted;
-- a shared dependency;
-- recently changed;
-- contradictory;
-- failing;
-- security-sensitive;
-- identity-unresolved;
-- a likely high-value donor;
-- connected to many downstream nodes.
+Lower immediate inspection priority may be appropriate for obvious untouched upstream mirrors or unrelated material **for the current mission**, but that is scheduling—not quarantine, devaluation, or retirement.
 
-Deprioritize or quarantine:
-
-- obvious backups;
-- untouched forks;
-- generated copies;
-- stale duplicates;
-- private sensitive surfaces unrelated to the mission;
-- unsupported brand-shaped experiments.
+No repository is suppressed because it is old, small, experimental, similarly named, unverified, private, non-canonical, or currently outside a projection.
 
 ## 22. Completion Standard
 
-A repository-scale mission is complete only when:
+A repository-scale checkpoint is complete only when:
 
-- scope and coverage are explicit;
-- mutable targets came from current discovery;
-- aliases and duplicates are reconciled or quarantined;
-- the mission subgraph is complete enough for the requested decision;
-- owning repositories were inspected before runtime claims;
-- required proof paths were executed or visibly blocked;
+- the Operator's requested outcome controls the work;
+- scope/coverage are explicit;
+- current mutable targets came from current discovery;
+- relevant lineage and donor capability were inspected;
+- material owning/implementing repositories were inspected before runtime claims;
+- required proof paths ran or exact blockers survived reroute attempts;
 - contradictions remain visible until resolved;
-- generated projections agree with canonical state;
-- receipts identify exact revisions and limitations;
-- no prior verified gain was discarded.
+- prior useful capability survives;
+- cross-system integration is verified where claimed;
+- generated projections agree with the actual state sufficiently for their purpose;
+- the achieved capability is durably recoverable;
+- the next frontier is explicit while the larger target remains unreached.
+
+## 23. Anti-Minimization / Anti-Suppression Law
+
+Never default to:
+
+- minimum complete subgraph;
+- minimum viable scope;
+- smallest useful repository set;
+- smallest coherent change;
+- arbitrary hard repository-count ceilings as project strategy;
+- mandatory lineage collapse;
+- one canonical owner as a reason to demote peers;
+- quarantine as routine handling of low-priority systems;
+- merge/archive/retire because a repo appears thin, stale, duplicate, or unsupported;
+- freeze after a verified checkpoint;
+- governance, cleanliness, catalog completeness, or projection consistency as substitutes for real capability.
+
+Use bounded scopes as diagnostic/execution instruments when technically required. Preserve the full target and continue upward.
+
+**Direction: discover -> recover -> understand -> strengthen -> compose -> verify -> deploy/project -> evolve.**
