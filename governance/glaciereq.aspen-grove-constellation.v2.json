@@ -1,0 +1,166 @@
+{
+  "schema_id": "glaciereq.aspen-grove-constellation.v2",
+  "version": "2.0.0",
+  "generated_at": "2026-08-18T16:20:00Z",
+  "apex_logic": {
+    "selection_mode": "CURRENT_BEST_REVISABLE",
+    "current_coordination_route": "GlacierEQ/aspen-grove-core",
+    "architecture_route": "GlacierEQ/AKOS",
+    "challengeable": true,
+    "capability_donor_preservation": true,
+    "selection_basis": [
+      "operator_objective",
+      "verified_evidence",
+      "working_capability",
+      "connector_health",
+      "correctness",
+      "performance",
+      "recoverability",
+      "interoperability",
+      "observability",
+      "current_fitness"
+    ],
+    "law": "No repository, registry, manifest, projection, agent, or prior winner receives permanent authority by designation. APEX LOGIC selects the strongest verified configuration for the present mission, preserves valuable challengers and capability donors, and re-evaluates when better evidence or engineering appears."
+  },
+  "purpose": "Every Aspen Grove is an intelligent entry point into the full GlacierEQ mesh. Specializations cooperate, challenge, compose, and evolve without collapsing useful diversity into a permanent hierarchy.",
+  "operating_sequence": [
+    "context",
+    "discover",
+    "compare",
+    "cure",
+    "innovate",
+    "execute",
+    "verify",
+    "persist",
+    "evolve"
+  ],
+  "engineering_law": "PRO-CODE ELITE HUMANIZED ENGINEERED INNOVATION CODE: pursue the maximum coherent verified capability advance, make brave innovation executable, preserve unique mechanisms, and prove operation before completion claims.",
+  "completion_rule": "A Grove may claim completion only after the requested outcome is implemented, target state is verified, material evidence is preserved, and execution receipts exist. A blocker must trigger intelligent rerouting, challenger evaluation, or bounded cure before failure is declared.",
+  "mesh": {
+    "coordination_context": "GlacierEQ/aspen-grove-core",
+    "architecture_and_evolution": "GlacierEQ/AKOS",
+    "boot_and_runtime": "GlacierEQ/apex-boot-core",
+    "engineering_doctrine": "GlacierEQ/Pro_Code",
+    "engineering_execution": "GlacierEQ/pro-code",
+    "polyglot_engineering": "GlacierEQ/the-tower-of-babel"
+  },
+  "grove_entrypoints": {
+    "aspen-grove-core": "GlacierEQ/aspen-grove-core",
+    "aspen-grove-apex-unified-v9": "GlacierEQ/aspen-grove-apex-unified-v9",
+    "aspen-grove-memory": "GlacierEQ/aspen-grove-memory",
+    "aspen-grove-connectors": "GlacierEQ/aspen-grove-connectors",
+    "aspen-grove-supabase": "GlacierEQ/aspen-grove-supabase",
+    "aspen-grove-swarm": "GlacierEQ/aspen-grove-swarm",
+    "aspen-grove-evidence": "GlacierEQ/aspen-grove-evidence",
+    "aspen-grove-legal": "GlacierEQ/aspen-grove-legal",
+    "aspen-grove-kekoa-1fdv": "GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009"
+  },
+  "nodes": [
+    {
+      "id": "aspen-grove-core",
+      "repository": "GlacierEQ/aspen-grove-core",
+      "role": "coordination_memory_context_router",
+      "domain": "SYSTEM_COORDINATION",
+      "apex_role": "SELECTED_COORDINATION_ROUTE",
+      "selection_state": {"status": "SELECTED", "challengeable": true},
+      "required_terms": ["constellation", "memory", "context", "router"],
+      "dependencies": []
+    },
+    {
+      "id": "aspen-grove-apex-unified-v9",
+      "repository": "GlacierEQ/aspen-grove-apex-unified-v9",
+      "role": "integrated_runtime_composition",
+      "domain": "UNIFIED_RUNTIME",
+      "apex_role": "RUNTIME_CHALLENGER_AND_COMPOSER",
+      "selection_state": {"status": "CHALLENGER", "challengeable": true},
+      "required_terms": ["integrated", "runtime", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-memory", "aspen-grove-connectors", "aspen-grove-supabase", "aspen-grove-swarm", "aspen-grove-evidence", "aspen-grove-legal", "aspen-grove-kekoa-1fdv"]
+    },
+    {
+      "id": "aspen-grove-memory",
+      "repository": "GlacierEQ/aspen-grove-memory",
+      "role": "memory_specialization",
+      "domain": "MEMORY_INTELLIGENCE",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["memory", "context", "continuity", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-supabase", "aspen-grove-connectors"]
+    },
+    {
+      "id": "aspen-grove-connectors",
+      "repository": "GlacierEQ/aspen-grove-connectors",
+      "role": "connector_specialization",
+      "domain": "CONNECTORS_MCP",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["connector", "routing", "health", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-memory", "aspen-grove-supabase"]
+    },
+    {
+      "id": "aspen-grove-supabase",
+      "repository": "GlacierEQ/aspen-grove-supabase",
+      "role": "persistence_specialization",
+      "domain": "APEX_PERSISTENCE",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["supabase", "persistence", "security", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-memory", "aspen-grove-connectors"]
+    },
+    {
+      "id": "aspen-grove-swarm",
+      "repository": "GlacierEQ/aspen-grove-swarm",
+      "role": "agent_orchestration_specialization",
+      "domain": "AGENT_SWARM",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["swarm", "agent", "routing", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-memory", "aspen-grove-connectors"]
+    },
+    {
+      "id": "aspen-grove-evidence",
+      "repository": "GlacierEQ/aspen-grove-evidence",
+      "role": "evidence_forensics_specialization",
+      "domain": "FORENSICS_EVIDENCE",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["evidence", "provenance", "verification", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-supabase", "aspen-grove-connectors", "aspen-grove-memory"]
+    },
+    {
+      "id": "aspen-grove-legal",
+      "repository": "GlacierEQ/aspen-grove-legal",
+      "role": "legal_work_product_specialization",
+      "domain": "LEGAL_WORK_PRODUCT",
+      "apex_role": "ACTIVE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["legal", "evidence", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-evidence", "aspen-grove-memory", "aspen-grove-connectors"]
+    },
+    {
+      "id": "aspen-grove-kekoa-1fdv",
+      "repository": "GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009",
+      "role": "case_context_specialization",
+      "domain": "CASE_1FDV_23_0001009",
+      "apex_role": "ACTIVE_CASE_SPECIALIZATION_AND_CAPABILITY_DONOR",
+      "selection_state": {"status": "ACTIVE", "challengeable": true},
+      "required_terms": ["case", "context", "evidence", "aspen-grove-core"],
+      "dependencies": ["aspen-grove-core", "aspen-grove-legal", "aspen-grove-evidence", "aspen-grove-memory", "aspen-grove-connectors"]
+    }
+  ],
+  "routing_edges": [
+    {"from": "aspen-grove-core", "to": "*", "relation": "coordinates_and_routes"},
+    {"from": "aspen-grove-memory", "to": "*", "relation": "provides_context"},
+    {"from": "aspen-grove-connectors", "to": "*", "relation": "provides_tool_access"},
+    {"from": "aspen-grove-supabase", "to": ["aspen-grove-memory", "aspen-grove-evidence", "aspen-grove-legal", "aspen-grove-kekoa-1fdv", "aspen-grove-swarm"], "relation": "persists_apex_state"},
+    {"from": "aspen-grove-swarm", "to": ["aspen-grove-legal", "aspen-grove-evidence", "aspen-grove-memory", "aspen-grove-connectors", "aspen-grove-supabase"], "relation": "orchestrates_and_challenges"},
+    {"from": "aspen-grove-evidence", "to": ["aspen-grove-legal", "aspen-grove-kekoa-1fdv"], "relation": "supplies_verified_evidence"},
+    {"from": "aspen-grove-legal", "to": ["aspen-grove-evidence", "aspen-grove-kekoa-1fdv"], "relation": "builds_source_grounded_work_product"},
+    {"from": "aspen-grove-kekoa-1fdv", "to": ["aspen-grove-legal", "aspen-grove-evidence", "aspen-grove-memory"], "relation": "supplies_case_context"},
+    {"from": "aspen-grove-apex-unified-v9", "to": "*", "relation": "composes_and_challenges_runtime"}
+  ],
+  "history_policy": "Historical repositories remain lineage, challenger, and capability-donor sources when they contain unique value. Retirement follows verified value accounting, not designation.",
+  "verification": {
+    "validator_path": "scripts/validate_aspen_grove.py",
+    "receipt_schema": "glaciereq.aspen-grove-contract-receipt.v2"
+  }
+}
