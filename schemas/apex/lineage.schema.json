@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GlacierEQ/AKOS/schemas/apex/lineage.schema.json",
+  "title": "APEX Lineage",
+  "description": "A family of related repositories that evolved from a common origin or share a conceptual purpose. Lineage is an intelligence and composition surface: it preserves distinct capability, exposes divergence, and identifies opportunities to elevate, compose, recover, or supersede mechanisms without treating repository count as a defect.",
+  "type": "object",
+  "required": ["lineage_id", "name", "domain", "apex_repo", "repositories"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "lineage_id": {
+      "type": "string",
+      "description": "Stable lineage slug.",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "agent-orchestration",
+        "mcp-infrastructure",
+        "ci-cd-automation",
+        "document-processing",
+        "memory-intelligence",
+        "legal-automation",
+        "data-pipeline",
+        "api-integration",
+        "devops-tooling",
+        "career-intelligence",
+        "security",
+        "other"
+      ]
+    },
+    "apex_repo": {
+      "type": "string",
+      "description": "Current strongest verified repository-level expression of this lineage. This is a navigation/proof pointer, not authority to erase sibling capability.",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "repositories": {
+      "type": "array",
+      "description": "All known repositories in the family. Distinct mechanisms and historical gains remain visible even when another repository currently leads a dimension.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["repo", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["apex", "specialist", "predecessor", "successor", "backup", "experiment", "reference"]
+          },
+          "divergence_commits": {
+            "type": "integer",
+            "description": "Observed commit divergence from the current APEX repository when measurable.",
+            "minimum": 0
+          },
+          "unique_capability": {
+            "type": "boolean",
+            "description": "True when the repository owns at least one capability or mechanism not yet preserved by the APEX repository."
+          },
+          "composition_candidate": {
+            "type": "boolean",
+            "description": "True when verified complementary capability should be composed through an interface or selectively recovered."
+          },
+          "elevation_candidate": {
+            "type": "boolean",
+            "description": "True when the repository has meaningful capability but requires implementation, proof, integration, or positioning work."
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "description": "system_ids realized by repositories in this lineage",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "shared_capabilities": {
+      "type": "array",
+      "description": "capability_ids present in multiple repositories. Repetition may indicate reusable architecture, independent proof, or composition opportunity; it is not itself redundancy.",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "health": {
+      "type": "object",
+      "description": "Lineage-level health roll-up computed by the estate engine.",
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Overall health based on evidence density, preserved capability, freshness, operability, and composition quality."
+        },
+        "repo_count": { "type": "integer", "minimum": 1 },
+        "active_repo_count": { "type": "integer" },
+        "verified_capability_count": { "type": "integer", "minimum": 0 },
+        "total_evidence_count": { "type": "integer", "minimum": 0 },
+        "stale_evidence_count": { "type": "integer", "minimum": 0 },
+        "composition_opportunity": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical"],
+          "description": "Potential value available through recovery, interface composition, shared libraries, or coordinated execution."
+        },
+        "computed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "description": "Where this lineage came from",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["greenfield", "fork", "migration", "extraction", "composition", "recovery"]
+        },
+        "source_repo": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "evolution_plan": {
+      "type": "object",
+      "description": "Active plan to strengthen the lineage while preserving unique capability and provenance.",
+      "additionalProperties": false,
+      "properties": {
+        "target_outcome": { "type": "string" },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action", "repo"],
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": ["elevate", "compose", "recover-capability", "extract-shared-library", "promote-apex", "preserve-specialist", "keep-reference"]
+              },
+              "repo": { "type": "string" },
+              "rationale": { "type": "string" },
+              "preserved_gains": { "type": "array", "items": { "type": "string" } },
+              "status": {
+                "type": "string",
+                "enum": ["planned", "in-progress", "verified", "blocked"]
+              }
+            }
+          }
+        },
+        "next_checkpoint": { "type": "string" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}
