@@ -1,6 +1,6 @@
 # AKOS Bridge
 
-Canonical architecture: **[GlacierEQ/AKOS](https://github.com/GlacierEQ/AKOS)**
+APEX LOGIC architecture source: **[GlacierEQ/AKOS](https://github.com/GlacierEQ/AKOS)**
 
 This repository is part of the GlacierEQ APEX portfolio — a live job application
 (SpaceX · xAI · Neuralink · Boring Company).
@@ -9,6 +9,7 @@ This repository is part of the GlacierEQ APEX portfolio — a live job applicati
 
 | Rule | Source |
 |------|--------|
+| Dynamic architecture / active selection | `APEX_LOGIC.md` |
 | Identity / hireable | `IDENTITY.md` |
 | Governance | `GOVERNANCE.md` |
 | Execution authority | `contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md` |
@@ -23,10 +24,11 @@ This repository is part of the GlacierEQ APEX portfolio — a live job applicati
 2. Prefer exact physics constants over approximations.
 3. Easter eggs never explain themselves.
 4. No teacher voice. No hype metrics.
-5. Point mirrors back to AKOS — do not fork truth.
-6. Execute safe, verified, objective-preserving improvements within standing authority.
-7. Do not ask for redundant permission after the execution gates are green.
-8. Stop only for destructive, ambiguous, scope-changing, objective-changing, or otherwise confirmation-gated actions.
+5. Resolve architecture by APEX LOGIC: current objective + observed evidence + verified fitness + lineage; never freeze truth around a permanently privileged copy.
+6. Preserve useful challengers and lineage so better implementations can be tested and promoted without losing prior gains.
+7. Execute safe, verified, objective-preserving improvements within standing authority.
+8. Do not ask for redundant permission after the execution gates are green.
+9. Stop only for destructive, ambiguous, scope-changing, objective-changing, or otherwise confirmation-gated actions.
 
 ## Execution law
 
@@ -37,7 +39,16 @@ beneficial + objective-preserving + authorized + recoverable + verified
 
 A branch or pull request is not completion when a safe verified merge remains authorized.
 
+## APEX LOGIC
+
+```text
+observe -> compare -> test -> prove -> select -> execute -> verify -> preserve lineage -> re-evaluate
+```
+
+A prior winner is evidence, not a ceiling. If it does not work in the real execution path, it does not win.
+
 ## Link
 
+- APEX LOGIC: `APEX_LOGIC.md`
 - AKOS: https://github.com/GlacierEQ/AKOS
 - Operator: GlacierEQ · hireable: true
