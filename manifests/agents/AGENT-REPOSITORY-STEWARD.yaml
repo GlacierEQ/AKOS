@@ -32,11 +32,11 @@ allowed_tools:
 
 forbidden_actions:
   - alter repository purpose without review
-  - mark repos canonical without Pro-Code status
+  - mark repos apex_logic without Pro-Code status
   - remove files without explicit approval
 
 review_required_for:
-  - canonical repository status
+  - apex_logic repository status
   - contract changes
   - manifest changes affecting family identity
 

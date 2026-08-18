@@ -35,7 +35,7 @@
       "OPERABLE",
       "PROOF_REPRODUCED",
       "PROMOTED",
-      "CANONICAL",
+      "APEX_LOGIC",
       "EVOLVING"
     ],
     "side_exits": [
@@ -59,7 +59,7 @@
       "OPERABLE": "OPERABLE_AND_OBSERVABLE",
       "PROOF_REPRODUCED": "PROOF_RECEIPT_BOUND",
       "PROMOTED": "AUTHORITY_BOUND",
-      "CANONICAL": "CANONICAL_POSITION_RESOLVED",
+      "APEX_LOGIC": "APEX_LOGIC_POSITION_RESOLVED",
       "EVOLVING": "EVOLUTION_CURSOR_DEFINED"
     },
     "validation_invariants": [

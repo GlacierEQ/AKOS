@@ -49,14 +49,14 @@ def run_persona_council(
             findings.append(
                 {
                     "severity": "BLOCKING",
-                    "finding": "No canonical proof records are available.",
+                    "finding": "No apex_logic proof records are available.",
                 }
             )
         if "keyword coverage" in checks and missing_count:
             findings.append(
                 {
                     "severity": "ADVISORY",
-                    "finding": f"{missing_count} requested ontology skills have no canonical evidence match.",
+                    "finding": f"{missing_count} requested ontology skills have no apex_logic evidence match.",
                 }
             )
         if "scanability" in checks and not all(ats_checks.values()):
@@ -100,7 +100,7 @@ def run_persona_council(
         "passes": passes,
         "blocking_findings": blocking,
         "cross_review": {
-            "method": "Every pass receives the same canonical graph and generated reports; no persona may add facts.",
+            "method": "Every pass receives the same apex_logic graph and generated reports; no persona may add facts.",
             "council_rule": council.get("council_rule"),
         },
     }

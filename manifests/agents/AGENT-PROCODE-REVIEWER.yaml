@@ -32,12 +32,12 @@ allowed_tools:
 
 forbidden_actions:
   - waive gates silently
-  - mark failed artifacts canonical
+  - mark failed artifacts apex_logic
   - invent implementation evidence
 
 review_required_for:
   - gate waiver
-  - canonical promotion
+  - apex_logic promotion
   - failed audit override
 
 memory_scope: Pro-Code audit history

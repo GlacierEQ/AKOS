@@ -14,13 +14,13 @@ It exists so external tools do not fragment AKOS identity, status, review state,
 
 A connector is a surface, not the canon.
 
-Every connector should either point to a canonical AKOS record or clearly state that it is holding draft operational state.
+Every connector should either point to a APEX LOGIC AKOS record or clearly state that it is holding draft operational state.
 
 ## Minimum Connector Record
 
 Every connected record should preserve:
 
-- canonical ID when available
+- APEX LOGIC ID when available
 - AKOS object type
 - title
 - status
@@ -39,20 +39,20 @@ A connector should support five behaviors:
 1. Create a mapped record.
 2. Read the mapped record.
 3. Update status without losing identity.
-4. Link back to the canonical source.
+4. Link back to the APEX LOGIC source.
 5. Flag stale or incomplete records.
 
 ## Drift Rule
 
-When a connected record diverges from the canonical source, the connector should not silently overwrite either side.
+When a connected record diverges from the APEX LOGIC source, the connector should not silently overwrite either side.
 
 It should create a review item or record a sync note.
 
 ## Promotion Rule
 
-A connected record cannot promote itself to canonical.
+A connected record cannot promote itself to APEX LOGIC.
 
-Canonical promotion happens through AKOS governance and Pro-Code review.
+APEX LOGIC promotion happens through AKOS governance and Pro-Code review.
 
 ## Quality Gates
 

@@ -40,7 +40,7 @@ Every operational AKOS artifact should satisfy these requirements:
 | Automation Candidate | Manual path is proven and repeatable |
 | Automation Ready | Rules, failure modes, and validation are complete |
 | Operational | Used in live workflow with monitoring |
-| Canonical | Accepted source of truth after review |
+| APEX LOGIC | Accepted source of truth after review |
 
 ## Promotion Rule
 
@@ -76,6 +76,6 @@ A compressed record must preserve identity, source, status, boundary, result, an
   "document": "engineering-excellence-standard",
   "version": "0.1.0",
   "prime_rule": "name, bound, test, observe, record",
-  "readiness_levels": ["Concept", "Draft", "Manual Ready", "Manual Proven", "Automation Candidate", "Automation Ready", "Operational", "Canonical"]
+  "readiness_levels": ["Concept", "Draft", "Manual Ready", "Manual Proven", "Automation Candidate", "Automation Ready", "Operational", "APEX LOGIC"]
 }
 ```

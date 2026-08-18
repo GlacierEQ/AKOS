@@ -250,7 +250,7 @@ Deep-inspection priority increases when a repository/branch is foundational, on 
 
 Lower immediate inspection priority may be appropriate for obvious untouched upstream mirrors or unrelated material **for the current mission**, but that is scheduling—not quarantine, devaluation, or retirement.
 
-No repository is suppressed because it is old, small, experimental, similarly named, unverified, private, non-canonical, or currently outside a projection.
+No repository is suppressed because it is old, small, experimental, similarly named, unverified, private, non-APEX LOGIC, or currently outside a projection.
 
 ## 22. Completion Standard
 
@@ -279,7 +279,7 @@ Never default to:
 - smallest coherent change;
 - arbitrary hard repository-count ceilings as project strategy;
 - mandatory lineage collapse;
-- one canonical owner as a reason to demote peers;
+- one APEX LOGIC owner as a reason to demote peers;
 - quarantine as routine handling of low-priority systems;
 - merge/archive/retire because a repo appears thin, stale, duplicate, or unsupported;
 - freeze after a verified checkpoint;

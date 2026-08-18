@@ -1,4 +1,4 @@
-"""Verify the canonical stone registry and emit atomic receipts."""
+"""Verify the apex_logic stone registry and emit atomic receipts."""
 
 from __future__ import annotations
 

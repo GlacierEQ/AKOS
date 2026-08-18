@@ -7,12 +7,12 @@
 
 ## Prime rule
 
-For a single-operator GlacierEQ repository, the default branch is the visible working face and the canonical living system.
+For a single-operator GlacierEQ repository, the default branch is the visible working face and the APEX LOGIC living system.
 
 Branches are not alternate realities, waiting rooms, or long-term storage. A non-default branch is only a temporary ingestion surface whose unique value must be resolved into one of four outcomes:
 
-1. **ABSORB** — integrate the functional improvement into the repository's canonical mainline.
-2. **TRANSPLANT** — move the improvement to the canonical mainline of the repository where it actually belongs.
+1. **ABSORB** — integrate the functional improvement into the repository's APEX LOGIC mainline.
+2. **TRANSPLANT** — move the improvement to the APEX LOGIC mainline of the repository where it actually belongs.
 3. **QUARANTINE** — preserve the exact commit and reason outside the active working face when the content is unsafe, secret-bearing, synthetic, corrupt, or not yet trustworthy.
 4. **DISCARD** — remove a duplicate, superseded, empty, bot-noise, or nonfunctional branch after proving it contains no unique retained value.
 
@@ -20,7 +20,7 @@ No fifth state exists. There is no indefinite “maybe later” branch.
 
 ## Master Strand
 
-The canonical default branch is the **Master Strand**:
+The APEX LOGIC default branch is the **Master Strand**:
 
 - all real logic is visible there;
 - all accepted power is runnable there;
@@ -28,7 +28,7 @@ The canonical default branch is the **Master Strand**:
 - all provenance and rollback points are recorded there;
 - all system readers and agents treat it as the current truth.
 
-For AKOS and operator-owned GlacierEQ repositories, `main` is the preferred canonical name. Repositories inherited from upstream may temporarily retain another default branch only until their role and migration path are explicitly resolved.
+For AKOS and operator-owned GlacierEQ repositories, `main` is the preferred APEX LOGIC name. Repositories inherited from upstream may temporarily retain another default branch only until their role and migration path are explicitly resolved.
 
 ## Alpha–Omega Double Helix
 
@@ -73,14 +73,14 @@ Repository consolidation is functional, not merely numerical. Fewer repositories
 
 ```text
 INVENTORY
-→ COMPARE AGAINST CANONICAL MAINLINE
+→ COMPARE AGAINST APEX LOGIC MAINLINE
 → IDENTIFY UNIQUE FUNCTION
 → CLASSIFY OWNERSHIP
 → ABSORB / TRANSPLANT / QUARANTINE / DISCARD
 → VERIFY DESTINATION MAINLINE
 → RECORD RECEIPT AND LINEAGE
 → CLOSE ASSOCIATED PR
-→ ALIGN OLD REF TO CANONICAL HEAD
+→ ALIGN OLD REF TO APEX LOGIC HEAD
 → DELETE OLD REF
 ```
 
@@ -93,7 +93,7 @@ A merge conflict does not preserve a branch indefinitely and does not justify bl
 When the functional delta is valuable but the branch cannot merge cleanly:
 
 1. identify the exact valuable files, commits, tests, interfaces, and behavior;
-2. reapply that delta directly to the correct canonical mainline;
+2. reapply that delta directly to the correct APEX LOGIC mainline;
 3. verify the resulting behavior;
 4. record the source branch and commit as lineage;
 5. align and delete the obsolete branch.
@@ -106,7 +106,7 @@ A capability belongs in the repository whose declared responsibility, interfaces
 
 Destination selection must consider:
 
-- canonical purpose;
+- APEX LOGIC purpose;
 - existing interfaces and dependencies;
 - data and security boundaries;
 - execution plane;
@@ -142,15 +142,15 @@ The gate returns an exact blocker when deletion is unsafe.
 
 ## Pull-request rule
 
-Pull requests are not the canonical work surface for a single-operator repository.
+Pull requests are not the APEX LOGIC work surface for a single-operator repository.
 
-Existing PRs are treated as branch discovery records. Their functional content is resolved into the Master Strand, then the PR is closed or marked merged. A new PR or temporary branch is permitted only by operator direction or when a bounded verification/review gate is required before canonical integration; it must be resolved promptly after the gate completes.
+Existing PRs are treated as branch discovery records. Their functional content is resolved into the Master Strand, then the PR is closed or marked merged. A new PR or temporary branch is permitted only by operator direction or when a bounded verification/review gate is required before APEX LOGIC integration; it must be resolved promptly after the gate completes.
 
 ## Organization-wide objective
 
 The GlacierEQ estate converges toward:
 
-- one visible canonical mainline per active repository;
+- one visible APEX LOGIC mainline per active repository;
 - explicit repository responsibilities;
 - shared contracts instead of copied drift;
 - no branch with unique unintegrated progress;

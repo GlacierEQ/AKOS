@@ -28,22 +28,22 @@ def test_operational_maturity_contract_marks_truth_ladder_as_legacy_semantics() 
     assert payload["version"] == "0.2.0"
     assert semantics["status"] == "legacy_name"
     assert semantics["meaning"] == "connection_and_evidence_lifecycle_only"
-    assert "canonical_capability_identity" in semantics["not_authority_for"]
+    assert "apex_logic_capability_identity" in semantics["not_authority_for"]
     assert "target_architecture" in semantics["not_authority_for"]
     assert payload["verification_rule"] == (
         "verification is a preserved evidence checkpoint, not a product or innovation ceiling"
     )
 
 
-def test_nervous_system_binds_projection_non_interference_as_canonical_governance() -> None:
+def test_nervous_system_binds_projection_non_interference_as_apex_logic_governance() -> None:
     payload = load("governance/glaciereq.nervous-system.v1.json")
     projection = payload["projection_governance"]
     assert payload["version"] == "1.2.0"
-    assert projection["canonical_contract"] == (
+    assert projection["apex_logic_contract"] == (
         "GlacierEQ/AKOS/governance/projection_non_interference.v1.json"
     )
     assert projection["forbid_projection_to_source_promotion"] is True
-    assert projection["forbid_verified_subset_as_canonical_replacement"] is True
+    assert projection["forbid_verified_subset_as_apex_logic_replacement"] is True
     assert projection["preserve_unverified_target_architecture"] is True
     assert projection["preserve_experimental_implementation"] is True
 
@@ -51,11 +51,11 @@ def test_nervous_system_binds_projection_non_interference_as_canonical_governanc
 def test_non_source_repair_classes_are_source_immutable_in_machine_contract() -> None:
     contract = load("governance/projection_non_interference.v1.json")
     repairs = contract["repair_classes"]
-    assert repairs["source_defect"]["canonical_source_mutation_allowed"] is True
+    assert repairs["source_defect"]["apex_logic_source_mutation_allowed"] is True
     for repair_class in (
         "proof_defect",
         "projection_defect",
         "metadata_defect",
         "authority_defect",
     ):
-        assert repairs[repair_class]["canonical_source_mutation_allowed"] is False
+        assert repairs[repair_class]["apex_logic_source_mutation_allowed"] is False

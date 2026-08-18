@@ -1,6 +1,6 @@
 # AKOS-CK-001 — Cognitive Kernel
 
-Canonical ID: AKOS-CK-001
+APEX LOGIC ID: AKOS-CK-001
 Version: 0.1.1
 Status: Active Draft
 Created: 2026-07-04

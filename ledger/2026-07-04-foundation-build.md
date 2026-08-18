@@ -9,7 +9,7 @@ Status: Active
 - AKOS_MANIFEST.yaml added
 - BUILD_INDEX.md added
 - Cognitive Kernel seed added
-- Canonical Object Model seed added
+- APEX LOGIC Object Model seed added
 - Metadata Standard seed added
 - Repository Contract seed added
 - Pro-Code Methodology seed added

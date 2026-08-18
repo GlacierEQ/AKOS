@@ -15,7 +15,7 @@ AKOS is the sole orchestration and governance control plane for CASEBRAIN connec
 ## Durable artifacts now bound into AKOS
 
 - `architecture/federation-contract.md`
-- `schemas/canonical/casebrain-object.schema.json`
+- `schemas/APEX LOGIC/casebrain-object.schema.json`
 - `supabase/migrations/0001_casebrain_core.sql`
 - `config/casebrain-connectors.json`
 - `manifests/runtime/CASEBRAIN_CONNECTOR_ORCHESTRATION.json`
@@ -24,7 +24,7 @@ AKOS is the sole orchestration and governance control plane for CASEBRAIN connec
 
 | Connector | State | AKOS handling |
 |---|---|---|
-| GitHub | Connected and writable | Canonical commits and receipts |
+| GitHub | Connected and writable | APEX LOGIC commits and receipts |
 | Notion | Connected | Reviewed projection only |
 | ClickUp | Connected; comment action inconsistent | Execution anchor preserved; no false completion |
 | Supabase | No visible project | Blocked pending organization, cost confirmation, and project selection |
@@ -47,7 +47,7 @@ AKOS is the sole orchestration and governance control plane for CASEBRAIN connec
 2. Perform read-only inventory and SHA-256 fingerprinting.
 3. Select one primary record for `1FDV-23-0001009`.
 4. Generate a `CASE_EVENT` candidate with page-level provenance.
-5. Validate it against the canonical schema.
+5. Validate it against the APEX LOGIC schema.
 6. Emit a preview and wait for explicit apply approval.
 7. After Supabase is selected, apply `0001_casebrain_core.sql`, run security and performance advisors, and register the validated object plus receipt.
 

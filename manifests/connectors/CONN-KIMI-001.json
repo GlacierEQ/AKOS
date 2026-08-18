@@ -6,7 +6,7 @@
   "primary_role": "external-agent memory recall, write, and Kimi inference",
   "source_systems": ["Kimi API", "MemoryPlugin API"],
   "target_system": "AKOS",
-  "canonical_authority": false,
+  "apex_logic_authority": false,
   "source_class": "mirrored_external_memory",
   "object_types": ["connector_object", "sync_receipt", "verification_event"],
   "required_secrets": ["MOONSHOT_API_KEY", "MEMORY_PLUGIN_API_KEY"],
@@ -33,7 +33,7 @@
   ],
   "unsupported_claims": [
     "provider_credentials_authenticated_without_probe_receipt",
-    "automatic_canonical_promotion",
+    "automatic_apex_logic_promotion",
     "silent_overwrite",
     "secret_persistence_in_repository"
   ],

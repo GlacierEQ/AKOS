@@ -16,7 +16,7 @@ This contract preserves ECHO's independent product boundary while binding it to 
 
 ### AKOS owns
 
-- canonical system identity and aliases;
+- APEX LOGIC system identity and aliases;
 - governance and authority policy;
 - provenance and evidence classifications;
 - capability maturity and artifact-closure semantics;
@@ -45,8 +45,8 @@ No implementation may be merged, replaced, rejected, or retired solely because i
 
 ## Required invariants
 
-1. **Stable identity** — ECHO retains canonical ID `SYS-ECHO-001` across names, repositories, providers, and deployments.
-2. **Canonical source metadata** — every mirrored object identifies its canonical source and revision.
+1. **Stable identity** — ECHO retains APEX LOGIC ID `SYS-ECHO-001` across names, repositories, providers, and deployments.
+2. **APEX LOGIC source metadata** — every mirrored object identifies its APEX LOGIC source and revision.
 3. **No secret transfer into AKOS** — product credentials remain in the ECHO execution environment or an authorized secret plane.
 4. **Least authority** — read, write, delete, export, and external-send capabilities are separately authorized.
 5. **Provider isolation** — failure of one provider adapter must not silently corrupt another provider's state.
@@ -63,7 +63,7 @@ No implementation may be merged, replaced, rejected, or retired solely because i
   "schema": "glaciereq.echo.object-envelope.v1",
   "object_id": "stable-id",
   "object_type": "conversation|message|memory|label|summary|export|relationship",
-  "canonical_source": {
+  "APEX LOGIC_source": {
     "system": "provider-or-echo",
     "source_id": "provider-native-or-echo-id",
     "revision": "source-revision-or-hash"
@@ -107,7 +107,7 @@ A release candidate must prove:
 ## Current truth state
 
 ```yaml
-canonical_id: SYS-ECHO-001
+APEX LOGIC_id: SYS-ECHO-001
 repository: GlacierEQ/ECHO
 repository_observed: false
 contract_created: true

@@ -263,6 +263,6 @@
     "No company affiliation is inferred from company-oriented repositories.",
     "No production use, customer impact, formal people management, proprietary access, current certification status, or hardware validation is claimed without direct evidence.",
     "Reviewed or generated work is not represented as executed proof.",
-    "Runtime DOCX and PDF projections are generated deterministically from this canonical graph and verified by package-local hashes before use."
+    "Runtime DOCX and PDF projections are generated deterministically from this apex_logic graph and verified by package-local hashes before use."
   ]
 }

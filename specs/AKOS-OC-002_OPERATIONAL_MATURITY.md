@@ -9,7 +9,7 @@
 
 This specification replaces impressionistic tool-power scorecards with a receipt-grounded operational maturity system.
 
-The earlier `9/10`, `7/10`, and similar estimates were useful as narrative diagnosis but are not canonical measurements. They are superseded by explicit controls, evidence levels, provider receipts, and artifact lifecycle gates.
+The earlier `9/10`, `7/10`, and similar estimates were useful as narrative diagnosis but are not APEX LOGIC measurements. They are superseded by explicit controls, evidence levels, provider receipts, and artifact lifecycle gates.
 
 ## Governing equation
 
@@ -31,7 +31,7 @@ The multiplication model is intentional. A strong model with weak execution, ver
 1. **Model capability** — reasoning, synthesis, drafting, coding, classification, and judgment support.
 2. **Tool power** — systems and operations that are actually available, connected, authenticated, authorized, and capable of returning receipts.
 3. **Tool literacy** — selecting the right authoritative source and operation while preserving provenance and understanding what the result proves.
-4. **Architecture literacy** — understanding source, canonical, control, execution, receipt, and mirror planes; reusing existing routes before rebuilding.
+4. **Architecture literacy** — understanding source, APEX LOGIC, control, execution, receipt, and mirror planes; reusing existing routes before rebuilding.
 5. **Orchestration** — sequencing multiple capabilities through a controlled, resumable workflow.
 6. **Verification** — confirming the result in the authoritative provider through readback, tests, hashes, or other receipts.
 7. **Persistence** — storing state, provenance, artifacts, receipts, blockers, and next actions so work survives conversation boundaries.
@@ -99,7 +99,7 @@ The gap between them is operational debt.
 
 No dimension receives a numeric score merely because the system sounds advanced or because a model claims confidence.
 
-## Canonical assessment dimensions
+## APEX LOGIC assessment dimensions
 
 The standard control pack assesses:
 
@@ -188,12 +188,12 @@ For evidence and filing production, orchestration should be able to:
 13. produce filing-ready DOCX and PDF artifacts;
 14. validate signatures, dates, citations, pagination, service language, and attachment completeness;
 15. create a complete ZIP package;
-16. store it in canonical storage;
+16. store it in APEX LOGIC storage;
 17. update the artifact registry, manifest, and audit ledger.
 
 ## Artifact closure gate
 
-The canonical artifact lifecycle is:
+The APEX LOGIC artifact lifecycle is:
 
 ```text
 1. LOCATED
@@ -254,7 +254,7 @@ The current scorecard is generated only from committed manifests, connector resp
 
 ## Promotion gate
 
-`AKOS-OC-002` may become working canonical only after:
+`AKOS-OC-002` may become working APEX LOGIC only after:
 
 1. maturity runtime and schema tests pass against the exact commit;
 2. the public action face executes the full Operational Cognition suite;

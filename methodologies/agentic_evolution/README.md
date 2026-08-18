@@ -7,7 +7,7 @@ Created: 2026-07-04
 
 This methodology defines how AKOS agents improve cognition without losing governance.
 
-Agentic evolution is not uncontrolled self-modification. It is bounded improvement through contracts, observation, reflection, Pro-Code review, and canonical promotion.
+Agentic evolution is not uncontrolled self-modification. It is bounded improvement through contracts, observation, reflection, Pro-Code review, and APEX LOGIC promotion.
 
 ## Method
 
@@ -27,7 +27,7 @@ Promote or Archive
 ## Required Foundation
 
 - AKOS-CK-001 Cognitive Kernel
-- AKOS-COM-001 Canonical Object Model
+- AKOS-COM-001 APEX LOGIC Object Model
 - AKOS-META-001 Metadata Standard
 - AKOS-PROCODE-001 Pro-Code Methodology
 - AKOS-AGENT-CONTRACT-001 Agent Contract

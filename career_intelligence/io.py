@@ -1,4 +1,4 @@
-"""Canonical loading, hashing, and atomic file operations."""
+"""ApexLogic loading, hashing, and atomic file operations."""
 
 from __future__ import annotations
 
@@ -24,12 +24,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def canonical_json(data: Any) -> str:
+def apex_logic_json(data: Any) -> str:
     return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
 def digest_json(data: Any) -> str:
-    return sha256_bytes(canonical_json(data).encode("utf-8"))
+    return sha256_bytes(apex_logic_json(data).encode("utf-8"))
 
 
 def load_graph(path: Path) -> CareerGraph:

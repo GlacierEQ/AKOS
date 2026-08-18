@@ -6,9 +6,9 @@ from infinity_stones.projections import (
     ProjectionLayer,
     build_projection,
     build_projection_bundle,
-    canonical_stone_payload,
+    apex_logic_stone_payload,
 )
-from infinity_stones.receipts import canonical_json
+from infinity_stones.receipts import apex_logic_json
 from infinity_stones.registry import StoneRegistry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,11 +24,11 @@ class InfinityStoneProjectionTests(unittest.TestCase):
         bundle = build_projection_bundle(self.manifest)
         self.assertEqual(bundle["layers"], ["recruiter", "master", "machine", "mesh"])
         self.assertEqual(set(bundle["projections"]), set(bundle["layers"]))
-        canonical_digests = {
-            projection["canonical_digest"]
+        apex_logic_digests = {
+            projection["apex_logic_digest"]
             for projection in bundle["projections"].values()
         }
-        self.assertEqual(canonical_digests, {bundle["canonical_digest"]})
+        self.assertEqual(apex_logic_digests, {bundle["apex_logic_digest"]})
 
     def test_projections_are_deterministic(self) -> None:
         self.assertEqual(
@@ -40,25 +40,25 @@ class InfinityStoneProjectionTests(unittest.TestCase):
         projection = build_projection(self.manifest, ProjectionLayer.RECRUITER)
         self.assertEqual(projection.payload["identity"]["status"], self.manifest.status)
         self.assertEqual(projection.payload["trace"]["status"], self.manifest.status)
-        self.assertTrue(projection.payload["trace"]["claims_must_not_exceed_canonical_status"])
+        self.assertTrue(projection.payload["trace"]["claims_must_not_exceed_apex_logic_status"])
         self.assertEqual(projection.payload["boundaries"], list(self.manifest.forbidden))
 
     def test_master_layer_contains_complete_normalized_manifest(self) -> None:
         projection = build_projection(self.manifest, ProjectionLayer.MASTER)
         self.assertEqual(
-            projection.payload["canonical_manifest"],
-            canonical_stone_payload(self.manifest),
+            projection.payload["apex_logic_manifest"],
+            apex_logic_stone_payload(self.manifest),
         )
         self.assertEqual(
             projection.payload["architecture"]["governing_laws"],
             list(self.manifest.governing_laws),
         )
 
-    def test_machine_layer_uses_canonical_json_and_real_proto_contract(self) -> None:
+    def test_machine_layer_uses_apex_logic_json_and_real_proto_contract(self) -> None:
         projection = build_projection(self.manifest, ProjectionLayer.MACHINE)
         self.assertEqual(
-            projection.payload["canonical_json"],
-            canonical_json(canonical_stone_payload(self.manifest)),
+            projection.payload["apex_logic_json"],
+            apex_logic_json(apex_logic_stone_payload(self.manifest)),
         )
         contract = projection.payload["wire_contract"]
         self.assertEqual(contract["format"], "Protocol Buffers v3")

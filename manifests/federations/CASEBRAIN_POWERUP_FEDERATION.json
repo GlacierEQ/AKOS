@@ -16,7 +16,7 @@
   },
   "repositories": [
     {
-      "canonical_id": "SYS-AKOS-001",
+      "apex_logic_id": "SYS-AKOS-001",
       "repository": "GlacierEQ/AKOS",
       "role": "federation governance, identity, lifecycle, quality gates and promotion ledger",
       "visibility": "private",
@@ -24,7 +24,7 @@
       "observed_commit": "538942cd196ae1f0fd04b3de09b5eb4f3ced2693",
       "activation_status": "federation_contract_merged",
       "verification_status": "schema_and_review_verified",
-      "claim_boundary": "Canonical federation governance is merged; this proves contract state, not live connector or worker health.",
+      "claim_boundary": "ApexLogic federation governance is merged; this proves contract state, not live connector or worker health.",
       "allowed_capabilities": [
         "identity",
         "contracts",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-CASEBRAIN-AEON-001",
+      "apex_logic_id": "SYS-CASEBRAIN-AEON-001",
       "repository": "GlacierEQ/AEON-777",
       "role": "CASEBRAIN truth, provenance, validation and human-action policy layer",
       "visibility": "private",
@@ -76,9 +76,9 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-CORE-001",
+      "apex_logic_id": "SYS-ASPEN-CORE-001",
       "repository": "GlacierEQ/aspen-grove-core",
-      "role": "constellation and canonical-resource pointer fabric",
+      "role": "constellation and apex_logic-resource pointer fabric",
       "visibility": "private",
       "observed_ref": "main",
       "observed_commit": "ffa67928ff673b2ff13742af010a6b99a155e3a4",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-MEMORY-001",
+      "apex_logic_id": "SYS-ASPEN-MEMORY-001",
       "repository": "GlacierEQ/aspen-grove-memory",
       "role": "memory doctrine and ranked working-view candidate",
       "visibility": "private",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-EVIDENCE-001",
+      "apex_logic_id": "SYS-ASPEN-EVIDENCE-001",
       "repository": "GlacierEQ/aspen-grove-evidence",
       "role": "evidence processing candidate and exhibit working views",
       "visibility": "private",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-LEGAL-001",
+      "apex_logic_id": "SYS-ASPEN-LEGAL-001",
       "repository": "GlacierEQ/aspen-grove-legal",
       "role": "legal research and template library candidate",
       "visibility": "private",
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-SUPABASE-001",
+      "apex_logic_id": "SYS-ASPEN-SUPABASE-001",
       "repository": "GlacierEQ/aspen-grove-supabase",
       "role": "optional query and projection store after security hardening",
       "visibility": "private",
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-SWARM-001",
+      "apex_logic_id": "SYS-ASPEN-SWARM-001",
       "repository": "GlacierEQ/aspen-grove-swarm",
       "role": "parallel worker topology candidate",
       "visibility": "private",
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-ASPEN-CONNECTORS-001",
+      "apex_logic_id": "SYS-ASPEN-CONNECTORS-001",
       "repository": "GlacierEQ/aspen-grove-connectors",
       "role": "connector registry and health-probe candidate",
       "visibility": "private",
@@ -257,7 +257,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-CASEBUILDER-4000-001",
+      "apex_logic_id": "SYS-CASEBUILDER-4000-001",
       "repository": "GlacierEQ/Casebuilder4000",
       "role": "legacy evidence-processing and document-generation tool source",
       "visibility": "private",
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-SUPERLUMINAL-CASE-MATRIX-001",
+      "apex_logic_id": "SYS-SUPERLUMINAL-CASE-MATRIX-001",
       "repository": "GlacierEQ/SUPERLUMINAL_CASE_MATRIX",
       "role": "Casebuilder runtime, governance and operator-state integration candidate",
       "visibility": "private",
@@ -318,7 +318,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-MAKE-IT-HEAVY-001",
+      "apex_logic_id": "SYS-MAKE-IT-HEAVY-001",
       "repository": "GlacierEQ/make-it-heavy",
       "role": "stateless parallel research and synthesis worker runtime",
       "visibility": "public",
@@ -347,7 +347,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-TOKEN-SAVER-001",
+      "apex_logic_id": "SYS-TOKEN-SAVER-001",
       "repository": "GlacierEQ/token_saver",
       "role": "content-addressed context pointer and payload-offload candidate",
       "visibility": "private",
@@ -355,16 +355,16 @@
       "observed_commit": "9700e8205455ca912edc6e7333eabd48c19fb0a0",
       "activation_status": "sandbox_ready",
       "verification_status": "10_tests_review_and_byte_verification",
-      "claim_boundary": "Full SHA-256 canonical pointers, verified resolution and measured accounting are merged; savings must still be measured per workload.",
+      "claim_boundary": "Full SHA-256 apex_logic pointers, verified resolution and measured accounting are merged; savings must still be measured per workload.",
       "allowed_capabilities": [
         "sha256_content_pointer",
-        "canonical_uri",
+        "apex_logic_uri",
         "bounded_context_offload"
       ],
       "forbidden_capabilities": [
         "md5_identity",
         "fixed_savings_claim",
-        "local_only_canonical_path",
+        "local_only_apex_logic_path",
         "silent_payload_loss"
       ],
       "gates": [
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-APEX-BOOTUP-001",
+      "apex_logic_id": "SYS-APEX-BOOTUP-001",
       "repository": "GlacierEQ/apex-bootup-core",
       "role": "development-machine bootstrap candidate only",
       "visibility": "private",
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-APEX-BOOT-001",
+      "apex_logic_id": "SYS-APEX-BOOT-001",
       "repository": "GlacierEQ/apex-boot-core",
       "role": "distinct legacy bootstrap and orchestration repository",
       "visibility": "private",
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-PROCODE-BRAIN-001",
+      "apex_logic_id": "SYS-PROCODE-BRAIN-001",
       "repository": "GlacierEQ/Pro_Code",
       "role": "human-readable engineering standards mirror and adoption package",
       "visibility": "private",
@@ -433,7 +433,7 @@
       "observed_commit": "c345e87db439e4a84ae28faa0271afede2a238b0",
       "activation_status": "contract_pending",
       "verification_status": "verified_files",
-      "claim_boundary": "AKOS-PROCODE-001 is the canonical methodology; this repository may mirror but not fork it.",
+      "claim_boundary": "AKOS-PROCODE-001 is the apex_logic methodology; this repository may mirror but not fork it.",
       "allowed_capabilities": [
         "standards_mirror",
         "review_checklists",
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "canonical_id": "SYS-PROCODE-UI-001",
+      "apex_logic_id": "SYS-PROCODE-UI-001",
       "repository": "GlacierEQ/pro-code",
       "role": "human operator control plane and worker monitoring UI",
       "visibility": "private",
@@ -521,9 +521,9 @@
       "external_actions": false,
       "evidence_mutation_allowed": false,
       "input_contracts": [
-        "urn:akos:canonical-resource:1.0.0"
+        "urn:akos:apex_logic-resource:1.0.0"
       ],
-      "output_contract": "urn:akos:canonical-resource:1.0.0",
+      "output_contract": "urn:akos:apex_logic-resource:1.0.0",
       "human_gate": "source identity and sensitivity confirmation",
       "kill_switch": "disable source adapter"
     },
@@ -545,7 +545,7 @@
       "external_actions": false,
       "evidence_mutation_allowed": false,
       "input_contracts": [
-        "urn:akos:canonical-resource:1.0.0",
+        "urn:akos:apex_logic-resource:1.0.0",
         "urn:akos:worker-dispatch:1.0.0"
       ],
       "output_contract": "urn:casebrain:schema:case-event:1.0.0",
@@ -595,7 +595,7 @@
       "evidence_mutation_allowed": false,
       "input_contracts": [
         "urn:akos:worker-dispatch:1.0.0",
-        "urn:akos:canonical-resource:1.0.0"
+        "urn:akos:apex_logic-resource:1.0.0"
       ],
       "output_contract": "urn:casebrain:schema:memory-record:1.0.0",
       "human_gate": "fact promotion and sensitivity review",
@@ -663,7 +663,7 @@
     "connector_activation"
   ],
   "projection_policy": {
-    "github": "canonical_contracts_and_code",
+    "github": "apex_logic_contracts_and_code",
     "casebrain": "validated_memory_index",
     "notion": "navigation_review_and_receipts_only",
     "clickup": "manual_execution_visibility_only",

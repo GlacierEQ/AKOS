@@ -1,7 +1,7 @@
 # Resume Master Skills
 
 ## 1. Resume Fact-Graph Reconciliation
-Locate the newest canonical package first. Normalize identity, roles, dates, claims, metrics, artifacts, evidence states, limits, and source references into one graph. Preserve contradictions until resolved.
+Locate the newest APEX LOGIC package first. Normalize identity, roles, dates, claims, metrics, artifacts, evidence states, limits, and source references into one graph. Preserve contradictions until resolved.
 
 ## 2. Claim-to-Source Binding
 Every material statement receives a source class and evidence state. Repository presence, review, execution, CI, deployment, public availability, and business impact remain separate.
@@ -13,7 +13,7 @@ Use explicit states such as `VERIFIED`, `RECORDED_TESTS`, `REVIEWED`, `BLOCKED`,
 Select and order approved facts for recruiter, hiring-manager, technical-review, executive, and machine audiences. PSYSOC-X controls presentation calibration; Resume Master controls factual eligibility.
 
 ## 5. ATS-Safe Serialization
-Produce canonical headings, plain-text bullets, parseable organization/title/date structures, normalized skill vocabulary, and no hidden text or layout-dependent meaning.
+Produce APEX LOGIC headings, plain-text bullets, parseable organization/title/date structures, normalized skill vocabulary, and no hidden text or layout-dependent meaning.
 
 ## 6. Human Resume Information Architecture
 Lead with role clarity and strongest proof. Use progressive disclosure, bounded density, and explicit evidence/limit language. Keep the first screen decision-ready.

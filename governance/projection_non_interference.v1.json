@@ -3,40 +3,40 @@
   "schema_id": "glaciereq.projection-non-interference.v1",
   "version": "1.0.0",
   "effective_at": "2026-08-15T10:03:00-10:00",
-  "authority": "canonical-source preservation and projection separation",
-  "core_law": "Evidence state constrains what a projection may claim. It does not erase, narrow, relabel, substitute, or overwrite canonical source state, implemented capability, experimental capability, target architecture, or original intent.",
+  "authority": "apex_logic-source preservation and projection separation",
+  "core_law": "Evidence state constrains what a projection may claim. It does not erase, narrow, relabel, substitute, or overwrite apex_logic source state, implemented capability, experimental capability, target architecture, or original intent.",
   "state_planes": {
-    "canonical": "Authoritative source facts, implementation identity, design intent, architecture, lineage, and capability definitions.",
+    "apex_logic": "Authoritative source facts, implementation identity, design intent, architecture, lineage, and capability definitions.",
     "implementation": "What code or other operative artifacts currently implement, including experimental or incomplete mechanisms.",
-    "evidence": "What has been observed, tested, receipted, verified, or persisted about canonical or implemented state.",
-    "projection": "Audience-specific claims derived from canonical and evidence state. Projection is disposable and non-authoritative.",
+    "evidence": "What has been observed, tested, receipted, verified, or persisted about apex_logic or implemented state.",
+    "projection": "Audience-specific claims derived from apex_logic and evidence state. Projection is disposable and non-authoritative.",
     "target": "Explicit future architecture, intended capability, research direction, and unresolved engineering objective. Target state is preserved as target state and is never promoted to verified implementation without evidence."
   },
   "repair_classes": {
     "source_defect": {
-      "canonical_source_mutation_allowed": true,
-      "description": "The authoritative implementation or canonical fact is independently shown to be wrong, broken, contradictory, unsafe, or malformed."
+      "apex_logic_source_mutation_allowed": true,
+      "description": "The authoritative implementation or apex_logic fact is independently shown to be wrong, broken, contradictory, unsafe, or malformed."
     },
     "proof_defect": {
-      "canonical_source_mutation_allowed": false,
-      "description": "The capability may exist, but evidence is absent, stale, incomplete, misbound, or non-reproducible. Repair proof without narrowing canonical capability merely to match the current receipt."
+      "apex_logic_source_mutation_allowed": false,
+      "description": "The capability may exist, but evidence is absent, stale, incomplete, misbound, or non-reproducible. Repair proof without narrowing apex_logic capability merely to match the current receipt."
     },
     "projection_defect": {
-      "canonical_source_mutation_allowed": false,
+      "apex_logic_source_mutation_allowed": false,
       "description": "A public, recruiter, sanitized, or machine projection overclaims or misstates the source. Repair the projection; do not rewrite the source it projects."
     },
     "metadata_defect": {
-      "canonical_source_mutation_allowed": false,
-      "description": "Repository About text, topics, homepage, labels, or other metadata drift from canonical state. Repair metadata independently."
+      "apex_logic_source_mutation_allowed": false,
+      "description": "Repository About text, topics, homepage, labels, or other metadata drift from apex_logic state. Repair metadata independently."
     },
     "authority_defect": {
-      "canonical_source_mutation_allowed": false,
+      "apex_logic_source_mutation_allowed": false,
       "description": "A projection, receipt, generated artifact, policy layer, or downstream consumer has been incorrectly promoted above its source. Restore authority ordering and preserve the source."
     }
   },
   "required_invariants": [
     "sanitized_or_public_output_never_overwrites_the_source_it_sanitized",
-    "verification_failure_changes_evidence_or_projection_state_not_canonical_identity",
+    "verification_failure_changes_evidence_or_projection_state_not_apex_logic_identity",
     "unverified_does_not_mean_nonexistent",
     "unproven_target_architecture_remains_preserved_as_target_architecture",
     "experimental_implementation_remains_preserved_as_experimental_implementation",
@@ -44,14 +44,14 @@
     "source_mutation_requires_an_independently_proven_source_defect",
     "repair_classification_precedes_source_mutation",
     "evidence_and_projection_may_narrow_claimability_without_narrowing_capability",
-    "canonical_private_or_internal_state_may_be_richer_than_any_public_projection"
+    "apex_logic_private_or_internal_state_may_be_richer_than_any_public_projection"
   ],
   "forbidden_transforms": [
-    "replace_canonical_capability_with_currently_verified_subset",
+    "replace_apex_logic_capability_with_currently_verified_subset",
     "delete_or_rename_unverified_mechanism_only_to_make_public_claims_safer",
     "convert_target_architecture_into_nonclaim_and_discard_the_target",
     "treat_missing_ci_as_evidence_that_the_capability_does_not_exist",
-    "use_recruiter_or_public_constraints_to_redefine_private_or_canonical_state",
+    "use_recruiter_or_public_constraints_to_redefine_private_or_apex_logic_state",
     "promote_sanitized_output_generated_summary_or_receipt_above_its_source",
     "collapse_implemented_experimental_verified_and_projectable_into_one_state"
   ],
@@ -60,16 +60,16 @@
     "projection_may_omit": true,
     "projection_may_qualify": true,
     "projection_may_redact": true,
-    "projection_may_overwrite_canonical": false,
-    "projection_may_delete_canonical": false,
-    "projection_may_relabel_canonical_to_reduce_claim_scope": false
+    "projection_may_overwrite_apex_logic": false,
+    "projection_may_delete_apex_logic": false,
+    "projection_may_relabel_apex_logic_to_reduce_claim_scope": false
   },
   "evolution_rule": "Verification is a checkpoint, not a product ceiling. After verification, the system may continue through integration, hardening, performance work, broader proof, deployment, research, and target-state realization while preserving the verified checkpoint as evidence.",
   "repair_sequence": [
-    "read_canonical_source",
+    "read_apex_logic_source",
     "identify_original_intent_and_target_state",
     "classify_defect",
-    "preserve_canonical_and_target_state",
+    "preserve_apex_logic_and_target_state",
     "repair_the_correct_plane",
     "verify_repair",
     "derive_projection",

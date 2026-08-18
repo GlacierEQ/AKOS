@@ -24,7 +24,7 @@
       "merge_method": "squash",
       "allow_mark_ready": true,
       "required_approvals": 0,
-      "notes": "Canonical CaseBrain V3 bounded core; stop adding scope."
+      "notes": "ApexLogic CaseBrain V3 bounded core; stop adding scope."
     },
     {
       "repo": "GlacierEQ/AKOS",

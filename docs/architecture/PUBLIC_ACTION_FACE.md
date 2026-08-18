@@ -4,7 +4,7 @@
 **Effective:** 2026-07-16  
 **Amended:** 2026-07-24 — public repository-local verification boundary
 
-## Canonical roles
+## APEX LOGIC roles
 
 | Role | Repository | Required visibility | GitHub Actions posture |
 |---|---|---:|---:|
@@ -12,7 +12,7 @@
 | Private runner-team control plane | `GlacierEQ/llm-runner-teams` | Private | No executable workflows |
 | Private workload repositories | Catalog-approved `GlacierEQ/*` sources | Private | No Actions |
 | Public workload repositories | Catalog-approved `GlacierEQ/*` sources | Public | Read-only repository-local verification only; no governed cross-repository execution |
-| AKOS | `GlacierEQ/AKOS` | Public | Canonical policy/routing truth plus read-only repository-local verification |
+| AKOS | `GlacierEQ/AKOS` | Public | APEX LOGIC policy/routing truth plus read-only repository-local verification |
 
 ## Prime law
 
@@ -163,9 +163,9 @@ A synthesized blocked result records approval denial, checkout failure, or adapt
 The private receipt binds:
 
 ```text
-canonical payload SHA-256
+APEX LOGIC payload SHA-256
 claim path and claim blob SHA
-canonical plan SHA-256
+APEX LOGIC plan SHA-256
 publication timestamp
 workflow run ID and attempt
 public runner commit SHA

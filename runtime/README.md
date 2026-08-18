@@ -4,7 +4,7 @@ The runtime is the executable trust pipeline beneath the AKOS governance reposit
 
 ## Boundary
 
-The repository root remains the canonical architecture and governance layer. `runtime/` is an implementation layer governed by those contracts.
+The repository root remains the APEX LOGIC architecture and governance layer. `runtime/` is an implementation layer governed by those contracts.
 
 The runtime does **not** decide that a claim is true merely because a caller labels it verified. Promotion requires an eligible source class and an immutable source pointer.
 
@@ -63,7 +63,7 @@ Returns the executable piston registry.
 
 Accepts a pipeline input and returns:
 
-- canonical AKOS object
+- APEX LOGIC AKOS object
 - deterministic evidence-manifest root
 - Markdown/JSON artifact twin when permitted
 
@@ -108,7 +108,7 @@ A mutable branch pointer such as `github:GlacierEQ/AKOS:main/...` cannot promote
 | Disposition | Meaning |
 |---|---|
 | `PROMOTE` | Source and verification gates passed |
-| `MANUAL_REVIEW` | Classified but not eligible for canonical promotion |
+| `MANUAL_REVIEW` | Classified but not eligible for APEX LOGIC promotion |
 | `QUARANTINE` | Secret-bearing or unsafe input isolated |
 | `DEDUPLICATE` | Reserved for storage-layer duplicate reconciliation |
 | `READ_ONLY_ALIAS` | Reserved for legacy-source preservation |

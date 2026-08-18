@@ -9,7 +9,7 @@ Updated: 2026-07-07
 
 This file defines the first manual test for AKOS ClickUp integration.
 
-The goal is to prove that ClickUp can represent AKOS work without losing source context, review state, or canonical boundary.
+The goal is to prove that ClickUp can represent AKOS work without losing source context, review state, or APEX LOGIC boundary.
 
 ## Test Source
 
@@ -56,7 +56,7 @@ The test passes if:
 - the task points back to `CURRENT_STATE.md`
 - the task has a clear next action
 - the task has a review state
-- the task does not represent itself as the canonical source
+- the task does not represent itself as the APEX LOGIC source
 - a human can understand completion without reading this chat
 
 ## Fail Criteria
@@ -115,7 +115,7 @@ What passed:
 - Task preserves source file context: `GlacierEQ/AKOS/CURRENT_STATE.md`.
 - Task preserves review state: Draft.
 - Task preserves next action: complete integration specs in `docs/integrations`.
-- Task states that GitHub remains canonical for AKOS architecture.
+- Task states that GitHub remains APEX LOGIC for AKOS architecture.
 
 What failed:
 

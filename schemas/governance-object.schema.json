@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AKOS Governance Object",
   "type": "object",
-  "required": ["canonical_id", "pillar", "title", "status", "control_rule"],
+  "required": ["apex_logic_id", "pillar", "title", "status", "control_rule"],
   "properties": {
-    "canonical_id": {"type": "string"},
+    "apex_logic_id": {"type": "string"},
     "pillar": {"type": "string", "enum": ["automated_governance", "quality_assurance", "monitoring_observability"]},
     "title": {"type": "string"},
     "status": {"type": "string"},

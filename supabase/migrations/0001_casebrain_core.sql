@@ -109,7 +109,7 @@ alter table public.object_relationships enable row level security;
 alter table public.connector_crosswalk enable row level security;
 alter table public.sync_receipts enable row level security;
 
-comment on table public.casebrain_objects is 'Canonical CASEBRAIN operational objects.';
+comment on table public.casebrain_objects is 'ApexLogic CASEBRAIN operational objects.';
 comment on table public.source_objects is 'Immutable source pointers and provenance anchors; original bytes remain in approved storage.';
 comment on table public.sync_receipts is 'Append-only connector operation receipts and idempotency ledger.';
 

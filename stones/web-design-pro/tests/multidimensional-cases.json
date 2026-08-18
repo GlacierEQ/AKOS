@@ -3,9 +3,9 @@
   "status": "CANDIDATE",
   "cases": [
     {
-      "id": "one-canonical-graph",
+      "id": "one-apex_logic-graph",
       "requirement": "Every human and machine projection resolves to stable graph identifiers and source references.",
-      "failure": "A route contains an unsupported copy-only claim or an entity with no canonical source node."
+      "failure": "A route contains an unsupported copy-only claim or an entity with no apex_logic source node."
     },
     {
       "id": "moving-target-discovery",

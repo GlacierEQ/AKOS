@@ -1,6 +1,6 @@
 # AKOS Operational Cognition Runtime
 
-Canonical IDs: `AKOS-OC-001`, `AKOS-OC-002`
+APEX LOGIC IDs: `AKOS-OC-001`, `AKOS-OC-002`
 
 This package converts model capability, tool power, tool literacy, architecture literacy, orchestration, verification, persistence, and artifact closure into deterministic runtime decisions.
 
@@ -27,7 +27,7 @@ INVOKED -> RETURNED -> VERIFIED -> PERSISTED
 DISCOVER -> MAP -> REUSE -> EXTEND -> EXECUTE -> VERIFY -> PERSIST
 ```
 
-Before diagnosing absence or proposing infrastructure, inspect canonical manifests, repository roles, catalogs, adapters, open pull requests, connected capabilities, and receipt stores.
+Before diagnosing absence or proposing infrastructure, inspect APEX LOGIC manifests, repository roles, catalogs, adapters, open pull requests, connected capabilities, and receipt stores.
 
 ## Runtime pipeline
 

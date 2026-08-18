@@ -25,7 +25,7 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _canonical_json(value: Any) -> str:
+def _apex_logic_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
@@ -119,7 +119,7 @@ class BearerJsonClient:
             )
             url = f"{url}?{encoded}"
 
-        body = None if payload is None else _canonical_json(payload).encode("utf-8")
+        body = None if payload is None else _apex_logic_json(payload).encode("utf-8")
         headers: MutableMapping[str, str] = {
             "Accept": "application/json",
             "Authorization": f"Bearer {self.api_key}",
@@ -342,7 +342,7 @@ def write_receipt(receipt_dir: str | os.PathLike[str], payload: Mapping[str, Any
     root = Path(receipt_dir)
     root.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    digest = hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()[:12]
+    digest = hashlib.sha256(_apex_logic_json(payload).encode("utf-8")).hexdigest()[:12]
     path = root / f"{prefix}-{timestamp}-{digest}.json"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return str(path)

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class InfinityStoneRegistryTests(unittest.TestCase):
-    def test_registry_loads_canonical_stones_and_upgrades(self) -> None:
+    def test_registry_loads_apex_logic_stones_and_upgrades(self) -> None:
         registry = StoneRegistry.load(ROOT)
         self.assertEqual(
             sorted(registry.stones),

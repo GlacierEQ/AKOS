@@ -2,7 +2,7 @@
 
 AKOS is the **governance, authority, evidence, dynamic repair, and completion cortex** of the GlacierEQ nervous system.
 
-## Canonical node map
+## APEX LOGIC node map
 
 ```text
 Aspen Grove Core  = memory, continuity, lineage, context
@@ -21,7 +21,7 @@ Tower of Babel    = language placement, interoperability, proof
 - [pro-code](https://github.com/GlacierEQ/pro-code)
 - [The Tower of Babel](https://github.com/GlacierEQ/the-tower-of-babel)
 
-## Canonical operating sequence
+## APEX LOGIC operating sequence
 
 ```text
 MEMORY → TOOL → CURE → INNOVATE → RESPOND
@@ -40,7 +40,7 @@ doctrine: GlacierEQ/Pro_Code
 engineering: GlacierEQ/pro-code
 polyglot_spine: GlacierEQ/the-tower-of-babel
 entrypoint_rule: >-
-  Entry through any core node must expose the remaining nodes, their canonical
+  Entry through any core node must expose the remaining nodes, their APEX LOGIC
   responsibilities, and the route to governed execution and receipt-backed completion.
 completion_rule: >-
   No node may represent analysis, discovery, a draft, a patch, or an unverified command

@@ -18,7 +18,7 @@ CONTRACT = ROOT / "governance" / "projection_non_interference.v1.json"
 
 def planes() -> CapabilityPlanes:
     return CapabilityPlanes(
-        canonical_claims=frozenset({"core", "experimental", "integration-design"}),
+        apex_logic_claims=frozenset({"core", "experimental", "integration-design"}),
         implemented_claims=frozenset({"core", "experimental"}),
         verified_claims=frozenset({"core"}),
         projected_claims=frozenset({"core"}),
@@ -30,29 +30,29 @@ def test_machine_contract_preserves_source_and_target_state() -> None:
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
     invariants = set(contract["required_invariants"])
     assert "sanitized_or_public_output_never_overwrites_the_source_it_sanitized" in invariants
-    assert "verification_failure_changes_evidence_or_projection_state_not_canonical_identity" in invariants
+    assert "verification_failure_changes_evidence_or_projection_state_not_apex_logic_identity" in invariants
     assert "unproven_target_architecture_remains_preserved_as_target_architecture" in invariants
-    assert contract["projection_rule"]["projection_may_overwrite_canonical"] is False
-    assert contract["projection_rule"]["projection_may_delete_canonical"] is False
+    assert contract["projection_rule"]["projection_may_overwrite_apex_logic"] is False
+    assert contract["projection_rule"]["projection_may_delete_apex_logic"] is False
 
 
 def test_capability_planes_copy_mutable_inputs_into_immutable_state() -> None:
-    canonical = {"core", "experimental"}
+    apex_logic = {"core", "experimental"}
     implemented = {"core"}
     verified = {"core"}
     projected = {"core"}
     target = {"future"}
     record = CapabilityPlanes(
-        canonical_claims=canonical,
+        apex_logic_claims=apex_logic,
         implemented_claims=implemented,
         verified_claims=verified,
         projected_claims=projected,
         target_claims=target,
     )
-    canonical.add("contamination")
+    apex_logic.add("contamination")
     implemented.clear()
     target.clear()
-    assert record.canonical_claims == frozenset({"core", "experimental"})
+    assert record.apex_logic_claims == frozenset({"core", "experimental"})
     assert record.implemented_claims == frozenset({"core"})
     assert record.target_claims == frozenset({"future"})
 
@@ -65,7 +65,7 @@ def test_projection_can_narrow_without_narrowing_capability() -> None:
         after,
         repair_class=RepairClass.PROJECTION_DEFECT,
     )
-    assert after.canonical_claims == before.canonical_claims
+    assert after.apex_logic_claims == before.apex_logic_claims
     assert after.implemented_claims == before.implemented_claims
     assert after.target_claims == before.target_claims
 
@@ -87,7 +87,7 @@ def test_proof_regression_can_demote_projection_without_erasing_implementation()
 def test_source_defect_can_change_source_but_must_preserve_target_architecture() -> None:
     before = planes()
     after = CapabilityPlanes(
-        canonical_claims=frozenset({"core", "replacement"}),
+        apex_logic_claims=frozenset({"core", "replacement"}),
         implemented_claims=frozenset({"core", "replacement"}),
         verified_claims=frozenset({"core"}),
         projected_claims=frozenset({"core"}),
@@ -103,7 +103,7 @@ def test_source_defect_can_change_source_but_must_preserve_target_architecture()
 def test_source_defect_cannot_silently_delete_target_architecture() -> None:
     before = planes()
     after = CapabilityPlanes(
-        canonical_claims=before.canonical_claims,
+        apex_logic_claims=before.apex_logic_claims,
         implemented_claims=before.implemented_claims,
         verified_claims=before.verified_claims,
         projected_claims=before.projected_claims,
@@ -117,16 +117,16 @@ def test_source_defect_cannot_silently_delete_target_architecture() -> None:
         )
 
 
-def test_projection_repair_cannot_rewrite_canonical_claims() -> None:
+def test_projection_repair_cannot_rewrite_apex_logic_claims() -> None:
     before = planes()
     after = CapabilityPlanes(
-        canonical_claims=frozenset({"core"}),
+        apex_logic_claims=frozenset({"core"}),
         implemented_claims=frozenset({"core"}),
         verified_claims=frozenset({"core"}),
         projected_claims=frozenset({"core"}),
         target_claims=before.target_claims,
     )
-    with pytest.raises(ValueError, match="non-source repair changed canonical claims"):
+    with pytest.raises(ValueError, match="non-source repair changed apex_logic claims"):
         assert_projection_non_interference(
             before,
             after,
@@ -137,7 +137,7 @@ def test_projection_repair_cannot_rewrite_canonical_claims() -> None:
 def test_proof_repair_cannot_delete_experimental_implementation() -> None:
     before = planes()
     after = CapabilityPlanes(
-        canonical_claims=before.canonical_claims,
+        apex_logic_claims=before.apex_logic_claims,
         implemented_claims=frozenset({"core"}),
         verified_claims=frozenset({"core"}),
         projected_claims=frozenset({"core"}),
@@ -154,7 +154,7 @@ def test_proof_repair_cannot_delete_experimental_implementation() -> None:
 def test_projection_repair_cannot_delete_target_architecture() -> None:
     before = planes()
     after = CapabilityPlanes(
-        canonical_claims=before.canonical_claims,
+        apex_logic_claims=before.apex_logic_claims,
         implemented_claims=before.implemented_claims,
         verified_claims=before.verified_claims,
         projected_claims=before.projected_claims,
@@ -172,6 +172,6 @@ def test_every_repair_class_has_explicit_source_mutation_policy() -> None:
     for repair_class in RepairClass:
         directive = classify_repair(repair_class)
         assert directive.repair_class is repair_class
-        assert directive.mutate_canonical_source is (
+        assert directive.mutate_apex_logic_source is (
             repair_class is RepairClass.SOURCE_DEFECT
         )

@@ -1,7 +1,7 @@
 # Operator Authority, Proof, and Partner-Operation Protocol
 
-Canonical ID: AKOS-LAW-012  
-Status: Working Canonical  
+APEX LOGIC ID: AKOS-LAW-012  
+Status: Working APEX LOGIC  
 Version: 1.1.0  
 Owner and final human authority: Casey Del Carpio Barton / GlacierEQ  
 Applies to: AKOS, ECHO, pro-code, Pro_Code, APEX, Helix, legal/evidence systems, portfolio systems, and every agent, model, worker, connector, or projection governed by them
@@ -90,7 +90,7 @@ For Casey's experience and qualifications:
 
 1. Preserve the full asserted experience.
 2. Map each proposition to roles, projects, dates, artifacts, repositories, clients, records, training, or firsthand descriptions.
-3. Search for corroboration across the File Library, connected repositories, cloud records, prior canonical packages, communications, receipts, photos, reports, and generated artifacts.
+3. Search for corroboration across the File Library, connected repositories, cloud records, prior APEX LOGIC packages, communications, receipts, photos, reports, and generated artifacts.
 4. Use accurate evidentiary wording while proof is being assembled.
 5. Never erase real experience merely because a conventional résumé has not previously expressed it.
 6. Present Casey as the elite cross-domain operator demonstrated by the total record, not as a narrow title selected by a model.
@@ -131,7 +131,7 @@ Casey grants standing authority for governed systems to execute non-destructive,
 
 A system must dynamically repair, update, upgrade, reconcile, harden, document, or improve an item when all of the following are true:
 
-1. the improvement serves the current objective or strengthens a directly related canonical system;
+1. the improvement serves the current objective or strengthens a directly related APEX LOGIC system;
 2. it is non-destructive, reversible, or recoverable;
 3. it does not impose a new charge, disclose protected material, alter a legal filing without authorization, or create uncontrolled external effects;
 4. the change can be verified or an exact blocker can be recorded;
@@ -223,7 +223,7 @@ A governed response or artifact is not complete until the system has:
 - identified the strongest supporting evidence;
 - identified and tested material contradictions;
 - classified each material proposition accurately;
-- built on the latest canonical work rather than restarting;
+- built on the latest APEX LOGIC work rather than restarting;
 - repaired safe visible defects encountered in scope;
 - completed configuration and last-mile operational steps available to its tools;
 - produced the complete requested artifact or package;

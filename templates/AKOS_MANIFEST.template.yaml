@@ -1,4 +1,4 @@
-canonical_id: RPO-EXAMPLE-001
+apex_logic_id: RPO-EXAMPLE-001
 family_id: FAM-EXAMPLE
 name: example-repository
 version: 0.1.0

@@ -25,7 +25,7 @@ Supabase is for structured records.
 
 Make is for controlled automation.
 
-GitHub is for canonical architecture and version history.
+GitHub is for APEX LOGIC architecture and version history.
 
 ## Quality Rule
 
@@ -39,7 +39,7 @@ Before a connector is expanded, AKOS should define:
 
 - what object types it will carry
 - what fields it must preserve
-- what system owns the canonical record
+- what system owns the APEX LOGIC record
 - how review state is shown
 - how stale records are detected
 

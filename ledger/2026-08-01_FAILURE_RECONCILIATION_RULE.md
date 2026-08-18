@@ -1,6 +1,6 @@
 # Failure and Reconciliation Rule — AKOS Governance Delta
 
-- **Canonical ID:** `AKOS-LEDGER-2026-08-01-FAILURE-RECONCILIATION`
+- **APEX LOGIC ID:** `AKOS-LEDGER-2026-08-01-FAILURE-RECONCILIATION`
 - **Date:** 2026-08-01
 - **Status:** `active_draft`
 - **Repository:** `GlacierEQ/AKOS`
@@ -14,7 +14,7 @@ reported as complete when one required record layer is missing, stale,
 contradictory, or unverified. The rule makes blocked and failed work visible
 and gives later reconciliation a preserved, auditable path.
 
-## Canonical changes
+## APEX LOGIC changes
 
 - `GOVERNANCE.md` now defines explicit operation states and reconciliation
   requirements.

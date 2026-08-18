@@ -32,7 +32,7 @@ Outputs:
 - `finisher/out/FINISH_RECEIPT.json`
 
 The receipt contains the exact PR head SHA used by the scan and a SHA-256 over
-the canonical receipt payload.
+the APEX LOGIC receipt payload.
 
 ## Applying closure actions
 
@@ -88,7 +88,7 @@ The checked-in queue is intentionally small and closure-focused:
 
 1. Queen's evidence package — `CHERRY_CHAN_RECOVERY_MATRIX#3`;
 2. source-linked actor registry — `AEON-777#52`;
-3. bounded canonical CaseBrain core — `SUPERLUMINAL_CASE_MATRIX#62`;
+3. bounded APEX LOGIC CaseBrain core — `SUPERLUMINAL_CASE_MATRIX#62`;
 4. AKOS connector reconciliation — `AKOS#4`.
 
 Adding a target requires removing ambiguity about the desired end state. A

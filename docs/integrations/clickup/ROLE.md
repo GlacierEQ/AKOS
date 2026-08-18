@@ -18,7 +18,7 @@ It answers:
 
 ## Boundary
 
-ClickUp does not own canonical architecture.
+ClickUp does not own APEX LOGIC architecture.
 
 ClickUp should not replace GitHub specs, contracts, manifests, templates, or governance files.
 

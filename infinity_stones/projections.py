@@ -1,4 +1,4 @@
-"""Deterministic audience and machine projections for canonical Infinity Stones."""
+"""Deterministic audience and machine projections for apex_logic Infinity Stones."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from enum import StrEnum
 from typing import Any
 
 from .models import StoneManifest
-from .receipts import canonical_json, digest
+from .receipts import apex_logic_json, digest
 
 
 class ProjectionLayer(StrEnum):
-    """Supported views over one canonical Stone truth record."""
+    """Supported views over one apex_logic Stone truth record."""
 
     RECRUITER = "recruiter"
     MASTER = "master"
@@ -21,12 +21,12 @@ class ProjectionLayer(StrEnum):
 
 @dataclass(frozen=True)
 class StoneProjection:
-    """One traceable projection derived from a canonical Stone manifest."""
+    """One traceable projection derived from a apex_logic Stone manifest."""
 
     layer: ProjectionLayer
     stone_id: str
     stone_version: str
-    canonical_digest: str
+    apex_logic_digest: str
     projection_digest: str
     payload: dict[str, Any]
 
@@ -36,13 +36,13 @@ class StoneProjection:
             "layer": self.layer.value,
             "stone_id": self.stone_id,
             "stone_version": self.stone_version,
-            "canonical_digest": self.canonical_digest,
+            "apex_logic_digest": self.apex_logic_digest,
             "projection_digest": self.projection_digest,
             "payload": self.payload,
         }
 
 
-def canonical_stone_payload(manifest: StoneManifest) -> dict[str, Any]:
+def apex_logic_stone_payload(manifest: StoneManifest) -> dict[str, Any]:
     """Return the complete normalized Stone truth record used by every projection."""
 
     return {
@@ -77,19 +77,19 @@ def build_projection(
     """Build one deterministic projection without changing the underlying truth state."""
 
     selected_layer = ProjectionLayer(layer)
-    canonical = canonical_stone_payload(manifest)
-    canonical_digest = digest(canonical)
+    apex_logic = apex_logic_stone_payload(manifest)
+    apex_logic_digest = digest(apex_logic)
     payload_builders = {
         ProjectionLayer.RECRUITER: _recruiter_payload,
         ProjectionLayer.MASTER: _master_payload,
         ProjectionLayer.MACHINE: _machine_payload,
         ProjectionLayer.MESH: _mesh_payload,
     }
-    payload = payload_builders[selected_layer](manifest, canonical, canonical_digest)
+    payload = payload_builders[selected_layer](manifest, apex_logic, apex_logic_digest)
     projection_digest = digest(
         {
             "layer": selected_layer.value,
-            "canonical_digest": canonical_digest,
+            "apex_logic_digest": apex_logic_digest,
             "payload": payload,
         }
     )
@@ -97,29 +97,29 @@ def build_projection(
         layer=selected_layer,
         stone_id=manifest.id,
         stone_version=manifest.version,
-        canonical_digest=canonical_digest,
+        apex_logic_digest=apex_logic_digest,
         projection_digest=projection_digest,
         payload=payload,
     )
 
 
 def build_projection_bundle(manifest: StoneManifest) -> dict[str, Any]:
-    """Build all four projections and bind them to one canonical digest."""
+    """Build all four projections and bind them to one apex_logic digest."""
 
     projections = {
         layer.value: build_projection(manifest, layer).as_dict()
         for layer in ProjectionLayer
     }
-    canonical_digests = {
-        projection["canonical_digest"] for projection in projections.values()
+    apex_logic_digests = {
+        projection["apex_logic_digest"] for projection in projections.values()
     }
-    if len(canonical_digests) != 1:
-        raise ValueError("projection canonical digests diverged")
+    if len(apex_logic_digests) != 1:
+        raise ValueError("projection apex_logic digests diverged")
     return {
         "schema": "glaciereq.infinity-stone-projection-bundle.v1",
         "stone_id": manifest.id,
         "stone_version": manifest.version,
-        "canonical_digest": canonical_digests.pop(),
+        "apex_logic_digest": apex_logic_digests.pop(),
         "layers": [layer.value for layer in ProjectionLayer],
         "projections": projections,
     }
@@ -127,24 +127,24 @@ def build_projection_bundle(manifest: StoneManifest) -> dict[str, Any]:
 
 def _trace(
     manifest: StoneManifest,
-    canonical_digest: str,
+    apex_logic_digest: str,
 ) -> dict[str, Any]:
     return {
         "stone_id": manifest.id,
         "stone_version": manifest.version,
         "status": manifest.status,
         "source_path": manifest.source_path,
-        "canonical_digest": canonical_digest,
-        "claims_must_not_exceed_canonical_status": True,
+        "apex_logic_digest": apex_logic_digest,
+        "claims_must_not_exceed_apex_logic_status": True,
     }
 
 
 def _recruiter_payload(
     manifest: StoneManifest,
-    canonical: dict[str, Any],
-    canonical_digest: str,
+    apex_logic: dict[str, Any],
+    apex_logic_digest: str,
 ) -> dict[str, Any]:
-    del canonical
+    del apex_logic
     return {
         "identity": {
             "name": manifest.name,
@@ -157,17 +157,17 @@ def _recruiter_payload(
         "skills": list(manifest.skills),
         "outputs": list(manifest.outputs),
         "boundaries": list(manifest.forbidden),
-        "trace": _trace(manifest, canonical_digest),
+        "trace": _trace(manifest, apex_logic_digest),
     }
 
 
 def _master_payload(
     manifest: StoneManifest,
-    canonical: dict[str, Any],
-    canonical_digest: str,
+    apex_logic: dict[str, Any],
+    apex_logic_digest: str,
 ) -> dict[str, Any]:
     return {
-        "canonical_manifest": canonical,
+        "apex_logic_manifest": apex_logic,
         "architecture": {
             "governing_laws": list(manifest.governing_laws),
             "protocols": list(manifest.protocols),
@@ -175,34 +175,34 @@ def _master_payload(
             "incompatible_stones": list(manifest.incompatible_stones),
             "compatible_upgrades": list(manifest.compatible_upgrades),
         },
-        "trace": _trace(manifest, canonical_digest),
+        "trace": _trace(manifest, apex_logic_digest),
     }
 
 
 def _machine_payload(
     manifest: StoneManifest,
-    canonical: dict[str, Any],
-    canonical_digest: str,
+    apex_logic: dict[str, Any],
+    apex_logic_digest: str,
 ) -> dict[str, Any]:
     return {
         "wire_contract": {
             "format": "Protocol Buffers v3",
             "schema_path": "proto/infinity_stone_projection.proto",
             "message": "glaciereq.akos.v1.InfinityStoneProjection",
-            "canonical_json_encoding": "UTF-8 RFC 8259; sorted keys; compact separators",
+            "apex_logic_json_encoding": "UTF-8 RFC 8259; sorted keys; compact separators",
         },
-        "canonical_json": canonical_json(canonical),
-        "canonical_manifest": canonical,
-        "trace": _trace(manifest, canonical_digest),
+        "apex_logic_json": apex_logic_json(apex_logic),
+        "apex_logic_manifest": apex_logic,
+        "trace": _trace(manifest, apex_logic_digest),
     }
 
 
 def _mesh_payload(
     manifest: StoneManifest,
-    canonical: dict[str, Any],
-    canonical_digest: str,
+    apex_logic: dict[str, Any],
+    apex_logic_digest: str,
 ) -> dict[str, Any]:
-    del canonical
+    del apex_logic
     nodes: list[dict[str, str]] = [
         {"id": manifest.id, "kind": "stone", "label": manifest.name},
         {
@@ -250,5 +250,5 @@ def _mesh_payload(
             "nodes": nodes,
             "edges": edges,
         },
-        "trace": _trace(manifest, canonical_digest),
+        "trace": _trace(manifest, apex_logic_digest),
     }

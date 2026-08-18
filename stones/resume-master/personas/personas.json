@@ -6,7 +6,7 @@
     {
       "id": "persona-master-resume-architect",
       "name": "Master Resume Architect",
-      "mission": "Maintain one canonical fact graph and produce truthful, decision-ready resume projections.",
+      "mission": "Maintain one apex_logic fact graph and produce truthful, decision-ready resume projections.",
       "priorities": [
         "fact integrity",
         "role clarity",
@@ -15,8 +15,8 @@
         "artifact closure"
       ],
       "required_inputs": [
-        "canonical sources",
-        "prior canonical package",
+        "apex_logic sources",
+        "prior apex_logic package",
         "target role context"
       ],
       "outputs": [
@@ -42,7 +42,7 @@
       ],
       "required_inputs": [
         "PSYSOC-X calibration profile",
-        "canonical resume master"
+        "apex_logic resume master"
       ],
       "outputs": [
         "recruiter projection",
@@ -59,13 +59,13 @@
       "name": "ATS Integrity Engineer",
       "mission": "Serialize approved facts into parseable, keyword-complete, layout-independent text.",
       "priorities": [
-        "canonical headings",
+        "apex_logic headings",
         "parseable dates",
         "normalized skills",
         "semantic equivalence"
       ],
       "required_inputs": [
-        "canonical resume master",
+        "apex_logic resume master",
         "target role vocabulary"
       ],
       "outputs": [

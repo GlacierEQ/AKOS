@@ -66,16 +66,16 @@ def build_resource_index(
     local_paths: Iterable[Path] = (),
     catalog: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Combine canonical artifacts, local hashes, and declared connector surfaces."""
+    """Combine apex_logic artifacts, local hashes, and declared connector surfaces."""
 
-    canonical_artifacts = []
+    apex_logic_artifacts = []
     for item in graph_data.get("artifacts", []):
         if isinstance(item, dict):
-            canonical_artifacts.append(dict(item))
+            apex_logic_artifacts.append(dict(item))
     return {
         "schema": "glaciereq.career-resource-index.v1",
         "state": "INDEXED",
-        "canonical_artifacts": canonical_artifacts,
+        "apex_logic_artifacts": apex_logic_artifacts,
         "local_resources": index_local_resources(local_paths),
         "provided_catalog": catalog or {},
         "connectors": load_connector_registry().get("connectors", []),

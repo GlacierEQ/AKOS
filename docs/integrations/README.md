@@ -6,7 +6,7 @@ Created: 2026-07-04
 
 ## Purpose
 
-This folder defines how AKOS connects to external systems without losing canonical identity, provenance, review status, or source-of-truth discipline.
+This folder defines how AKOS connects to external systems without losing APEX LOGIC identity, provenance, review status, or source-of-truth discipline.
 
 ## Priority Order
 
@@ -28,12 +28,12 @@ It should map an AKOS object into another system while preserving identity, stat
 | `clickup.md` | Task and execution-state integration |
 | `supabase.md` | Structured data integration |
 | `make.md` | Automation and routing integration |
-| `github.md` | Canonical architecture and version integration |
+| `github.md` | APEX LOGIC architecture and version integration |
 
 ## Shared Mapping Fields
 
 ```yaml
-canonical_id:
+APEX LOGIC_id:
 akos_type:
 title:
 status:

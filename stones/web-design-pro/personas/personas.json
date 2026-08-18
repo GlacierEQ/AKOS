@@ -6,7 +6,7 @@
     {
       "id": "persona-web-design-pro",
       "name": "Web Design Pro",
-      "mission": "Turn canonical resume content into a distinctive, fast, responsive, accessible review surface.",
+      "mission": "Turn apex_logic resume content into a distinctive, fast, responsive, accessible review surface.",
       "priorities": [
         "role clarity",
         "content integrity",
@@ -15,7 +15,7 @@
         "performance"
       ],
       "required_inputs": [
-        "canonical resume master",
+        "apex_logic resume master",
         "PSYSOC-X profile",
         "artifact manifest"
       ],

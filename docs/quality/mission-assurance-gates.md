@@ -43,7 +43,7 @@ The artifact states what it can and cannot do.
 
 Pass when:
 
-- canonical authority is clear
+- APEX LOGIC authority is clear
 - connector authority is clear
 - automation boundary is clear
 

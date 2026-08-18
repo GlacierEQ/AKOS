@@ -1,7 +1,7 @@
 # AKOS Operational Cognition Build Receipt
 
 **Date:** 2026-07-21  
-**Canonical ID:** AKOS-OC-001  
+**APEX LOGIC ID:** AKOS-OC-001  
 **Branch:** `akos-operational-cognition-2026-07-21`  
 **Pull Request:** `GlacierEQ/AKOS#7`  
 **Status:** implemented on branch; public runner registration and immutable execution receipt pending
@@ -21,7 +21,7 @@ AKOS converted that correction into system state rather than leaving it as an ap
 1. private AKOS workflows were removed;
 2. the public runner lane was registered in `GlacierEQ/public-actions-runner-host#15`;
 3. the private receipt route through `GlacierEQ/llm-runner-teams` was restored;
-4. a canonical topology manifest and schema were added;
+4. a APEX LOGIC topology manifest and schema were added;
 5. executable topology guards and regression tests were added;
 6. the formal Operational Cognition contract was upgraded with architecture literacy and anti-rebuild rules.
 
@@ -60,7 +60,7 @@ The removed workflows violated the established APEX architecture because AKOS is
 
 ```text
 GlacierEQ/AKOS
-  private source ref + canonical policy
+  private source ref + APEX LOGIC policy
         |
         | metadata-only job request
         v

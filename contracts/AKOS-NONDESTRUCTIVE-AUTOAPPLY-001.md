@@ -1,6 +1,6 @@
 # AKOS Non-Destructive Auto-Apply Contract — 001
 
-Canonical ID: AKOS-NONDESTRUCTIVE-AUTOAPPLY-001
+APEX LOGIC ID: AKOS-NONDESTRUCTIVE-AUTOAPPLY-001
 Version: 0.2.0
 Status: Active
 Effective: 2026-07-15
@@ -23,7 +23,7 @@ An action is automatically executable when every condition below is true:
 1. **Benefit** — the change materially improves correctness, clarity, reliability, security, maintainability, usability, or completion of the established objective.
 2. **Objective preservation** — the change advances the existing objective without replacing it with a different objective.
 3. **Standing authority** — the action is inside the operator-granted task, connected-system permission, repository authority, or an active AKOS operating contract.
-4. **Recoverability** — the action is additive, non-destructive, or can be rolled back from a recorded prior state without loss of canonical source material.
+4. **Recoverability** — the action is additive, non-destructive, or can be rolled back from a recorded prior state without loss of APEX LOGIC source material.
 5. **Verification** — established tests, branch protections, schemas, validators, dry checks, provider receipts, or equivalent evidence support the change.
 
 When all five conditions are satisfied, the required behavior is:
@@ -49,10 +49,10 @@ recognize improvement -> stop -> ask operator to repeat permission
 - repair code, tests, CI, documentation, links, schemas, and repository hygiene when the change is verified and recoverable;
 - merge or release a verified change into an already authorized repository when branch protections are satisfied, rollback exists, and the change preserves the established objective;
 - insert additive registry, queue, receipt, crosswalk, and derived-analysis rows when schema-valid and idempotent;
-- create or update authorized projections that point back to canonical source records;
+- create or update authorized projections that point back to APEX LOGIC source records;
 - copy evidence only when the original remains untouched, the copy is labeled derivative, and both source and destination receive a receipt;
 - run validators, security advisors, consistency checks, reconciliation jobs, and corrective passes;
-- remove generated, duplicated, temporary, or machine-local material from a public product surface when canonical source and history remain recoverable.
+- remove generated, duplicated, temporary, or machine-local material from a public product surface when APEX LOGIC source and history remain recoverable.
 
 ## Redundant-confirmation prohibition
 
@@ -75,7 +75,7 @@ The agent instead executes the authorized improvement and reports:
 
 Explicit confirmation remains required when one or more of these conditions applies:
 
-- delete, permanently remove, or irreversibly overwrite canonical source material;
+- delete, permanently remove, or irreversibly overwrite APEX LOGIC source material;
 - rename or move evidentiary source objects where identity, chain of custody, or external references may break;
 - merge or flatten conflicting evidence folders, identities, or factual classifications;
 - replace an original with a derivative;

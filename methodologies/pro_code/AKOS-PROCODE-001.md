@@ -1,6 +1,6 @@
 # AKOS-PROCODE-001 — Pro-Code Methodology
 
-Canonical ID: AKOS-PROCODE-001  
+APEX LOGIC ID: AKOS-PROCODE-001  
 Version: 0.3.0  
 Status: Active Draft  
 Created: 2026-07-04  
@@ -19,7 +19,7 @@ It prevents architecture from remaining conceptual **and** prevents implementati
 
 An artifact is excellent when it materially fulfills its intended responsibility at professional quality and survives appropriate proof.
 
-Reviewability, smallness, a “canonical” label, clean CI, or governance conformance are not substitutes for capability.
+Reviewability, smallness, a “APEX LOGIC” label, clean CI, or governance conformance are not substitutes for capability.
 
 ## Gates
 
@@ -109,9 +109,9 @@ Elite AKOS engineering means:
 - maintain truthful projections;
 - preserve a high-quality continuation frontier.
 
-## Lifecycle and “Canonical” Language
+## Lifecycle and “APEX LOGIC” Language
 
-Where `canonical` is retained for compatibility, it means an exact source or integration anchor for a named capability. It does not make sibling repositories disposable and it does not outrank OPERATOR intent.
+Where `APEX LOGIC` is retained for compatibility, it means an exact source or integration anchor for a named capability. It does not make sibling repositories disposable and it does not outrank OPERATOR intent.
 
 Historical `superseded`, `retirement_ready`, or similar lifecycle labels are provenance only. Active engineering routes them to recovery/composition analysis rather than automatic disposal.
 

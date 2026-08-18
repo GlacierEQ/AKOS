@@ -121,7 +121,7 @@ When the primary path is blocked:
 
 ## Destructive Boundary
 
-Repository deletion, archive, merge-away, branch deletion, destructive overwrite, history rewrite, and other irreversible reductions require explicit operator authorization. Similarity, low proof, age, “canonical” identity, or successor existence cannot supply that authorization.
+Repository deletion, archive, merge-away, branch deletion, destructive overwrite, history rewrite, and other irreversible reductions require explicit operator authorization. Similarity, low proof, age, “APEX LOGIC” identity, or successor existence cannot supply that authorization.
 
 ## Pro-Code Alignment
 

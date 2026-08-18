@@ -3,7 +3,7 @@
 **Policy (2026-07-12):** GlacierEQ originals are **private by default**.
 Public only after **intelligent promotion** (scan → pro-AKOS pack → secret gate → explicit promote).
 
-Canonical OS: this repo (`AKOS`). Pipeline flipper:
+APEX LOGIC OS: this repo (`AKOS`). Pipeline flipper:
 `~/GlacierEQ_Swarm/automations/repo-public-promotion-flipper.py`
 
 ## Visibility policy

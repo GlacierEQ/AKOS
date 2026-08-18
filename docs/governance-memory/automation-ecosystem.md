@@ -51,7 +51,7 @@ An automation should stop or escalate when:
 - identity is unclear
 - task boundary is unclear
 - review path is missing
-- result conflicts with canonical state
+- result conflicts with APEX LOGIC state
 
 ## AKOS Fit
 

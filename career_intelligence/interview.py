@@ -8,7 +8,7 @@ from .platform_models import JobAnalysis, ReaderProfile
 
 
 def build_star_library(graph_data: dict[str, Any]) -> list[dict[str, Any]]:
-    """Create evidence-bound STAR records from canonical proof entries."""
+    """Create evidence-bound STAR records from apex_logic proof entries."""
 
     method = graph_data.get("positioning", {}).get("method", [])
     action = "; ".join(str(item) for item in method[:4])
@@ -90,7 +90,7 @@ def build_interview_packet(
             "repeatable mechanisms created",
             "limits and next-level responsibilities",
         ],
-        "boundary": "Generated prompts and structures do not add facts beyond the canonical graph.",
+        "boundary": "Generated prompts and structures do not add facts beyond the apex_logic graph.",
     }
 
 

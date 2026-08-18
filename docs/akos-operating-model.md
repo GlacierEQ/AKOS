@@ -25,7 +25,7 @@ No agent should stop at a recommendation when a safe, verified, authorized execu
 - Preserve history and rollback points.
 - Promote stable objects.
 - Mark superseded work historical.
-- Keep canonical source separate from mirrors.
+- Keep APEX LOGIC source separate from mirrors.
 - Prefer small reviewable changes.
 - Use Pro-Code before promotion.
 - Execute safe verified improvements without redundant permission.

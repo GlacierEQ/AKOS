@@ -31,7 +31,7 @@ class TargetProfile:
 
 @dataclass(frozen=True)
 class CareerGraph:
-    """Validated wrapper around one canonical resume source."""
+    """Validated wrapper around one apex_logic resume source."""
 
     data: dict[str, Any]
     source_path: Path

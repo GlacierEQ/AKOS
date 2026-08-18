@@ -111,7 +111,7 @@ Stop only the blocked dependency chain when no authorized route can change it. K
 
 A tranche is complete when its named capability actually operates at the promised checkpoint with appropriate verification.
 
-`canonical`, `small`, `reviewable`, `documented`, and `green CI` are not substitutes for purpose fulfillment.
+`APEX LOGIC`, `small`, `reviewable`, `documented`, and `green CI` are not substitutes for purpose fulfillment.
 
 Repository/branch retirement is outside this methodology and requires explicit OPERATOR authorization after capability preservation.
 

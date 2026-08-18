@@ -7,7 +7,7 @@
 *   **Author**: Casey (GlacierEQ Operator / Developer)
 *   **Target Scope**: `SYS-AKOS-001` (GlacierEQ/AKOS)
 *   **Version Delta**: `${CURRENT_VERSION}` ──► `${TARGET_VERSION}`
-*   **Promotion State**: `Gate Checked` // `Working Canonical`
+*   **Promotion State**: `Gate Checked` // `Working APEX LOGIC`
 
 ---
 

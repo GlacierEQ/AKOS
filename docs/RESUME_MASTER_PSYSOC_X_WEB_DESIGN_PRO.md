@@ -10,7 +10,7 @@
 Build one resume intelligence system, not a pile of unrelated documents:
 
 ```text
-Canonical sources
+APEX LOGIC sources
       │
       ▼
 Resume Master fact graph
@@ -39,7 +39,7 @@ preserve gains · reconcile delta · test · refine · persist
 
 | Plane | Authority |
 |---|---|
-| Facts and evidence state | Canonical resume data and repository-native receipts |
+| Facts and evidence state | APEX LOGIC resume data and repository-native receipts |
 | Human reception | PSYSOC-X |
 | Resume structure and artifact generation | Resume Master |
 | Web hierarchy, tokens, responsive and accessibility design | Web Design Pro |

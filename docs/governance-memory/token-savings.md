@@ -39,7 +39,7 @@ Separate context into tiers:
 - Hot: current task
 - Warm: active project
 - Cold: historical reference
-- Frozen: canonical or archival truth
+- Frozen: APEX LOGIC or archival truth
 
 ### 4. Selective Retrieval
 

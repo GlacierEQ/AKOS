@@ -41,7 +41,7 @@ Best use:
 
 - object summaries
 - architecture patterns
-- canonical rules
+- APEX LOGIC rules
 - relationship graph entries
 
 ## Layer 3 — State Memory

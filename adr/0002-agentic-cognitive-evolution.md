@@ -20,7 +20,7 @@ Agents may propose evolution. AKOS governs promotion.
 - Every agent requires a manifest.
 - Every agent requires declared boundaries.
 - Every evolution event should be recordable.
-- Canonical promotion requires review metadata.
+- APEX LOGIC promotion requires review metadata.
 
 ## First Agents
 

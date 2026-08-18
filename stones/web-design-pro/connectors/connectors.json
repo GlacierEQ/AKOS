@@ -5,7 +5,7 @@
   "connectors": [
     {
       "id": "github",
-      "role": "canonical web source, repository graph inputs, and release history",
+      "role": "apex_logic web source, repository graph inputs, and release history",
       "state": "DECLARED"
     },
     {
@@ -43,12 +43,12 @@
     },
     {
       "id": "graph-data-source",
-      "role": "canonical fact, evidence, repository, capability, and release graph snapshots",
+      "role": "apex_logic fact, evidence, repository, capability, and release graph snapshots",
       "state": "REQUIRED_FOR_MULTIDIMENSIONAL_PROJECTIONS"
     },
     {
-      "id": "dns-and-canonical-url",
-      "role": "canonical identity and redirects",
+      "id": "dns-and-apex_logic-url",
+      "role": "apex_logic identity and redirects",
       "state": "REQUIRED_FOR_PRODUCTION"
     },
     {

@@ -10,7 +10,7 @@ from .engine import OperationClass, WorkItem
 
 class SystemRole(str, Enum):
     SOURCE = "source"
-    CANONICAL = "canonical"
+    APEX_LOGIC = "apex_logic"
     CONTROL_PLANE = "control_plane"
     EXECUTION_PLANE = "execution_plane"
     RECEIPT_PLANE = "receipt_plane"
@@ -220,10 +220,10 @@ class SystemFirstOrchestrator:
         control_nodes = snapshot.supporting_nodes(SystemRole.CONTROL_PLANE, work)
         receipt_nodes = snapshot.supporting_nodes(SystemRole.RECEIPT_PLANE, work)
         source_nodes = snapshot.supporting_nodes(SystemRole.SOURCE, work)
-        canonical_nodes = snapshot.nodes_for_role(SystemRole.CANONICAL)
+        apex_logic_nodes = snapshot.nodes_for_role(SystemRole.APEX_LOGIC)
 
         source = self._prefer_authoritative(
-            source_nodes or canonical_nodes,
+            source_nodes or apex_logic_nodes,
             work.target_system,
         )
         control = self._prefer_authoritative(control_nodes, work.target_system)

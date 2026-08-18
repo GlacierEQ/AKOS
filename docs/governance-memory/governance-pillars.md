@@ -26,7 +26,7 @@ Validates artifacts, code, documents, workflows, and templates before promotion.
 
 AKOS meaning:
 
-No artifact becomes canonical simply because it exists. It must pass review.
+No artifact becomes APEX LOGIC simply because it exists. It must pass review.
 
 ## Pillar 3 — Monitoring and Observability
 

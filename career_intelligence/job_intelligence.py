@@ -23,7 +23,7 @@ def analyze_job(
     job_text: str = "",
     reader_profile: ReaderProfile | None = None,
 ) -> JobAnalysis:
-    """Analyze a role against the canonical career graph without inventing qualifications."""
+    """Analyze a role against the apex_logic career graph without inventing qualifications."""
 
     profile = reader_profile or resolve_reader_profile(audience or target_role)
     ontology = load_skill_ontology()
@@ -63,6 +63,6 @@ def job_analysis_to_dict(analysis: JobAnalysis) -> dict[str, Any]:
     payload["boundary"] = {
         "facts_invariant": True,
         "salary_estimate": "No salary number is emitted without current market evidence.",
-        "missing_skills": "A missing match means no canonical evidence was found; it is not a claim that the person lacks the skill.",
+        "missing_skills": "A missing match means no apex_logic evidence was found; it is not a claim that the person lacks the skill.",
     }
     return payload

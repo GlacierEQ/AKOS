@@ -88,7 +88,7 @@ def build_career_platform(
     temporary = Path(tempfile.mkdtemp(prefix=f".{output_dir.name}.building-", dir=output_dir.parent))
     try:
         files: list[Path] = [
-            _json(temporary / "canonical/career-graph.json", graph.data),
+            _json(temporary / "apex_logic/career-graph.json", graph.data),
             _json(temporary / "analysis/job-analysis.json", analysis_payload),
             _json(
                 temporary / "analysis/gap-analysis.json",
@@ -97,7 +97,7 @@ def build_career_platform(
                     "target_role": target_role,
                     "matched_skills": [asdict(item) for item in analysis.matched_skills],
                     "missing_skill_ids": list(analysis.missing_skill_ids),
-                    "boundary": "Missing means no matching canonical evidence was found; it is not a claim of absence.",
+                    "boundary": "Missing means no matching apex_logic evidence was found; it is not a claim of absence.",
                 },
             ),
             _json(temporary / "analysis/reader-profile.json", asdict(profile)),

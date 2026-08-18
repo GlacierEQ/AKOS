@@ -16,7 +16,7 @@ contract: AKOS-AGENT-CONTRACT-001
 allowed_inputs:
   - conversation summaries
   - memory hygiene entries
-  - canonical specs
+  - apex_logic specs
   - manifests
 
 allowed_outputs:
@@ -32,11 +32,11 @@ allowed_tools:
 
 forbidden_actions:
   - delete history silently
-  - promote unreviewed claims as canonical
+  - promote unreviewed claims as apex_logic
   - merge duplicate objects without trace
 
 review_required_for:
-  - canonical promotion
+  - apex_logic promotion
   - memory deletion
   - schema change
 

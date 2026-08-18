@@ -50,7 +50,7 @@ def score_ats_text(
         if not common_checks["has_experience"]:
             warnings.append("standard experience heading was not detected")
         if keyword_coverage < 0.5 and requested:
-            warnings.append("less than half of requested ontology skills have canonical evidence matches")
+            warnings.append("less than half of requested ontology skills have apex_logic evidence matches")
         reports.append(
             {
                 "id": system["id"],

@@ -20,7 +20,7 @@ VARIANTS: dict[str, str] = {
     "startup": "startup-founder",
 }
 REQUIRED_PLATFORM_FILES = {
-    "canonical/career-graph.json",
+    "apex_logic/career-graph.json",
     "analysis/job-analysis.json",
     "analysis/gap-analysis.json",
     "analysis/reader-profile.json",

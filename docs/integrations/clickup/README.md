@@ -15,7 +15,7 @@ ClickUp is the execution visibility layer. It shows what work exists, what is wa
 
 ClickUp is not the source of truth for AKOS architecture.
 
-AKOS architecture lives in GitHub. ClickUp records work that points back to GitHub, Notion, or another canonical source.
+AKOS architecture lives in GitHub. ClickUp records work that points back to GitHub, Notion, or another APEX LOGIC source.
 
 ## Principle
 

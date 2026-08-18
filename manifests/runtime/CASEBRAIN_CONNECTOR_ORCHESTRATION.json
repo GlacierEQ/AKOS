@@ -12,7 +12,7 @@
   },
   "canon": {
     "federation_contract": "architecture/federation-contract.md",
-    "canonical_schema": "schemas/canonical/casebrain-object.schema.json",
+    "apex_logic_schema": "schemas/apex_logic/casebrain-object.schema.json",
     "supabase_migration": "supabase/migrations/0001_casebrain_core.sql",
     "connector_registry": "config/casebrain-connectors.json",
     "powerup_registry": "manifests/federations/CASEBRAIN_POWERUP_FEDERATION.json",
@@ -28,7 +28,7 @@
     "notion": {
       "role": "reviewed_projection",
       "state": "connected",
-      "canonical_page_id": "39eb1e4f-3223-8155-97c2-d0ec6963ce10",
+      "apex_logic_page_id": "39eb1e4f-3223-8155-97c2-d0ec6963ce10",
       "write_policy": "projection_only",
       "required_fields": ["cbr_id", "github_ref", "verification_state", "last_sync_at"]
     },
@@ -66,7 +66,7 @@
         "region": "us-east-1",
         "status": "ACTIVE_HEALTHY",
         "mode": "read_only_legacy_live_source",
-        "selection_basis": "contains live legal, evidence, connector, Everything MCP, and CASEBRAIN-adjacent records but is not safe for new canonical writes",
+        "selection_basis": "contains live legal, evidence, connector, Everything MCP, and CASEBRAIN-adjacent records but is not safe for new apex_logic writes",
         "security_gate": {
           "state": "quarantined_for_new_casebrain_writes",
           "findings": [

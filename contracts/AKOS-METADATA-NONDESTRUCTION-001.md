@@ -30,7 +30,7 @@ This contract covers, at minimum:
 AKOS may automatically:
 
 - capture and hash metadata snapshots;
-- add canonical IDs and crosswalks;
+- add APEX LOGIC IDs and crosswalks;
 - create normalized search fields beside original values;
 - append corrections, aliases, classifications, and confidence scores;
 - link duplicate or conflicting metadata without merging it;

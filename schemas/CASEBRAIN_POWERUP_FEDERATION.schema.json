@@ -32,7 +32,7 @@
       "additionalProperties": false,
       "required": ["github", "casebrain", "notion", "clickup", "drive"],
       "properties": {
-        "github": {"const": "canonical_contracts_and_code"},
+        "github": {"const": "apex_logic_contracts_and_code"},
         "casebrain": {"const": "validated_memory_index"},
         "notion": {"const": "navigation_review_and_receipts_only"},
         "clickup": {"const": "manual_execution_visibility_only"},
@@ -55,9 +55,9 @@
     "repository": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["canonical_id", "repository", "role", "visibility", "observed_ref", "observed_commit", "activation_status", "verification_status", "claim_boundary", "allowed_capabilities", "forbidden_capabilities", "gates"],
+      "required": ["apex_logic_id", "repository", "role", "visibility", "observed_ref", "observed_commit", "activation_status", "verification_status", "claim_boundary", "allowed_capabilities", "forbidden_capabilities", "gates"],
       "properties": {
-        "canonical_id": {"type": "string", "pattern": "^SYS-[A-Z0-9-]+-[0-9]{3}$"},
+        "apex_logic_id": {"type": "string", "pattern": "^SYS-[A-Z0-9-]+-[0-9]{3}$"},
         "repository": {"type": "string", "pattern": "^GlacierEQ/[A-Za-z0-9_.-]+$"},
         "role": {"type": "string", "minLength": 3},
         "visibility": {"enum": ["private", "public"]},

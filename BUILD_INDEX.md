@@ -6,9 +6,9 @@ Updated: 2026-08-12
 
 ## Purpose
 
-This file is the navigation index for the AKOS architecture repository. It records what exists, what is canonical, what is historical, and what still needs construction.
+This file is the navigation index for the AKOS architecture repository. It records what exists, what is APEX LOGIC, what is historical, and what still needs construction.
 
-## Canonical Root Files
+## APEX LOGIC Root Files
 
 | File | Role | Status |
 |---|---|---|
@@ -26,7 +26,7 @@ This file is the navigation index for the AKOS architecture repository. It recor
 | `REPOS.md` | historical / portfolio context | APEX portfolio inventory, not architecture canon |
 | `SESSIONS.md` | historical / session context | retained for provenance |
 
-## Canonical Areas
+## APEX LOGIC Areas
 
 | Directory | Role |
 |---|---|
@@ -50,7 +50,7 @@ This file is the navigation index for the AKOS architecture repository. It recor
 | AKOS-CK-001 | Cognitive Kernel | `specs/AKOS-CK-001_COGNITIVE_KERNEL.md` | active seed |
 | AKOS-OC-001 | Operational Cognition | `specs/AKOS-OC-001_OPERATIONAL_COGNITION.md` | active draft; executable runtime included |
 | AKOS-OC-002 | Operational Maturity and Closure | `specs/AKOS-OC-002_OPERATIONAL_MATURITY.md` | active draft; executable runtime included |
-| AKOS-COM-001 | Canonical Object Model | `specs/AKOS-COM-001_CANONICAL_OBJECT_MODEL.md` | active seed |
+| AKOS-COM-001 | APEX LOGIC Object Model | `specs/AKOS-COM-001_APEX LOGIC_OBJECT_MODEL.md` | active seed |
 | AKOS-META-001 | Metadata Standard | `specs/AKOS-META-001_METADATA_STANDARD.md` | active seed |
 | AKOS-REPO-CONTRACT-001 | Repository Contract | `contracts/AKOS-REPO-CONTRACT-001.md` | active seed |
 | AKOS-PROCODE-001 | Pro-Code Methodology | `methodologies/pro_code/AKOS-PROCODE-001.md` | working canon |
@@ -159,7 +159,7 @@ The control pack requires agents and workers to identify the operative verb, cho
 7. First receipt-grounded AKOS scorecard
 8. One capability traversing through `PERSISTED`
 9. One artifact traversing through `READY_FOR_USE`
-10. Canonical Object Model and metadata
+10. APEX LOGIC Object Model and metadata
 11. Repository and federation contracts
 12. Pro-Code review
 13. Commit-pinned manifests and schemas
@@ -169,9 +169,9 @@ The control pack requires agents and workers to identify the operative verb, cho
 17. Worker dry run with immutable receipt
 18. Human-reviewed promotion
 
-## Canonical Promotion Rule
+## APEX LOGIC Promotion Rule
 
-No file, repository, connector, worker, scorecard, or artifact becomes canonical/live until it has identity, purpose, version and source revision; explicit claim and authority boundaries; topology alignment; control-level evidence; Pro-Code review and passing schema validation; a deployment or execution receipt where runtime behavior is claimed; complete artifact closure where applicable; and human approval for promotion.
+No file, repository, connector, worker, scorecard, or artifact becomes APEX LOGIC/live until it has identity, purpose, version and source revision; explicit claim and authority boundaries; topology alignment; control-level evidence; Pro-Code review and passing schema validation; a deployment or execution receipt where runtime behavior is claimed; complete artifact closure where applicable; and human approval for promotion.
 
 No runtime task becomes complete merely because a plan, draft, status report, or high-confidence assessment exists. Completion requires architecture discovery, correct-plane execution, authoritative validation, persistence, artifact closure, and handoff under `AKOS-OC-001` and `AKOS-OC-002`.
 

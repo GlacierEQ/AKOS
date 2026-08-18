@@ -3,7 +3,7 @@
 **Status:** active draft
 **Version:** 1.0.0
 **Owner:** GlacierEQ
-**Canonical repository:** GlacierEQ/AKOS
+**APEX LOGIC repository:** GlacierEQ/AKOS
 
 ## Purpose
 

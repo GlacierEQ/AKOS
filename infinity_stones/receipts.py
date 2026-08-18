@@ -1,4 +1,4 @@
-"""Canonical hashing and atomic JSON receipt helpers."""
+"""ApexLogic hashing and atomic JSON receipt helpers."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from pathlib import Path
 from typing import Any
 
 
-def canonical_json(data: Any) -> str:
+def apex_logic_json(data: Any) -> str:
     return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 def digest(data: Any) -> str:
-    return hashlib.sha256(canonical_json(data).encode("utf-8")).hexdigest()
+    return hashlib.sha256(apex_logic_json(data).encode("utf-8")).hexdigest()
 
 
 def write_atomic_json(path: Path, data: Any) -> None:

@@ -29,7 +29,7 @@ from .validation import validate_graph
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 _PACKAGE_METADATA = {"manifest.json", "receipt.json"}
 _REQUIRED_OUTPUTS = {
-    "canonical-source.json",
+    "apex_logic-source.json",
     "index.html",
     "resume.docx",
     "resume.md",
@@ -123,7 +123,7 @@ def build_package(
     try:
         ats = render_ats(graph, view)
         generated_text = {
-            "canonical-source.json": json.dumps(
+            "apex_logic-source.json": json.dumps(
                 graph.data, indent=2, ensure_ascii=False, sort_keys=True
             )
             + "\n",

@@ -13,9 +13,9 @@ A sentence can summon a stone. A skill can inhabit it. A protocol can govern it.
 The verified `0.2.0` loadout contains:
 
 - **PSYSOC-X** — explicit audience calibration, logic order, density, dignity, and evidence-preserving presentation;
-- **Resume Master** — one canonical resume fact graph, evidence states, human/ATS/machine projections, artifact identity, and release receipts;
+- **Resume Master** — one APEX LOGIC resume fact graph, evidence states, human/ATS/machine projections, artifact identity, and release receipts;
 - **Web Design Pro** — information architecture, design tokens, semantic HTML, responsive CSS, accessibility markers, SEO metadata, and deployment verification;
-- **Resume Do It Again** — preserve the newest canonical package, reconcile deltas, retest every affected projection, and persist new hashes;
+- **Resume Do It Again** — preserve the newest APEX LOGIC package, reconcile deltas, retest every affected projection, and persist new hashes;
 - **Resume Master · PSYSOC-X · Web Design Pro Gauntlet** — one governed loadout across all planes.
 
 ## Verified Surface
@@ -24,7 +24,7 @@ The release supplies:
 
 - 7 bounded personas;
 - 16 skills;
-- a canonical V18 resume master;
+- a APEX LOGIC V18 resume master;
 - 15 tool contracts;
 - 13 connector policies;
 - human, ATS, HTML, and CSS templates;
@@ -43,7 +43,7 @@ python scripts/verify_resume_master_stones.py \
   --output artifacts/ci/resume-master-stones.json
 ```
 
-Canonical resources:
+APEX LOGIC resources:
 
 - [`../registry/stones.json`](../registry/stones.json)
 - [`../stones/psysoc-x/stone.json`](../stones/psysoc-x/stone.json)

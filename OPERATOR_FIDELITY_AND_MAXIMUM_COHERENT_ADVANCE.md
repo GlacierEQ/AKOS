@@ -1,6 +1,6 @@
 # APEX OPERATOR FIDELITY + MAXIMUM COHERENT ADVANCE DOCTRINE
 
-**Canonical intent:** preserve the Operator's literal meaning, use rigor to advance rather than suppress, and make every governed system climb toward the strongest coherent result instead of collapsing toward the safest minimum.
+**APEX LOGIC intent:** preserve the Operator's literal meaning, use rigor to advance rather than suppress, and make every governed system climb toward the strongest coherent result instead of collapsing toward the safest minimum.
 
 **Status:** Binding cross-estate operating doctrine  
 **Effective:** 2026-08-16  
@@ -43,7 +43,7 @@ Intended:
 
 Degraded into:
 
-`IDEA -> CLASSIFY -> AUTHORIZE -> CANONICALIZE -> VALIDATE -> GATE -> PROMOTE -> RECEIPT -> VERIFY AUTHORITY -> MAYBE EXECUTE`
+`IDEA -> CLASSIFY -> AUTHORIZE -> APEX LOGICIZE -> VALIDATE -> GATE -> PROMOTE -> RECEIPT -> VERIFY AUTHORITY -> MAYBE EXECUTE`
 
 The result was a permission engine: governance, proof, and control surfaces became the product while function and invention were forced to ask permission from machinery intended only to support them.
 
@@ -154,7 +154,7 @@ They must not become automatic stopping rules.
 - "We do not yet have every record, therefore do not formulate the accusation."
 - "An immunity defense may exist, therefore organize the case around immunity before fully developing the conduct."
 - "The architecture is ambitious, therefore shrink it to match current baby code."
-- "A capability is not yet canonical, therefore do not use or improve it."
+- "A capability is not yet APEX LOGIC, therefore do not use or improve it."
 - "A gate can measure something, therefore the gate deserves to exist."
 
 The test is simple: **does the rigor increase truthful capability and leverage, or merely reduce the chance the system will have to make a difficult judgment?**
@@ -180,7 +180,7 @@ A gate that merely verifies another gate, exists to produce a receipt for a cont
 
 No system may make **governance legibility** more important than **operator value**.
 
-The presence of hashes, schemas, receipts, promotion states, registries, manifests, canonical labels, or CI checks does not prove that meaningful progress occurred.
+The presence of hashes, schemas, receipts, promotion states, registries, manifests, APEX LOGIC labels, or CI checks does not prove that meaningful progress occurred.
 
 Every control surface must be traceable to the function it protects or unlocks.
 
@@ -400,7 +400,7 @@ The following phrases or behaviors are warning signatures when they appear as de
 - "minimum viable";
 - "not ready to plead" as a global posture;
 - "hold until" without a concrete legal or technical dependency;
-- "canonical" used to override Operator intent;
+- "APEX LOGIC" used to override Operator intent;
 - "governance" offered instead of function;
 - "preserve" offered instead of act when action is available;
 - "clarify" when the answer is retrievable;

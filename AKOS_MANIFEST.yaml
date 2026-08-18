@@ -1,4 +1,4 @@
-canonical_id: SYS-AKOS-001
+apex_logic_id: SYS-AKOS-001
 family_id: FAM-CASEBRAIN
 name: AKOS
 full_name: Apex Knowledge Operating System
@@ -21,7 +21,7 @@ governance:
     - pro-code
   truth_protocol: measure_or_unknown
   integration_doctrine: best_of_all_worlds
-  canonical_integration_question: >-
+  apex_logic_integration_question: >-
     How do we preserve every verified strength while removing every verified weakness?
   hire_surface_excludes:
     - AEON-777
@@ -35,10 +35,10 @@ repository_workflow:
   exception: explicit_operator_request_only
   verification: post_commit_provider_receipt_and_public_execution_face
   rollback: additive_fix_or_git_revert
-  canonical_ref: main
+  apex_logic_ref: main
 
 purpose: >
-  Canonical governance repository for AKOS and the CASEBRAIN federation. It
+  ApexLogic governance repository for AKOS and the CASEBRAIN federation. It
   owns identities, repository roles, lifecycle state, review gates, promotion
   records, operational cognition contracts, operational maturity controls,
   system topology, and adapter contracts; it does not own case facts or
@@ -52,7 +52,7 @@ secondary_layers:
   - Architecture Literacy
   - Orchestration
   - Artifact Closure
-  - Canonical Object Model
+  - ApexLogic Object Model
   - Metadata Standard
   - Contracts
   - Methodology
@@ -75,7 +75,7 @@ required_principles:
   - provenance_required
   - append_only_history
   - metadata_before_promotion
-  - pro_code_before_canonical
+  - pro_code_before_apex_logic
   - one_truth_many_views
   - spiral_engine_evolution
   - best_of_all_worlds_integration
@@ -147,7 +147,7 @@ execution_standard:
   positive_and_negative_ci_cases: required
   confirmation_triggers: [destructive, irreversible, material_ambiguity, scope_expansion, objective_change, uncontrolled_external_effect, secret_or_credential, new_charge, service_interruption, missing_rollback_or_verification]
 
-canonical_locations:
+apex_logic_locations:
   docs: docs/
   specs: specs/
   contracts: contracts/
@@ -179,7 +179,7 @@ relationships:
   mirrors:
     - GlacierEQ/mastermind:akos/
   governs:
-    - canonical_id: SYS-ECHO-001
+    - apex_logic_id: SYS-ECHO-001
       name: ECHO
       intended_repository: GlacierEQ/ECHO
       state: repository_not_yet_observed
@@ -212,13 +212,13 @@ quality_gates:
   - retirement_proof
 
 metadata:
-  confidence: working_canonical
+  confidence: working_apex_logic
   verification_status: draft
   hash: null
   last_reviewed: "2026-07-30"
 
 next_actions:
-  - create or locate the canonical GlacierEQ/ECHO repository before claiming product deployment
+  - create or locate the apex_logic GlacierEQ/ECHO repository before claiming product deployment
   - bootstrap ECHO from contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md without embedding product runtime in AKOS
   - merge the public runner registration for akos-operational-cognition-ci
   - dispatch the exact AKOS main commit through the public action face

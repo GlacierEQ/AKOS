@@ -20,7 +20,7 @@
     {
       "id": "classification-has-no-destructive-authority",
       "requirement": "Visibility, provenance, activity, maturity, evidence, deployment, privacy, freshness, unique capability, interface role, and lineage value remain separate descriptive fields.",
-      "failure": "A label such as canonical, duplicate, thin, archived, superseded, unverified, or non-authoritative silently triggers demotion, merge, retirement, deletion, or capability suppression."
+      "failure": "A label such as apex_logic, duplicate, thin, archived, superseded, unverified, or non-authoritative silently triggers demotion, merge, retirement, deletion, or capability suppression."
     },
     {
       "id": "operator-intent-controls-target",
@@ -75,7 +75,7 @@
     {
       "id": "contradictions-preserved",
       "requirement": "Conflicting manifests, receipts, website claims, README statements, aliases, Operator corrections, and deployment revisions are reconciled or carried visibly.",
-      "failure": "The newest, canonical, institutional, or most convenient source silently erases a material contradiction."
+      "failure": "The newest, apex_logic, institutional, or most convenient source silently erases a material contradiction."
     },
     {
       "id": "privacy-transitive-closure",

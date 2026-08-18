@@ -1,4 +1,4 @@
-"""Human-readable career projections derived from one canonical graph."""
+"""Human-readable career projections derived from one apex_logic graph."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def markdown_resume(
         [
             "",
             "## Evidence Boundary",
-            "All claims are projections of the canonical career graph; no unsupported employer, metric, credential, affiliation, production status, or outcome is inferred.",
+            "All claims are projections of the apex_logic career graph; no unsupported employer, metric, credential, affiliation, production status, or outcome is inferred.",
         ]
     )
     return "\n".join(lines).rstrip() + "\n"
@@ -72,7 +72,7 @@ def profiles(graph: dict[str, Any], role: str) -> dict[str, str]:
         "linkedin.md": (
             f"# LinkedIn Profile — {identity['display_name']}\n\n## Headline\n{role} | Applied AI Systems | Evidence-Bound Execution | Agent Infrastructure\n\n"
             f"## About\n{positioning['summary']}\n\n## Featured Evidence\n{evidence}\n\n"
-            "Boundary: no company affiliation, production use, or outcome is claimed beyond the canonical graph.\n"
+            "Boundary: no company affiliation, production use, or outcome is claimed beyond the apex_logic graph.\n"
         ),
         "github-profile.md": (
             f"# {identity['display_name']}\n\n> {positioning['headline']}\n\n## Current Focus\n- {role}\n"

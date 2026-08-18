@@ -1,4 +1,4 @@
-canonical_id: SYS-AKOS-RUNTIME-003
+apex_logic_id: SYS-AKOS-RUNTIME-003
 name: AKOS Runtime Core
 version: 0.3.0
 release_channel: release_candidate

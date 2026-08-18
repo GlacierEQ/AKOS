@@ -4,13 +4,13 @@
   "updated_at": "2026-07-30",
   "architecture": "pillar_piston",
   "pillar": {
-    "canonical_id": "SYS-AKOS-001",
+    "apex_logic_id": "SYS-AKOS-001",
     "repository": "GlacierEQ/AKOS",
     "role": "governance_truth_authority_evidence",
     "state": "repository_observed"
   },
   "piston": {
-    "canonical_id": "SYS-ECHO-001",
+    "apex_logic_id": "SYS-ECHO-001",
     "name": "ECHO",
     "full_name": "Engine for Continuity, History, and Orchestration",
     "intended_repository": "GlacierEQ/ECHO",

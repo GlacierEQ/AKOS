@@ -16,12 +16,12 @@ class ComputerKernelError(RuntimeError):
     """Raised when kernel transport, execution, or receipt verification fails."""
 
 
-def canonical_json(value: Mapping[str, Any]) -> str:
+def apex_logic_json(value: Mapping[str, Any]) -> str:
     return json.dumps(dict(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 def receipt_sha256(value: Mapping[str, Any]) -> str:
-    return hashlib.sha256(canonical_json(value).encode("utf-8")).hexdigest()
+    return hashlib.sha256(apex_logic_json(value).encode("utf-8")).hexdigest()
 
 
 class ComputerKernelClient:
