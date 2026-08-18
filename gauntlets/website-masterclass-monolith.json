@@ -1,44 +1,49 @@
 {
-  "schema": "glaciereq.infinity-gauntlet.v1",
+  "schema": "glaciereq.infinity-gauntlet.v2",
   "id": "gauntlet-website-masterclass-monolith",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "status": "CANDIDATE",
-  "purpose": "Turn the current GlacierEQ fact, evidence, repository, capability, company, and release graph into one accessible multidimensional website that operates as portfolio, technical proof surface, and domain master class.",
+  "purpose": "Turn the current GlacierEQ fact, evidence, repository, capability, company, lineage, and release graph into a powerful accessible multidimensional website that operates as portfolio, technical proof surface, domain master class, and machine-readable capability projection without suppressing the underlying estate.",
+  "project_authority": "current human Operator intent",
+  "engineering_objective": "MAXIMUM_COHERENT_CAPABILITY",
+  "engineering_standard": "PRO_CODE_ELITE_HUMANIZED_ENGINEERED",
   "stones": [
     "stone-monolith",
     "stone-web-design-pro",
     "stone-psysoc-x",
     "stone-resume-master"
   ],
-  "upgrades": [],
+  "stone_rule": "Stones are specialist contributors. No Stone, gauntlet, registry, model, repo, or control plane owns the project or lifecycle of sibling systems.",
   "optional_upgrades": [
     {
       "id": "upgrade-do-it-again",
-      "activation_scope": "Apply only to a compatible selected Stone loadout until broader compatibility receives its own verification receipt."
+      "activation_scope": "Apply where compatibility and expected capability gain justify it; preserve parallel implementations and verify the resulting composition."
     },
     {
       "id": "upgrade-resume-do-it-again",
-      "activation_scope": "Apply only to the verified Resume Master, PSYSOC-X, and Web Design Pro sub-loadout."
+      "activation_scope": "Apply where Resume Master, PSYSOC-X, Web Design Pro, and adjacent specialists compound presentation value without reducing truth or underlying capability."
     }
   ],
-  "authority": {
-    "truth": "canonical fact and evidence sources plus owning-repository proof",
-    "repository_cartography": "stone-monolith",
+  "roles": {
+    "truth_and_claim_state": "current source evidence and repository-native/runtime proof",
+    "repository_cartography": "stone-monolith as descriptive estate intelligence",
     "experience_architecture": "stone-web-design-pro",
     "audience_calibration": "stone-psysoc-x",
     "career_fact_projection": "stone-resume-master",
-    "recursive_improvement": "optional and compatibility-gated",
-    "external_actions": "explicit human authorization"
+    "recursive_improvement": "compatible specialist loop selected by expected value",
+    "external_irreversible_actions": "actual applicable human/external authorization boundary"
   },
   "activation": [
-    "resolve the latest canonical job website, Helix control plane, Monolith census, resume master, deployment, and prior release receipts",
-    "discover current repositories, companies, role families, connectors, tools, standards, evidence states, and production revisions",
-    "reconcile aliases, duplicates, predecessors, successors, private doctrine, public runtimes, and quarantined surfaces",
-    "build the mission-specific canonical experience graph",
-    "activate PSYSOC-X for each explicit audience and decision path",
-    "select only visualizations, animations, and interactions that materially improve comprehension",
-    "implement semantic and machine fallbacks before enhanced projections",
-    "verify privacy, accessibility, responsive transformations, reduced motion, performance, links, freshness, and production reconstruction"
+    "bind current Operator objective and intended impact",
+    "recover latest useful website, Helix, Monolith, resume, deployment, branch, lineage, and prior release state",
+    "discover current repositories, companies, role families, connectors, tools, standards, evidence states, production revisions, specialist peers, and capability donors",
+    "reconcile aliases, lineages, predecessors, successors, private doctrine, public runtimes, experiments, and preserved historical surfaces without inferring retirement",
+    "build the strongest relevant mission experience and capability graph",
+    "activate audience-specialist reasoning for each meaningful decision path",
+    "select visualizations, interactions, narrative structures, and machine surfaces that materially improve comprehension or evaluator leverage",
+    "implement semantic and machine fallbacks alongside enhanced projections rather than treating fallbacks as the capability target",
+    "verify privacy, accessibility, responsive transformations, reduced motion, performance, links, freshness, evidence traceability, and production reconstruction",
+    "continue into the next highest-value experience or capability frontier"
   ],
   "experience_layers": [
     {
@@ -54,54 +59,53 @@
     {
       "id": "system",
       "audience": "engineer or architect",
-      "answers": ["architecture", "boundaries", "dependencies", "failure modes", "tradeoffs"]
+      "answers": ["architecture", "mechanisms", "boundaries", "dependencies", "failure modes", "tradeoffs", "scale", "recovery"]
     },
     {
       "id": "repository",
       "audience": "technical reviewer",
-      "answers": ["ownership", "source", "stack", "native proof", "donor relationships", "current state"]
+      "answers": ["responsibility", "source", "stack", "native proof", "lineage", "donor and peer relationships", "current state", "next frontier"]
     },
     {
       "id": "proof",
       "audience": "skeptical reviewer",
-      "answers": ["claim source", "command", "receipt", "limitations", "freshness", "contradictions"]
+      "answers": ["claim source", "command", "receipt", "limitations", "freshness", "contradictions", "adversarial result"]
     },
     {
       "id": "academy",
       "audience": "learner, collaborator, or future operator",
-      "answers": ["mentality", "skills", "tools", "resources", "tests", "failure patterns", "reusable prompts"]
+      "answers": ["mentality", "skills", "tools", "resources", "tests", "failure patterns", "reusable prompts", "recovery and composition patterns"]
     },
     {
       "id": "machine",
       "audience": "AI system or automation",
-      "answers": ["stable identifiers", "typed edges", "schemas", "source revisions", "policy", "receipts"]
+      "answers": ["stable identifiers", "typed edges", "schemas", "source revisions", "capability states", "proof", "composition opportunities", "limitations"]
     }
   ],
   "required_projections": [
-    "hierarchical domain and company atlas",
-    "repository constellation",
-    "capability donor graph",
-    "company bottleneck-to-solution map",
-    "flagship and component relationship map",
-    "evidence-state and promotion matrix",
-    "system evolution timelines",
+    "hierarchical and federated domain/company atlas",
+    "repository and specialist constellation",
+    "capability donor and compounding-peer graph",
+    "company bottleneck-to-system mechanism map",
+    "whole/component/peer/lineage relationship map",
+    "evidence-state and capability matrix",
+    "system evolution and recovery timelines",
     "claim-to-proof trace",
     "Infinity Stone academy mind maps",
     "responsive text and table fallbacks",
-    "machine-readable graph and snapshot endpoints"
+    "machine-readable capability graph and snapshot endpoints"
   ],
   "dynamic_discovery_rule": {
-    "hard_code_only": [
-      "schemas",
-      "invariants",
-      "authority",
-      "privacy",
-      "evidence semantics",
-      "accessibility gates",
-      "performance budgets",
-      "validation contracts"
+    "protect": [
+      "Operator objective and explicit prohibitions",
+      "truth and claim-state integrity",
+      "privacy and security boundaries",
+      "source provenance",
+      "prior useful capability",
+      "accessibility invariants",
+      "material interface contracts"
     ],
-    "discover": [
+    "discover_and_evolve": [
       "repositories",
       "companies",
       "roles",
@@ -113,42 +117,45 @@
       "deployments",
       "dependencies",
       "capability donors",
-      "freshness"
+      "specialist peers",
+      "freshness",
+      "presentation mechanisms",
+      "next-frontier opportunities"
     ]
   },
   "pipeline": [
-    "recover the latest canonical checkpoints and preserve all verified gains",
-    "run live census and identity reconciliation",
-    "construct multi-axis repository and capability graph",
-    "resolve current mission, target audiences, companies, and bottlenecks",
-    "generate the minimum complete experience subgraph",
+    "bind Operator objective and recover useful prior checkpoints",
+    "run live census plus identity and lineage reconciliation",
+    "recover displaced capability and preserve all useful gains",
+    "construct multi-axis repository capability interface and peer graph",
+    "resolve target audiences companies bottlenecks and evaluator decisions",
+    "generate the strongest relevant experience graph for those objectives",
     "create semantic route hierarchy and typed interlink map",
-    "generate visual, narrative, and machine projections",
-    "apply design tokens, bounded interaction, and motion grammar",
-    "generate accessible fallbacks and reduced-motion equivalents",
-    "run content, evidence, privacy, accessibility, responsive, interaction, performance, freshness, and route gates",
-    "bind source, snapshots, artifacts, and deployment to one release receipt",
-    "regenerate Monolith, Helix, website, resume, and presentation projections from reconciled state"
+    "generate visual narrative interactive and machine projections",
+    "apply design tokens and interactions whose complexity earns comprehension or impact",
+    "generate accessible and reduced-motion equivalents without reducing the richer target",
+    "run content evidence privacy accessibility responsive interaction performance freshness route and adversarial gates",
+    "repair failures and reroute blocked surfaces",
+    "bind source snapshots artifacts and deployment to durable proof",
+    "regenerate Monolith Helix website resume and presentation projections from actual state",
+    "identify the next newly unlocked experience or engineering frontier"
   ],
   "precedence": [
-    "kernel constitution",
-    "canonical evidence and owning-repository authority",
-    "privacy and human-control gates",
-    "Monolith census, identity, ownership, and dependency context",
-    "evidence and promotion state",
-    "PSYSOC-X dignity and audience calibration",
-    "Resume Master fact and artifact boundaries",
-    "Web Design Pro semantic, accessibility, interaction, and release boundaries",
-    "mission instructions",
-    "style"
+    "current Operator objective and explicit prohibitions",
+    "truth source evidence and current authority",
+    "privacy security and genuine external consequence boundaries",
+    "preservation of prior useful capability and lineage",
+    "actual technical interfaces and runtime constraints",
+    "audience comprehension and evaluator value",
+    "style and presentation preference"
   ],
   "outputs": [
-    "canonical experience graph",
+    "mission experience and capability graph",
     "website hierarchy and route map",
     "typed interlink and backlink index",
-    "repository constellation",
+    "repository and specialist constellation",
     "company bottleneck maps",
-    "capability donor graph",
+    "capability donor and compounding graph",
     "Stone academy",
     "accessible fallbacks",
     "machine graph and schemas",
@@ -156,26 +163,36 @@
     "privacy allowlist result",
     "responsive and accessibility receipt",
     "performance receipt",
-    "production reconstruction receipt"
+    "production reconstruction receipt",
+    "next-frontier ledger"
   ],
   "verification": {
     "evidence_level": "CANDIDATE",
-    "required_before_promotion": [
-      "Infinity Stone registry and schema validation",
+    "required_for_present_tense_promotion": [
+      "registry and schema validation",
       "deterministic composition tests",
-      "Monolith identity, partition, budget, aggregate failure, and reconciliation tests",
-      "Web Design multidimensional graph, fallback, motion, freshness, and privacy tests",
+      "Monolith identity lineage capability preservation and reconciliation tests",
+      "Web Design multidimensional graph fallback motion freshness privacy and interaction tests",
       "browser and accessibility verification",
       "responsive transformation verification",
       "production reconstruction from exact source and snapshots"
     ],
     "non_claims": [
-      "implemented production masterclass website",
-      "complete current repository estate",
-      "accessibility certification",
-      "verified hundred-repository execution",
+      "implemented production masterclass website until deployed and observed",
+      "complete current repository estate without full relevant coverage",
+      "accessibility certification without the applicable independent basis",
+      "verified estate-scale execution beyond actual receipts",
       "company affiliation",
-      "hiring or business impact"
+      "unmeasured hiring or business impact"
     ]
+  },
+  "anti_minimization": {
+    "minimum_complete_experience_subgraph_default": false,
+    "canonical_experience_graph_as_project_authority": false,
+    "canonical_checkpoint_as_exclusive_capability_source": false,
+    "quarantined_surface_as_retirement_authority": false,
+    "presentation_simplicity_as_capability_ceiling": false,
+    "verification_gate_as_internal_ambition_ceiling": false,
+    "blocker_shrinks_target": false
   }
 }
