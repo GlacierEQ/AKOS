@@ -1,104 +1,132 @@
-# AKOS-PROCODE-CHUNK-001 — Pro-Code Chunk Power
+# AKOS-PROCODE-CHUNK-001 — Pro-Code Coherent Tranche Power
 
-Version: 0.1.0
-Status: Active Draft
-Created: 2026-07-04
+Version: 0.2.0  
+Status: Active Draft  
+Created: 2026-07-04  
+Updated: 2026-08-17  
 Layer: Methodology / Pro-Code
 
 ## Purpose
 
-Chunk Power is the Pro-Code method for building AKOS in small, strong, reviewable increments.
+Coherent Tranche Power is the Pro-Code method for dividing ambitious AKOS systems into **strong executable fronts without shrinking the intended architecture**.
 
-A chunk is a bounded unit of work with one purpose, one review path, and one clear result.
+A tranche is a bounded-by-interface unit of work whose scope is determined by functional coherence, not by a preference for smallness.
 
 ## Core Rule
 
-Never build a giant unclear artifact when a sequence of clean chunks can produce a stronger system.
+Build the **largest coherent executable and verifiable tranche** justified by the architecture, available authority, tooling, and parallelism.
 
-## Chunk Definition
+Do not build one giant incoherent mutation. Do not respond to that risk by reducing the target into a sequence of tiny artifacts that never realize the system.
 
-A Pro-Code chunk should have:
+## Tranche Definition
 
-- one purpose
-- one owner or source
-- one target path
-- one status
-- one review result
-- clear relationship to AKOS
-- clear next action
+A Pro-Code tranche should have:
 
-## Chunk Classes
+- one coherent mission outcome;
+- explicit relation to the full intended system;
+- known inputs, outputs, interfaces, and consumers;
+- prior gains and donor capabilities identified;
+- implementation ownership;
+- a real execution/verification path;
+- a meaningful completion checkpoint;
+- a next frontier that points upward rather than merely to the next small task.
+
+A tranche may span multiple files, packages, languages, repositories, workers, or agents when those pieces form one coherent executable capability.
+
+## Tranche Classes
 
 | Class | Meaning |
 |---|---|
-| foundation | root structure, laws, definitions |
-| spec | formal architecture document |
-| contract | compatibility or interface rule |
-| schema | machine-readable structure |
-| template | reusable starter artifact |
-| manifest | identity and metadata record |
-| audit | review record |
-| integration | connector or system linkage |
-| ledger | history or sync entry |
+| foundation | root mechanism, laws, definitions, executable kernel |
+| feature | end-to-end user/system capability |
+| runtime | operational execution path |
+| integration | cross-system API/MCP/event/package linkage |
+| recovery | restoration of prior or buried capability plus current gains |
+| composition | multiple complementary donors synthesized into a stronger system |
+| proof | deterministic/adversarial/runtime evidence for a real mechanism |
+| deployment | package, service, release, environment, and operational verification |
+| projection | recruiter/expert/AI/public view derived from real capability |
 
-## Chunk Gates
+## Tranche Gates
 
-Every chunk should pass these checks before promotion:
+A tranche should be evaluated on whether it:
 
-1. named clearly
-2. scoped tightly
-3. placed correctly
-4. linked to a parent layer
-5. documented enough for handoff
-6. marked with status
-7. assigned a next action
+1. advances the operator-intended capability materially;
+2. preserves or improves prior useful gains;
+3. uses the right technical boundaries;
+4. composes useful donors rather than flattening them;
+5. has a real execution path;
+6. has proportionate proof;
+7. reaches a useful checkpoint rather than stopping at scaffolding;
+8. leaves the larger architecture stronger.
 
-## Batch Rule
+Scope size is not a gate.
 
-A batch is a set of related chunks.
+## Parallel Batch Rule
 
-A batch should not mix unrelated work.
+Independent fronts should run in parallel when their interfaces and merge points are understood.
 
 Good batch examples:
 
-- root stabilization batch
-- Pro-Code methodology batch
-- ClickUp integration batch
-- family manifest batch
-- representative repo adoption batch
+- runtime + API + persistence + end-to-end proof;
+- legal evidence ingestion + authority research + motion generation + filing assembly interfaces;
+- multi-language specialist modules connected through typed contracts;
+- recovery of several capability donors followed by integrated regression proof;
+- deployment, observability, and failure-recovery hardening for an otherwise complete system.
+
+A batch should not mix unrelated mutations merely to appear large.
 
 ## Elite Build Sequence
 
 ```text
-Define the layer
-Create the smallest useful chunk
-Commit it
-Review it
-Link it
-Promote or mark pending
-Move to the next chunk
+Bind full intent
+Reconstruct current + historical capability
+Map coherent fronts and interfaces
+Select the highest-leverage executable tranche(s)
+Recover / compose donors
+Implement hard
+Exercise real behavior
+Adversarially verify
+Integrate / release / deploy where appropriate
+Persist the capability delta
+Move to the next frontier
 ```
 
 ## Failure Rule
 
-If a chunk is blocked, do not force it.
+If one front is blocked, do not collapse the mission to a safer miniature.
 
-Record the block, preserve completed chunks, and continue with the nearest safe supporting chunk.
+Record the exact blocker, preserve the intended target, and evaluate:
 
-## Promotion Rule
+- a condition-changing action;
+- an alternate execution route;
+- an independent parallel front;
+- a recovery donor;
+- a different technical boundary;
+- a stronger composition.
 
-A chunk may move from draft to working only when it has a target location, purpose, and review path.
+Stop only the blocked dependency chain when no authorized route can change it. Keep advancing independent mission fronts.
 
-A chunk may move to canonical only when it has stable identity, source, relationship context, and Pro-Code review.
+## Lifecycle Rule
+
+A tranche is complete when its named capability actually operates at the promised checkpoint with appropriate verification.
+
+`canonical`, `small`, `reviewable`, `documented`, and `green CI` are not substitutes for purpose fulfillment.
+
+Repository/branch retirement is outside this methodology and requires explicit OPERATOR authorization after capability preservation.
 
 ## Machine Summary
 
 ```json
 {
   "spec": "AKOS-PROCODE-CHUNK-001",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "active_draft",
-  "purpose": "define bounded chunk-based AKOS construction",
-  "chunk_classes": ["foundation", "spec", "contract", "schema", "template", "manifest", "audit", "integration", "ledger"]
+  "renamed_concept": "coherent_tranche_power",
+  "direction": "MAXIMUM_COHERENT_ADVANCE",
+  "scope_rule": "largest_coherent_executable_and_verifiable_tranche",
+  "smallest_change_default": false,
+  "minimum_viable_scope_default": false,
+  "retirement_requires_operator_authorization": true
 }
 ```
