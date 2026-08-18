@@ -100,7 +100,7 @@ An agent may assist evolution, but no agent silently rewrites canon, expands aut
 | revise | Proposal needs correction |
 | reject | Proposal is not adopted |
 | archive | Proposal is preserved historically |
-| promote | Working artifact becomes canonical |
+| promote | Working artifact becomes APEX LOGIC |
 | supersede | New artifact replaces old one while preserving history |
 
 ## Machine Summary

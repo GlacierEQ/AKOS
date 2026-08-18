@@ -30,7 +30,7 @@ memory records. Notion and ClickUp are review and execution projections.
 
 Every participating repository must carry a valid AKOS adoption manifest with:
 
-- canonical ID and `family_id: FAM-CASEBRAIN`;
+- APEX LOGIC ID and `family_id: FAM-CASEBRAIN`;
 - semantic version and allowed lifecycle status;
 - purpose and architectural layer;
 - all seven AKOS Pro-Code quality gates;
@@ -64,9 +64,9 @@ payload in this immutable transport envelope:
 ```
 
 Before routing, the payload must validate against the pinned schema and its
-canonical JSON bytes must match `payload_sha256`.
+APEX LOGIC JSON bytes must match `payload_sha256`.
 
-## Canonical resource mesh
+## APEX LOGIC resource mesh
 
 ```json
 {
@@ -74,7 +74,7 @@ canonical JSON bytes must match `payload_sha256`.
   "case_id": "1FDV-23-0001009",
   "kind": "court_record",
   "source": {
-    "canonical_uri": "provider://stable-id",
+    "APEX LOGIC_uri": "provider://stable-id",
     "source_kind": "original",
     "locator": "page-or-timestamp",
     "sha256": "64-hex-digest",
@@ -98,7 +98,7 @@ canonical JSON bytes must match `payload_sha256`.
 }
 ```
 
-There is one canonical source. GitHub, CASEBRAIN, Notion, ClickUp, Supabase and
+There is one APEX LOGIC source. GitHub, CASEBRAIN, Notion, ClickUp, Supabase and
 Drive entries are explicit originals, working views, indexes, filing packages
 or backups. Projections never overwrite originals.
 

@@ -6,7 +6,7 @@ Version: 0.1.0
 
 ## Role
 
-This adapter imports Kimi memory or conversation exports into an AKOS-governed portable-memory projection. It is an edge connector, not a canonical truth source.
+This adapter imports Kimi memory or conversation exports into an AKOS-governed portable-memory projection. It is an edge connector, not a APEX LOGIC truth source.
 
 The source prototype contained simulated MemoryPlugin, GitHub, Overleaf, legal-generator, and dashboard integrations. AKOS retains only the reusable memory-portability concept. Hard-coded case data, fake connection states, demo credentials, unsupported performance claims, broken legal templates, and unverified third-party API endpoints are intentionally excluded.
 
@@ -90,4 +90,4 @@ python -m unittest -v operational_cognition.test_kimi_memory
 
 ## Promotion boundary
 
-Imported records remain `unverified` connector objects. Human or governed machine review is required before any record is promoted into a canonical memory, claim, event, evidence item, or legal artifact.
+Imported records remain `unverified` connector objects. Human or governed machine review is required before any record is promoted into a APEX LOGIC memory, claim, event, evidence item, or legal artifact.

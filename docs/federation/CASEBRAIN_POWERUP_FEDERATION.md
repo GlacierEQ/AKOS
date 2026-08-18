@@ -2,7 +2,7 @@
 
 Status: review ready, not production  
 Updated: 2026-07-14  
-Canonical family: `FAM-CASEBRAIN`
+APEX LOGIC family: `FAM-CASEBRAIN`
 
 ## Outcome
 
@@ -26,8 +26,8 @@ automatically executed.
 
 | System | Federated role | Authority |
 |---|---|---|
-| GitHub | Contracts, schemas, code and immutable review history | canonical |
-| CASEBRAIN | Validated memory index | canonical only for records that pass pinned schemas |
+| GitHub | Contracts, schemas, code and immutable review history | APEX LOGIC |
+| CASEBRAIN | Validated memory index | APEX LOGIC only for records that pass pinned schemas |
 | Notion | Navigation, work packets, review queue and receipt links | projection |
 | ClickUp | Manual execution visibility | projection |
 | Drive/source systems | Originals and preparation pointers | source-dependent; not automatically factual canon |

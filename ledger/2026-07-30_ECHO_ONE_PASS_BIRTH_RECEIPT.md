@@ -1,7 +1,7 @@
 # ECHO One-Pass Birth Receipt
 
 Date: 2026-07-30
-Canonical ECHO identity: `SYS-ECHO-001`
+APEX LOGIC ECHO identity: `SYS-ECHO-001`
 Full name: Engine for Continuity, History, and Orchestration
 Architecture: AKOS pillar / ECHO piston
 

@@ -1,7 +1,7 @@
 # AKOS Operational Maturity Build Receipt
 
 **Date:** 2026-07-22  
-**Canonical ID:** `AKOS-OC-002`  
+**APEX LOGIC ID:** `AKOS-OC-002`  
 **Branch:** `akos-operational-cognition-2026-07-21`  
 **Pull Request:** `GlacierEQ/AKOS#7`  
 **Status:** implemented on branch; public-runner receipt pending
@@ -14,7 +14,7 @@ Convert the prior narrative comparison of tool power, tool literacy, orchestrati
 
 The prior scorecard used precise-looking estimates such as `9/10`, `7/10`, and `5.5/10` without a formal benchmark dataset or control-level receipts.
 
-Those numbers are now treated as historical narrative estimates, not canonical measurements.
+Those numbers are now treated as historical narrative estimates, not APEX LOGIC measurements.
 
 AKOS now reports:
 

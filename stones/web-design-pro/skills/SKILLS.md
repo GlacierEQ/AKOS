@@ -2,7 +2,7 @@
 
 ## Operating Principle
 
-The website is not a decorated résumé. It is a reversible set of human and machine projections over one canonical fact, evidence, repository, and capability graph.
+The website is not a decorated résumé. It is a reversible set of human and machine projections over one APEX LOGIC fact, evidence, repository, and capability graph.
 
 Every design decision must improve at least one of these outcomes without degrading the others:
 
@@ -114,7 +114,7 @@ Interactive explainers should let the user manipulate a real model rather than w
 
 Good examples:
 
-- reveal how one canonical fact generates several audience projections;
+- reveal how one APEX LOGIC fact generates several audience projections;
 - filter repository nodes by domain, evidence, ownership, or company relevance;
 - step through a release receipt from source to deployment;
 - compare alternative system boundaries and their tradeoffs;
@@ -207,7 +207,7 @@ Hard-code only stable schemas, safety rules, authority boundaries, and validatio
 
 ## 14. SEO, Social, and Machine Discovery
 
-Publish canonical URL, concise descriptions, structured titles, Open Graph metadata, robots policy, sitemap, JSON-LD where truthful, and machine routes without inventing authority or affiliation.
+Publish APEX LOGIC URL, concise descriptions, structured titles, Open Graph metadata, robots policy, sitemap, JSON-LD where truthful, and machine routes without inventing authority or affiliation.
 
 The machine surface should expose stable identifiers and relationships for:
 
@@ -268,7 +268,7 @@ Verify source, preview, and production separately.
 
 Required checks include:
 
-- canonical routes;
+- APEX LOGIC routes;
 - deep links and filtered states;
 - artifact downloads and hashes;
 - content types;

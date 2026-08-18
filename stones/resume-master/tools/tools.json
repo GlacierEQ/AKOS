@@ -11,7 +11,7 @@
         "prior package"
       ],
       "outputs": [
-        "canonical fact graph"
+        "apex_logic fact graph"
       ],
       "failure": "unresolved contradiction"
     },

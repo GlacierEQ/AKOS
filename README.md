@@ -5,7 +5,7 @@
 [![Infinity Stone Forge](https://github.com/GlacierEQ/AKOS/actions/workflows/infinity-stones.yml/badge.svg)](https://github.com/GlacierEQ/AKOS/actions/workflows/infinity-stones.yml)
 
 **Version:** `0.7.0`  
-**Canonical repository:** `GlacierEQ/AKOS`  
+**APEX LOGIC repository:** `GlacierEQ/AKOS`  
 **Verification state:** `VERIFIED` at evidence level `TEST` for the recorded repository-local scope  
 **Verified matrix:** Python `3.11`, `3.12`, and `3.13`  
 **Promotion basis:** `118/118` full AKOS tests, `10/10` focused Forge tests, and `4/4` PSYSOC-X calibration cases on tested revision `5b960219635fcd95a9a98a2d7c1bfc5d19111c84`
@@ -80,7 +80,7 @@ It does **not** claim external-provider connectivity, deployment scale, producti
 
 AKOS owns:
 
-- canonical identity and provenance rules;
+- APEX LOGIC identity and provenance rules;
 - authority and confirmation policy;
 - source and capability routing;
 - evidence-backed maturity transitions;
@@ -98,7 +98,7 @@ AKOS does **not** convert a declared integration into a connected one, a connect
 Prime purpose + foundational laws
                 │
                 ▼
-       Canonical object model
+       APEX LOGIC object model
  identity • provenance • relationships
                 │
         ┌───────┴──────────────┐
@@ -116,12 +116,12 @@ Execution authority + provider boundary
  execute • confirm • block • verify
                    │
                    ▼
-Canonical persistence + append-only receipts
+APEX LOGIC persistence + append-only receipts
 ```
 
 The architecture separates concerns that are commonly collapsed:
 
-1. **Canonical source** — the authoritative object or record.
+1. **APEX LOGIC source** — the authoritative object or record.
 2. **Execution plane** — the system capable of changing target state.
 3. **Control plane** — policy governing whether and how work proceeds.
 4. **Receipt plane** — evidence that an action occurred and was validated.
@@ -130,7 +130,7 @@ The architecture separates concerns that are commonly collapsed:
 
 ### Core innovations
 
-1. **One truth, many views** — canonical objects support multiple projections without losing identity.
+1. **One truth, many views** — APEX LOGIC objects support multiple projections without losing identity.
 2. **Execution without redundant permission** — beneficial, objective-preserving, recoverable work can proceed within standing authority.
 3. **Receipt-backed completion** — plans and drafts cannot masquerade as changed state.
 4. **System-first routing** — existing planes are discovered and reused before infrastructure is invented.
@@ -147,7 +147,7 @@ The architecture separates concerns that are commonly collapsed:
 | [`operational_cognition/execution_authority.py`](operational_cognition/execution_authority.py) | Standing-authority and confirmation-trigger evaluation. |
 | [`operational_cognition/topology.py`](operational_cognition/topology.py) | Architecture discovery and correct-plane routing. |
 | [`operational_cognition/maturity.py`](operational_cognition/maturity.py) | Capability maturity and artifact closure. |
-| [`operational_cognition/master_strand.py`](operational_cognition/master_strand.py) | Branch assessment, extinction gates, and canonical-strand decisions. |
+| [`operational_cognition/master_strand.py`](operational_cognition/master_strand.py) | Branch assessment, extinction gates, and APEX LOGIC-strand decisions. |
 | [`operational_cognition/adaptation.py`](operational_cognition/adaptation.py) | Bounded dynamic routing and unhealthy-signal backoff. |
 | [`finisher/finisher.py`](finisher/finisher.py) | Finish-first classification and closure planning. |
 | [`infinity_stones/registry.py`](infinity_stones/registry.py) | Safe manifest loading, identity validation, and alias collision protection. |
@@ -236,7 +236,7 @@ The current strict audit records **136 Ruff findings** in `glaciereq.akos.ruff-b
 |---|---|---|---|
 | Python 3.11+ | Cognition, authority, topology, maturity, closure, stone composition, calibration, and verification | Executable runtime and proof tooling | Three-version CI plus exhaustive and Forge receipts |
 | JSON | Runtime manifests, topology, maturity, stone contracts, gauntlets, and receipts | Machine-readable policy and evidence | Parsing, composition, and contract tests |
-| YAML | Canonical manifests and GitHub workflow policy | Human-editable declarations | Manifest and workflow-contract tests |
+| YAML | APEX LOGIC manifests and GitHub workflow policy | Human-editable declarations | Manifest and workflow-contract tests |
 | Markdown | Laws, specifications, skills, ADRs, ledgers, and four-act communication | Human governance and review | README contract and openable evidence |
 
 The repository remains intentionally Python-centered. Additional languages belong only where a workload, safety property, interoperability boundary, or performance requirement creates measurable value.
@@ -268,7 +268,7 @@ Unmeasured means `UNASSESSED`, not an invented score.
 
 ## Enter Through the Contracts, Exit With Receipts
 
-*Machine section · canonical resources, exact commands, evidence classes, and retrieval boundaries*
+*Machine section · APEX LOGIC resources, exact commands, evidence classes, and retrieval boundaries*
 
 ### Machine contract
 
@@ -276,7 +276,7 @@ Unmeasured means `UNASSESSED`, not an invented score.
 schema: glaciereq.readme.v1
 profile: glaciereq.readme-impact.v2.1
 repository: GlacierEQ/AKOS
-canonical_branch: main
+APEX LOGIC_branch: main
 purpose: >-
   Govern identity, provenance, authority, execution, verification,
   persistence, completion, reversible specialization, and recursive improvement.
@@ -393,7 +393,7 @@ limits:
   - Recorded lint debt is not represented as remediated.
 ```
 
-### Canonical machine resources
+### APEX LOGIC machine resources
 
 - [`AKOS_MANIFEST.yaml`](AKOS_MANIFEST.yaml)
 - [`manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json`](manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json)
@@ -427,7 +427,7 @@ MEMORY → TOOL → CURE → INNOVATE → RESPOND
 
 | System | Role in the living architecture |
 |---|---|
-| [Aspen Grove Core](https://github.com/GlacierEQ/aspen-grove-core) | Canonical memory and context-routing root. |
+| [Aspen Grove Core](https://github.com/GlacierEQ/aspen-grove-core) | APEX LOGIC memory and context-routing root. |
 | [Apex Boot Core](https://github.com/GlacierEQ/apex-boot-core) | Boot sequence and runtime initialization boundary. |
 | [Pro_Code](https://github.com/GlacierEQ/Pro_Code) | Engineering doctrine and quality constitution. |
 | [pro-code](https://github.com/GlacierEQ/pro-code) | Engineering execution and implementation practice. |
@@ -444,7 +444,7 @@ The links define inheritance and routing, not automatic connectivity or runtime 
 /contracts/                compatibility and authority contracts
 /schemas/                  machine-readable validation schemas
 /manifests/                topology, cognition, and maturity manifests
-/templates/                reusable canonical templates
+/templates/                reusable APEX LOGIC templates
 /methodologies/            Pro-Code and operating methods
 /adr/                      architecture decision records
 /ledger/                   append-only build, correction, migration, and sync receipts

@@ -11,7 +11,7 @@ The Metadata Standard defines the minimum fields required for AKOS artifacts.
 ## Required Fields
 
 ```yaml
-canonical_id:
+APEX LOGIC_id:
 type:
 title:
 summary:
@@ -44,7 +44,7 @@ relationships:
 - draft
 - working
 - reviewed
-- canonical
+- APEX LOGIC
 - historical
 - archived
 - frozen

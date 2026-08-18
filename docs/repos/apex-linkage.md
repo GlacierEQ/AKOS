@@ -35,7 +35,7 @@ In AKOS terms, Aspen Grove maps to:
 
 Notion is a dashboard and navigation surface.
 
-It may summarize or mirror AKOS, but GitHub remains canonical for versioned AKOS architecture files.
+It may summarize or mirror AKOS, but GitHub remains APEX LOGIC for versioned AKOS architecture files.
 
 ## Case Execution Repos
 
@@ -56,7 +56,7 @@ AKOS governs structure. APEX expresses capability. Notion navigates. Repositorie
     "APEX": "capability expression",
     "Aspen Grove": "memory ecology",
     "Notion": "dashboard and navigation",
-    "GitHub": "versioned canonical source"
+    "GitHub": "versioned APEX LOGIC source"
   }
 }
 ```

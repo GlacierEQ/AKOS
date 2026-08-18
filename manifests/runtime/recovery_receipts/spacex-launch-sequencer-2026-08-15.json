@@ -16,7 +16,7 @@
   ],
   "authority_repairs": [
     "restored machine/target-contract.json as future orchestration architecture rather than verified-subset state",
-    "added machine/capability-planes.json with canonical implementation evidence projection and target planes",
+    "added machine/capability-planes.json with apex_logic implementation evidence projection and target planes",
     "split machine/excellence-state.json into functional product exact-head evidence bounded projection and preserved target state",
     "kept README and operational source public boundary unchanged"
   ],

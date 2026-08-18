@@ -13,7 +13,7 @@ from .projections import (
     StoneProjection,
     build_projection,
     build_projection_bundle,
-    canonical_stone_payload,
+    apex_logic_stone_payload,
 )
 from .psysoc_x import calibrate
 from .registry import StoneRegistry
@@ -30,6 +30,6 @@ __all__ = [
     "build_projection",
     "build_projection_bundle",
     "calibrate",
-    "canonical_stone_payload",
+    "apex_logic_stone_payload",
     "compose_loadout",
 ]

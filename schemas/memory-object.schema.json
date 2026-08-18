@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AKOS Memory Object",
   "type": "object",
-  "required": ["canonical_id", "memory_layer", "title", "status", "source", "created_at"],
+  "required": ["apex_logic_id", "memory_layer", "title", "status", "source", "created_at"],
   "properties": {
-    "canonical_id": {"type": "string"},
+    "apex_logic_id": {"type": "string"},
     "memory_layer": {"type": "string", "enum": ["episodic", "semantic", "state"]},
     "title": {"type": "string"},
     "summary": {"type": "string"},

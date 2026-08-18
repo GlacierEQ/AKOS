@@ -9,13 +9,13 @@ AKOS Layer: Runtime Evolution
 
 Agentic Cognitive Evolution is the governed AKOS loop for improving cognition over time.
 
-It is not uncontrolled autonomy. It is structured evolution through observation, reflection, verification, memory update, Pro-Code review, and canonical promotion.
+It is not uncontrolled autonomy. It is structured evolution through observation, reflection, verification, memory update, Pro-Code review, and APEX LOGIC promotion.
 
 ## Core Principle
 
 An agent may propose evolution. AKOS decides whether the evolution is accepted.
 
-No self-change becomes canonical without identity, provenance, review, and promotion status.
+No self-change becomes APEX LOGIC without identity, provenance, review, and promotion status.
 
 ## Evolution Loop
 
@@ -96,7 +96,7 @@ promotion_scope:
 |---|---|
 | Reflection | Internal learning note |
 | Patch | Small improvement to an artifact |
-| Promotion | Draft becomes working or canonical |
+| Promotion | Draft becomes working or APEX LOGIC |
 | Refactor | Structure improves without changing purpose |
 | Expansion | New capability or module |
 | Correction | Error, drift, or conflict is resolved |

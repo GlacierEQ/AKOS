@@ -7,7 +7,7 @@ All notable runtime changes are recorded here. Validation claims remain pending 
 ### Added
 
 - Strict TypeScript runtime package for Node.js 20+
-- Canonical AKOS object, verification, source-class, pillar, and lifecycle contracts
+- APEX LOGIC AKOS object, verification, source-class, pillar, and lifecycle contracts
 - Secret-pattern detection with fingerprint-only quarantine output
 - Deterministic Unicode/text normalization, SHA-256 identity, and idempotency keys
 - Immutable source-pointer requirements for repository and primary-record promotion

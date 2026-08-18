@@ -9,7 +9,7 @@ Casey corrected the execution architecture: no GitHub Actions may run in private
 
 ## Bind
 
-- Canonical architecture: `GlacierEQ/AKOS`
+- APEX LOGIC architecture: `GlacierEQ/AKOS`
 - Sole action face: `GlacierEQ/public-actions-runner-host`
 - Private control plane: `GlacierEQ/llm-runner-teams`
 - Private workload examined: `GlacierEQ/mastermind`
@@ -31,7 +31,7 @@ The private verification PR was closed without merge.
 Installed:
 
 - API-backed action-face identity and visibility guard.
-- Canonical public action-face contract.
+- APEX LOGIC public action-face contract.
 - Extended event planner covering fourteen events.
 - Public issue and push-queue planners.
 - Dedicated APEX verification, Node CI, and Python CI adapters.

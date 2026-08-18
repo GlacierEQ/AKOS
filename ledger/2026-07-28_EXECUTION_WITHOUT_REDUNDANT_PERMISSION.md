@@ -11,7 +11,7 @@ A verified, reversible, objective-preserving repository improvement reached a gr
 
 That request was unnecessary. The task, repository authority, approved objective, rollback path, and green verification gates already supplied standing authority.
 
-## Canonical rule
+## APEX LOGIC rule
 
 When an improvement is clearly beneficial, objective-preserving, within standing authority, non-destructive or reversibly recoverable, and verified or immediately verifiable, AKOS must:
 
@@ -33,7 +33,7 @@ Explicit confirmation remains required for:
 - secrets, credentials, privilege changes, new charges, or service-interruption risk;
 - actions without a verified rollback or validation path.
 
-## Canonical bindings
+## APEX LOGIC bindings
 
 - `AKOS.md`
 - `GOVERNANCE.md`

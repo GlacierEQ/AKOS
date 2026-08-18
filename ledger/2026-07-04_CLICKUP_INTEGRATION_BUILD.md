@@ -25,8 +25,8 @@ Record the construction of the ClickUp integration folder pack.
 
 ## Decisions
 
-- ClickUp is execution visibility, not canonical architecture truth.
-- GitHub remains canonical for AKOS architecture files.
+- ClickUp is execution visibility, not APEX LOGIC architecture truth.
+- GitHub remains APEX LOGIC for AKOS architecture files.
 - ClickUp is ready for manual test, not automation.
 - Folder-based integration specs are preferred over one large connector document.
 

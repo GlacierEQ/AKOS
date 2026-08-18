@@ -2,7 +2,7 @@
 
 How AKOS connects to the local Grok / GlacierEQ_Swarm control plane.
 
-## Canonical paths (operator host)
+## APEX LOGIC paths (operator host)
 
 | Resource | Path |
 |----------|------|

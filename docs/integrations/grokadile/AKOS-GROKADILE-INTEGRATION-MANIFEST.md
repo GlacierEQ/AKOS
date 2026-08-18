@@ -1,8 +1,8 @@
 # AKOS-Grokadile Integration Manifest
 
-**Canonical ID**: AKOS-GROKADILE-001
+**APEX LOGIC ID**: AKOS-GROKADILE-001
 **Version**: 0.1.0
-**Status**: working_canonical
+**Status**: working_APEX LOGIC
 **Owner**: GlacierEQ
 **Date**: 2026-07-08
 
@@ -26,11 +26,11 @@ This manifest defines the integration of grokadile (AKOS-aware Grok-1 Stealth Mu
 | OPS | AKOS connector-registry + ClickUp/Notion | Project governance, health binding |
 
 ## Pro-Code Gates Applied to grokadile
-All future changes to grokadile must pass the 7 Pro-Code Gates before promotion to canonical status in AKOS.
+All future changes to grokadile must pass the 7 Pro-Code Gates before promotion to APEX LOGIC status in AKOS.
 
 ## Governance Rules
 - Every commit/PR in grokadile must reference this manifest.
-- Status progression: draft → working_canonical → canonical only after AKOS review.
+- Status progression: draft → working_APEX LOGIC → APEX LOGIC only after AKOS review.
 - Historical versions preserved in AKOS ledger.
 
 ## Next Actions

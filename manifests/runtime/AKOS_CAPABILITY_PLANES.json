@@ -1,12 +1,12 @@
 {
-  "canonical_id": "AKOS-OC-004",
+  "apex_logic_id": "AKOS-OC-004",
   "name": "AKOS Capability Planes and Projection Separation",
   "version": "0.1.0",
   "status": "active",
   "effective_date": "2026-08-15",
-  "purpose": "Prevent evidence and projection constraints from collapsing canonical capability, implemented mechanisms, experiments, or target architecture.",
+  "purpose": "Prevent evidence and projection constraints from collapsing apex_logic capability, implemented mechanisms, experiments, or target architecture.",
   "planes": {
-    "canonical": {
+    "apex_logic": {
       "authority": "source",
       "contains": ["identity", "lineage", "original_intent", "architecture", "capability_definitions", "design_constraints"]
     },

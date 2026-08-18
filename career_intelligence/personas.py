@@ -74,7 +74,7 @@ def claim_weight(
     *,
     keyword_hits: int = 0,
 ) -> int:
-    """Score a canonical claim for one reader without altering its factual content."""
+    """Score a apex_logic claim for one reader without altering its factual content."""
 
     state = str(claim.get("evidence_state", "")).casefold()
     evidence_weight = 35 if "verified" in state else 24 if "recorded" in state else 12

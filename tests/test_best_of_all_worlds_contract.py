@@ -38,7 +38,7 @@ def test_manifest_enforces_best_of_all_worlds_policy() -> None:
 def test_echo_is_standalone_but_governed_by_akos() -> None:
     manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8"))
     governed = manifest["relationships"]["governs"]
-    echo = next(item for item in governed if item["canonical_id"] == "SYS-ECHO-001")
+    echo = next(item for item in governed if item["apex_logic_id"] == "SYS-ECHO-001")
 
     assert echo["intended_repository"] == "GlacierEQ/ECHO"
     assert echo["state"] == "repository_not_yet_observed"

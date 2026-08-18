@@ -1,6 +1,6 @@
 # AKOS-OC-001A — Execution Authority Addendum
 
-Canonical ID: AKOS-OC-001A
+APEX LOGIC ID: AKOS-OC-001A
 Version: 0.1.0
 Status: Active
 Effective: 2026-07-28

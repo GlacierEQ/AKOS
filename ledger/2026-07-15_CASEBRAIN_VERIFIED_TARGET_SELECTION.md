@@ -19,7 +19,7 @@ Pre-deployment security repairs required:
 
 Secondary read-only source: `supabase-glaciereq` (`kjebemdgvjvuutzvhbtp`).
 
-Quarantine basis for new canonical writes:
+Quarantine basis for new APEX LOGIC writes:
 - three SECURITY DEFINER legal views;
 - mutable search paths on legal/vector functions;
 - `pg_net` installed in public;
@@ -44,7 +44,7 @@ Verified children: recording library and transcription pipeline.
 
 Team mount: `/Kahala Home Inspectors`.
 
-Canonical case surface: `/Kahala Home Inspectors/CASE_1FDV-23-0001009` (`id:M3qKixNrNsgAAAAAAATRRg`).
+APEX LOGIC case surface: `/Kahala Home Inspectors/CASE_1FDV-23-0001009` (`id:M3qKixNrNsgAAAAAAATRRg`).
 
 Verified children: `00_FILING`, `01_MOTIONS`, `02_EVIDENCE`, `03_FORENSIC`, `04_LEGAL`, `05_DEFENDANTS`.
 

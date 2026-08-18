@@ -42,7 +42,7 @@ def test_three_stone_loadout_is_deterministic() -> None:
     assert gauntlet["verification"]["loadout_digest"] == first.digest
 
 
-def test_canonical_resume_preserves_invariants_and_artifact_identities() -> None:
+def test_apex_logic_resume_preserves_invariants_and_artifact_identities() -> None:
     data = load_json(
         "stones/resume-master/resources/casey-barton.resume-master.v18.json"
     )
@@ -53,7 +53,7 @@ def test_canonical_resume_preserves_invariants_and_artifact_identities() -> None
     projection = load_json(
         "stones/resume-master/resources/web-projection.v18.json"
     )
-    assert projection["canonical_resume_digest"] == digest(data)
+    assert projection["apex_logic_resume_digest"] == digest(data)
     assert projection["required_text"]
     assert projection["required_links"]
     assert data["evidence_limits"]
@@ -65,7 +65,7 @@ def test_declared_resume_resources_exist() -> None:
     paths = [
         resources["personas"],
         resources["skills"],
-        resources["canonical_data"],
+        resources["apex_logic_data"],
         resources["resource_registry"],
         resources["tools"],
         resources["connectors"],
@@ -91,7 +91,7 @@ def test_declared_web_resources_exist() -> None:
     assert all((ROOT / path).is_file() for path in paths)
 
 
-def test_web_template_is_canonical_script_free_semantic_and_responsive() -> None:
+def test_web_template_is_apex_logic_script_free_semantic_and_responsive() -> None:
     html = (
         ROOT / "stones/web-design-pro/templates/index.html"
     ).read_text(encoding="utf-8")

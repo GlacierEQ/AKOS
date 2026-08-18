@@ -3,7 +3,7 @@
   "id": "gauntlet-resume-master-psysoc-x-web-design-pro",
   "version": "0.2.0",
   "status": "CANDIDATE_EXTENSION",
-  "purpose": "Build, calibrate, design, verify, package, and release one evidence-bound resume system from one canonical fact graph.",
+  "purpose": "Build, calibrate, design, verify, package, and release one evidence-bound resume system from one apex_logic fact graph.",
   "stones": [
     "stone-psysoc-x",
     "stone-resume-master",
@@ -13,7 +13,7 @@
     "upgrade-resume-do-it-again"
   ],
   "authority": {
-    "truth": "canonical resume data and repository-native evidence",
+    "truth": "apex_logic resume data and repository-native evidence",
     "human_calibration": "stone-psysoc-x",
     "resume_architecture": "stone-resume-master",
     "web_design": "stone-web-design-pro",
@@ -30,7 +30,7 @@
     "persona-release-verifier"
   ],
   "resources": {
-    "canonical_resume": "stones/resume-master/resources/casey-barton.resume-master.v18.json",
+    "apex_logic_resume": "stones/resume-master/resources/casey-barton.resume-master.v18.json",
     "resume_resources": "stones/resume-master/resources/resource-registry.json",
     "design_system": "stones/web-design-pro/resources/design-system.json",
     "experience_graph": "stones/web-design-pro/resources/experience-graph.json",
@@ -52,7 +52,7 @@
     ]
   },
   "pipeline": [
-    "locate latest canonical resume package",
+    "locate latest apex_logic resume package",
     "reconcile facts, evidence states, artifacts, and production state",
     "calibrate audience and decision context through PSYSOC-X",
     "select truthful role signal and projection depth",
@@ -64,7 +64,7 @@
   ],
   "precedence": [
     "kernel constitution",
-    "canonical evidence authority",
+    "apex_logic evidence authority",
     "privacy and human-control gates",
     "PSYSOC-X dignity and calibration boundaries",
     "Resume Master factual and artifact boundaries",
@@ -74,7 +74,7 @@
     "style"
   ],
   "outputs": [
-    "canonical resume master",
+    "apex_logic resume master",
     "two-page human resume",
     "ATS resume",
     "machine resume JSON",

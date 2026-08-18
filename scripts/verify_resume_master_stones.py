@@ -212,7 +212,7 @@ def verify(root: Path) -> dict[str, Any]:
     required_text = web_projection.get("required_text", [])
     required_links = web_projection.get("required_links", [])
     source_digest = digest(resume_data) if resume_data else ""
-    projection_source_digest = web_projection.get("canonical_resume_digest")
+    projection_source_digest = web_projection.get("apex_logic_resume_digest")
     source_digest_marker = (
         f'name="glaciereq-resume-source-sha256" content="{source_digest}"'
     )
@@ -249,7 +249,7 @@ def verify(root: Path) -> dict[str, Any]:
             and isinstance(required_text, list) and bool(required_text)
             and isinstance(required_links, list) and bool(required_links)
         ),
-        "web_projection_bound_to_canonical": (
+        "web_projection_bound_to_apex_logic": (
             isinstance(projection_source_digest, str)
             and projection_source_digest == source_digest
         ),
@@ -281,7 +281,7 @@ def verify(root: Path) -> dict[str, Any]:
         "declared_case_checks": declared_case_checks,
         "missing_resources": missing,
         "errors": errors,
-        "canonical_resume_digest": source_digest or None,
+        "apex_logic_resume_digest": source_digest or None,
         "evidence_level": "TEST" if conclusion == "VERIFIED" else "UNVERIFIED",
         "non_claims": [
             "production deployment",

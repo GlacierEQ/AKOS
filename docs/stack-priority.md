@@ -34,7 +34,7 @@ AKOS should distinguish between storage and retrieval tiers.
 | Hot | Current operational context |
 | Warm | Active projects and recurring lanes |
 | Cold | Historical reference |
-| Frozen | Immutable canonical or archival record |
+| Frozen | Immutable APEX LOGIC or archival record |
 
 ## Implementation Rule
 

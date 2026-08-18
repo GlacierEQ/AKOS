@@ -226,7 +226,7 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
     <section id="capabilities" aria-labelledby="capabilities-heading"><div class="section-head"><p class="eyebrow">Technical surface</p><h2 id="capabilities-heading">Capabilities</h2></div><div class="capability-grid">{capability_groups}</div></section>
     <section class="boundary" aria-labelledby="boundary-heading"><h2 id="boundary-heading">Evidence boundary</h2><ul>{limits}</ul></section>
   </main>
-  <footer><p>Canonical source SHA-256: <code>{graph.source_sha256}</code></p></footer>
+  <footer><p>ApexLogic source SHA-256: <code>{graph.source_sha256}</code></p></footer>
 </body>
 </html>
 """

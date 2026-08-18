@@ -1,4 +1,4 @@
-"""Load and validate the canonical Infinity Stone registry."""
+"""Load and validate the apex_logic Infinity Stone registry."""
 
 from __future__ import annotations
 

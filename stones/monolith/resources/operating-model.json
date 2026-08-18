@@ -202,7 +202,7 @@
     "mandatory_human_gate_for_safe_requested_writes": false,
     "quarantine_archive_supersede_as_automatic_lifecycle_states": false,
     "governed_by_edges_grant_authority": false,
-    "canonical_identity_grants_lifecycle_authority": false,
+    "apex_logic_identity_grants_lifecycle_authority": false,
     "projection_drift_freezes_product": false,
     "blocker_shrinks_target": false
   }

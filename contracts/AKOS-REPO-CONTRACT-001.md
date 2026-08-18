@@ -22,7 +22,7 @@ CONTRACT.yaml
 ## Required Manifest Fields
 
 ```yaml
-canonical_id:
+APEX LOGIC_id:
 family_id:
 name:
 version:
@@ -39,4 +39,4 @@ Every compatible repository should be reviewable under `AKOS-PROCODE-001`.
 
 ## Promotion Rule
 
-A repository should not be marked canonical until its manifest, contract, documentation, and Pro-Code review are complete or explicitly waived.
+A repository should not be marked APEX LOGIC until its manifest, contract, documentation, and Pro-Code review are complete or explicitly waived.

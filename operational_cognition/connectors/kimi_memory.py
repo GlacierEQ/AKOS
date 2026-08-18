@@ -26,7 +26,7 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _canonical_json(value: Any) -> str:
+def _apex_logic_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
@@ -58,7 +58,7 @@ def _coerce_text(value: Any) -> str:
     if isinstance(value, Sequence) and not isinstance(value, (bytes, bytearray, str)):
         return "\n".join(_coerce_text(item) for item in value if _coerce_text(item))
     if isinstance(value, Mapping):
-        return _canonical_json(value)
+        return _apex_logic_json(value)
     return str(value).strip()
 
 
@@ -169,7 +169,7 @@ class ImportReceipt:
     connector_id: str
     run_id: str
     source_object_id: str
-    canonical_id: str | None
+    apex_logic_id: str | None
     disposition: ImportDisposition
     source_sha256: str | None
     existing_sha256: str | None
@@ -218,20 +218,20 @@ class JsonlMemoryStore:
             if not line.strip():
                 continue
             value = json.loads(line)
-            canonical_id = value.get("casebrain_id")
-            if not isinstance(canonical_id, str):
+            apex_logic_id = value.get("casebrain_id")
+            if not isinstance(apex_logic_id, str):
                 raise ValueError(f"Missing casebrain_id in {self.records_path}:{line_number}")
-            index[canonical_id] = value
+            index[apex_logic_id] = value
         return index
 
-    def get(self, canonical_id: str) -> Mapping[str, Any] | None:
-        return self._index.get(canonical_id)
+    def get(self, apex_logic_id: str) -> Mapping[str, Any] | None:
+        return self._index.get(apex_logic_id)
 
     @staticmethod
     def _append(path: Path, value: Mapping[str, Any]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as handle:
-            handle.write(_canonical_json(value) + "\n")
+            handle.write(_apex_logic_json(value) + "\n")
             handle.flush()
             os.fsync(handle.fileno())
 
@@ -252,16 +252,16 @@ class JsonlMemoryStore:
     def verify(self) -> dict[str, Any]:
         checked = 0
         mismatches: list[str] = []
-        for canonical_id, record in self._index.items():
+        for apex_logic_id, record in self._index.items():
             checked += 1
             metadata = record.get("metadata") or {}
             content = metadata.get("content")
             expected = metadata.get("content_sha256")
             if not isinstance(content, str) or not isinstance(expected, str):
-                mismatches.append(canonical_id)
+                mismatches.append(apex_logic_id)
                 continue
             if _sha256_text(content) != expected:
-                mismatches.append(canonical_id)
+                mismatches.append(apex_logic_id)
         return {
             "checked": checked,
             "valid": not mismatches,
@@ -292,13 +292,13 @@ class KimiMemoryAdapter:
 
         source_object_id = _coerce_text(_first(raw, "id", "memory_id", "conversation_id", "uuid"))
         if not source_object_id:
-            source_object_id = _sha256_text(_canonical_json(raw))[:24]
+            source_object_id = _sha256_text(_apex_logic_json(raw))[:24]
 
         created_at = _coerce_text(_first(raw, "created_at", "createdAt", "timestamp", "date")) or imported_at or _utc_now()
         updated_at = _coerce_text(_first(raw, "updated_at", "updatedAt", "modified_at")) or created_at
         title = _coerce_text(_first(raw, "title", "name", "subject")) or content.splitlines()[0][:120]
         content_sha256 = _sha256_text(content)
-        canonical_id = _stable_id("kimi", source_object_id)
+        apex_logic_id = _stable_id("kimi", source_object_id)
 
         metadata = {
             "connector_id": self.connector_id,
@@ -319,7 +319,7 @@ class KimiMemoryAdapter:
         }
 
         return MemoryRecord(
-            casebrain_id=canonical_id,
+            casebrain_id=apex_logic_id,
             object_type="connector_object",
             case_id=case_id or self.default_case_id,
             title=title,
@@ -373,7 +373,7 @@ class KimiMemoryAdapter:
                     connector_id=self.connector_id,
                     run_id=run,
                     source_object_id=source_object_id,
-                    canonical_id=None,
+                    apex_logic_id=None,
                     disposition=ImportDisposition.REJECTED,
                     source_sha256=None,
                     existing_sha256=None,
@@ -405,7 +405,7 @@ class KimiMemoryAdapter:
                             {
                                 "connector_id": self.connector_id,
                                 "run_id": run,
-                                "canonical_id": record.casebrain_id,
+                                "apex_logic_id": record.casebrain_id,
                                 "existing_sha256": existing_sha,
                                 "incoming_sha256": record.content_sha256,
                                 "incoming_record": record.to_dict(),
@@ -418,7 +418,7 @@ class KimiMemoryAdapter:
                 connector_id=self.connector_id,
                 run_id=run,
                 source_object_id=str(record.source["object_id"]),
-                canonical_id=record.casebrain_id,
+                apex_logic_id=record.casebrain_id,
                 disposition=disposition,
                 source_sha256=record.content_sha256,
                 existing_sha256=existing_sha if isinstance(existing_sha, str) else None,

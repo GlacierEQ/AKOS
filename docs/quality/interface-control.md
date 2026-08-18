@@ -31,7 +31,7 @@ Each AKOS interface should define:
 
 ## Current System Boundaries
 
-| System | Role | Canonical Authority |
+| System | Role | APEX LOGIC Authority |
 |---|---|---|
 | GitHub | Architecture, specs, contracts, schemas, templates, ledger | Yes |
 | ClickUp | Execution visibility and task state | No |
@@ -68,6 +68,6 @@ An interface passes when:
   "document": "interface-control",
   "version": "0.1.0",
   "core_rule": "every interface must preserve identity and source",
-  "canonical_system": "GitHub"
+  "APEX LOGIC_system": "GitHub"
 }
 ```

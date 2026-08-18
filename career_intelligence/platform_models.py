@@ -38,7 +38,7 @@ class SkillRecord:
 
 @dataclass(frozen=True)
 class SkillMatch:
-    """Deterministic mapping between a requested skill and canonical evidence."""
+    """Deterministic mapping between a requested skill and apex_logic evidence."""
 
     skill_id: str
     label: str

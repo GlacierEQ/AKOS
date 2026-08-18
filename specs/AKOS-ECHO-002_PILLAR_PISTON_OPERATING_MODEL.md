@@ -1,6 +1,6 @@
 # AKOS-ECHO-002 — Pillar–Piston Operating Model
 
-Canonical ID: AKOS-ECHO-002
+APEX LOGIC ID: AKOS-ECHO-002
 Version: 1.0.0
 Status: Active
 Updated: 2026-07-30
@@ -64,7 +64,7 @@ This boundary prevents both loss and obstruction:
 1. Every durable object has a stable identity and provenance.
 2. Every mutation is idempotent or explicitly non-idempotent and gated.
 3. Every orchestration attempt returns a receipt or exact blocker.
-4. Retries are bounded, observable, and preserve canonical state.
+4. Retries are bounded, observable, and preserve APEX LOGIC state.
 5. Provider degradation cannot destroy local continuity, recall, or export.
 6. Provider claims cannot advance beyond current evidence.
 7. History is append-preserving; corrections supersede rather than erase.

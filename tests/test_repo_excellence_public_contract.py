@@ -29,7 +29,7 @@ def test_state_machine_requires_monotonic_prerequisites() -> None:
     assert gates["TARGET_CONTRACTED"] == "TARGET_CONTRACT_FROZEN"
     assert gates["SEEDED"] == "DONOR_PLAN_RESOLVED"
     assert gates["PROMOTED"] == "AUTHORITY_BOUND"
-    assert gates["CANONICAL"] == "CANONICAL_POSITION_RESOLVED"
+    assert gates["APEX_LOGIC"] == "APEX_LOGIC_POSITION_RESOLVED"
     assert gates["EVOLVING"] == "EVOLUTION_CURSOR_DEFINED"
     assert any("every prior stage gate" in item for item in machine["validation_invariants"])
 

@@ -16,7 +16,7 @@
   "properties": {
     "schema_version": {"type": "string", "const": "1.0"},
     "snapshot_id": {"type": "string", "minLength": 1},
-    "status": {"type": "string", "enum": ["active_draft", "working_canonical", "historical"]},
+    "status": {"type": "string", "enum": ["active_draft", "working_apex_logic", "historical"]},
     "verified": {"type": "boolean"},
     "source_refs": {
       "type": "array",
@@ -47,7 +47,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "enum": ["source", "canonical", "control_plane", "execution_plane", "receipt_plane", "mirror"]
+              "enum": ["source", "apex_logic", "control_plane", "execution_plane", "receipt_plane", "mirror"]
             }
           },
           "systems": {

@@ -1,6 +1,6 @@
 # Progress Persistence Rule — AKOS Governance Delta
 
-- **Canonical ID:** `AKOS-LEDGER-2026-08-01-PROGRESS-PERSISTENCE`
+- **APEX LOGIC ID:** `AKOS-LEDGER-2026-08-01-PROGRESS-PERSISTENCE`
 - **Date:** 2026-08-01
 - **Status:** `active_draft`
 - **Repository:** `GlacierEQ/AKOS`
@@ -13,7 +13,7 @@ materially blocked work is not left as disconnected reports. The rule requires
 applicable detailed, machine-readable, ledger/index, and backlog/source-pointer
 records to be updated in the same pass.
 
-## Canonical changes
+## APEX LOGIC changes
 
 - `GOVERNANCE.md` now contains the **Progress Persistence Rule**.
 - `AKOS_MANIFEST.yaml` now declares `progress_persistence_across_views`.

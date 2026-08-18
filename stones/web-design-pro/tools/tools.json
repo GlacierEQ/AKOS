@@ -11,7 +11,7 @@
     {
       "id": "experience-graph-compiler",
       "mode": "GENERATE",
-      "inputs": ["canonical fact graph", "repository graph", "policy overlays"],
+      "inputs": ["apex_logic fact graph", "repository graph", "policy overlays"],
       "outputs": ["typed nodes", "typed edges", "projection indexes", "freshness metadata"]
     },
     {

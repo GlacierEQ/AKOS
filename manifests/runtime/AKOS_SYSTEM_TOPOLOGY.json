@@ -13,7 +13,7 @@
   "nodes": [
     {
       "name": "GlacierEQ/AKOS",
-      "roles": ["source", "canonical"],
+      "roles": ["source", "apex_logic"],
       "systems": ["akos_policy", "github_actions.private_workload_ci"],
       "operations": ["read", "analyze", "mutate_reversible"],
       "active": true,

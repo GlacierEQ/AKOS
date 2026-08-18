@@ -1,6 +1,6 @@
 # Stone Authoring Standard
 
-A candidate does not enter the canonical registry until it declares:
+A candidate does not enter the APEX LOGIC registry until it declares:
 
 - stable identity, semantic version, domain, and status;
 - owned and excluded responsibilities;

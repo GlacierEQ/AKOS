@@ -9,7 +9,7 @@ Updated: 2026-07-26
 
 The connector registry defines how AKOS names and governs connected systems.
 
-A connector is not automatically canonical. A connector is an execution or storage surface that must map back to AKOS object identity.
+A connector is not automatically APEX LOGIC. A connector is an execution or storage surface that must map back to AKOS object identity.
 
 ## Connector ID Model
 
@@ -40,7 +40,7 @@ CONN-KIMI-001
 
 ## Implemented Edge Connectors
 
-| Connector ID | Connector | Role | Canonical authority | Readiness |
+| Connector ID | Connector | Role | APEX LOGIC authority | Readiness |
 |---|---|---|---|---|
 | `CONN-KIMI-001` | Kimi Portable Memory Adapter | External-agent memory import and portability | no | Ready for Manual Test |
 
@@ -49,7 +49,7 @@ CONN-KIMI-001
 Every connector should preserve or map:
 
 ```yaml
-canonical_id:
+APEX LOGIC_id:
 type:
 title:
 status:
@@ -64,7 +64,7 @@ review_status:
 ## Connector Rules
 
 - Never let a connector define truth by accident.
-- Every mirrored object should point back to its canonical source.
+- Every mirrored object should point back to its APEX LOGIC source.
 - Every automation should preserve object identity.
 - Every sync should record source and target location.
 - Every connector failure should be visible in review.

@@ -65,7 +65,7 @@ Operational Cognition must not:
 - reinterpret “organize” as “consolidate/delete”;
 - reinterpret “solidify” as “add more gates”;
 - reinterpret a local safety/recovery constraint as a global design doctrine;
-- treat assistant-generated classifications, manifests, receipts, CI, “canonical” labels, or prior model decisions as superior to current OPERATOR intent;
+- treat assistant-generated classifications, manifests, receipts, CI, “APEX LOGIC” labels, or prior model decisions as superior to current OPERATOR intent;
 - convert missing evidence into a weaker objective;
 - redirect investigative burden back to the OPERATOR when tools or other record custodians can resolve it.
 
@@ -218,7 +218,7 @@ A later evidence claim may not outrun its prerequisites. But a lower evidence st
 - Reversible, objective-preserving writes may execute under current task or standing authority when verification is available.
 - Irreversible mutation, external sending/publication/filing, destructive history rewrite, repository deletion, branch deletion, archive, merge-away, or other loss of capability requires explicit OPERATOR authority appropriate to the action.
 - Credentials and connection identifiers stay outside source control, memory, receipts, and user-visible logs.
-- A “canonical” source identity never supplies destructive authority over a sibling.
+- A “APEX LOGIC” source identity never supplies destructive authority over a sibling.
 
 ## Completion contract
 

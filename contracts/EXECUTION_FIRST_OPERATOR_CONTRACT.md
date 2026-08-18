@@ -1,6 +1,6 @@
 # Execution-First Operator Contract
 
-**Canonical ID:** AKOS-OPS-EXEC-001  
+**APEX LOGIC ID:** AKOS-OPS-EXEC-001  
 **Version:** 1.4.0  
 **Status:** active  
 **Owner:** AKOS runtime  
@@ -44,7 +44,7 @@ A read, inspection, plan, draft, governance artifact, or proposed design is not 
 - No retry loop without a changed condition.
 - No claim of live, wired, deployed, complete, or verified without matching evidence.
 - No smallest-change or minimum-viable default.
-- No gate, receipt, CI, registry, or “canonical” label may redefine the OPERATOR objective.
+- No gate, receipt, CI, registry, or “APEX LOGIC” label may redefine the OPERATOR objective.
 - No similar-name/overlap classification may authorize repository or branch disposal.
 - No proof gap may be converted into a worth judgment.
 - If blocked, preserve the full target and execute the highest-leverage condition-changing or independent parallel action available.

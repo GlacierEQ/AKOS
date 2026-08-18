@@ -34,7 +34,7 @@ Strong case-specific candidate roots:
 - `01_LEGAL_CASE` — `1dDqQJIDmtn-Q2hSppbEfwgR0nYsoEBVe`
 - `01_EXHIBITS` — `1QQ3Yj5swykKh0CXuFPV58ZY6JaYfxOHE`
 
-Reconciled blocker: candidate roots are now known. Activation remains gated on choosing one canonical case root and one canonical evidence root, then running a read-only manifest/hash pass before any organization proposal.
+Reconciled blocker: candidate roots are now known. Activation remains gated on choosing one APEX LOGIC case root and one APEX LOGIC evidence root, then running a read-only manifest/hash pass before any organization proposal.
 
 ## Dropbox
 

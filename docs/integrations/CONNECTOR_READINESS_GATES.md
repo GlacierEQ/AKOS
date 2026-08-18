@@ -34,11 +34,11 @@ Required fields should include identity, title, status, owner, source, target, a
 
 ## Gate 4 — Source Clarity
 
-The connector must identify whether it is canonical, mirrored, operational, or archival.
+The connector must identify whether it is APEX LOGIC, mirrored, operational, or archival.
 
 ## Gate 5 — Review Clarity
 
-The connector must show whether a record is draft, working, reviewed, canonical, historical, or archived.
+The connector must show whether a record is draft, working, reviewed, APEX LOGIC, historical, or archived.
 
 ## Gate 6 — Drift Visibility
 
@@ -60,7 +60,7 @@ Use one of these outcomes:
 - Ready for Draft Build
 - Ready for Manual Test
 - Ready for Automation
-- Ready for Canonical Use
+- Ready for APEX LOGIC Use
 
 ## Current Application
 

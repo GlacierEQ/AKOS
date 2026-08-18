@@ -8,7 +8,7 @@
 
 ## Decision
 
-AKOS now canonically requires evidence-backed integration rather than blind merge, blind rejection, or novelty-only replacement.
+AKOS now APEX LOGICly requires evidence-backed integration rather than blind merge, blind rejection, or novelty-only replacement.
 
 ECHO is defined as a standalone product repository governed by AKOS. AKOS owns the governance, identity, authority, provenance, evidence, maturity, interoperability, promotion, and completion contracts. ECHO owns its product runtime, provider adapters, user experience, release lifecycle, and deployment surface.
 
@@ -24,12 +24,12 @@ ECHO is defined as a standalone product repository governed by AKOS. AKOS owns t
 
 ## Verified
 
-- The canonical repository is `GlacierEQ/AKOS`.
-- The canonical branch is `main`.
+- The APEX LOGIC repository is `GlacierEQ/AKOS`.
+- The APEX LOGIC branch is `main`.
 - The connected GitHub installation exposes no standalone repository named `ECHO` or `Echoes` at the time of this receipt.
 - AKOS previously contained no ECHO representation found by repository code search.
 - Each listed mutation returned a GitHub commit receipt.
-- The latest commit is on the requested canonical branch.
+- The latest commit is on the requested APEX LOGIC branch.
 
 ## Not yet verified
 
@@ -48,7 +48,7 @@ akos:
   regression_test_added: true
 
 echo:
-  canonical_id: SYS-ECHO-001
+  APEX LOGIC_id: SYS-ECHO-001
   architecture: standalone_product_governed_by_akos
   intended_repository: GlacierEQ/ECHO
   repository_observed: false

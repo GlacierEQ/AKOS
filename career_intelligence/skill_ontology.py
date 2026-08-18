@@ -54,7 +54,7 @@ def load_skill_ontology(path: Path = _DEFAULT_ONTOLOGY) -> dict[str, SkillRecord
 
 
 def alias_index(records: dict[str, SkillRecord]) -> dict[str, str]:
-    """Map normalized aliases to canonical skill ids."""
+    """Map normalized aliases to apex_logic skill ids."""
 
     index: dict[str, str] = {}
     for record in records.values():
@@ -125,7 +125,7 @@ def match_skills_to_evidence(
     skill_ids: Iterable[str],
     records: dict[str, SkillRecord],
 ) -> tuple[SkillMatch, ...]:
-    """Bind requested skills to canonical proof and system records."""
+    """Bind requested skills to apex_logic proof and system records."""
 
     all_text, evidence_text = _flatten_graph_text(graph_data)
     normalized_all = f" {normalize_term(all_text)} "

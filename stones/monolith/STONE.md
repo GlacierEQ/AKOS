@@ -47,7 +47,7 @@ persist capability delta, projections, receipts, and next frontier
 1. **The estate is live data plus lineage, not model memory.** Discover current state and preserve historical relationships.
 2. **A repository name is not a capability claim.** Read source, interfaces, tests, runtime evidence, and history.
 3. **Monolith does not own implementation.** Repositories and specialists retain independent identities and may overlap productively.
-4. **Operator intent controls the target.** Maps, registries, governance, and `canonical` labels are context, not sovereignty.
+4. **Operator intent controls the target.** Maps, registries, governance, and `APEX LOGIC` labels are context, not sovereignty.
 5. **Recover before rebuilding.** Search branches, predecessors, archives, backups, prior packages, and sibling systems for capability donors.
 6. **Classify without suppressing.** Separate domain, role, evidence, privacy, maturity, unique capability, interface role, experiment value, and lineage value.
 7. **Similarity triggers comparison, not retirement.** Similar names, common ancestry, or overlapping functions never prove redundancy.
@@ -209,7 +209,7 @@ Never default to:
 - read-first as a stopping rule when authorized execution is requested;
 - minimum viable estate capability;
 - fixed hard repository caps as strategy;
-- canonical identity as lifecycle authority;
+- APEX LOGIC identity as lifecycle authority;
 - one owning repository as justification to suppress peers;
 - quarantine/archival/retirement because identity, provenance, verification, or activity is unresolved;
 - generated-view consistency as a release-only choke point on unrelated engineering;

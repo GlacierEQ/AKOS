@@ -1,10 +1,10 @@
 {
-  "canonical_id": "AKOS-OC-002",
+  "apex_logic_id": "AKOS-OC-002",
   "name": "AKOS Operational Maturity and Closure",
   "version": "0.2.0",
   "status": "active_draft",
   "effective_date": "2026-08-15",
-  "purpose": "Replace impressionistic capability ratings with receipt-grounded evidence maturity, explicit capability planes, and artifact closure gates without collapsing canonical capability into its currently verified subset.",
+  "purpose": "Replace impressionistic capability ratings with receipt-grounded evidence maturity, explicit capability planes, and artifact closure gates without collapsing apex_logic capability into its currently verified subset.",
   "governing_dimensions": [
     "model_capability",
     "tool_power",
@@ -29,7 +29,7 @@
     "status": "legacy_name",
     "meaning": "connection_and_evidence_lifecycle_only",
     "not_authority_for": [
-      "canonical_capability_identity",
+      "apex_logic_capability_identity",
       "implemented_mechanisms",
       "experimental_mechanisms",
       "target_architecture",
@@ -38,7 +38,7 @@
     ],
     "replacement_contract": "manifests/runtime/AKOS_CAPABILITY_PLANES.json"
   },
-  "capability_planes": ["canonical", "implementation", "evidence", "projection", "target"],
+  "capability_planes": ["apex_logic", "implementation", "evidence", "projection", "target"],
   "projection_non_interference_contract": "governance/projection_non_interference.v1.json",
   "verification_rule": "verification is a preserved evidence checkpoint, not a product or innovation ceiling",
   "evidence_levels": [
@@ -64,7 +64,7 @@
     "physical_science_forensics"
   ],
   "score_contract": {
-    "available_ceiling": "weighted percentage of controls with sourced available capability; this is an evidence-assessment ceiling, not the canonical product ceiling",
+    "available_ceiling": "weighted percentage of controls with sourced available capability; this is an evidence-assessment ceiling, not the apex_logic product ceiling",
     "demonstrated_reliability": "weighted percentage earned through evidence at the required level",
     "gap": "available_ceiling minus demonstrated_reliability",
     "unsupported_numeric_self_rating": "forbidden",
@@ -99,7 +99,7 @@
     "ready_for_use_requires_stage_13_receipt",
     "missing_stages_return_exact_blocker",
     "artifact_state_must_survive_conversation_boundaries",
-    "projection_readiness_does_not_replace_canonical_or_target_state"
+    "projection_readiness_does_not_replace_apex_logic_or_target_state"
   ],
   "comparison_rules": [
     "user_class_comparisons_are_descriptive_archetypes_without_benchmark_data",

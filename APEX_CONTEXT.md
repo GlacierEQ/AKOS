@@ -62,7 +62,7 @@ Think corpus callosum, not Kubernetes pod.
 
 The original `predictive_thermal.py` had a dead radiation term —
 `q_radiATION` with a capitalization typo making it unreachable.
-This is the canonical example of what we fix:
+This is the APEX LOGIC example of what we fix:
 not just obvious bugs, but the quiet ones that nobody notices
 because they don't know the physics well enough to check.
 

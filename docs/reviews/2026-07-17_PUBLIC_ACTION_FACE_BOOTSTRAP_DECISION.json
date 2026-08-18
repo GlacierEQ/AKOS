@@ -3,7 +3,7 @@
   "date": "2026-07-17",
   "system": "APEX Public Action Face",
   "decision": "Pass Connector-Mediated Bootstrap; Block Autonomous Activation",
-  "canonical_roles": {
+  "apex_logic_roles": {
     "intended_action_face": "GlacierEQ/public-actions-runner-host",
     "temporary_public_bootstrap_edge": "GlacierEQ/clonezone",
     "private_control_plane": "GlacierEQ/llm-runner-teams",
@@ -40,10 +40,10 @@
   },
   "blocking_conditions": [
     {
-      "id": "CANONICAL-VISIBILITY-001",
+      "id": "APEX_LOGIC-VISIBILITY-001",
       "severity": "critical",
       "condition": "GlacierEQ/public-actions-runner-host remains private",
-      "release_effect": "Block canonical autonomous action-face activation"
+      "release_effect": "Block apex_logic autonomous action-face activation"
     },
     {
       "id": "AUTONOMOUS-BRIDGE-001",

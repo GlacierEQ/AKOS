@@ -15,7 +15,7 @@ This file records capability that must survive the AKOS/ECHO realignment.
 
 ## Counterengineer
 
-Any mechanism whose dominant effect is to block, shrink, flatten, retire, quarantine, canonicalize, or declare completion without producing a larger downstream capability must be converted into one of:
+Any mechanism whose dominant effect is to block, shrink, flatten, retire, quarantine, APEX LOGICize, or declare completion without producing a larger downstream capability must be converted into one of:
 
 1. an accelerator,
 2. an experiment router,

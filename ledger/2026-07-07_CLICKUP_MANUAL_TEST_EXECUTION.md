@@ -128,7 +128,7 @@ Verified:
 - source context preserved: `GlacierEQ/AKOS/CURRENT_STATE.md`
 - review state preserved: Draft
 - next action preserved
-- GitHub canonical boundary stated
+- GitHub APEX LOGIC boundary stated
 
 Limitations:
 

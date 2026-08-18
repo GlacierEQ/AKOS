@@ -42,7 +42,7 @@ def work(target_system: str = "github_actions.private_workload_ci") -> WorkItem:
     )
 
 
-def canonical_snapshot(
+def apex_logic_snapshot(
     *,
     execution_systems: frozenset[str] = frozenset(
         {"github_actions.private_workload_ci"}
@@ -55,7 +55,7 @@ def canonical_snapshot(
     nodes = [
         SystemNode(
             name="GlacierEQ/AKOS",
-            roles=frozenset({SystemRole.SOURCE, SystemRole.CANONICAL}),
+            roles=frozenset({SystemRole.SOURCE, SystemRole.APEX_LOGIC}),
             systems=frozenset({"github_actions.private_workload_ci"}),
             operations=ALL_OPERATIONS,
             private=True,
@@ -120,12 +120,12 @@ class SystemFirstTopologyTests(unittest.TestCase):
 
         route = self.orchestrator.resolve(
             work(),
-            canonical_snapshot(verified=False),
+            apex_logic_snapshot(verified=False),
         )
         self.assertEqual(route.state, RouteState.DISCOVER)
 
     def test_existing_public_execution_route_is_resolved(self):
-        route = self.orchestrator.resolve(work(), canonical_snapshot())
+        route = self.orchestrator.resolve(work(), apex_logic_snapshot())
         self.assertEqual(route.state, RouteState.READY)
         self.assertEqual(
             route.execution_node,
@@ -141,7 +141,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
     def test_private_duplicate_stays_blocked_but_challenger_path_is_explicit(self):
         decision = self.orchestrator.evaluate_proposal(
             work(),
-            canonical_snapshot(),
+            apex_logic_snapshot(),
             ProposalKind.PRIVATE_WORKFLOW,
         )
         self.assertFalse(decision.allowed)
@@ -155,7 +155,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
     def test_existing_runner_is_benchmark_not_veto_for_new_runner(self):
         decision = self.orchestrator.evaluate_proposal(
             work(),
-            canonical_snapshot(),
+            apex_logic_snapshot(),
             ProposalKind.NEW_RUNNER,
         )
         self.assertTrue(decision.allowed)
@@ -188,7 +188,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
     def test_control_plane_challenger_competes_with_control_incumbent(self):
         decision = self.orchestrator.evaluate_proposal(
             work(),
-            canonical_snapshot(),
+            apex_logic_snapshot(),
             ProposalKind.NEW_CONTROL_PLANE,
         )
         self.assertTrue(decision.allowed)
@@ -212,7 +212,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
 
     def test_unregistered_route_allows_extension_and_challenger_race(self):
         target = work("document_packaging.private_workload")
-        snapshot = canonical_snapshot(
+        snapshot = apex_logic_snapshot(
             execution_systems=frozenset({"github_actions.private_workload_ci"})
         )
         route = self.orchestrator.resolve(target, snapshot)
@@ -242,7 +242,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
     def test_ready_route_can_stage_improvement_without_false_cutover(self):
         decision = self.orchestrator.evaluate_proposal(
             work(),
-            canonical_snapshot(),
+            apex_logic_snapshot(),
             ProposalKind.ADAPTER,
         )
         self.assertTrue(decision.allowed)
@@ -255,7 +255,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertIn("measure", decision.required_action)
 
     def test_execution_without_receipt_plane_stays_live_and_repairable(self):
-        snapshot = canonical_snapshot(include_receipt=False)
+        snapshot = apex_logic_snapshot(include_receipt=False)
         route = self.orchestrator.resolve(work(), snapshot)
         self.assertEqual(route.state, RouteState.DEGRADED_READY)
         self.assertEqual(
@@ -284,7 +284,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertIn("verification telemetry", repair.required_action)
 
     def test_verified_absence_allows_new_execution_plane_without_false_cutover(self):
-        snapshot = canonical_snapshot(include_execution=False)
+        snapshot = apex_logic_snapshot(include_execution=False)
         route = self.orchestrator.resolve(work(), snapshot)
         self.assertEqual(route.state, RouteState.BLOCKED)
         self.assertEqual(route.reason, "no_execution_plane_in_verified_topology")
@@ -301,7 +301,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertIn("missing execution plane", decision.required_action)
 
     def test_control_challenge_does_not_claim_to_fix_missing_execution(self):
-        snapshot = canonical_snapshot(include_execution=False)
+        snapshot = apex_logic_snapshot(include_execution=False)
         decision = self.orchestrator.evaluate_proposal(
             work(),
             snapshot,
@@ -315,7 +315,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertFalse(decision.production_cutover_allowed)
 
     def test_missing_control_plane_gets_role_correct_build_contract(self):
-        snapshot = canonical_snapshot(include_control=False)
+        snapshot = apex_logic_snapshot(include_control=False)
         decision = self.orchestrator.evaluate_proposal(
             work(),
             snapshot,
@@ -329,7 +329,7 @@ class SystemFirstTopologyTests(unittest.TestCase):
         self.assertFalse(decision.production_cutover_allowed)
 
     def test_duplicate_architecture_nodes_are_rejected(self):
-        snapshot = canonical_snapshot()
+        snapshot = apex_logic_snapshot()
         duplicate = ArchitectureSnapshot(
             snapshot_id=snapshot.snapshot_id,
             source_refs=snapshot.source_refs,

@@ -1,14 +1,14 @@
 # GlacierEQ Master Strand Consolidation Receipt
 
 **Date:** 2026-07-24  
-**Canonical ID:** `AKOS-GIT-001`  
-**Canonical repository:** `GlacierEQ/AKOS`  
+**APEX LOGIC ID:** `AKOS-GIT-001`  
+**APEX LOGIC repository:** `GlacierEQ/AKOS`  
 **Working face:** `main`  
 **Status:** organization-wide inventory started; consolidation incomplete
 
 ## Operator directive
 
-Create the best combined working architecture on the visible canonical mainline. Preserve every functional gain, place each capability in the repository where it strengthens the correct pillar, remove duplicate hidden realities, and eliminate noncanonical branches after their unique value has been resolved.
+Create the best combined working architecture on the visible APEX LOGIC mainline. Preserve every functional gain, place each capability in the repository where it strengthens the correct pillar, remove duplicate hidden realities, and eliminate nonAPEX LOGIC branches after their unique value has been resolved.
 
 ## Architecture committed directly to main
 
@@ -28,7 +28,7 @@ Updated:
 
 The authenticated GitHub installation returned exactly 100 repositories owned by `GlacierEQ` in the owner-affiliation inventory. The next page at offset 100 returned no additional repositories.
 
-The inventory exposed several repositories whose default working face is not named `main`, including repositories using `master`, `canary`, or a feature branch as the default. This is recorded as canonical-face normalization work, not silently treated as complete.
+The inventory exposed several repositories whose default working face is not named `main`, including repositories using `master`, `canary`, or a feature branch as the default. This is recorded as APEX LOGIC-face normalization work, not silently treated as complete.
 
 An organization-wide open-PR search returned the requested maximum of 100 open pull-request records. Because the result was capped at 100, the current truthful statement is **at least 100 open PRs**, not an asserted final total.
 
@@ -47,14 +47,14 @@ These categories must not be merged indiscriminately. Each branch receives an `A
 
 The runtime distinguishes:
 
-- canonical working face — `ALIVE`;
+- APEX LOGIC working face — `ALIVE`;
 - valuable function for the current repository — `ABSORB`;
 - valuable function owned by another pillar — `TRANSPLANT`;
 - unsafe, secret-bearing, synthetic, or untrusted delta — `QUARANTINE`;
 - empty, duplicate, superseded, bot-noise, or rejected delta — `DISCARD`;
 - valuable work with unresolved destination — `BLOCKED` with an exact blocker.
 
-A merge conflict no longer creates an indefinite branch. The runtime directs reconstruction of the exact functional delta on the correct canonical mainline, followed by verification, lineage recording, ref alignment, and deletion.
+A merge conflict no longer creates an indefinite branch. The runtime directs reconstruction of the exact functional delta on the correct APEX LOGIC mainline, followed by verification, lineage recording, ref alignment, and deletion.
 
 ## Alpha–Omega double helix
 
@@ -74,7 +74,7 @@ It does **not** expose branch-ref deletion. Therefore this interface can:
 1. inspect and classify a branch;
 2. absorb or transplant its content;
 3. merge or close its PR;
-4. force-align the obsolete ref to the canonical head;
+4. force-align the obsolete ref to the APEX LOGIC head;
 5. prove that no unique progress remains.
 
 It cannot presently return a provider-confirmed branch-deletion receipt. Actual deletion requires either an added GitHub `delete ref` capability or execution through the authorized public runner/control-plane architecture with appropriate repository permissions.
@@ -108,4 +108,4 @@ INVENTORY
 
 The Master Strand architecture and its executable classification/deletion gates are now real on AKOS `main`.
 
-The entire GlacierEQ estate is **not yet consolidated**. Completion requires a per-repository branch inventory, a disposition and destination receipt for each noncanonical branch, verified mainline state, closed PR state, aligned refs, and provider-confirmed deletion.
+The entire GlacierEQ estate is **not yet consolidated**. Completion requires a per-repository branch inventory, a disposition and destination receipt for each nonAPEX LOGIC branch, verified mainline state, closed PR state, aligned refs, and provider-confirmed deletion.

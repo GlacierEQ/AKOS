@@ -78,7 +78,7 @@ def fake_resume_builder(source: Path, output_dir: Path, *, target: object) -> Fa
         "index.html": "<!doctype html><html><body>Casey Example</body></html>",
         "styles.css": "body{font-family:sans-serif}",
         "resume.schema.json": "{}\n",
-        "canonical-source.json": source.read_text(encoding="utf-8"),
+        "apex_logic-source.json": source.read_text(encoding="utf-8"),
         "targeting.json": json.dumps({"target": str(target)}) + "\n",
         "resume.docx": "fake-docx",
         "resume.pdf": "%PDF-fake",

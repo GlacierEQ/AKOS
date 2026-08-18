@@ -32,7 +32,7 @@ The promoted revision passed 10 focused tests and four calibration cases on Pyth
 
 ## Enter Through the Stone Contract
 
-*Machine contract · canonical manifest and executable surface*
+*Machine contract · APEX LOGIC manifest and executable surface*
 
 - Manifest: [`stone.json`](stone.json)
 - Engine: [`../../infinity_stones/psysoc_x.py`](../../infinity_stones/psysoc_x.py)

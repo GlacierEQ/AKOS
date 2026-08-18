@@ -12,7 +12,7 @@
     "supabase": {
       "authority": "operational_truth",
       "write_policy": "migration_only",
-      "stores": ["canonical_objects", "relationships", "crosswalks", "sync_receipts", "verification_events"],
+      "stores": ["apex_logic_objects", "relationships", "crosswalks", "sync_receipts", "verification_events"],
       "project_status": "unprovisioned",
       "receipt_required": true
     },
@@ -48,6 +48,6 @@
     "sha256_required_for_evidence": true,
     "human_gate_for_destructive_actions": true,
     "conflicts_preserved": true,
-    "projections_are_noncanonical": true
+    "projections_are_nonapex_logic": true
   }
 }

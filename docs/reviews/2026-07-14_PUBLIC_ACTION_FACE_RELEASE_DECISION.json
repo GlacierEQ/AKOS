@@ -13,7 +13,7 @@
     "akos_architecture": "e3d3ce7d22d331297fc51390452b41efc7759e2a",
     "public_review": "e09749691c4887c9a566ede9e64d4caa47180d86"
   },
-  "canonical_roles": {
+  "apex_logic_roles": {
     "action_face": "GlacierEQ/public-actions-runner-host",
     "control_plane": "GlacierEQ/llm-runner-teams",
     "architecture": "GlacierEQ/AKOS"

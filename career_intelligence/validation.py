@@ -1,4 +1,4 @@
-"""Fail-closed validation for canonical career facts."""
+"""Fail-closed validation for apex_logic career facts."""
 
 from __future__ import annotations
 

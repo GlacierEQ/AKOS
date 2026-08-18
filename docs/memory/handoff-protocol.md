@@ -23,7 +23,7 @@ Read these first:
 Before acting, identify:
 
 - What object is being changed?
-- What is the canonical source?
+- What is the APEX LOGIC source?
 - What is the current status?
 - What prior decision controls this work?
 - What would count as done?
@@ -42,7 +42,7 @@ Every meaningful session should record:
 
 ## Continuity Rule
 
-Do not create a disconnected report when a canonical thread, file, or lane already exists.
+Do not create a disconnected report when a APEX LOGIC thread, file, or lane already exists.
 
 Append deltas where continuity matters.
 

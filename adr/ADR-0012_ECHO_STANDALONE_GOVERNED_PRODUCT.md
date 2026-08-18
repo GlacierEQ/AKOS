@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-07-30
 - **Decision owners:** GlacierEQ / AKOS
-- **Canonical ECHO identity:** `SYS-ECHO-001`
+- **APEX LOGIC ECHO identity:** `SYS-ECHO-001`
 - **Intended repository:** `GlacierEQ/ECHO`
 
 ## Context
@@ -34,7 +34,7 @@ ECHO
 
 AKOS will retain:
 
-- the canonical ECHO system identity;
+- the APEX LOGIC ECHO system identity;
 - the AKOS–ECHO integration contract;
 - authority and evidence requirements;
 - compatibility and maturity expectations;
@@ -54,7 +54,7 @@ ECHO will retain:
 
 ### Strengths preserved from embedding ECHO in AKOS
 
-- discoverability from the canonical operating system;
+- discoverability from the APEX LOGIC operating system;
 - consistent identity, governance, evidence, and completion semantics;
 - shared authority and promotion rules;
 - explicit mesh relationship with other GlacierEQ systems.
@@ -79,7 +79,7 @@ ECHO will retain:
 
 1. AKOS must not claim ECHO is deployed until a provider receipt proves the standalone repository and runtime exist.
 2. The ECHO repository must consume or implement the versioned AKOS–ECHO contract.
-3. Shared schemas belong in the repository that owns the concept; mirrored schemas must retain canonical-source metadata.
+3. Shared schemas belong in the repository that owns the concept; mirrored schemas must retain APEX LOGIC-source metadata.
 4. Product secrets and provider credentials remain outside AKOS.
 5. Cross-repository changes require independent verification receipts from both sides of the contract.
 6. ECHO may evolve independently, but contract-breaking changes require an explicit compatibility transition.

@@ -10,7 +10,7 @@ This file exists to trigger and document the repository-native Infinity Stone Fo
 
 ## Forge Checks
 
-- [ ] Registry loads four canonical Stones.
+- [ ] Registry loads four APEX LOGIC Stones.
 - [ ] `monolith`, `100 repos`, and `website masterclass` aliases resolve deterministically.
 - [ ] Monolith + Web Design Pro + PSYSOC-X composition is deterministic.
 - [ ] Existing PSYSOC-X and resume composition tests remain green.

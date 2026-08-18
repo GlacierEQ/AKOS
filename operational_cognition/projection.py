@@ -15,9 +15,9 @@ class RepairClass(str, Enum):
 
 @dataclass(frozen=True)
 class CapabilityPlanes:
-    """Keep canonical, implemented, evidenced, projected, and target state distinct."""
+    """Keep apex_logic, implemented, evidenced, projected, and target state distinct."""
 
-    canonical_claims: FrozenSet[str]
+    apex_logic_claims: FrozenSet[str]
     implemented_claims: FrozenSet[str]
     verified_claims: FrozenSet[str]
     projected_claims: FrozenSet[str]
@@ -25,7 +25,7 @@ class CapabilityPlanes:
 
     def __post_init__(self) -> None:
         for field_name in (
-            "canonical_claims",
+            "apex_logic_claims",
             "implemented_claims",
             "verified_claims",
             "projected_claims",
@@ -38,8 +38,8 @@ class CapabilityPlanes:
             )
 
     def validate(self) -> None:
-        if not self.implemented_claims.issubset(self.canonical_claims):
-            raise ValueError("implemented claims must be represented in canonical state")
+        if not self.implemented_claims.issubset(self.apex_logic_claims):
+            raise ValueError("implemented claims must be represented in apex_logic state")
         if not self.verified_claims.issubset(self.implemented_claims):
             raise ValueError("verified claims must be a subset of implemented claims")
         if not self.projected_claims.issubset(self.verified_claims):
@@ -47,7 +47,7 @@ class CapabilityPlanes:
 
     def with_projection(self, claims: FrozenSet[str]) -> "CapabilityPlanes":
         candidate = CapabilityPlanes(
-            canonical_claims=self.canonical_claims,
+            apex_logic_claims=self.apex_logic_claims,
             implemented_claims=self.implemented_claims,
             verified_claims=self.verified_claims,
             projected_claims=claims,
@@ -58,7 +58,7 @@ class CapabilityPlanes:
 
     def with_verified(self, claims: FrozenSet[str]) -> "CapabilityPlanes":
         candidate = CapabilityPlanes(
-            canonical_claims=self.canonical_claims,
+            apex_logic_claims=self.apex_logic_claims,
             implemented_claims=self.implemented_claims,
             verified_claims=claims,
             projected_claims=self.projected_claims.intersection(claims),
@@ -71,34 +71,34 @@ class CapabilityPlanes:
 @dataclass(frozen=True)
 class RepairDirective:
     repair_class: RepairClass
-    mutate_canonical_source: bool
+    mutate_apex_logic_source: bool
     repair_plane: str
 
 
 _REPAIR_DIRECTIVES = {
     RepairClass.SOURCE_DEFECT: RepairDirective(
         repair_class=RepairClass.SOURCE_DEFECT,
-        mutate_canonical_source=True,
-        repair_plane="canonical_or_implementation",
+        mutate_apex_logic_source=True,
+        repair_plane="apex_logic_or_implementation",
     ),
     RepairClass.PROOF_DEFECT: RepairDirective(
         repair_class=RepairClass.PROOF_DEFECT,
-        mutate_canonical_source=False,
+        mutate_apex_logic_source=False,
         repair_plane="evidence",
     ),
     RepairClass.PROJECTION_DEFECT: RepairDirective(
         repair_class=RepairClass.PROJECTION_DEFECT,
-        mutate_canonical_source=False,
+        mutate_apex_logic_source=False,
         repair_plane="projection",
     ),
     RepairClass.METADATA_DEFECT: RepairDirective(
         repair_class=RepairClass.METADATA_DEFECT,
-        mutate_canonical_source=False,
+        mutate_apex_logic_source=False,
         repair_plane="metadata",
     ),
     RepairClass.AUTHORITY_DEFECT: RepairDirective(
         repair_class=RepairClass.AUTHORITY_DEFECT,
-        mutate_canonical_source=False,
+        mutate_apex_logic_source=False,
         repair_plane="authority_ordering",
     ),
 }
@@ -124,9 +124,9 @@ def assert_projection_non_interference(
     directive = classify_repair(repair_class)
     if after.target_claims != before.target_claims:
         raise ValueError("repair changed protected target claims")
-    if directive.mutate_canonical_source:
+    if directive.mutate_apex_logic_source:
         return
-    if after.canonical_claims != before.canonical_claims:
-        raise ValueError("non-source repair changed canonical claims")
+    if after.apex_logic_claims != before.apex_logic_claims:
+        raise ValueError("non-source repair changed apex_logic claims")
     if after.implemented_claims != before.implemented_claims:
         raise ValueError("non-source repair changed implemented claims")

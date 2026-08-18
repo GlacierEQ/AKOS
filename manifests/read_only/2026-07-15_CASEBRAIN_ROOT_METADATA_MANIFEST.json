@@ -3,7 +3,7 @@
   "case_id": "1FDV-23-0001009",
   "mode": "read_only",
   "generated_at": "2026-07-15T16:50:00Z",
-  "hash_scope": "canonical root metadata; file-content hashes deferred to file-level scan",
+  "hash_scope": "apex_logic root metadata; file-content hashes deferred to file-level scan",
   "manifest_sha256": "f8797d3f41aeb764700b4bc11f8443506cfce7668a3f083ef728a84f8a4d84ca",
   "validation": {
     "schema": "PASS",

@@ -419,8 +419,8 @@ def write_outputs(policy: Policy, decisions: list[Decision], actions: list[dict[
         "decisions": [decision_dict(d) for d in decisions],
         "actions": actions,
     }
-    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
-    payload["receipt_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    apex_logic = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    payload["receipt_sha256"] = hashlib.sha256(apex_logic.encode("utf-8")).hexdigest()
     (out / "FINISH_RECEIPT.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )

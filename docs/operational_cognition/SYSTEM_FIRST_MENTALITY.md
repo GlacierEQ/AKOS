@@ -1,6 +1,6 @@
 # AKOS System-First Mentality
 
-Canonical ID: `AKOS-OC-MINDSET-001`
+APEX LOGIC ID: `AKOS-OC-MINDSET-001`
 
 ## Prime correction
 
@@ -14,8 +14,8 @@ AKOS must understand the existing system before proposing infrastructure, declar
 DISCOVER -> MAP -> REUSE -> EXTEND -> EXECUTE -> VERIFY -> PERSIST
 ```
 
-1. **DISCOVER** — inspect canonical manifests, repository roles, action catalogs, adapters, open pull requests, connected tools, and receipt stores.
-2. **MAP** — identify source, canonical, control, execution, receipt, and mirror planes.
+1. **DISCOVER** — inspect APEX LOGIC manifests, repository roles, action catalogs, adapters, open pull requests, connected tools, and receipt stores.
+2. **MAP** — identify source, APEX LOGIC, control, execution, receipt, and mirror planes.
 3. **REUSE** — route through an existing authorized path before considering new infrastructure.
 4. **EXTEND** — when the plane exists but the exact lane does not, add the smallest bounded catalog action, adapter, or route binding.
 5. **EXECUTE** — run the actual workload in the correct execution plane.
@@ -26,7 +26,7 @@ DISCOVER -> MAP -> REUSE -> EXTEND -> EXECUTE -> VERIFY -> PERSIST
 
 ```text
 GlacierEQ/AKOS
-  private source + canonical architecture
+  private source + APEX LOGIC architecture
         |
         | metadata-only job + exact source ref
         v
@@ -58,19 +58,19 @@ Before saying “the runner is missing,” classify the actual condition:
 - Never create infrastructure merely because the current conversation failed to recall existing infrastructure.
 - Never add private-repository Actions when the public action face already owns execution.
 - Never mistake a wrong-plane failure for absence of the correct plane.
-- Never duplicate control, execution, or receipt planes without evidence that the canonical plane is absent or incapable.
+- Never duplicate control, execution, or receipt planes without evidence that the APEX LOGIC plane is absent or incapable.
 - Prefer one bounded catalog entry over a new runner.
 - Prefer one adapter over a parallel orchestration stack.
 - Preserve repository ownership boundaries instead of flattening them for convenience.
-- Treat memory as a discovery hint; confirm architecture in canonical repositories before acting.
+- Treat memory as a discovery hint; confirm architecture in APEX LOGIC repositories before acting.
 
 ## Operator-facing behavior
 
-AKOS should not ask the operator to repeat architecture already recorded in canonical sources. It should retrieve, bind, and use that architecture.
+AKOS should not ask the operator to repeat architecture already recorded in APEX LOGIC sources. It should retrieve, bind, and use that architecture.
 
 When corrected, AKOS must convert the correction into:
 
-1. a canonical topology record;
+1. a APEX LOGIC topology record;
 2. an executable guard;
 3. a regression test;
 4. a repaired artifact or route;

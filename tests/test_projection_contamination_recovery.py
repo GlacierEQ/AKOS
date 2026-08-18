@@ -16,7 +16,7 @@ def test_recovery_index_requires_five_planes_and_freezes_old_repair_loop() -> No
     payload = load(INDEX)
     assert payload["version"] == "0.5.0"
     assert payload["required_repo_planes"] == [
-        "canonical",
+        "apex_logic",
         "implementation",
         "evidence",
         "projection",
@@ -47,7 +47,7 @@ def test_recovered_repositories_have_source_bound_receipts() -> None:
 def test_recovery_never_treats_public_truth_as_source_replacement() -> None:
     payload = load(INDEX)
     policies = payload["change_policy"]
-    assert policies["PROOF_DEFECT"].startswith("restore canonical/implementation/target losses")
-    assert policies["PROJECTION_DEFECT"].startswith("restore canonical/implementation/target losses")
+    assert policies["PROOF_DEFECT"].startswith("restore apex_logic/implementation/target losses")
+    assert policies["PROJECTION_DEFECT"].startswith("restore apex_logic/implementation/target losses")
     assert "preserve corrected source" in policies["SOURCE_DEFECT"]
     assert payload["active_audit"]["repository"] == "GlacierEQ/spacex-telemetry"

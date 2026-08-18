@@ -6,14 +6,14 @@
 **Prior verified baseline:** `0.1.0` repository-local `TEST`  
 **Evidence target:** repository-local `TEST` plus browser, accessibility, interaction, and production reconstruction receipts
 
-Web Design Pro converts one canonical fact and evidence graph into an adaptive website that can teach, persuade, orient, verify, and route work without creating separate truths for separate audiences.
+Web Design Pro converts one APEX LOGIC fact and evidence graph into an adaptive website that can teach, persuade, orient, verify, and route work without creating separate truths for separate audiences.
 
-It is not limited to a document-shaped page. It may express the same source graph through hierarchy, timelines, dependency graphs, constellations, mind maps, state machines, comparison matrices, animated explanations, interactive proof trails, and role-specific pathways. Every projection remains subordinate to canonical facts, evidence state, privacy policy, accessibility, and PSYSOC-X dignity boundaries.
+It is not limited to a document-shaped page. It may express the same source graph through hierarchy, timelines, dependency graphs, constellations, mind maps, state machines, comparison matrices, animated explanations, interactive proof trails, and role-specific pathways. Every projection remains subordinate to APEX LOGIC facts, evidence state, privacy policy, accessibility, and PSYSOC-X dignity boundaries.
 
 ## Core Contract
 
 ```text
-canonical evidence graph
+APEX LOGIC evidence graph
 + PSYSOC-X audience/decision profile
 + Monolith repository/capability graph
 + approved artifact and deployment manifests
@@ -57,7 +57,7 @@ No reader is forced through every layer, and no shallow layer is permitted to ov
 
 Before material web work:
 
-1. Resolve the latest canonical website source and production deployment.
+1. Resolve the latest APEX LOGIC website source and production deployment.
 2. Activate PSYSOC-X for the explicit audience, decision, stakes, and desired action.
 3. Activate Monolith for repository-scale discovery, ownership, and dependency context.
 4. Discover current tools, connectors, standards, and browser capabilities; do not freeze moving inventories into source arrays.

@@ -2,7 +2,7 @@
   "schema": "glaciereq.web-design-pro.experience-graph.v1",
   "version": "0.1.0",
   "status": "CANDIDATE",
-  "purpose": "Render one canonical fact, evidence, repository, capability, and release graph through multiple accessible human and machine projections.",
+  "purpose": "Render one apex_logic fact, evidence, repository, capability, and release graph through multiple accessible human and machine projections.",
   "stable_contract": {
     "hard_code": [
       "schema and identifier formats",
@@ -163,7 +163,7 @@
     "stale_behavior": "Display stale state visibly and prevent recruiter-ready or production-ready promotion when a required source is expired."
   },
   "release_gates": [
-    "canonical graph validation",
+    "apex_logic graph validation",
     "public privacy allowlist",
     "semantic fallback equivalence",
     "keyboard and focus verification",

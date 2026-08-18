@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "career_intelligence/resources/casey-barton.career-runtime.v1.json"
 
 
-def test_canonical_graph_is_valid() -> None:
+def test_apex_logic_graph_is_valid() -> None:
     graph = load_graph(SOURCE)
     assert validate_graph(graph) == ()
 
@@ -174,7 +174,7 @@ def test_validator_rejects_unsafe_identity_urls(tmp_path: Path) -> None:
     assert ("identity.portfolio", "URL") in codes
 
 
-def test_markdown_includes_canonical_education() -> None:
+def test_markdown_includes_apex_logic_education() -> None:
     from career_intelligence.renderers import render_markdown
 
     graph = load_graph(SOURCE)

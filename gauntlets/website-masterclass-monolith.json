@@ -188,8 +188,8 @@
   },
   "anti_minimization": {
     "minimum_complete_experience_subgraph_default": false,
-    "canonical_experience_graph_as_project_authority": false,
-    "canonical_checkpoint_as_exclusive_capability_source": false,
+    "apex_logic_experience_graph_as_project_authority": false,
+    "apex_logic_checkpoint_as_exclusive_capability_source": false,
     "quarantined_surface_as_retirement_authority": false,
     "presentation_simplicity_as_capability_ceiling": false,
     "verification_gate_as_internal_ambition_ceiling": false,

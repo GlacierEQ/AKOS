@@ -20,7 +20,7 @@ Change status: proposed on review branch
 
 1. AKOS is governance canon after its manifest validates.
 2. AEON-777 pull request 51 is the current CASEBRAIN truth-contract candidate.
-3. GitHub is canonical; Notion and ClickUp are projections.
+3. GitHub is APEX LOGIC; Notion and ClickUp are projections.
 4. No repository or worker is production-live from a label alone.
 5. Unsupported case narratives and model conclusions remain quarantined.
 6. First runtime slice is one hashed source through a read-only adapter.
