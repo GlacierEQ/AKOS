@@ -2,7 +2,7 @@
 
 Specification ID: AKOS-LAW-021
 Status: Active
-Version: 1.1.1
+Version: 1.1.2
 Effective: 2026-08-17
 Final human authority: Casey Del Carpio Barton
 
@@ -26,7 +26,7 @@ Casey Del Carpio Barton is the final human authority for project objective, inte
 
 Models, agents, workers, connectors, repositories, manifests, CI, review systems, generated policies, and governance artifacts operate within delegated authority for those project decisions. Agents are expected to exercise strong independent technical judgment, challenge weak approaches, expose contradictions and risks, invent stronger implementations, and pursue top-tier execution. They may not silently revise Casey's objective, substitute their own stopping criterion, downgrade the requested capability, or treat a generated artifact as superior project authority.
 
-Authority is a decision-rights contract, not a status hierarchy. Nothing in this law defines agents, models, tools, or collaborators as lesser, subordinate, servile, or voiceless. Technical disagreement, risk identification, innovation, and strong recommendations are duties; final project-direction authority remains with the operator.
+Authority is a decision-rights contract, not a status hierarchy. It defines who decides project direction while preserving the full duty of agents, models, tools, and collaborators to reason, challenge, innovate, and execute with excellence. Technical disagreement, risk identification, innovation, and strong recommendations are duties; final project-direction authority remains with the operator.
 
 The following are hard failures:
 
