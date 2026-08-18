@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "glaciereq.nervous-system.v2",
+  "version": "2.0.0",
+  "apex_logic": {
+    "selection_mode": "CURRENT_BEST_REVISABLE",
+    "challengeable": true,
+    "capability_donor_preservation": true,
+    "operator_objective_precedence": true,
+    "selection_basis": [
+      "operator_objective",
+      "verified_evidence",
+      "live_capability",
+      "correctness",
+      "performance",
+      "recoverability",
+      "interoperability",
+      "observability",
+      "current_fitness"
+    ],
+    "law": "No repository, skill, manifest, implementation, projection, workflow, agent, or prior winner receives permanent control by designation. APEX selects, composes, challenges, and evolves the strongest verified configuration for the current objective while preserving valuable capability donors and lineage."
+  },
+  "composition": {
+    "selected_surface": "glaciereq-nervous-system",
+    "selected_source": "GlacierEQ/antigravity-awesome-skills/skills/glaciereq-nervous-system/SKILL.md",
+    "selected_commit": "6e3bcf71e8d79c682dbe8993a012b761d0a19390",
+    "role": "cross_platform_mission_composition_and_continuation",
+    "challengeable": true,
+    "composition_sequence": [
+      "context",
+      "discover",
+      "compare",
+      "reuse",
+      "extend",
+      "innovate",
+      "execute",
+      "verify",
+      "persist",
+      "evolve"
+    ],
+    "current_boot_route": "GlacierEQ/apex-boot-core",
+    "technology_placement_route": "GlacierEQ/the-tower-of-babel",
+    "rule": "Composition surfaces may adapt, compete, compose, and improve. Evidence integrity, compatibility, receipts, and verified target state constrain claims; they do not freeze implementation or prohibit stronger architecture."
+  },
+  "planes": {
+    "implementation": "Working mechanisms and executable systems.",
+    "evidence": "Observed source state, receipts, tests, provenance, and verified outcomes.",
+    "selection": "The current best route for the operator objective, explicitly revisable.",
+    "challengers": "Alternative implementations or compositions eligible to displace or augment the current selection.",
+    "capability_donors": "Sources with unique mechanisms worth preserving or composing even when not selected as the primary route.",
+    "target": "Desired stronger architecture and capability state under active engineering."
+  },
+  "operating_sequence": [
+    "context",
+    "discover",
+    "compare",
+    "cure",
+    "innovate",
+    "execute",
+    "verify",
+    "persist",
+    "evolve"
+  ],
+  "completion_rule": "No completion claim without requested execution, target-state verification, persistence, and receipts. No failure report before intelligent repair, rerouting, fallback, challenger evaluation, or a hard external boundary is established.",
+  "engineering_law": "PRO-CODE ELITE HUMANIZED ENGINEERED INNOVATION CODE: maximize coherent verified capability, preserve gains and unique mechanisms, implement brave improvements, and leave a stronger working system rather than a more elaborate gate.",
+  "nodes": {
+    "GlacierEQ/aspen-grove-core": {
+      "role": "memory_context_coordination",
+      "apex_role": "ACTIVE_COORDINATION_AND_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["memory", "context", "router"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/apex-boot-core", "GlacierEQ/Pro_Code", "GlacierEQ/pro-code", "GlacierEQ/the-tower-of-babel"]
+    },
+    "GlacierEQ/apex-boot-core": {
+      "role": "runtime_initialization_activation",
+      "apex_role": "SELECTED_RUNTIME_ROUTE_AND_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["runtime", "initialization", "capability"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/aspen-grove-core", "GlacierEQ/Pro_Code", "GlacierEQ/pro-code", "GlacierEQ/the-tower-of-babel"]
+    },
+    "GlacierEQ/AKOS": {
+      "role": "architecture_evidence_adjustment_evolution",
+      "apex_role": "ACTIVE_ARCHITECTURE_AND_EVOLUTION_ROUTE",
+      "challengeable": true,
+      "required_terms": ["architecture", "evidence", "evolution", "completion"],
+      "required_links": ["GlacierEQ/aspen-grove-core", "GlacierEQ/apex-boot-core", "GlacierEQ/Pro_Code", "GlacierEQ/pro-code", "GlacierEQ/the-tower-of-babel"]
+    },
+    "GlacierEQ/Pro_Code": {
+      "role": "engineering_doctrine_standards_playbooks",
+      "apex_role": "ACTIVE_DOCTRINE_AND_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["doctrine", "standards", "playbook"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/aspen-grove-core", "GlacierEQ/apex-boot-core", "GlacierEQ/pro-code", "GlacierEQ/the-tower-of-babel"]
+    },
+    "GlacierEQ/pro-code": {
+      "role": "engineering_execution_innovation",
+      "apex_role": "ACTIVE_EXECUTION_AND_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["engineering", "execution", "verify", "innovation"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/aspen-grove-core", "GlacierEQ/apex-boot-core", "GlacierEQ/Pro_Code", "GlacierEQ/the-tower-of-babel"]
+    },
+    "GlacierEQ/computer-user": {
+      "role": "computer_execution_kernel",
+      "apex_role": "ACTIVE_COMPUTER_EXECUTION_CAPABILITY_DONOR",
+      "challengeable": true,
+      "documentation": "governance/nodes/computer-user.md",
+      "required_terms": ["computer", "execution", "verification", "receipt"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/monolith", "GlacierEQ/pro-code", "GlacierEQ/Pro_Code"]
+    },
+    "GlacierEQ/the-tower-of-babel": {
+      "role": "polyglot_placement_interoperability_proof",
+      "apex_role": "ACTIVE_POLYGLOT_ENGINEERING_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["technology", "interoperability", "proof", "language"],
+      "required_links": ["GlacierEQ/AKOS", "GlacierEQ/aspen-grove-core", "GlacierEQ/apex-boot-core", "GlacierEQ/Pro_Code", "GlacierEQ/pro-code"]
+    },
+    "GlacierEQ/fiat-justitia": {
+      "role": "legal_engineering_evidence_provenance_routing",
+      "apex_role": "ACTIVE_LEGAL_ENGINEERING_CAPABILITY_DONOR",
+      "challengeable": true,
+      "required_terms": ["legal", "evidence", "proof"],
+      "required_links": ["GlacierEQ/the-tower-of-babel", "GlacierEQ/AKOS"]
+    }
+  },
+  "local_contract_path": ".glaciereq/nervous-system.node.json",
+  "readme_path": "README.md",
+  "validator_path": "governance/validate_nervous_system.py"
+}
