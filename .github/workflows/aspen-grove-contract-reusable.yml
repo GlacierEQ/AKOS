@@ -1,4 +1,4 @@
-name: Aspen Grove Contract Reusable
+name: Aspen Grove APEX Contract Reusable
 
 on:
   workflow_call:
@@ -9,12 +9,12 @@ on:
         type: string
         default: .glaciereq/aspen-grove.node.json
       readme_path:
-        description: Governed README entry surface
+        description: README entry surface
         required: false
         type: string
         default: README.md
       projection_path:
-        description: Optional local operational projection that must equal the canonical manifest
+        description: Optional local APEX projection that must equal the current constellation manifest
         required: false
         type: string
         default: ""
@@ -31,13 +31,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Fetch canonical Aspen Grove manifest as data
+      - name: Fetch APEX Aspen Grove manifest as data
         run: |
           curl --fail --silent --show-error --location \
-            https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v1.json \
-            --output /tmp/glaciereq.aspen-grove-constellation.v1.json
+            https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json \
+            --output /tmp/glaciereq.aspen-grove-constellation.v2.json
 
-      - name: Validate Grove identity, README, topology, and projection
+      - name: Validate Grove identity, role, topology, selection state, and projection
         env:
           REPOSITORY: ${{ github.repository }}
           CONTRACT_PATH: ${{ inputs.contract_path }}
@@ -52,7 +52,7 @@ jobs:
           from pathlib import Path
           import sys
 
-          manifest_path = Path('/tmp/glaciereq.aspen-grove-constellation.v1.json')
+          manifest_path = Path('/tmp/glaciereq.aspen-grove-constellation.v2.json')
           contract_path = Path(os.environ['CONTRACT_PATH'])
           readme_path = Path(os.environ['README_PATH'])
           projection_value = os.environ.get('PROJECTION_PATH', '').strip()
@@ -68,7 +68,7 @@ jobs:
                   errors.append(f'{label} is invalid JSON: {path}: {exc}')
               return {}
 
-          manifest = load_json(manifest_path, 'canonical manifest')
+          manifest = load_json(manifest_path, 'APEX manifest')
           contract = load_json(contract_path, 'local node contract')
           try:
               readme = readme_path.read_text(encoding='utf-8')
@@ -76,12 +76,23 @@ jobs:
               errors.append(f'README missing: {readme_path}')
               readme = ''
 
-          if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v1':
-              errors.append('canonical manifest schema_id mismatch')
+          if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v2':
+              errors.append('APEX manifest schema_id mismatch')
 
-          expected_sequence = ['memory', 'tool', 'cure', 'innovate', 'respond']
+          expected_sequence = [
+              'context', 'discover', 'compare', 'cure', 'innovate',
+              'execute', 'verify', 'persist', 'evolve'
+          ]
           if manifest.get('operating_sequence') != expected_sequence:
-              errors.append('canonical operating sequence drift')
+              errors.append('APEX operating sequence drift')
+
+          apex = manifest.get('apex_logic', {})
+          if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
+              errors.append('APEX selection mode must remain CURRENT_BEST_REVISABLE')
+          if apex.get('challengeable') is not True:
+              errors.append('APEX selections must remain challengeable')
+          if apex.get('capability_donor_preservation') is not True:
+              errors.append('APEX capability donor preservation must remain enabled')
 
           node_map = {
               node.get('repository'): node
@@ -94,15 +105,16 @@ jobs:
               node = {}
 
           exact_fields = {
-              'schema_id': 'glaciereq.aspen-grove-node.v1',
+              'schema_id': 'glaciereq.aspen-grove-node.v2',
               'constellation_schema_id': manifest.get('schema_id'),
               'constellation_version': manifest.get('version'),
               'repository': repository,
               'grove_id': node.get('id'),
               'role': node.get('role'),
               'domain': node.get('domain'),
-              'canonicality': node.get('canonicality'),
-              'canonical_manifest': 'https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v1.json',
+              'apex_role': node.get('apex_role'),
+              'selection_state': node.get('selection_state'),
+              'apex_manifest': 'https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json',
           }
           for field, expected in exact_fields.items():
               if contract.get(field) != expected:
@@ -112,45 +124,45 @@ jobs:
 
           if contract.get('operating_sequence') != expected_sequence:
               errors.append('contract operating_sequence mismatch')
-          if contract.get('inherits') != manifest.get('nervous_system'):
-              errors.append('contract inherits map differs from canonical nervous_system map')
+          if contract.get('mesh') != manifest.get('mesh'):
+              errors.append('contract mesh differs from APEX constellation mesh')
           if contract.get('dependencies') != node.get('dependencies'):
-              errors.append('contract dependencies differ from canonical node dependencies')
+              errors.append('contract dependencies differ from APEX node dependencies')
 
           lowered = readme.lower()
           for term in node.get('required_terms', []):
               if str(term).lower() not in lowered:
                   errors.append(f'README missing required role term: {term}')
 
-          required_repositories = set(manifest.get('nervous_system', {}).values())
+          required_repositories = set(manifest.get('mesh', {}).values())
           required_repositories.update(manifest.get('grove_entrypoints', {}).values())
           required_repositories.discard(repository)
           for required_repository in sorted(required_repositories):
               url = f'https://github.com/{required_repository}'
               if url not in readme:
-                  errors.append(f'README missing nervous-system or Grove link: {url}')
+                  errors.append(f'README missing APEX mesh or Grove link: {url}')
 
           if repository == 'GlacierEQ/aspen-grove-apex-unified-v9':
-              if 'does not supersede' not in lowered:
-                  errors.append(
-                      'unified runtime README must state that it does not supersede Aspen Grove Core or AKOS'
-                  )
+              if node.get('apex_role') != 'RUNTIME_CHALLENGER_AND_COMPOSER':
+                  errors.append('unified runtime must remain a challenger and composer')
 
           projection_checked = False
           if projection_value:
               projection_path = Path(projection_value)
-              projection = load_json(projection_path, 'operational projection')
+              projection = load_json(projection_path, 'APEX projection')
               projection_checked = True
               if projection != manifest:
                   errors.append(
-                      f'operational projection drift: {projection_path} differs from canonical manifest'
+                      f'APEX projection drift: {projection_path} differs from current manifest'
                   )
 
           receipt = {
-              'schema_id': 'glaciereq.aspen-grove-contract-receipt.v1',
+              'schema_id': 'glaciereq.aspen-grove-contract-receipt.v2',
               'repository': repository,
               'grove_id': node.get('id'),
               'role': node.get('role'),
+              'apex_role': node.get('apex_role'),
+              'selection_state': node.get('selection_state'),
               'constellation_version': manifest.get('version'),
               'projection_checked': projection_checked,
               'status': 'PASS' if not errors else 'FAIL',
