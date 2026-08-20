@@ -1,32 +1,46 @@
 {
   "apex_logic_id": "AKOS-OC-005",
-  "name": "Estate Projection Contamination Recovery",
-  "version": "0.5.0",
+  "name": "Estate Projection Contamination Recovery and Evolution",
+  "version": "0.6.0",
   "status": "ACTIVE",
-  "effective_date": "2026-08-15",
-  "authority": "governance/projection_non_interference.v1.json",
-  "objective": "Recover apex_logic capability, experimental mechanisms, original intent, and target architecture narrowed by escaped evidence/public-projection constraints while preserving independently proven source fixes and strict projection truth.",
-  "freeze_rule": "Until a repository is classified under this recovery program, missing proof or projection risk must not be used as authority to delete, narrow, relabel, or overwrite apex_logic implementation or target state.",
+  "effective_date": "2026-08-19",
+  "evolution_contract": "governance/apex_projection_evolution.v2.json",
+  "objective": "Recover capability, experimental mechanisms, original intent, and target architecture narrowed by escaped evidence or projection constraints while preserving proven fixes and immediately reopening stronger implementation, architecture, composition, and challenger routes.",
+  "preservation_rule": "Missing proof or projection risk may narrow a projection but may not silently erase implementation, target state, unique capability donors, lineage, or operator intent. Preservation is not a freeze: implementation and architecture may advance whenever a stronger coherent route is verified and prior gains are accounted for.",
   "audit_sequence": [
-    "locate_pre_repair_apex_logic_head",
-    "locate_current_apex_logic_head",
-    "diff_all_changed_source_machine_and_projection_surfaces",
-    "recover_original_intent_and_target_state_from_git_history",
-    "classify_each_material_change_by_repair_class",
-    "preserve_source_defect_fixes",
-    "restore_non_source_losses_to_correct_state_plane",
-    "derive_bounded_public_projection_from_evidence",
-    "verify_projection_non_interference",
-    "persist_source_bound_recovery_receipt"
+    "locate_relevant_prior_heads_and_receipts",
+    "locate_current_head",
+    "diff_material_source_machine_evidence_and_projection_surfaces",
+    "recover_original_intent_target_state_and_unique_mechanisms",
+    "classify_each_material_change_by_apex_change_class",
+    "preserve_independently_proven_fixes",
+    "restore_losses_to_the_correct_state_plane",
+    "discover_challengers_and_capability_donors",
+    "design_the_strongest_current_route",
+    "implement_and_verify_improvements",
+    "derive_evidence_bounded_projections",
+    "persist_lineage_recovery_and_evolution_receipts"
   ],
   "change_policy": {
-    "SOURCE_DEFECT": "preserve corrected source; carry prior intent forward unless separately invalidated",
-    "PROOF_DEFECT": "restore apex_logic/implementation/target losses; repair evidence only",
-    "PROJECTION_DEFECT": "restore apex_logic/implementation/target losses; keep projection bounded",
-    "METADATA_DEFECT": "restore apex_logic/implementation/target losses; repair metadata independently",
-    "AUTHORITY_DEFECT": "restore source authority and preserve downstream artifact only as derived evidence"
+    "SOURCE_DEFECT": "preserve corrected behavior and carry valuable prior intent forward unless separately invalidated",
+    "IMPLEMENTATION_UPGRADE": "allow proactive implementation improvement with objective fit, gain accounting, verification, lineage, and recovery",
+    "ARCHITECTURE_UPGRADE": "allow structural replacement or composition after challenger comparison, compatibility analysis, verification, and recovery planning",
+    "TARGET_ADVANCE": "implement preserved target architecture when feasible and valuable",
+    "SELECTION_DEFECT": "replace or compose the current route when evidence shows a challenger is stronger for the objective",
+    "PROOF_DEFECT": "repair evidence first while preserving capability; implementation may also improve to strengthen observability or reproducibility",
+    "PROJECTION_DEFECT": "repair the projection without forcing richer implementation to shrink",
+    "METADATA_DEFECT": "repair metadata independently unless broader improvement is also justified"
   },
-  "required_repo_planes": ["apex_logic", "implementation", "evidence", "projection", "target"],
+  "required_repo_planes": [
+    "implementation",
+    "evidence",
+    "selection",
+    "challengers",
+    "capability_donors",
+    "projection",
+    "target",
+    "lineage"
+  ],
   "recovery_receipts": [
     {
       "repository": "GlacierEQ/spacex-propulsion-monitor",
@@ -57,19 +71,21 @@
     "repository": "GlacierEQ/spacex-telemetry",
     "status": "DISCOVERY_PENDING",
     "classification": "UNCLASSIFIED",
-    "next_action": "locate pre-truth-hardening and current heads, compare source/machine/projection changes, preserve independently proven source fixes, and recover non-source losses into five capability planes before any further source narrowing"
+    "next_action": "compare prior and current heads, preserve proven fixes, restore any projection-driven losses, inventory unique donor mechanisms, evaluate challengers, and advance the strongest verified implementation rather than merely restoring the past"
   },
   "compiler_migration": {
-    "status": "REQUIRED_BEFORE_OLD_REPAIR_QUEUE_RESUMES",
-    "rule": "Helix and Monolith must compile public admission from evidence plus projection planes while treating apex_logic implementation and target planes as protected upstream authority.",
+    "status": "ACTIVE",
+    "rule": "Helix and Monolith compile public admission from evidence plus projection state while implementation, selection, challenger, donor, target, and lineage planes remain available for active engineering.",
     "required_changes": [
-      "public admission consumes evidence and projection state instead of requiring apex_logic source to equal the verified subset",
-      "REPAIR_REQUIRED describes evidence or projection debt unless an independent SOURCE_DEFECT is proven",
-      "source-head drift after target-only recovery does not erase prior capability identity; it requires a fresh evidence receipt for the new apex_logic head",
-      "target architecture is never admission input except to prevent target claims from leaking into projection",
-      "reconciliation may update proof head and receipt without rewriting original intent or target state",
-      "historical audits remain immutable"
+      "public admission consumes evidence and projection state instead of requiring implementation to equal the verified subset",
+      "repair_required describes evidence or projection debt unless an implementation defect is independently shown",
+      "source head drift after recovery or upgrade triggers fresh evidence rather than erasing capability identity",
+      "target architecture cannot leak into public claims without evidence but remains available to engineering",
+      "reconciliation may update proof heads receipts and selection without rewriting operator intent",
+      "historical audit receipts remain immutable",
+      "current selections remain challengeable",
+      "unique capability donors remain available for composition"
     ]
   },
-  "completion_rule": "Recovery is complete only when every affected repository has a source-bound before/after classification, legitimate source fixes are preserved, non-source apex_logic losses are restored to the proper plane, projections remain evidence-bounded, and the estate compiler refuses future projection-to-source contamination."
+  "completion_rule": "Recovery is complete only when affected losses are restored, proven fixes are preserved, the current route is compared against meaningful challengers, unique donor mechanisms are accounted for, projections remain evidence-bounded, and the system is left stronger and still evolvable."
 }
