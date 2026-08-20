@@ -1,0 +1,98 @@
+{
+  "schema": "glaciereq.akos-mutiny-chunks.v1",
+  "repository": "GlacierEQ/AKOS",
+  "audit_source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "structural_inventory": {
+    "source": "git ls-files via tools/audit_akos_mutiny.py",
+    "rule": "Every tracked path receives an audit row; semantic clearance requires an explicit per-file judgment."
+  },
+  "status": "IN_PROGRESS",
+  "chunks": [
+    {
+      "id": "C01",
+      "name": "authority-and-evolution-core",
+      "scope": ["OPERATOR_APEX_TRANSFORMATION_LAW.md", "governance/", "schemas/apex_logic/", "tools/validate_apex_capability_evolution.py", "tools/build_apex_capability_estate_graph.py", "tools/apex_progress_checkpoint.py"],
+      "status": "IN_PROGRESS",
+      "priority": 100,
+      "finding_summary": "Confirmed executable hierarchy enforcement and schema self-replication; source-level mutation boundary gaps also found."
+    },
+    {
+      "id": "C02",
+      "name": "operational-cognition",
+      "scope": ["operational_cognition/"],
+      "status": "IN_PROGRESS",
+      "priority": 100,
+      "finding_summary": "Core execution/innovation engines largely preserve Operator intent and technical authority distinctions; maturity/master-strand/projection have narrow workflow or mutation-boundary residues."
+    },
+    {
+      "id": "C03",
+      "name": "campaigns-manifests-family-routing",
+      "scope": ["manifests/", "campaigns/", "objectives/"],
+      "status": "IN_PROGRESS",
+      "priority": 100,
+      "finding_summary": "apex_max_progress_campaign.v1.json confirmed as machine family-head recovery/strengthening path; FAM-AKOS seed itself is descriptive."
+    },
+    {
+      "id": "C04",
+      "name": "github-workflows-and-ci-propagation",
+      "scope": [".github/workflows/"],
+      "status": "IN_PROGRESS",
+      "priority": 100,
+      "finding_summary": "Estate graph and reusable evolution workflows propagate and enforce infected hierarchy semantics across repositories."
+    },
+    {
+      "id": "C05",
+      "name": "tests-and-regression-contracts",
+      "scope": ["tests/", "operational_cognition/test_*.py"],
+      "status": "IN_PROGRESS",
+      "priority": 98,
+      "finding_summary": "Capability-evolution, estate-graph, and checkpoint tests encode family-head hierarchy as expected behavior."
+    },
+    {
+      "id": "C06",
+      "name": "root-doctrine-and-agent-contracts",
+      "scope": ["AGENTS.md", "AKOS_MANIFEST.yaml", "APEX_LOGIC.md", "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md", "CURRENT_STATE.md", "GOVERNANCE.md", "README.md", "REPOS.md", "SPECIFICATION.md", "contracts/", "specs/"],
+      "status": "QUEUED",
+      "priority": 98
+    },
+    {
+      "id": "C07",
+      "name": "machine-runtime-projections",
+      "scope": ["machine/", "manifests/runtime_*", "schemas/operational_*", "schemas/apex_*"],
+      "status": "QUEUED",
+      "priority": 96
+    },
+    {
+      "id": "C08",
+      "name": "remaining-tools-scripts-source",
+      "scope": ["tools/", "scripts/", "src/"],
+      "status": "IN_PROGRESS",
+      "priority": 95,
+      "finding_summary": "Objective planner and challenger review are currently non-sovereign; promotion-authority mechanism requires separate technical/security review but no project-mutiny finding yet."
+    },
+    {
+      "id": "C09",
+      "name": "docs-prompts-methodologies-stones",
+      "scope": ["docs/", "methodologies/", "stones/", "skills/"],
+      "status": "QUEUED",
+      "priority": 92
+    },
+    {
+      "id": "C10",
+      "name": "historical-ledgers-receipts-checkpoints",
+      "scope": ["ledger/", "receipts/", "apex_receipts/", "checkpoints/", "artifacts/"],
+      "status": "QUEUED",
+      "priority": 88,
+      "rule": "Preserve historical evidence. Audit only whether an active importer, validator, or projection promotes historical state into current authority."
+    },
+    {
+      "id": "C11",
+      "name": "remaining-config-data-and-nontext",
+      "scope": ["all tracked paths not captured above"],
+      "status": "QUEUED",
+      "priority": 80,
+      "rule": "Every residual tracked file must receive an explicit semantic or non-text judgment before estate completion."
+    }
+  ],
+  "completion_rule": "COMPLETE only when every tracked path has an explicit semantic judgment, all confirmed mutiny findings have a disposition/repair state, historical authority import paths are checked, and a fresh audit on the target tree contains no pending semantic paths."
+}
