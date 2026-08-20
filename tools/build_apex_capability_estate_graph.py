@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a deterministic estate-wide APEX capability graph from repository contracts."""
+"""Build a deterministic estate-wide APEX capability and family-routing graph."""
 from __future__ import annotations
 
 import argparse
@@ -10,7 +10,7 @@ from typing import Any
 
 from validate_apex_capability_evolution import validate_contract
 
-GRAPH_SCHEMA = "glaciereq.apex-capability-estate-graph.v1"
+GRAPH_SCHEMA = "glaciereq.apex-capability-estate-graph.v2"
 SELECTION_MODE = "CURRENT_BEST_REVISABLE"
 
 
@@ -31,6 +31,7 @@ def load_contract(path: Path) -> dict[str, Any]:
 def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
     repositories: list[dict[str, Any]] = []
     capabilities: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    families: dict[str, dict[str, Any]] = {}
 
     def node(capability: str) -> dict[str, list[dict[str, Any]]]:
         return capabilities.setdefault(
@@ -38,8 +39,21 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
             {"selections": [], "challengers": [], "donors": [], "targets": []},
         )
 
+    def family_node(family_id: str) -> dict[str, Any]:
+        return families.setdefault(
+            family_id,
+            {
+                "head_repository": None,
+                "members": [],
+                "mastered_routing_capabilities": [],
+                "routable_capabilities": [],
+                "invocation_surfaces": [],
+            },
+        )
+
     for contract in sorted(contracts, key=lambda row: row["repository"]):
         repository = contract["repository"]
+        routing = contract.get("family_routing") if isinstance(contract.get("family_routing"), dict) else None
         repositories.append(
             {
                 "repository": repository,
@@ -48,8 +62,31 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
                 "challenger_count": len(contract["challengers"]),
                 "donor_count": len(contract["capability_donors"]),
                 "target_count": len(contract["target"]["items"]),
+                "family_id": routing.get("family_id") if routing else None,
+                "family_role": routing.get("role") if routing else None,
             }
         )
+
+        if routing:
+            family_id = routing["family_id"]
+            family = family_node(family_id)
+            member = {
+                "repository": repository,
+                "role": routing["role"],
+                "head_repository": routing["head_repository"],
+                "mastered_capabilities": routing.get("mastered_capabilities", []),
+                "routable_capabilities": routing.get("routable_capabilities", []),
+                "invocation_surfaces": routing.get("invocation_surfaces", []),
+            }
+            family["members"].append(member)
+            if routing["role"] == "HEAD":
+                existing = family.get("head_repository")
+                if existing and existing != repository:
+                    raise ValueError(f"family {family_id} declares multiple heads: {existing}, {repository}")
+                family["head_repository"] = repository
+                family["mastered_routing_capabilities"] = sorted(set(routing.get("mastered_capabilities", [])))
+                family["routable_capabilities"] = sorted(set(routing.get("routable_capabilities", [])))
+                family["invocation_surfaces"] = sorted(set(routing.get("invocation_surfaces", [])))
 
         for selection in contract["selection"]["capabilities"]:
             node(selection["capability"])["selections"].append(
@@ -86,15 +123,25 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
         for capability, value in sorted(capabilities.items())
     }
 
+    normalized_families: dict[str, Any] = {}
+    for family_id, family in sorted(families.items()):
+        members = sorted(family["members"], key=lambda row: (row["role"] != "HEAD", row["repository"]))
+        normalized_families[family_id] = {**family, "members": members}
+
     body = {
         "schema": GRAPH_SCHEMA,
         "selection_mode": SELECTION_MODE,
         "repository_count": len(repositories),
         "repositories": repositories,
+        "family_count": len(normalized_families),
+        "families": normalized_families,
         "capability_count": len(normalized_capabilities),
         "capabilities": normalized_capabilities,
         "invariants": {
-            "selection_is_capability_scoped": True,
+            "family_heads_are_routing_and_composition_masters": True,
+            "routing_privilege_does_not_create_capability_truth_privilege": True,
+            "stable_family_ingress_is_compatible_with_revisable_head_implementation": True,
+            "selection_is_capability_scoped_below_family_routing": True,
             "selections_remain_challengeable": True,
             "capability_donors_are_preserved": True,
             "targets_remain_visible_until_realized_replaced_or_explicitly_retired": True,
@@ -126,11 +173,37 @@ def compare_graphs(previous: dict[str, Any], current: dict[str, Any]) -> dict[st
         for repository, source in sorted(old_donor_pairs - new_donor_pairs):
             lost_donors.append({"capability": capability, "repository": repository, "source": source})
 
+    old_families = previous.get("families", {}) if isinstance(previous.get("families"), dict) else {}
+    new_families = current.get("families", {}) if isinstance(current.get("families"), dict) else {}
+    lost_families = sorted(set(old_families) - set(new_families))
+    lost_family_heads: list[dict[str, str]] = []
+    lost_family_members: list[dict[str, str]] = []
+    for family_id in sorted(set(old_families) & set(new_families)):
+        old_head = old_families[family_id].get("head_repository")
+        new_head = new_families[family_id].get("head_repository")
+        if old_head and old_head != new_head:
+            lost_family_heads.append({"family_id": family_id, "repository": old_head})
+        old_members = {row.get("repository", "") for row in old_families[family_id].get("members", [])}
+        new_members = {row.get("repository", "") for row in new_families[family_id].get("members", [])}
+        for repository in sorted(old_members - new_members):
+            lost_family_members.append({"family_id": family_id, "repository": repository})
+
+    requires_review = bool(
+        lost_capabilities
+        or lost_selected_routes
+        or lost_donors
+        or lost_families
+        or lost_family_heads
+        or lost_family_members
+    )
     return {
         "lost_capabilities": lost_capabilities,
         "lost_selected_routes": lost_selected_routes,
         "lost_donors": lost_donors,
-        "requires_review": bool(lost_capabilities or lost_selected_routes or lost_donors),
+        "lost_families": lost_families,
+        "lost_family_heads": lost_family_heads,
+        "lost_family_members": lost_family_members,
+        "requires_review": requires_review,
     }
 
 
