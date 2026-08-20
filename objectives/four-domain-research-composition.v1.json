@@ -1,0 +1,46 @@
+{
+  "schema": "glaciereq.apex-objective.v1",
+  "objective_id": "four-domain-research-composition",
+  "description": "Compose the first four APEX capability-evolution repositories into a non-operational research workflow without collapsing domain implementations or overstating evidence.",
+  "required_capabilities": [
+    {
+      "capability": "deterministic-local-multi-sensor-health-evaluation",
+      "priority": "P0",
+      "required": true,
+      "notes": "bounded synthetic equipment-health evaluation"
+    },
+    {
+      "capability": "deterministic-local-environmental-constraint-evaluation",
+      "priority": "P0",
+      "required": true,
+      "notes": "bounded synthetic environmental-rule evaluation"
+    },
+    {
+      "capability": "deterministic-local-countdown-orchestration",
+      "priority": "P0",
+      "required": true,
+      "notes": "generic constrained-workflow ordering, hold, and abort semantics"
+    },
+    {
+      "capability": "repository-native-lambert-two-body",
+      "priority": "P1",
+      "required": true,
+      "notes": "restored orbital research capability pending fresh expanded proof before stronger public promotion"
+    }
+  ],
+  "constraints": [
+    "all inputs remain synthetic or local research fixtures",
+    "no SpaceX affiliation or proprietary operational data",
+    "no real launch, vehicle, range, engine, flight-dynamics, or safety control",
+    "preserve domain repositories as separate capability providers",
+    "preserve donor mechanisms and exact proof checkpoints during composition",
+    "public projection may not exceed bound evidence"
+  ],
+  "prohibited_overclaims": [
+    "production launch system",
+    "real flight or range authority",
+    "real engine-health diagnosis",
+    "operational launch-weather decision",
+    "production flight-dynamics solver"
+  ]
+}
