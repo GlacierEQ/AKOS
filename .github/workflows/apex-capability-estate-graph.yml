@@ -1,0 +1,124 @@
+name: APEX Capability Estate Graph
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    paths:
+      - tools/validate_apex_capability_evolution.py
+      - tools/build_apex_capability_estate_graph.py
+      - manifests/apex_capability_estate_sources.v1.json
+      - schemas/apex_logic/capability-evolution.schema.json
+      - .github/workflows/apex-capability-estate-graph.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build-estate-graph:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out AKOS
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch registered capability graphs
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import hashlib
+          import json
+          from pathlib import Path
+          import urllib.request
+
+          registry = json.loads(Path('manifests/apex_capability_estate_sources.v1.json').read_text(encoding='utf-8'))
+          root = Path('artifacts/apex-estate-sources')
+          root.mkdir(parents=True, exist_ok=True)
+          receipts = []
+          for index, source in enumerate(registry['sources']):
+              repository = source['repository']
+              url = source['raw_graph']
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  data = response.read()
+              path = root / f'{index:03d}.json'
+              path.write_bytes(data)
+              payload = json.loads(data)
+              if payload.get('repository') != repository:
+                  raise SystemExit(f'repository mismatch for {repository}: {payload.get("repository")}')
+              receipts.append({
+                  'repository': repository,
+                  'source': url,
+                  'sha256': hashlib.sha256(data).hexdigest(),
+                  'path': str(path),
+              })
+          Path('artifacts/apex-estate-source-receipts.json').write_text(
+              json.dumps(receipts, indent=2, sort_keys=True) + '\n', encoding='utf-8'
+          )
+          PY
+
+      - name: Validate every source contract
+        run: |
+          python tools/validate_apex_capability_evolution.py artifacts/apex-estate-sources/*.json
+
+      - name: Build deterministic estate graph
+        run: |
+          python tools/build_apex_capability_estate_graph.py \
+            artifacts/apex-estate-sources/*.json \
+            --output artifacts/apex-capability-estate-graph.json
+
+      - name: Verify graph invariants and emit run receipt
+        env:
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          graph_path = Path('artifacts/apex-capability-estate-graph.json')
+          graph = json.loads(graph_path.read_text(encoding='utf-8'))
+          errors = []
+          if graph.get('schema') != 'glaciereq.apex-capability-estate-graph.v1':
+              errors.append('estate graph schema mismatch')
+          if graph.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
+              errors.append('estate graph selection mode is not revisable')
+          if graph.get('repository_count', 0) < 4:
+              errors.append('first deployment must include all four registered repositories')
+          if not graph.get('invariants', {}).get('capability_donors_are_preserved'):
+              errors.append('donor preservation invariant missing')
+          if graph.get('capability_count', 0) < graph.get('repository_count', 0):
+              errors.append('estate graph capability count is implausibly small')
+
+          data = graph_path.read_bytes()
+          receipt = {
+              'schema': 'glaciereq.apex-capability-estate-run-receipt.v1',
+              'akos_head_sha': os.environ['HEAD_SHA'],
+              'repository_count': graph.get('repository_count'),
+              'capability_count': graph.get('capability_count'),
+              'graph_sha256': hashlib.sha256(data).hexdigest(),
+              'embedded_graph_identity': graph.get('graph_sha256'),
+              'status': 'PASS' if not errors else 'FAIL',
+              'errors': errors,
+          }
+          Path('artifacts/apex-capability-estate-run-receipt.json').write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + '\n', encoding='utf-8'
+          )
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          if errors:
+              raise SystemExit(1)
+          PY
+
+      - name: Upload estate graph and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-capability-estate-${{ github.run_id }}
+          path: |
+            artifacts/apex-capability-estate-graph.json
+            artifacts/apex-capability-estate-run-receipt.json
+            artifacts/apex-estate-source-receipts.json
+          if-no-files-found: error
