@@ -7,11 +7,13 @@ APEX LOGIC replaces static authority-by-label with live, evidence-driven selecti
 
 ## Prime rule
 
-No artifact, repository, schema, memory, model, agent, branch, document, implementation, connector projection, workflow, or prior decision is permanently privileged because it was once designated the master source.
+No artifact, repository, schema, memory, model, agent, branch, document, implementation, connector projection, workflow, or prior decision is permanently privileged **for capability truth** merely because it was once designated the master source.
 
 The system must continuously determine the strongest valid state for the current objective from observed evidence, lineage, compatibility, fitness, recency, verification, reversibility, operator intent, and demonstrated operational performance.
 
 A previous winner remains valuable evidence and a capability donor. It does not become an untouchable ceiling.
+
+This rule does **not** prohibit stable heads of family. A family head may be deliberately privileged for ingress, routing, composition, topology, coordination, and aggregate leverage. That privilege is functional routing privilege, not blanket truth privilege over every specialist beneath it.
 
 ## Engineering identity
 
@@ -95,6 +97,78 @@ re_evaluate_on: []
 
 `active_selection` is a live choice, not a sacred identity. Challengers are retained and may replace it when they demonstrate superior fitness. Non-selected candidates remain eligible capability donors until their useful mechanisms have been inspected and accounted for.
 
+## Family-head routing law
+
+APEX supports **heads of family** as a first-class architectural role.
+
+A family head is the stable leverage point for a capability family. It masters the family-level work of topology discovery, objective decomposition, routing, specialist invocation, multi-member composition, interface normalization, dependency ordering, evidence aggregation, fallback, recovery, and coherent upstream exposure.
+
+The head exists so upstream systems can invoke one family entrypoint and obtain the combined power of many specialists at once.
+
+```text
+operator objective
+      ↓
+family head
+      ↓
+route / compose / coordinate
+  ├─ specialist A
+  ├─ specialist B
+  ├─ specialist C
+  ├─ challenger D
+  └─ donor E
+      ↓
+combined family capability
+```
+
+Family routing and capability selection are **two distinct layers**:
+
+```text
+FAMILY ROUTING:
+Which head receives and coordinates this family-level objective?
+
+CAPABILITY SELECTION:
+Which implementation or composition is strongest for each required capability?
+```
+
+A head may be stable and privileged for routing while the implementations beneath it remain capability-scoped and revisable.
+
+The family head may therefore be the master of **family orchestration** without being the strongest implementation of every specialist capability in the family.
+
+Routing privilege includes:
+
+- default family ingress;
+- topology awareness;
+- specialist routing;
+- concurrent or sequential orchestration;
+- composition of complementary mechanisms;
+- shared-interface exposure;
+- proof and receipt aggregation;
+- fallback and recovery routing.
+
+Routing privilege does not include permission to:
+
+- overwrite a stronger specialist implementation;
+- erase member evidence;
+- discard challengers or donors;
+- collapse the family into the head repository;
+- convert family-level projection into implementation truth;
+- demote a specialist merely because it is not the head.
+
+The preferred structural law is:
+
+```text
+STABLE FAMILY INGRESS
++ HEAD AS ROUTING/COMPOSITION MASTER
++ SPECIALISTS AS DOMAIN MASTERS
++ CAPABILITY-SCOPED SELECTION
++ PRESERVED CHALLENGERS AND DONORS
+= MAXIMUM FAMILY LEVERAGE
+```
+
+The implementation of the head role itself remains evolvable. Stable routing identity and revisable implementation are compatible. If a materially stronger head implementation emerges, the routing role may migrate with compatibility, receipts, and lineage preserved.
+
+Detailed contract: `specs/AKOS-AFR-001_APEX_FAMILY_ROUTING.md`.
+
 ## Truth and evidence
 
 APEX LOGIC never converts duplication into corroboration and never converts historical designation into truth.
@@ -172,6 +246,8 @@ For each connector:
 5. feed connector discoveries back into APEX LOGIC selection;
 6. never let an old registry label prohibit a connector that is currently stronger and verified.
 
+Connector families may also have heads. A connector-family head provides stable ingress and chooses/composes the strongest connector surfaces for the operation while preserving direct specialist invocation when appropriate.
+
 ## Compatibility rule
 
 Historical identifiers may be read at compatibility boundaries when required to ingest legacy data, external protocols, standards, cryptographic formats, vendor APIs, or third-party packages. Boundary adapters must translate them into APEX LOGIC semantics immediately and must not allow external vocabulary to recreate static internal authority.
@@ -189,5 +265,7 @@ works
 + remains explainable and recoverable
 + leaves the system stronger than it found it
 ```
+
+For families, success additionally requires that the head make the aggregate more capable than isolated member execution while preserving specialist mastery.
 
 If it does not work, it does not win.
