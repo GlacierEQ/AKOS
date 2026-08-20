@@ -1,34 +1,49 @@
 # AKOS-AFR-001 — APEX Family Routing
 
 **Status:** Active architecture contract  
-**Scope:** Repository families, domain constellations, agent families, connector families, capability clusters, and estate-level composition
+**Scope:** Repository families, domain constellations, agent families, connector families, capability clusters, and estate-level composition  
+**Authority:** OPERATOR
 
-## Core distinction
+## Authority boundary
 
-APEX supports **heads of family**.
+The **Operator** is the sole authority for project-level family identity, head designation, hierarchy, migration, replacement, retirement, consolidation, and disposition.
 
-A family head is not a permanent winner for every capability contained in the family. It is the family’s **routing, composition, coordination, and leverage master**.
-
-The head exists so the system can address one stable entrypoint and obtain the combined power of the family without flattening specialists into one implementation.
+APEX may discover relationships, map capabilities, compare execution options, propose compositions, and execute routes inside an Operator-directed objective. Those acts never create project sovereignty.
 
 ```text
-operator objective
+OBSERVED RELATIONSHIP != FAMILY OWNERSHIP
+ROUTING CONVENIENCE != PROJECT PRIMACY
+EXECUTION FITNESS != ASSET WORTH
+HEAD CAPABILITY != HEAD AUTHORITY
+APEX RECOMMENDATION != OPERATOR DECISION
+```
+
+## Family coordinators
+
+APEX supports **Operator-designated family coordinators** when the Operator wants a stable entrypoint for a known family.
+
+A coordinator is a routing, composition, coordination, and leverage mechanism. It is not the owner, sovereign, winner, superior repository, or disposal authority for family members.
+
+```text
+Operator objective
       ↓
-family head
+Operator-designated coordinator, when one exists
       ↓
 route / compose / coordinate
-  ├─ specialist A
-  ├─ specialist B
-  ├─ specialist C
-  ├─ challenger D
-  └─ donor E
+  ├─ capability source A
+  ├─ capability source B
+  ├─ capability source C
+  ├─ experimental alternative D
+  └─ unique mechanism E
       ↓
 combined family capability
 ```
 
-## Family-head mastery
+If the Operator has not designated a coordinator, APEX maps the available routes and either uses an execution route already authorized by the task or presents the strongest composition options. It does not appoint a head by itself.
 
-A family head should itself master the capabilities required to leverage its family:
+## Coordinator capabilities
+
+A coordinator may provide:
 
 - family topology discovery;
 - capability inventory and matching;
@@ -41,166 +56,163 @@ A family head should itself master the capabilities required to leverage its fam
 - evidence and receipt aggregation;
 - conflict and incompatibility detection;
 - fallback routing;
-- challenger discovery;
-- donor preservation;
+- alternative discovery;
+- unique-mechanism preservation;
 - semantic-loss detection;
 - recovery and lineage routing;
 - family-level observability;
 - exposure of one coherent family entrypoint.
 
-This is a real specialization. The head may therefore be the strongest implementation for the **family-orchestration capability** while individual members remain strongest for their own domain capabilities.
+These are **capabilities**, not authority grants.
 
-## Routing privilege is not truth privilege
+## Routing privilege is never project authority
 
-A family head may be privileged for:
+An Operator-designated coordinator may be used for:
 
-- default ingress;
-- routing;
+- default ingress selected by the Operator;
+- routing inside the delegated objective;
 - composition;
-- family topology;
+- topology observation;
 - coordination;
 - shared interface exposure;
 - aggregate receipts;
-- family-level recovery.
+- recovery.
 
-A family head may not, merely because it is the head:
+It may not, merely because it coordinates:
 
-- overwrite a specialist’s stronger implementation;
-- demote a member’s verified capability;
-- erase challengers or capability donors;
+- overwrite another repository's implementation;
+- demote another repository or its verified capability;
+- erase alternatives or unique capability sources;
 - substitute routing status for evidence;
 - convert a family-wide projection into implementation truth;
-- force every capability through one internal implementation;
-- collapse the family into the head repository;
-- treat members as disposable mirrors.
+- force every capability through one implementation;
+- collapse repositories into the coordinator;
+- treat any repository as disposable;
+- assign itself permanent ingress;
+- migrate the coordinator role;
+- retire, archive, delete, subordinate, rename, merge, or replace another asset.
 
-## Two simultaneous selection layers
+Those project-level decisions belong to the Operator.
 
-APEX therefore has two different selection questions.
+## Two different questions
 
-### 1. Family routing selection
-
-```text
-Which head should receive this family-level objective and coordinate the family?
-```
-
-A family can have a designated current routing head because stable ingress and topology awareness create leverage.
-
-### 2. Capability implementation selection
+### 1. Operator project designation
 
 ```text
-Which implementation or composition is strongest for each required capability?
+Has the Operator designated a coordinator, hierarchy, or durable project relationship?
 ```
 
-That selection remains capability-scoped, evidence-bound, and revisable.
+If yes, APEX respects that designation until the Operator changes it.
 
-These layers must not be collapsed.
+If no, APEX must not manufacture one from repository fitness, manifests, prior receipts, convenience, or observed activity.
+
+### 2. Execution-option selection
+
+```text
+Inside the Operator-authorized objective, which implementation or composition best executes the required capability?
+```
+
+APEX may answer this second question using evidence, tests, performance, correctness, interoperability, and innovation.
+
+The answer is execution-scoped and revisable. It does not answer the first question.
 
 ## Family contract
 
-A family is represented as:
+A family may be represented as:
 
 ```yaml
 family_id:
-head:
-head_role: ROUTING_COMPOSITION_MASTER
-entrypoint:
-mastered_routing_capabilities: []
-members: []
+operator_designated_coordinator: null
+coordinator_role: ROUTING_COMPOSITION_CAPABILITY
+entrypoint: null
+capability_sources: []
 specialists: []
-challengers: []
-capability_donors: []
+alternatives: []
+unique_mechanism_sources: []
 routing_rules: []
 composition_rules: []
 fallbacks: []
 proof_aggregation:
 recovery:
+authority:
+  holder: OPERATOR
+  machine_project_direction_authority: false
+  machine_asset_disposition_authority: false
+  machine_hierarchy_authority: false
 ```
 
-Each member may independently declare:
+Each member may describe itself without assigning project hierarchy:
 
 ```yaml
 family_routing:
   family_id:
-  role: HEAD | SPECIALIST | MEMBER | CHALLENGER | DONOR
-  head_repository:
+  capability_role: COORDINATION | SPECIALIST | MEMBER | ALTERNATIVE | DONOR
+  operator_designated_coordinator: null
   mastered_capabilities: []
   routable_capabilities: []
   invocation_surfaces: []
 ```
 
-## Family-head invariant
-
-The head should make the family **more powerful together than its repositories are separately**.
-
-A valid head must be able to answer:
-
-1. What capabilities exist anywhere in my family?
-2. Which member is strongest for each part of the current objective?
-3. Which capabilities should execute in parallel?
-4. Which must execute sequentially?
-5. Which interfaces require translation?
-6. Which challenger should be tested against the current route?
-7. Which donor contains unique mechanisms worth composing?
-8. What proof supports each component?
-9. What capability would be lost if a member were replaced or retired?
-10. What single coherent result can the family expose upstream?
+`capability_role` is descriptive metadata only.
 
 ## Composition rule
 
-The head should prefer composition when:
+Inside the Operator-authorized task, APEX should search aggressively for leverage:
 
 ```text
-fitness(A + B + C, objective) > fitness(any single member, objective)
+fitness(A + B + C, objective) > fitness(any single execution option, objective)
 ```
 
-The head is specifically responsible for discovering those leverage gains.
+When composition wins, use it if the operation already authorizes that composition or present it as the recommended execution route when further project-level mutation would be required.
 
-A family head that merely forwards every request to one repository is weak. A strong head understands complementary strengths and can marshal the family as a coordinated system.
+## Coordinator evolution
 
-## Head evolution
+APEX may identify evidence that another implementation would provide better routing, composition, recovery, or execution.
 
-The routing head itself is not metaphysically permanent. If another implementation becomes materially better at family topology, routing, composition, evidence aggregation, recovery, and objective execution, APEX may migrate the head role with preserved compatibility and lineage.
+APEX may benchmark it, test it, and recommend it.
 
-That does not mean family heads are ephemeral. Stable routing is valuable. The correct model is:
+**APEX may not migrate the durable coordinator/head designation by itself.** Migration of project-level routing authority requires the Operator.
 
-```text
-STABLE ROUTING ROLE + REVISABLE IMPLEMENTATION OF THAT ROLE
-```
+Historical receipts proving that an implementation previously executed as a route remain provenance only. They do not create current authority.
 
 ## Estate relationship
 
-Family heads form a higher-level routing mesh.
+Operator-designated coordinators may form a higher-level routing mesh when the Operator chooses that architecture.
+
+Absent an Operator designation, observed repository relationships remain a capability map, not a hierarchy.
 
 ```text
-estate / operator objective
-        ↓
-appropriate family heads
-  ├─ legal family head
-  ├─ coding family head
-  ├─ evidence family head
-  ├─ retrieval family head
-  ├─ deployment family head
-  └─ domain family heads
-        ↓
-family specialists and donors
+Operator objective
+      ↓
+APEX capability discovery and composition
+      ↓
+Operator-designated routes where they exist
++ direct capability sources where appropriate
+      ↓
+strongest coherent execution inside delegated scope
 ```
 
-The estate should route to heads first when the objective spans multiple capabilities inside a known family. Direct specialist invocation remains valid when the required capability is already known and composition is unnecessary.
+## EXPENSIVE innovation mode
+
+Family routing uses the APEX **EXPENSIVE** objective:
+
+> expansive, maximum-coherent, innovation-seeking execution that spends the reasoning, retrieval, testing, and engineering effort needed to discover stronger compositions instead of defaulting to the minimum defensible route.
+
+Technical safety, correctness, resource, and explicit Operator-scope bounds remain technical constraints. They are not an authority source.
 
 ## Success condition
 
-A family head succeeds when it provides:
-
 ```text
-one coherent ingress
-+ correct specialist routing
-+ simultaneous leverage of complementary capabilities
-+ preserved specialist strength
+OPERATOR AUTHORITY
++ rich capability discovery
++ intelligent execution routing
++ simultaneous leverage of complementary mechanisms
++ preserved repository identity
 + evidence-bound composition
 + no semantic loss
-+ recoverable family topology
++ recoverable topology
++ no authority laundering
 + stronger aggregate output than isolated execution
 ```
 
-The head is the **conductor**, not the only instrument.
+APEX is the **genius conductor of execution** when asked to conduct. The Operator owns the orchestra.
