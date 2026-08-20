@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exhaustive tracked-file APEX mutiny audit.
 
-This tool deliberately separates deterministic triage from semantic judgment.
-Every `git ls-files` path receives a row. Keyword absence never means clean.
-Manual/agent semantic judgments live in audits/akos_mutiny_judgments.v1.json.
+Deterministic triage and semantic judgment remain separate. Every `git ls-files`
+path receives a row. Keyword absence never means clean. Semantic judgments may
+be stored in the root judgment file and/or chunk shards under
+`audits/akos_mutiny_judgments.d/`; duplicate path judgments are rejected.
 """
 from __future__ import annotations
 
@@ -16,7 +17,8 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA = "glaciereq.akos-mutiny-audit.v1"
-JUDGMENTS = Path("audits/akos_mutiny_judgments.v1.json")
+ROOT_JUDGMENTS = Path("audits/akos_mutiny_judgments.v1.json")
+JUDGMENT_DIR = Path("audits/akos_mutiny_judgments.d")
 DEFAULT_JSON = Path("audits/AKOS_MUTINY_AUDIT_CURRENT.json")
 DEFAULT_MD = Path("audits/AKOS_MUTINY_AUDIT_CURRENT.md")
 
@@ -112,14 +114,33 @@ def is_probably_text(path: Path) -> bool:
     return b"\0" not in sample
 
 
-def load_judgments() -> dict[str, dict[str, Any]]:
-    if not JUDGMENTS.exists():
-        return {}
-    payload = json.loads(JUDGMENTS.read_text(encoding="utf-8"))
+def _load_judgment_file(path: Path) -> dict[str, dict[str, Any]]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
     rows = payload.get("judgments", {}) if isinstance(payload, dict) else {}
     if not isinstance(rows, dict):
-        raise ValueError("judgments must be an object keyed by repository path")
+        raise ValueError(f"{path}: judgments must be an object keyed by repository path")
     return {str(k): v for k, v in rows.items() if isinstance(v, dict)}
+
+
+def load_judgments() -> tuple[dict[str, dict[str, Any]], list[str]]:
+    paths: list[Path] = []
+    if ROOT_JUDGMENTS.exists():
+        paths.append(ROOT_JUDGMENTS)
+    if JUDGMENT_DIR.exists():
+        paths.extend(sorted(JUDGMENT_DIR.glob("*.json")))
+
+    merged: dict[str, dict[str, Any]] = {}
+    sources: list[str] = []
+    for path in paths:
+        rows = _load_judgment_file(path)
+        for repo_path, judgment in rows.items():
+            if repo_path in merged:
+                raise ValueError(
+                    f"duplicate semantic judgment for {repo_path!r}; first source already loaded, duplicate in {path}"
+                )
+            merged[repo_path] = {**judgment, "judgment_source": str(path)}
+        sources.append(str(path))
+    return merged, sources
 
 
 def scan_text(text: str) -> tuple[int, list[dict[str, Any]]]:
@@ -145,12 +166,14 @@ def default_status(path: str, text: bool, hits: list[dict[str, Any]]) -> str:
 def build() -> dict[str, Any]:
     head = git("rev-parse", "HEAD")
     tree = git("rev-parse", "HEAD^{tree}")
-    judgments = load_judgments()
+    judgments, judgment_sources = load_judgments()
+    tracked = tracked_files()
+    tracked_set = set(tracked)
     rows: list[dict[str, Any]] = []
     status_counts: dict[str, int] = {}
-    untracked_judgments = sorted(set(judgments) - set(tracked_files()))
+    untracked_judgments = sorted(set(judgments) - tracked_set)
 
-    for path_str in tracked_files():
+    for path_str in tracked:
         path = Path(path_str)
         text_file = is_probably_text(path)
         lexical_score = 0
@@ -193,12 +216,14 @@ def build() -> dict[str, Any]:
         "tracked_file_count": len(rows),
         "semantic_judgment_count": semantic_done,
         "semantic_completion_ratio": (semantic_done / len(rows)) if rows else 1.0,
+        "judgment_sources": judgment_sources,
         "status_counts": dict(sorted(status_counts.items())),
         "untracked_judgments": untracked_judgments,
         "invariants": {
             "every_tracked_file_has_row": True,
             "lexical_absence_never_means_clean": True,
             "semantic_clean_requires_explicit_judgment": True,
+            "duplicate_semantic_judgments_forbidden": True,
             "historical_content_is_preserved_but_authority_paths_must_be_checked": True,
             "operator_project_direction_authority": True,
             "machine_project_direction_authority": False,
@@ -217,6 +242,7 @@ def render_md(report: dict[str, Any]) -> str:
         f"- Tracked files: **{report['tracked_file_count']}**",
         f"- Semantic judgments: **{report['semantic_judgment_count']}**",
         f"- Semantic completion: **{report['semantic_completion_ratio']:.2%}**",
+        f"- Judgment shards: **{len(report['judgment_sources'])}**",
         "",
         "## Status counts",
     ]
@@ -225,7 +251,7 @@ def render_md(report: dict[str, Any]) -> str:
     lines.extend([
         "",
         "## Rule",
-        "Every tracked file is in the audit. Lexical scanning is triage only. A file is never `SCANNED_CLEAN` merely because keywords are absent. Semantic clean status requires an explicit judgment in `audits/akos_mutiny_judgments.v1.json`.",
+        "Every tracked file is in the audit. Lexical scanning is triage only. A file is never `SCANNED_CLEAN` merely because keywords are absent. Semantic clean status requires an explicit judgment in the root judgment file or a chunk shard under `audits/akos_mutiny_judgments.d/`.",
         "",
         "## Highest-risk queue",
         "| status | semantic | lexical | class | path |",
@@ -255,7 +281,7 @@ def main() -> int:
     args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     args.markdown.write_text(render_md(report) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in (
-        "head", "tree", "tracked_file_count", "semantic_judgment_count", "semantic_completion_ratio", "status_counts"
+        "head", "tree", "tracked_file_count", "semantic_judgment_count", "semantic_completion_ratio", "judgment_sources", "status_counts"
     )}, indent=2, sort_keys=True))
     if args.fail_on_confirmed and report["status_counts"].get("MUTINY_CONFIRMED", 0):
         return 2
