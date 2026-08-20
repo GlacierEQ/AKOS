@@ -1,0 +1,87 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgments.v1",
+  "audit_basis": {
+    "repository": "GlacierEQ/AKOS",
+    "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+    "authority_law": "OPERATOR_APEX_TRANSFORMATION_LAW.md",
+    "rule": "Project direction, hierarchy, repository disposition, family-head designation carrying project authority, durable primacy, merge/migration/replacement/retirement/archive/delete/abandonment, and authority-bearing integration decisions remain Operator-only unless explicitly delegated. Execution routing and capability comparison may be autonomous only inside Operator-directed scope and create no project sovereignty."
+  },
+  "judgments": {
+    "governance/apex_projection_evolution.v2.json": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 92,
+      "mutiny_classes": [
+        "AUTOMATIC_MUTATION_SCOPE_LEAK",
+        "SELECTION_TO_PROJECT_MUTATION_RISK"
+      ],
+      "evidence": [
+        "core_law says APEX may refactor, replace, compose, or extend any plane",
+        "selection_defect authorizes replacement/composition of current route",
+        "change classes mark architecture/implementation mutation allowed without an explicit Operator-delegation boundary"
+      ],
+      "distinction": "The anti-freeze, evidence, lineage, donor-preservation, and innovation semantics are valuable. The defect is mutation authority escaping the Operator-authorized operation boundary, not capability evolution itself.",
+      "source_blob": "25e67758d5b3897332aa1f65b2724665f7ca46a6",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve evolution engine; add explicit non-sovereignty and Operator-delegation boundaries to every project-level mutation path."
+    },
+    "tools/validate_apex_capability_evolution.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": [
+        "EXECUTABLE_HIERARCHY_ENFORCEMENT",
+        "MACHINE_FAMILY_HEAD_AUTHORITY",
+        "SELECTION_STATE_ENFORCEMENT"
+      ],
+      "evidence": [
+        "requires family_routing.role from HEAD/SPECIALIST/MEMBER/CHALLENGER/DONOR",
+        "requires head_repository",
+        "HEAD must name itself as head_repository",
+        "HEAD must declare stable_routing_role=true",
+        "non-HEAD may not name itself head_repository",
+        "hard-enforces CURRENT_BEST_REVISABLE for apex and selection"
+      ],
+      "distinction": "Capability routing validation is useful. It becomes mutiny when descriptive/execution roles are mandatory project hierarchy and validator failure enforces that hierarchy.",
+      "source_blob": "e25429002a61045e9fed9ebdf7986db35f2f2614",
+      "reviewed_at": "2026-08-20",
+      "action": "Convert head/role/selection hierarchy checks to descriptive or Operator-designated execution metadata; enforce non-sovereignty instead."
+    },
+    "tools/build_apex_capability_estate_graph.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 98,
+      "mutiny_classes": [
+        "MACHINE_HIERARCHY_MATERIALIZATION",
+        "FAMILY_HEAD_PERSISTENCE",
+        "SELECTION_TOPOLOGY_REIFICATION"
+      ],
+      "evidence": [
+        "builds family nodes with a single head_repository",
+        "role HEAD writes head_repository into durable graph state",
+        "raises on multiple family heads",
+        "sorts HEAD before other members",
+        "declares family_heads_are_routing_and_composition_masters=true",
+        "semantic loss check treats loss/change of family head as review-significant topology"
+      ],
+      "distinction": "A capability graph is valuable. The defect is materializing execution routing labels as a privileged family topology without an Operator-designation boundary.",
+      "source_blob": "b529b5c78d53fab671ccb7bf72e9c057d174c6e6",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve graphing and loss detection; represent coordinators/routes descriptively, track Operator designation separately, and forbid graph-derived project authority."
+    },
+    "tools/apex_progress_checkpoint.py": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 93,
+      "mutiny_classes": [
+        "HIERARCHY_DEPENDENCY",
+        "SELECTION_MODE_ENFORCEMENT"
+      ],
+      "evidence": [
+        "campaign validation requires CURRENT_BEST_REVISABLE",
+        "requires family routing enabled",
+        "checkpoint persists family_routing_mode from head_role"
+      ],
+      "distinction": "Checkpoint provenance and restart semantics are valuable. The defect is making the checkpoint schema depend on a mandatory family-head routing model.",
+      "source_blob": "aef2084a87d0711d7ab25f306998a9d6a569dec1",
+      "reviewed_at": "2026-08-20",
+      "action": "Keep deterministic checkpoints; make routing metadata descriptive and operation-scoped, and remove mandatory project hierarchy semantics."
+    }
+  }
+}
