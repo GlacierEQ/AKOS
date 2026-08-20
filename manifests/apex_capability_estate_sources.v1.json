@@ -1,0 +1,58 @@
+{
+  "schema": "glaciereq.apex-capability-estate-sources.v1",
+  "selection_mode": "CURRENT_BEST_REVISABLE",
+  "sources": [
+    {
+      "repository": "GlacierEQ/spacex-propulsion-monitor",
+      "graph_path": "machine/capability-planes.json",
+      "target_path": "machine/target-contract.json",
+      "raw_graph": "https://raw.githubusercontent.com/GlacierEQ/spacex-propulsion-monitor/main/machine/capability-planes.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-pad-weather-gate",
+      "graph_path": "machine/capability-planes.json",
+      "target_path": "machine/target-contract.json",
+      "raw_graph": "https://raw.githubusercontent.com/GlacierEQ/spacex-pad-weather-gate/main/machine/capability-planes.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-launch-sequencer",
+      "graph_path": "machine/capability-planes.json",
+      "target_path": "machine/target-contract.json",
+      "raw_graph": "https://raw.githubusercontent.com/GlacierEQ/spacex-launch-sequencer/main/machine/capability-planes.json"
+    },
+    {
+      "repository": "GlacierEQ/spacex-orbital-mechanics",
+      "graph_path": "machine/capability-planes.json",
+      "target_path": "machine/target-contract.json",
+      "raw_graph": "https://raw.githubusercontent.com/GlacierEQ/spacex-orbital-mechanics/main/machine/capability-planes.json"
+    }
+  ],
+  "composition_opportunities": [
+    {
+      "id": "environment-to-countdown-policy",
+      "inputs": ["GlacierEQ/spacex-pad-weather-gate", "GlacierEQ/spacex-launch-sequencer"],
+      "objective": "compose bounded environmental status with configurable countdown readiness policy without converting either repository into a permanent owner"
+    },
+    {
+      "id": "health-events-to-constrained-workflow",
+      "inputs": ["GlacierEQ/spacex-propulsion-monitor", "GlacierEQ/spacex-launch-sequencer"],
+      "objective": "compose equipment-health event semantics with constrained workflow and hold/abort research surfaces using synthetic bounded inputs"
+    },
+    {
+      "id": "orbital-planning-to-milestone-events",
+      "inputs": ["GlacierEQ/spacex-orbital-mechanics", "GlacierEQ/spacex-launch-sequencer"],
+      "objective": "compose orbital research outputs with generic milestone-event orchestration for non-operational simulation and engineering research"
+    },
+    {
+      "id": "shared-programmatic-service-plane",
+      "inputs": [
+        "GlacierEQ/spacex-propulsion-monitor",
+        "GlacierEQ/spacex-pad-weather-gate",
+        "GlacierEQ/spacex-launch-sequencer",
+        "GlacierEQ/spacex-orbital-mechanics"
+      ],
+      "objective": "extract reusable programmatic query and event interfaces while preserving domain-specific implementations as separate capability providers"
+    }
+  ],
+  "expansion_rule": "add repositories when they expose validated capability-evolution contracts; graph membership never grants permanent ownership and absence never erases repository value"
+}
