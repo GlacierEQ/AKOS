@@ -1,0 +1,67 @@
+{
+  "objective": "Prepare APEX for a long maximum-progress execution run with family routing, capability composition, provenance, and resumable verification.",
+  "priority": "P1",
+  "completed_changes": [
+    "Created the APEX Maximum Progress Campaign runbook.",
+    "Created a machine-readable campaign manifest with ranked initial queue and restart cursor.",
+    "Created deterministic checkpoint builder and validator.",
+    "Created adversarial checkpoint tests.",
+    "Created a campaign verification workflow that emits restart artifacts."
+  ],
+  "verified_receipts": [
+    {
+      "kind": "github-main-readback",
+      "reference": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md@f60c431b0d3bc62821a292a77e3f522d192c8f2b"
+    },
+    {
+      "kind": "github-main-readback",
+      "reference": "manifests/apex_max_progress_campaign.v1.json@81a85b50c4da5a7ca83b58589337b44c3c01a005"
+    },
+    {
+      "kind": "github-main-readback",
+      "reference": "tools/apex_progress_checkpoint.py@aef2084a87d0711d7ab25f306998a9d6a569dec1"
+    },
+    {
+      "kind": "github-main-readback",
+      "reference": "tests/test_apex_progress_checkpoint.py@706aaab71d02f291829093f691a398df81e54041"
+    }
+  ],
+  "source_heads": [
+    {
+      "repository": "GlacierEQ/AKOS",
+      "sha": "83aa8805f3e9d9dd63af15ee6eb8cce7d57d7b90",
+      "state": "campaign preparation head before checkpoint seed"
+    }
+  ],
+  "family_topology_changes": [
+    "Campaign execution treats stable family heads as routing/composition masters while specialist capability truth remains independently evidence-bound."
+  ],
+  "capability_gains": [
+    "long-run resumability",
+    "machine-ranked initial execution queue",
+    "deterministic checkpoint receipts",
+    "provenance enforcement for completed changes",
+    "family-routing-aware campaign execution"
+  ],
+  "capability_preserved": [
+    "CURRENT_BEST_REVISABLE capability selection",
+    "specialist mastery beneath family heads",
+    "challenger and donor preservation",
+    "original evidence and historical recovery paths"
+  ],
+  "remaining_failures": [
+    "Fresh execution of the new campaign workflow has not yet been observed through the currently exposed GitHub connector.",
+    "Real GlacierEQ family heads still need to be recovered from repository and history evidence rather than guessed."
+  ],
+  "new_discoveries": [
+    "AKOS already contains runs/read_only for historical audited run evidence, so mutable campaign and checkpoint state is kept outside that read-only evidence lane."
+  ],
+  "next_ranked_actions": [
+    "Recover current family topology and real routing heads across highest-value GlacierEQ repositories.",
+    "Bind recovered family topology into the estate capability graph and semantic-loss checks.",
+    "Create provenance-aware inventory of the active data and evidence lake.",
+    "Rank the top three dependency-unlocking implementation packets.",
+    "Execute the strongest packet end to end and emit checkpoint 0001."
+  ],
+  "restart_cursor": "recover-family-topology"
+}
