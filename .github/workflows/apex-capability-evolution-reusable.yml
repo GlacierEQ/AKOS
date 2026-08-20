@@ -1,0 +1,110 @@
+name: APEX Capability Evolution Reusable
+
+on:
+  workflow_call:
+    inputs:
+      graph_path:
+        description: Local APEX capability evolution graph
+        required: false
+        type: string
+        default: machine/capability-planes.json
+      target_path:
+        description: Thin target routing contract
+        required: false
+        type: string
+        default: machine/target-contract.json
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out caller repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch current APEX validator
+        run: |
+          curl --fail --silent --show-error --location \
+            https://raw.githubusercontent.com/GlacierEQ/AKOS/main/tools/validate_apex_capability_evolution.py \
+            --output /tmp/validate_apex_capability_evolution.py
+
+      - name: Validate capability graph
+        env:
+          GRAPH_PATH: ${{ inputs.graph_path }}
+        run: python /tmp/validate_apex_capability_evolution.py "$GRAPH_PATH"
+
+      - name: Validate target routing and emit receipt
+        env:
+          GRAPH_PATH: ${{ inputs.graph_path }}
+          TARGET_PATH: ${{ inputs.target_path }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          graph_path = Path(os.environ['GRAPH_PATH'])
+          target_path = Path(os.environ['TARGET_PATH'])
+          errors: list[str] = []
+          graph = json.loads(graph_path.read_text(encoding='utf-8'))
+          target = json.loads(target_path.read_text(encoding='utf-8'))
+
+          if graph.get('repository') != os.environ['REPOSITORY']:
+              errors.append('graph repository does not match caller repository')
+          if target.get('repository') != os.environ['REPOSITORY']:
+              errors.append('target repository does not match caller repository')
+          if target.get('schema') != 'glaciereq.repo-target-contract.v4':
+              errors.append('target contract must use v4 routing schema')
+          apex = target.get('apex', {})
+          if apex.get('capability_graph') != os.environ['GRAPH_PATH']:
+              errors.append('target contract does not route to the validated graph')
+          if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
+              errors.append('target selection must remain CURRENT_BEST_REVISABLE')
+
+          retired = 'canon' + 'ical'
+          for path in (graph_path, target_path):
+              if retired in path.read_text(encoding='utf-8').lower():
+                  errors.append(f'retired authority vocabulary survives in {path}')
+
+          receipt_body = {
+              'schema': 'glaciereq.apex-capability-evolution-receipt.v1',
+              'repository': os.environ['REPOSITORY'],
+              'head_sha': os.environ['HEAD_SHA'],
+              'graph_path': str(graph_path),
+              'graph_sha256': hashlib.sha256(graph_path.read_bytes()).hexdigest(),
+              'target_path': str(target_path),
+              'target_sha256': hashlib.sha256(target_path.read_bytes()).hexdigest(),
+              'selection_mode': graph.get('selection', {}).get('mode'),
+              'selected_capability_count': len(graph.get('selection', {}).get('capabilities', [])),
+              'challenger_count': len(graph.get('challengers', [])),
+              'donor_count': len(graph.get('capability_donors', [])),
+              'status': 'PASS' if not errors else 'FAIL',
+              'errors': errors,
+          }
+          encoded = json.dumps(receipt_body, sort_keys=True, separators=(',', ':')).encode('utf-8')
+          receipt = {**receipt_body, 'receipt_sha256': hashlib.sha256(encoded).hexdigest()}
+          Path('artifacts').mkdir(exist_ok=True)
+          Path('artifacts/apex-capability-evolution-receipt.json').write_text(
+              json.dumps(receipt, indent=2, sort_keys=True) + '\n', encoding='utf-8'
+          )
+          print(json.dumps(receipt, indent=2, sort_keys=True))
+          if errors:
+              sys.exit(1)
+          PY
+
+      - name: Upload APEX evolution receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-capability-evolution-${{ github.run_id }}
+          path: artifacts/apex-capability-evolution-receipt.json
+          if-no-files-found: error
