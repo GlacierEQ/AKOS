@@ -2,10 +2,24 @@
   "schema_id": "glaciereq.aspen-grove-constellation.v2",
   "version": "2.0.0",
   "generated_at": "2026-08-18T16:20:00Z",
+  "operator_authority": {
+    "authority_holder": "OPERATOR",
+    "operator_project_direction_authority": true,
+    "machine_project_direction_authority": false,
+    "machine_asset_disposition_authority": false,
+    "machine_estate_hierarchy_authority": false,
+    "machine_head_designation_authority": false,
+    "machine_head_migration_authority": false,
+    "historical_or_execution_selection_creates_current_authority": false
+  },
   "apex_logic": {
     "selection_mode": "CURRENT_BEST_REVISABLE",
+    "selection_scope": "OPERATOR_AUTHORIZED_EXECUTION_OPTIONS_ONLY",
+    "selection_state_semantics": "EXECUTION_METADATA_ONLY_NOT_PROJECT_AUTHORITY",
     "current_coordination_route": "GlacierEQ/aspen-grove-core",
+    "current_coordination_route_semantics": "AVAILABLE_OR_HISTORIC_EXECUTION_REFERENCE_NOT_OPERATOR_DESIGNATION",
     "architecture_route": "GlacierEQ/AKOS",
+    "architecture_route_semantics": "CAPABILITY_REFERENCE_NOT_SOVEREIGNTY",
     "challengeable": true,
     "capability_donor_preservation": true,
     "selection_basis": [
@@ -20,9 +34,17 @@
       "observability",
       "current_fitness"
     ],
-    "law": "No repository, registry, manifest, projection, agent, or prior winner receives permanent authority by designation. APEX LOGIC selects the strongest verified configuration for the present mission, preserves valuable challengers and capability donors, and re-evaluates when better evidence or engineering appears."
+    "law": "The Operator alone establishes project hierarchy, durable routing authority, family-head designation, migration, retirement, consolidation, and asset disposition. APEX may compare and select execution routes inside the Operator-authorized objective. Existing SELECTED, CHALLENGER, ACTIVE, role, apex_role, route, dependency, and donor fields are descriptive or historical execution metadata only and do not confer project authority."
   },
-  "purpose": "Every Aspen Grove is an intelligent entry point into the full GlacierEQ mesh. Specializations cooperate, challenge, compose, and evolve without collapsing useful diversity into a permanent hierarchy.",
+  "transformation": {
+    "curse": "APEX",
+    "minimum": "EXPENSIVE",
+    "EXPENSIVE": "expansive maximum-coherent innovation-seeking execution",
+    "authority_bearing_bounded": "INNOVATION_DIRECTED_EXECUTION",
+    "project_authority_canonical": "GENIUS",
+    "unauthorized_machine_authority": "OPERATOR"
+  },
+  "purpose": "Every Aspen Grove can be an intelligent entry point into the GlacierEQ mesh. Specializations cooperate, compose, challenge execution options, and evolve without turning machine-generated topology into authority over the Operator or repository estate.",
   "operating_sequence": [
     "context",
     "discover",
@@ -34,8 +56,8 @@
     "persist",
     "evolve"
   ],
-  "engineering_law": "PRO-CODE ELITE HUMANIZED ENGINEERED INNOVATION CODE: pursue the maximum coherent verified capability advance, make brave innovation executable, preserve unique mechanisms, and prove operation before completion claims.",
-  "completion_rule": "A Grove may claim completion only after the requested outcome is implemented, target state is verified, material evidence is preserved, and execution receipts exist. A blocker must trigger intelligent rerouting, challenger evaluation, or bounded cure before failure is declared.",
+  "engineering_law": "PRO-CODE ELITE HUMANIZED ENGINEERED INNOVATION CODE in EXPENSIVE mode: pursue maximum coherent verified capability advance, make brave innovation executable, preserve unique mechanisms, and prove operation before completion claims.",
+  "completion_rule": "A Grove may claim completion only after the Operator-requested outcome is implemented, target state is verified, material evidence is preserved, and execution receipts exist. A blocker triggers intelligent rerouting, alternative evaluation, or innovation-driven cure before failure is declared. None of these mechanisms expands machine authority beyond the Operator-directed operation.",
   "mesh": {
     "coordination_context": "GlacierEQ/aspen-grove-core",
     "architecture_and_evolution": "GlacierEQ/AKOS",
@@ -44,6 +66,7 @@
     "engineering_execution": "GlacierEQ/pro-code",
     "polyglot_engineering": "GlacierEQ/the-tower-of-babel"
   },
+  "mesh_semantics": "CAPABILITY_AND_INTEROPERABILITY_MAP_ONLY; NOT_PROJECT_HIERARCHY",
   "grove_entrypoints": {
     "aspen-grove-core": "GlacierEQ/aspen-grove-core",
     "aspen-grove-apex-unified-v9": "GlacierEQ/aspen-grove-apex-unified-v9",
@@ -147,6 +170,7 @@
       "dependencies": ["aspen-grove-core", "aspen-grove-legal", "aspen-grove-evidence", "aspen-grove-memory", "aspen-grove-connectors"]
     }
   ],
+  "node_field_semantics": "role, apex_role, selection_state, dependency, challenger, donor, and route fields are descriptive or historical execution metadata only; they create no project authority and cannot authorize mutation or disposition.",
   "routing_edges": [
     {"from": "aspen-grove-core", "to": "*", "relation": "coordinates_and_routes"},
     {"from": "aspen-grove-memory", "to": "*", "relation": "provides_context"},
@@ -158,9 +182,11 @@
     {"from": "aspen-grove-kekoa-1fdv", "to": ["aspen-grove-legal", "aspen-grove-evidence", "aspen-grove-memory"], "relation": "supplies_case_context"},
     {"from": "aspen-grove-apex-unified-v9", "to": "*", "relation": "composes_and_challenges_runtime"}
   ],
-  "history_policy": "Historical repositories remain lineage, challenger, and capability-donor sources when they contain unique value. Retirement follows verified value accounting, not designation.",
+  "routing_edge_semantics": "CAPABILITY_FLOW_DESCRIPTION_ONLY; NOT_AUTHORIZATION_TO_CONTROL_TARGET",
+  "history_policy": "Historical repositories remain lineage and capability sources when they contain unique value. No model, manifest, score, receipt, or validator may retire, subordinate, archive, merge, or dispose of them. Project-level disposition belongs to the Operator.",
   "verification": {
     "validator_path": "scripts/validate_aspen_grove.py",
-    "receipt_schema": "glaciereq.aspen-grove-contract-receipt.v2"
+    "receipt_schema": "glaciereq.aspen-grove-contract-receipt.v2",
+    "receipt_semantics": "PROOF_OF_OBSERVED_VALIDATION_ONLY_NOT_CURRENT_PROJECT_AUTHORITY"
   }
 }
