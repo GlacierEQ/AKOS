@@ -37,7 +37,7 @@ jobs:
           GRAPH_PATH: ${{ inputs.graph_path }}
         run: python /tmp/validate_apex_capability_evolution.py "$GRAPH_PATH"
 
-      - name: Validate target routing and emit receipt
+      - name: Validate active APEX surfaces and emit receipt
         env:
           GRAPH_PATH: ${{ inputs.graph_path }}
           TARGET_PATH: ${{ inputs.target_path }}
@@ -54,9 +54,21 @@ jobs:
 
           graph_path = Path(os.environ['GRAPH_PATH'])
           target_path = Path(os.environ['TARGET_PATH'])
+          active_paths = [
+              graph_path,
+              target_path,
+              Path('machine/excellence-state.json'),
+              Path('machine/excellence-scores.json'),
+              Path('scripts/verify_public_surface.py'),
+              Path('scripts/operate.py'),
+              Path('README.md'),
+              Path('AKOS.md'),
+          ]
           errors: list[str] = []
           graph = json.loads(graph_path.read_text(encoding='utf-8'))
           target = json.loads(target_path.read_text(encoding='utf-8'))
+          excellence = json.loads(Path('machine/excellence-state.json').read_text(encoding='utf-8'))
+          scores = json.loads(Path('machine/excellence-scores.json').read_text(encoding='utf-8'))
 
           if graph.get('repository') != os.environ['REPOSITORY']:
               errors.append('graph repository does not match caller repository')
@@ -70,25 +82,66 @@ jobs:
           if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
               errors.append('target selection must remain CURRENT_BEST_REVISABLE')
 
+          if excellence.get('schema') != 'glaciereq.repo-excellence-state.v3':
+              errors.append('excellence state must use evolvable v3 schema')
+          if excellence.get('selection_state') != 'CURRENT_BEST_REVISABLE':
+              errors.append('excellence state selection must remain revisable')
+          if excellence.get('selection_challengeable') is not True:
+              errors.append('excellence state selection must remain challengeable')
+          if excellence.get('capability_donor_preservation') is not True:
+              errors.append('excellence state must preserve capability donors')
+          if excellence.get('target_state') != 'ACTIVE_FRONTIER':
+              errors.append('target state must remain an active frontier')
+
+          if scores.get('schema') != 'glaciereq.repo-excellence-scores.v2':
+              errors.append('fitness scores must use v2 schema')
+          if scores.get('scoring_mode') != 'OBJECTIVE_RELATIVE_MULTIDIMENSIONAL':
+              errors.append('fitness scoring must remain objective-relative and multidimensional')
+          if scores.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
+              errors.append('fitness selection mode must remain revisable')
+          if scores.get('selection', {}).get('challengeable') is not True:
+              errors.append('fitness selection must remain challengeable')
+
           retired = 'canon' + 'ical'
-          for path in (graph_path, target_path):
-              if retired in path.read_text(encoding='utf-8').lower():
+          retired_contract = 'projection_non_interference.v1'
+          retired_markers = (
+              'governance_authority',
+              'TARGET_CONTRACT_FROZEN',
+              'CANONICAL_POSITION_RESOLVED'.replace('CANONICAL', 'CANON' + 'ICAL'),
+              'PROMOTED_LEAF',
+          )
+          active_hashes = {}
+          for path in active_paths:
+              if not path.is_file():
+                  errors.append(f'missing active APEX surface: {path}')
+                  continue
+              data = path.read_bytes()
+              text = data.decode('utf-8', errors='replace')
+              lowered = text.lower()
+              if retired in lowered:
                   errors.append(f'retired authority vocabulary survives in {path}')
+              if retired_contract in text:
+                  errors.append(f'retired freeze contract survives in {path}')
+              for marker in retired_markers:
+                  if marker in text:
+                      errors.append(f'retired control marker {marker!r} survives in {path}')
+              active_hashes[str(path)] = hashlib.sha256(data).hexdigest()
 
           receipt_body = {
-              'schema': 'glaciereq.apex-capability-evolution-receipt.v1',
+              'schema': 'glaciereq.apex-capability-evolution-receipt.v2',
               'repository': os.environ['REPOSITORY'],
               'head_sha': os.environ['HEAD_SHA'],
               'graph_path': str(graph_path),
-              'graph_sha256': hashlib.sha256(graph_path.read_bytes()).hexdigest(),
               'target_path': str(target_path),
-              'target_sha256': hashlib.sha256(target_path.read_bytes()).hexdigest(),
+              'active_surface_sha256': active_hashes,
               'selection_mode': graph.get('selection', {}).get('mode'),
               'selected_capability_count': len(graph.get('selection', {}).get('capabilities', [])),
               'challenger_count': len(graph.get('challengers', [])),
               'donor_count': len(graph.get('capability_donors', [])),
+              'target_count': len(graph.get('target', {}).get('items', [])),
+              'fitness_mode': scores.get('scoring_mode'),
               'status': 'PASS' if not errors else 'FAIL',
-              'errors': errors,
+              'errors': sorted(set(errors)),
           }
           encoded = json.dumps(receipt_body, sort_keys=True, separators=(',', ':')).encode('utf-8')
           receipt = {**receipt_body, 'receipt_sha256': hashlib.sha256(encoded).hexdigest()}
