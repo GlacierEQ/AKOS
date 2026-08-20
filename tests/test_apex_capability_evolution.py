@@ -84,8 +84,61 @@ def valid_contract() -> dict:
     }
 
 
+def family_head_contract() -> dict:
+    payload = valid_contract()
+    payload["family_routing"] = {
+        "family_id": "example-family",
+        "role": "HEAD",
+        "head_repository": "GlacierEQ/example",
+        "mastered_capabilities": [
+            "family-topology-discovery",
+            "capability-routing",
+            "multi-member-composition",
+            "evidence-aggregation",
+            "recovery-routing",
+        ],
+        "routable_capabilities": ["capability-a", "capability-b"],
+        "invocation_surfaces": ["scripts/operate.py"],
+        "routing_privilege": "ROUTING_COMPOSITION_ONLY",
+        "capability_truth_privilege": False,
+        "stable_routing_role": True,
+        "head_implementation_revisable": True,
+    }
+    return payload
+
+
 def test_valid_capability_evolution_contract_passes() -> None:
     assert validate_contract(valid_contract()) == []
+
+
+def test_valid_family_head_passes() -> None:
+    assert validate_contract(family_head_contract()) == []
+
+
+def test_family_head_has_routing_not_truth_privilege() -> None:
+    payload = family_head_contract()
+    payload["family_routing"]["capability_truth_privilege"] = True
+    assert "family_routing.capability_truth_privilege must be false" in validate_contract(payload)
+
+
+def test_family_head_requires_composition_mastery() -> None:
+    payload = family_head_contract()
+    payload["family_routing"]["mastered_capabilities"].remove("multi-member-composition")
+    errors = validate_contract(payload)
+    assert any("family HEAD missing routing mastery" in error for error in errors)
+
+
+def test_family_head_must_route_to_itself() -> None:
+    payload = family_head_contract()
+    payload["family_routing"]["head_repository"] = "GlacierEQ/other"
+    assert "family HEAD must name itself as head_repository" in validate_contract(payload)
+
+
+def test_non_head_cannot_self_appoint_as_head() -> None:
+    payload = family_head_contract()
+    payload["family_routing"]["role"] = "SPECIALIST"
+    errors = validate_contract(payload)
+    assert "non-HEAD family member may not name itself as head_repository" in errors
 
 
 def test_non_challengeable_selection_fails() -> None:
