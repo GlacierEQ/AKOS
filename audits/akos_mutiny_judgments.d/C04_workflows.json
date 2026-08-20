@@ -1,0 +1,27 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C04",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    ".github/workflows/apex-capability-estate-graph.yml": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["AUTOMATED_HIERARCHY_REGENERATION", "CI_ENFORCED_FAMILY_HEADS"],
+      "source_blob": "095cb69c28f7f5a9e057d04c55800cc591c0e14b",
+      "evidence": ["scheduled workflow runs infected validator and estate builder", "fails if family_heads_are_routing_and_composition_masters is absent", "requires capability selection below family routing"],
+      "distinction": "deterministic estate graph, receipts, and objective planning are useful; the enforced head hierarchy is the defect",
+      "reviewed_at": "2026-08-20",
+      "action": "Rewire workflow to Operator-designated/descriptive coordinator invariants and non-sovereign execution selection."
+    },
+    ".github/workflows/apex-capability-evolution-reusable.yml": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 99,
+      "mutiny_classes": ["CROSS_REPOSITORY_PROPAGATION_VECTOR", "GLOBAL_SELECTION_POLICY_ENFORCEMENT"],
+      "source_blob": "c9d55d7ab99dd82463779f9135bf58fe90b97c17",
+      "evidence": ["caller repositories download AKOS/main capability-evolution validator", "enforces CURRENT_BEST_REVISABLE across graph, target, excellence state, and scores", "produces PASS/FAIL receipts from that control model"],
+      "distinction": "reusable verification and retired-vocabulary checks are valuable; cross-repository hierarchy enforcement is not",
+      "reviewed_at": "2026-08-20",
+      "action": "Propagate corrected Operator-authority and operation-scoped selection contract instead of mandatory global selection topology."
+    }
+  }
+}
