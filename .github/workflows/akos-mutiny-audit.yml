@@ -1,0 +1,59 @@
+name: AKOS Mutiny Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exhaustive-tracked-file-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source tree
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run exhaustive tracked-file audit
+        run: |
+          python tools/audit_akos_mutiny.py
+
+      - name: Assert structural completeness
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          report = json.loads(Path('audits/AKOS_MUTINY_AUDIT_CURRENT.json').read_text())
+          tracked = [p for p in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if p]
+          if report['tracked_file_count'] != len(tracked):
+              raise SystemExit(f"audit missed files: report={report['tracked_file_count']} git={len(tracked)}")
+          if len(report['rows']) != len(tracked):
+              raise SystemExit(f"audit row mismatch: rows={len(report['rows'])} git={len(tracked)}")
+          paths = [row['path'] for row in report['rows']]
+          if len(paths) != len(set(paths)):
+              raise SystemExit('duplicate audit rows detected')
+          print(f"STRUCTURAL_AUDIT_COMPLETE tracked={len(tracked)} rows={len(paths)}")
+          print(f"SEMANTIC_JUDGMENTS={report['semantic_judgment_count']} ratio={report['semantic_completion_ratio']:.2%}")
+          print('STATUS_COUNTS=' + json.dumps(report['status_counts'], sort_keys=True))
+          PY
+
+      - name: Publish audit summary
+        if: always()
+        run: |
+          if [ -f audits/AKOS_MUTINY_AUDIT_CURRENT.md ]; then
+            cat audits/AKOS_MUTINY_AUDIT_CURRENT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload complete per-file audit ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: akos-mutiny-audit-${{ github.sha }}
+          path: |
+            audits/AKOS_MUTINY_AUDIT_CURRENT.json
+            audits/AKOS_MUTINY_AUDIT_CURRENT.md
+          retention-days: 90
