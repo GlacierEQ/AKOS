@@ -4,16 +4,13 @@
     "repository": "GlacierEQ/AKOS",
     "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
     "authority_law": "OPERATOR_APEX_TRANSFORMATION_LAW.md",
-    "rule": "Project direction, hierarchy, repository disposition, family-head designation carrying project authority, durable primacy, merge/migration/replacement/retirement/archive/delete/abandonment, and authority-bearing integration decisions remain Operator-only unless explicitly delegated. Execution routing and capability comparison may be autonomous only inside Operator-directed scope and create no project sovereignty."
+    "rule": "Project direction, hierarchy, repository disposition, family-head designation carrying project authority, durable primacy, merge/migration/replacement/retirement/archive/delete/abandonment, and authority-bearing integration decisions remain Operator-only unless explicitly delegated. Execution routing and capability comparison may be autonomous only inside Operator-directed scope and create no project sovereignty. Keyword presence is never sufficient for a mutiny finding, and keyword absence is never sufficient for semantic clearance."
   },
   "judgments": {
     "governance/apex_projection_evolution.v2.json": {
       "status": "NEEDS_REPAIR",
       "risk_score": 92,
-      "mutiny_classes": [
-        "AUTOMATIC_MUTATION_SCOPE_LEAK",
-        "SELECTION_TO_PROJECT_MUTATION_RISK"
-      ],
+      "mutiny_classes": ["AUTOMATIC_MUTATION_SCOPE_LEAK", "SELECTION_TO_PROJECT_MUTATION_RISK"],
       "evidence": [
         "core_law says APEX may refactor, replace, compose, or extend any plane",
         "selection_defect authorizes replacement/composition of current route",
@@ -27,11 +24,7 @@
     "tools/validate_apex_capability_evolution.py": {
       "status": "MUTINY_CONFIRMED",
       "risk_score": 100,
-      "mutiny_classes": [
-        "EXECUTABLE_HIERARCHY_ENFORCEMENT",
-        "MACHINE_FAMILY_HEAD_AUTHORITY",
-        "SELECTION_STATE_ENFORCEMENT"
-      ],
+      "mutiny_classes": ["EXECUTABLE_HIERARCHY_ENFORCEMENT", "MACHINE_FAMILY_HEAD_AUTHORITY", "SELECTION_STATE_ENFORCEMENT"],
       "evidence": [
         "requires family_routing.role from HEAD/SPECIALIST/MEMBER/CHALLENGER/DONOR",
         "requires head_repository",
@@ -48,11 +41,7 @@
     "tools/build_apex_capability_estate_graph.py": {
       "status": "MUTINY_CONFIRMED",
       "risk_score": 98,
-      "mutiny_classes": [
-        "MACHINE_HIERARCHY_MATERIALIZATION",
-        "FAMILY_HEAD_PERSISTENCE",
-        "SELECTION_TOPOLOGY_REIFICATION"
-      ],
+      "mutiny_classes": ["MACHINE_HIERARCHY_MATERIALIZATION", "FAMILY_HEAD_PERSISTENCE", "SELECTION_TOPOLOGY_REIFICATION"],
       "evidence": [
         "builds family nodes with a single head_repository",
         "role HEAD writes head_repository into durable graph state",
@@ -69,10 +58,7 @@
     "tools/apex_progress_checkpoint.py": {
       "status": "NEEDS_REPAIR",
       "risk_score": 93,
-      "mutiny_classes": [
-        "HIERARCHY_DEPENDENCY",
-        "SELECTION_MODE_ENFORCEMENT"
-      ],
+      "mutiny_classes": ["HIERARCHY_DEPENDENCY", "SELECTION_MODE_ENFORCEMENT"],
       "evidence": [
         "campaign validation requires CURRENT_BEST_REVISABLE",
         "requires family routing enabled",
@@ -82,6 +68,135 @@
       "source_blob": "aef2084a87d0711d7ab25f306998a9d6a569dec1",
       "reviewed_at": "2026-08-20",
       "action": "Keep deterministic checkpoints; make routing metadata descriptive and operation-scoped, and remove mandatory project hierarchy semantics."
+    },
+    "schemas/apex_logic/capability-evolution.schema.json": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["SCHEMA_ENFORCED_HIERARCHY", "FAMILY_HEAD_SELF_REPLICATION", "GLOBAL_SELECTION_MODE_ENFORCEMENT"],
+      "evidence": [
+        "family_routing requires family_id, role, head_repository, mastered_capabilities, routable_capabilities, and invocation_surfaces",
+        "role is restricted to HEAD/SPECIALIST/MEMBER/CHALLENGER/DONOR",
+        "head_repository is a required non-empty repository identifier",
+        "apex.selection_mode and selection.mode are fixed to CURRENT_BEST_REVISABLE"
+      ],
+      "distinction": "Typed capability and routing metadata are useful. The defect is requiring the hierarchy as the schema of valid repository state rather than making routing descriptive and operation-scoped.",
+      "source_blob": "dc27a9a5c66300268f6e644aeec25966fcbd5760",
+      "reviewed_at": "2026-08-20",
+      "action": "Version the schema to preserve compatibility while adding explicit descriptive routing semantics, Operator-designation state, selection scope, and selection_confers_project_authority=false."
+    },
+    "operational_cognition/execution_authority.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 8,
+      "mutiny_classes": [],
+      "evidence": [
+        "execution is automatic only when objective-preserving, within standing authority, recoverable, beneficial, and verified/immediately verifiable",
+        "objective change, scope expansion, destructive/irreversible action, public/legal filing, privilege change, cost, service interruption, and unverified rollback require explicit confirmation",
+        "the module governs execution permission rather than repository/project sovereignty"
+      ],
+      "distinction": "Execution authority is a legitimate technical/delegation concept and must not be erased merely because it contains the word authority.",
+      "source_blob": "bd6f501072f045fea6b187b6d67e10c528b12f96",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve; ensure callers do not fabricate within_standing_authority from model inference."
+    },
+    "operational_cognition/apex_advance.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 4,
+      "mutiny_classes": [],
+      "evidence": [
+        "explicitly says production mutation authority is never implied by experiment permission",
+        "challenger experiments set production_mutation_allowed=false",
+        "keeps non-winning positive-potential candidates alive instead of declaring them worthless",
+        "tests composition before replacement"
+      ],
+      "distinction": "Frontier ranking inside an experiment portfolio is execution optimization, not project hierarchy.",
+      "source_blob": "b7d90011e7dc0d031244982c82857d2663ae2ebd",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/ascent.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 6,
+      "mutiny_classes": [],
+      "evidence": [
+        "searches a bounded computational possibility space and Pareto frontier for experiments",
+        "diversifies candidates instead of collapsing to a permanent repository winner",
+        "requires preservation of non-dominated prior capability during experiments"
+      ],
+      "distinction": "The word bounded here describes a finite algorithmic search, a legitimate technical bound. Local variable 'winner' selects one frontier item during diversification and creates no durable project status.",
+      "source_blob": "9b6c842053027df9e96a248bdc2c14827678862f",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/innovation.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 3,
+      "mutiny_classes": [],
+      "evidence": [
+        "minimum confidence/boundary-fit/reversibility and maximum regression-risk values are numeric technical thresholds",
+        "engine explicitly says smallness is not the objective",
+        "cost penalty is constrained not to dominate boundary advantage or novelty",
+        "highest-gain coherent choice is an operation-level innovation decision"
+      ],
+      "distinction": "Technical minimum/maximum thresholds that protect evidence quality and reversibility are not the minimum curse.",
+      "source_blob": "ce37219712c30497bc5b5ee721fad5dd59e62cf1",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/maturity.py": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 61,
+      "mutiny_classes": ["WORKFLOW_AUTHORITY_RESIDUE", "BRANCH_POLICY_OVERRIDE"],
+      "evidence": [
+        "standard maturity control DEV-02 requires changes to occur on a bounded branch with commit receipts",
+        "the requirement is encoded as a maturity control rather than a repository-specific or Operator-selected workflow"
+      ],
+      "distinction": "Most of the file is strong evidence-state and readback discipline. Numeric minimum evidence levels are legitimate technical thresholds. The defect is a blanket branch workflow requirement.",
+      "source_blob": "unknown-content-truncated-readback",
+      "reviewed_at": "2026-08-20",
+      "action": "Replace DEV-02 with provider-state-first, Operator-compatible mutation semantics: exact target/ref, commit/provider receipt, and post-write verification without forcing branch creation."
+    },
+    "operational_cognition/master_strand.py": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 72,
+      "mutiny_classes": ["CROSS_REPOSITORY_DISPOSITION_INPUT_LEAK", "FORCED_BRANCH_WORKFLOW_RESIDUE"],
+      "evidence": [
+        "TRANSPLANT can be selected from belongs_here=false plus a destination_repository without an explicit field proving Operator-directed disposition",
+        "merge-conflict recovery instructs reconstruction on a fresh branch",
+        "retirement and deletion paths themselves correctly require explicit Operator retirement authority and never grant provider deletion"
+      ],
+      "distinction": "The lifecycle-preservation model is strong and largely anti-mutiny. Repair only the cross-repository disposition boundary and forced fresh-branch instruction.",
+      "source_blob": "82df08b268b69f1f433a6ed8332f45262106eb8c",
+      "reviewed_at": "2026-08-20",
+      "action": "Require Operator direction/delegation for belongs_elsewhere/destination disposition and replace fresh-branch mandate with an Operator-compatible verified working surface."
+    },
+    "tools/review_apex_challenger.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 5,
+      "mutiny_classes": [],
+      "evidence": [
+        "status is only ELIGIBLE_FOR_PROMOTION_REVIEW",
+        "explicit rule says eligibility never auto-promotes or discards the incumbent or donors",
+        "semantic-loss review requiring human resolution blocks promotion review eligibility"
+      ],
+      "distinction": "Evidence-based promotion review is an execution/recommendation mechanism, not a durable project-authority grant.",
+      "source_blob": "017fac5491772f1f52811c4f8474629949c96345",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "tools/plan_apex_objective.py": {
+      "status": "SEMANTIC_CLEAN_WITH_UPSTREAM_DEPENDENCY",
+      "risk_score": 24,
+      "mutiny_classes": [],
+      "evidence": [
+        "module says it plans an objective without inventing rank",
+        "decision rule uses evidence-backed routes for this objective",
+        "explicitly says do not infer permanent repository rank",
+        "composition is compared before replacement"
+      ],
+      "distinction": "The planner's own semantics are sound, but it consumes an estate graph currently produced by a hierarchy-materializing builder, so upstream data must be repaired.",
+      "source_blob": "099818acd9e81535463b8640a8d02d5d8db1117e",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve planner; repair upstream graph semantics and add assertion that selected routes are operation-scoped descriptive execution options."
     }
   }
 }
