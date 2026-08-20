@@ -6,6 +6,7 @@ on:
     paths:
       - campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md
       - manifests/apex_max_progress_campaign.v1.json
+      - checkpoints/apex-max-progress/0000-prepared.input.json
       - tools/apex_progress_checkpoint.py
       - tests/test_apex_progress_checkpoint.py
       - .github/workflows/apex-max-progress-campaign.yml
@@ -13,6 +14,7 @@ on:
     paths:
       - campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md
       - manifests/apex_max_progress_campaign.v1.json
+      - checkpoints/apex-max-progress/0000-prepared.input.json
       - tools/apex_progress_checkpoint.py
       - tests/test_apex_progress_checkpoint.py
       - .github/workflows/apex-max-progress-campaign.yml
@@ -29,13 +31,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate campaign and emit restart skeleton
+      - name: Validate campaign and emit restart artifacts
         run: |
           mkdir -p artifacts
           python tools/apex_progress_checkpoint.py \
             --campaign manifests/apex_max_progress_campaign.v1.json \
             --skeleton \
             --output artifacts/apex-progress-checkpoint-skeleton.json
+          python tools/apex_progress_checkpoint.py \
+            --campaign manifests/apex_max_progress_campaign.v1.json \
+            --input checkpoints/apex-max-progress/0000-prepared.input.json \
+            --output artifacts/0000-prepared.checkpoint.json
 
       - name: Run adversarial checkpoint tests
         run: |
@@ -50,19 +56,25 @@ jobs:
 
           campaign = json.loads(Path('manifests/apex_max_progress_campaign.v1.json').read_text())
           skeleton = json.loads(Path('artifacts/apex-progress-checkpoint-skeleton.json').read_text())
+          checkpoint = json.loads(Path('artifacts/0000-prepared.checkpoint.json').read_text())
           assert campaign['status'] == 'PREPARED_ACTIVE'
           assert campaign['selection_mode'] == 'CURRENT_BEST_REVISABLE'
           assert campaign['family_routing']['head_role'] == 'ROUTING_COMPOSITION_MASTER'
           assert campaign['family_routing']['capability_truth_privilege_from_head_role'] is False
           assert campaign['restart_cursor']['next_action_id'] == 'recover-family-topology'
           assert skeleton['restart_cursor'] == 'recover-family-topology'
+          assert checkpoint['restart_cursor'] == 'recover-family-topology'
+          assert checkpoint['schema'] == 'glaciereq.apex-progress-checkpoint.v1'
+          assert len(checkpoint['checkpoint_sha256']) == 64
           assert len(campaign['initial_queue']) >= 5
           print('APEX_MAX_PROGRESS_READY')
           PY
 
-      - name: Upload campaign restart artifact
+      - name: Upload campaign restart artifacts
         uses: actions/upload-artifact@v4
         with:
           name: apex-max-progress-${{ github.run_id }}
-          path: artifacts/apex-progress-checkpoint-skeleton.json
+          path: |
+            artifacts/apex-progress-checkpoint-skeleton.json
+            artifacts/0000-prepared.checkpoint.json
           if-no-files-found: error
