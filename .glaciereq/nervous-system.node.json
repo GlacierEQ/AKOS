@@ -3,11 +3,23 @@
   "nervous_system_schema_id": "glaciereq.nervous-system.v2",
   "repository": "GlacierEQ/AKOS",
   "role": "architecture_evidence_adjustment_evolution",
+  "role_semantics": "DESCRIPTIVE_CAPABILITY_METADATA_ONLY",
   "apex_role": "ACTIVE_ARCHITECTURE_AND_EVOLUTION_ROUTE",
+  "apex_role_semantics": "DESCRIPTIVE_CAPABILITY_METADATA_ONLY",
   "apex_manifest": "https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.nervous-system.v2.json",
   "selection_mode": "CURRENT_BEST_REVISABLE",
+  "selection_scope": "OPERATOR_AUTHORIZED_EXECUTION_OPTIONS_ONLY",
+  "selection_confers_project_authority": false,
   "challengeable": true,
   "capability_donor_preservation": true,
   "operator_objective_precedence": true,
+  "operator_authority": {
+    "authority_holder": "OPERATOR",
+    "operator_project_direction_authority": true,
+    "machine_project_direction_authority": false,
+    "machine_asset_disposition_authority": false,
+    "machine_estate_hierarchy_authority": false,
+    "historical_receipt_creates_current_authority": false
+  },
   "operating_sequence": ["context", "discover", "compare", "cure", "innovate", "execute", "verify", "persist", "evolve"]
 }
