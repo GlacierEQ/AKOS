@@ -1,0 +1,27 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C03",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "manifests/apex_max_progress_campaign.v1.json": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["MACHINE_HEAD_RECOVERY", "EVIDENCE_TO_PROJECT_HIERARCHY", "HEAD_STRENGTHENING_AS_MASTER"],
+      "source_blob": "81a85b50c4da5a7ca83b58589337b44c3c01a005",
+      "evidence": ["recover_heads_from_evidence=true", "head_role=ROUTING_COMPOSITION_MASTER", "workstream says recover routing heads then strengthen heads as composition masters", "proof includes family head preservation"],
+      "distinction": "estate inventory, proof acceleration, self-repair, and donor preservation remain valuable",
+      "reviewed_at": "2026-08-20",
+      "action": "Replace machine head recovery with Operator-designated coordinator state and descriptive route discovery."
+    },
+    "manifests/families/FAM-AKOS.yaml": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "6f773385eff3334669c389e8df7e4f6ce60d94b6",
+      "evidence": ["describes family purpose and member IDs", "contains no head designation, rank, disposal, or machine mutation authority"],
+      "distinction": "descriptive membership is not hierarchy authority",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    }
+  }
+}
