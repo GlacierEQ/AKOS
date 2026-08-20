@@ -1,0 +1,118 @@
+{
+  "schema": "glaciereq.apex-max-progress-campaign.v1",
+  "campaign_id": "apex-max-progress-2026-08",
+  "status": "PREPARED_ACTIVE",
+  "selection_mode": "CURRENT_BEST_REVISABLE",
+  "family_routing": {
+    "enabled": true,
+    "head_role": "ROUTING_COMPOSITION_MASTER",
+    "capability_truth_privilege_from_head_role": false,
+    "recover_heads_from_evidence": true
+  },
+  "fitness_dimensions": [
+    "mission_impact",
+    "capability_gain",
+    "dependency_unlock",
+    "family_leverage",
+    "evidence_gain",
+    "automation_gain",
+    "recovery_gain",
+    "implementation_cost",
+    "semantic_loss_risk",
+    "verification_uncertainty"
+  ],
+  "required_checkpoint_fields": [
+    "objective",
+    "priority",
+    "completed_changes",
+    "verified_receipts",
+    "source_heads",
+    "family_topology_changes",
+    "capability_gains",
+    "capability_preserved",
+    "remaining_failures",
+    "new_discoveries",
+    "next_ranked_actions",
+    "restart_cursor"
+  ],
+  "workstreams": [
+    {
+      "id": "family-recovery",
+      "priority": "P1",
+      "objective": "Recover real repository families and routing heads, then strengthen heads as composition masters.",
+      "acceptance": "Family-level objectives can use multiple specialists through one head without capability loss."
+    },
+    {
+      "id": "estate-data-lake",
+      "priority": "P1",
+      "objective": "Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance.",
+      "acceptance": "High-value material is discoverable and original evidence remains distinguishable from derivatives."
+    },
+    {
+      "id": "capability-evolution",
+      "priority": "P1",
+      "objective": "Propagate capability graphs, family routing, challengers, donors, frontier, and semantic-loss checks.",
+      "acceptance": "High-value families expose current selections, proof, challengers, donors, targets, and recovery state."
+    },
+    {
+      "id": "cross-family-composition",
+      "priority": "P1",
+      "objective": "Compose family heads through receipt-level interfaces instead of flattening repositories.",
+      "acceptance": "One objective can traverse multiple heads and return a coherent evidence-bearing result."
+    },
+    {
+      "id": "proof-acceleration",
+      "priority": "P2",
+      "objective": "Close evidence gaps on strong existing implementations with adversarial tests and exact-source receipts.",
+      "acceptance": "Strong capability can be promoted by fresh proof without losing implementation depth."
+    },
+    {
+      "id": "automation-self-repair",
+      "priority": "P2",
+      "objective": "Automate state reconstruction, stale-control detection, topology drift, freshness checks, and restart receipts.",
+      "acceptance": "Future runs spend measurably less effort reconstructing known state."
+    }
+  ],
+  "initial_queue": [
+    {
+      "rank": 1,
+      "id": "recover-family-topology",
+      "priority": "P1",
+      "action": "Inspect high-value GlacierEQ repositories and history to recover family membership and real routing heads.",
+      "proof_required": ["source refs", "head rationale", "member capability map"]
+    },
+    {
+      "rank": 2,
+      "id": "bind-family-estate-graph",
+      "priority": "P1",
+      "action": "Bind recovered families to the APEX estate graph and semantic-loss checks.",
+      "proof_required": ["graph readback", "family head preservation test", "member preservation test"]
+    },
+    {
+      "rank": 3,
+      "id": "inventory-evidence-lake",
+      "priority": "P1",
+      "action": "Create provenance-aware inventory of active repositories, archives, cloud stores, evidence packs, indexes, and unprocessed assets.",
+      "proof_required": ["inventory artifact", "source/derivative distinction", "restart-safe processing state"]
+    },
+    {
+      "rank": 4,
+      "id": "select-top-unlock-packets",
+      "priority": "P1",
+      "action": "Rank the top three dependency-unlocking implementation packets using the campaign fitness dimensions.",
+      "proof_required": ["fitness rationale", "dependencies", "expected capability gain"]
+    },
+    {
+      "rank": 5,
+      "id": "execute-first-packet",
+      "priority": "P1",
+      "action": "Execute the strongest packet from reconstruction through downstream verification and checkpoint receipt.",
+      "proof_required": ["source mutation", "tests", "downstream readback", "checkpoint"]
+    }
+  ],
+  "restart_cursor": {
+    "state": "READY_FOR_FAMILY_TOPOLOGY_RECOVERY",
+    "next_action_id": "recover-family-topology",
+    "runbook": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md"
+  }
+}
