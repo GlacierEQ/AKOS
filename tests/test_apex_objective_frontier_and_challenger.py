@@ -1,0 +1,165 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name: str, rel: str):
+    path = ROOT / rel
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+planner = load("plan_apex_objective", "tools/plan_apex_objective.py")
+frontier = load("extract_apex_frontier_work", "tools/extract_apex_frontier_work.py")
+reviewer = load("review_apex_challenger", "tools/review_apex_challenger.py")
+
+
+def estate_graph() -> dict:
+    return {
+        "schema": "glaciereq.apex-capability-estate-graph.v1",
+        "selection_mode": "CURRENT_BEST_REVISABLE",
+        "graph_sha256": "g" * 64,
+        "capabilities": {
+            "cap-a": {
+                "selections": [{
+                    "repository": "GlacierEQ/a",
+                    "implementation_refs": ["src/a.py"],
+                    "evidence_refs": ["proof:a"],
+                    "reason": "verified route",
+                    "known_limits": ["bounded fixture"],
+                }],
+                "challengers": [{
+                    "repository": "GlacierEQ/a",
+                    "capability": "cap-a",
+                    "state": "RESEARCH_CHALLENGER",
+                    "source_refs": ["src/challenger.py"],
+                    "promotion_requires": ["benchmark", "adversarial tests"],
+                }],
+                "donors": [{
+                    "repository": "GlacierEQ/b",
+                    "source": "src/donor.py",
+                    "unique_value": ["cap-a"],
+                    "preserve": True,
+                }],
+                "targets": [],
+            },
+            "cap-frontier": {
+                "selections": [],
+                "challengers": [],
+                "donors": [],
+                "targets": [{
+                    "repository": "GlacierEQ/c",
+                    "capability": "cap-frontier",
+                    "state": "UNVERIFIED_TARGET",
+                    "origin": "design",
+                    "note": "future work",
+                }],
+            },
+        },
+    }
+
+
+def test_objective_planner_uses_selected_route_and_exposes_composition_pressure() -> None:
+    objective = {
+        "schema": "glaciereq.apex-objective.v1",
+        "objective_id": "o1",
+        "required_capabilities": [{"capability": "cap-a", "priority": "P0", "required": True}],
+    }
+    plan = planner.plan_objective(estate_graph(), objective)
+    assert plan["ready_for_execution"] is True
+    assert plan["required_gaps"] == []
+    assert plan["capabilities"][0]["state"] == "SELECTED_ROUTE_AVAILABLE"
+    assert plan["capabilities"][0]["fitness_indicators"]["challenger_count"] == 1
+    assert plan["composition_candidates"][0]["donor_repositories"] == ["GlacierEQ/b"]
+    assert len(plan["plan_sha256"]) == 64
+
+
+def test_objective_planner_blocks_required_frontier_gap() -> None:
+    objective = {
+        "schema": "glaciereq.apex-objective.v1",
+        "objective_id": "o2",
+        "required_capabilities": [{"capability": "cap-frontier", "priority": "P0", "required": True}],
+    }
+    plan = planner.plan_objective(estate_graph(), objective)
+    assert plan["ready_for_execution"] is False
+    assert plan["required_gaps"] == ["cap-frontier"]
+    assert plan["capabilities"][0]["state"] == "TARGET_FRONTIER_GAP"
+
+
+def test_frontier_extractor_prioritizes_challenger_and_target_work() -> None:
+    work = frontier.extract_work(estate_graph())
+    kinds = {row["kind"] for row in work["items"]}
+    assert kinds == {"CHALLENGER_ADVANCEMENT", "TARGET_FRONTIER_ADVANCEMENT"}
+    assert any(row["capability"] == "cap-a" and row["proof_required"] for row in work["items"])
+    assert any(row["capability"] == "cap-frontier" for row in work["items"])
+    assert len(work["work_queue_sha256"]) == 64
+
+
+def challenger_contract() -> dict:
+    return {
+        "repository": "GlacierEQ/a",
+        "selection": {"capabilities": [{"capability": "cap-a", "implementation_refs": ["src/a.py"]}]},
+        "challengers": [{
+            "capability": "cap-a",
+            "state": "RESEARCH_CHALLENGER",
+            "source_refs": ["src/challenger.py"],
+            "promotion_requires": ["benchmark", "adversarial tests"],
+        }],
+    }
+
+
+def test_challenger_not_ready_when_declared_proof_missing() -> None:
+    evidence = {
+        "schema": "glaciereq.apex-challenger-evidence.v1",
+        "challenger_head_sha": "c1",
+        "current_selection_head_sha": "s1",
+        "satisfied_requirements": ["benchmark"],
+        "proof_refs": ["proof:1"],
+        "benchmark_refs": ["bench:1"],
+        "semantic_loss_review": {"requires_review": False},
+    }
+    result = reviewer.review(challenger_contract(), "cap-a", evidence)
+    assert result["status"] == "NOT_READY"
+    assert result["missing_requirements"] == ["adversarial tests"]
+
+
+def test_challenger_eligible_only_with_proof_and_clean_loss_review() -> None:
+    evidence = {
+        "schema": "glaciereq.apex-challenger-evidence.v1",
+        "challenger_head_sha": "c1",
+        "current_selection_head_sha": "s1",
+        "satisfied_requirements": ["benchmark", "adversarial tests"],
+        "proof_refs": ["proof:1"],
+        "benchmark_refs": ["bench:1"],
+        "semantic_loss_review": {
+            "requires_review": False,
+            "lost_capabilities": [],
+            "lost_selected_routes": [],
+            "lost_donors": [],
+        },
+    }
+    result = reviewer.review(challenger_contract(), "cap-a", evidence)
+    assert result["status"] == "ELIGIBLE_FOR_PROMOTION_REVIEW"
+    assert result["errors"] == []
+    assert len(result["review_sha256"]) == 64
+
+
+def test_challenger_cannot_bypass_semantic_loss_review() -> None:
+    evidence = {
+        "schema": "glaciereq.apex-challenger-evidence.v1",
+        "challenger_head_sha": "c1",
+        "current_selection_head_sha": "s1",
+        "satisfied_requirements": ["benchmark", "adversarial tests"],
+        "proof_refs": ["proof:1"],
+        "benchmark_refs": [],
+        "semantic_loss_review": {"requires_review": True, "lost_donors": [{"source": "src/donor.py"}]},
+    }
+    result = reviewer.review(challenger_contract(), "cap-a", evidence)
+    assert result["status"] == "NOT_READY"
+    assert "semantic-loss review requires human resolution" in result["errors"]
