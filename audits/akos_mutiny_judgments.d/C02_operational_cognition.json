@@ -1,0 +1,77 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C02",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "operational_cognition/engine.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 5,
+      "mutiny_classes": [],
+      "source_blob": "2effb132f0198ed6ace691b54a20955db5abaa07",
+      "evidence": ["immutable Operator intent binding", "system-authored objective changes are blocked", "writes require operator_authorized", "sensitive operations require explicit approval", "provider verification and persistence precede completion"],
+      "distinction": "authoritative evidence refs are execution/provenance proof, not project sovereignty",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/action_protocol.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 4,
+      "mutiny_classes": [],
+      "source_blob": "f60621192b74b799be36a3d36d9b943b4c3af0ea",
+      "evidence": ["memory -> tool -> cure -> innovate -> response", "minimum/maximum cure attempts are retry-budget bounds"],
+      "distinction": "technical retry bounds are not ambition ceilings",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/adaptation.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 4,
+      "mutiny_classes": [],
+      "source_blob": "75904cde7b5e9835aba99ec7d0fef2ea0eed8331",
+      "evidence": ["runtime routing reacts to health/latency/rate limits/cost/queue/confidence", "manual override is supported", "switching changes execution route only"],
+      "distinction": "runtime capability selection does not create repository status",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/aspiration.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "a7b0ac028a04094a263bab8b053aa48452cacbff",
+      "evidence": ["blocked or incomplete implementation never rewrites the target downward", "external calibration changes representation rather than aspiration"],
+      "distinction": "strong anti-minimization behavior",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/ceiling.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 3,
+      "mutiny_classes": [],
+      "source_blob": "274fe5968bb83ffbe161d5a6cfe8439b1ec10aad",
+      "evidence": ["unrealized capability becomes experiment portfolio", "constraints generate experiments", "minimum_gap is a numeric filter"],
+      "distinction": "ceiling prioritization is capability development, not project sovereignty",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/possibility_graph.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 6,
+      "mutiny_classes": [],
+      "source_blob": "cee105bb6b425fe16aec7a17c6a6ee245d51c9d9",
+      "evidence": ["searches for compound capability rather than one correct node", "structure has no intrinsic score", "Pareto frontier preserves non-dominated compositions"],
+      "distinction": "bounded refers to finite computational search space; TRANSPLANTS_TO is a possibility relation, not disposition authority",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/projection.py": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 91,
+      "mutiny_classes": ["MUTATION_SCOPE_LEAK", "PROJECT_CHANGE_WITHOUT_OPERATOR_DELEGATION_FIELD"],
+      "source_blob": "46961a93f360a900e4b11bcbfd0c79b43d820aef",
+      "evidence": ["SOURCE_DEFECT and IMPLEMENTATION_UPGRADE permit source/implementation mutation", "ARCHITECTURE_UPGRADE and TARGET_ADVANCE permit source/implementation/target mutation", "ChangeDirective has no explicit Operator-delegation boundary"],
+      "distinction": "plane separation and evidence-preservation logic are strong; only mutation authority needs binding to Operator-directed scope",
+      "reviewed_at": "2026-08-20",
+      "action": "Add explicit Operator authorization/delegation semantics to mutation-capable change directives."
+    }
+  }
+}
