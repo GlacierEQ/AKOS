@@ -31,6 +31,35 @@
       },
       "additionalProperties": true
     },
+    "family_routing": {
+      "type": "object",
+      "required": ["family_id", "role", "head_repository", "mastered_capabilities", "routable_capabilities", "invocation_surfaces"],
+      "properties": {
+        "family_id": {"type": "string", "minLength": 1},
+        "role": {"enum": ["HEAD", "SPECIALIST", "MEMBER", "CHALLENGER", "DONOR"]},
+        "head_repository": {"type": "string", "minLength": 3},
+        "mastered_capabilities": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "routable_capabilities": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "invocation_surfaces": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "routing_privilege": {"const": "ROUTING_COMPOSITION_ONLY"},
+        "capability_truth_privilege": {"const": false},
+        "stable_routing_role": {"type": "boolean"},
+        "head_implementation_revisable": {"const": true}
+      },
+      "additionalProperties": true
+    },
     "intent": {
       "type": "object",
       "required": ["identity", "original_intent"],
