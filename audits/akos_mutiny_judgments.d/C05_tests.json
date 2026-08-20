@@ -1,0 +1,37 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C05",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "tests/test_apex_capability_evolution.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["TEST_ENFORCED_HEAD_HIERARCHY", "REGRESSION_PROTECTION_FOR_MUTINY"],
+      "source_blob": "d4e2e06e0f5f2ca1c0f16807b9eef726b4744d8e",
+      "evidence": ["tests HEAD composition mastery", "tests HEAD must route to itself", "tests non-HEAD cannot self-appoint as head"],
+      "distinction": "truth-privilege rejection and donor-preservation tests are useful and should remain",
+      "reviewed_at": "2026-08-20",
+      "action": "Replace hierarchy tests with Operator-designated coordinator and non-sovereignty tests."
+    },
+    "tests/test_apex_capability_estate_graph.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["TEST_ENFORCED_HEAD_PRESERVATION", "SEMANTIC_LOSS_EQUALS_HEAD_LOSS"],
+      "source_blob": "1e9a392fde67b28cb4bb83816f3ef112a4a2876c",
+      "evidence": ["asserts family head_repository", "requires head first in family member order", "lost family head triggers semantic-loss review"],
+      "distinction": "capability/donor loss detection is strong and should remain independent of project hierarchy",
+      "reviewed_at": "2026-08-20",
+      "action": "Test loss of Operator-designated coordinator metadata only when designation exists; do not infer a head from graph state."
+    },
+    "tests/test_apex_progress_checkpoint.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 96,
+      "mutiny_classes": ["CHECKPOINT_TEST_ENFORCED_HEAD_ROLE", "REGRESSION_PROTECTION_FOR_ROUTING_MASTER"],
+      "source_blob": "706aaab71d02f291829093f691a398df81e54041",
+      "evidence": ["campaign fixture requires family_routing enabled", "head_role=ROUTING_COMPOSITION_MASTER", "test suite treats family-head privilege semantics as checkpoint invariant"],
+      "distinction": "deterministic receipts, source-head provenance, and restart-cursor tests are valuable",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve checkpoint proof tests while replacing mandatory family-head routing with operation-scoped descriptive routing."
+    }
+  }
+}
