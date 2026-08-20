@@ -35,27 +35,24 @@ def test_operational_maturity_contract_marks_truth_ladder_as_legacy_semantics() 
     )
 
 
-def test_nervous_system_binds_projection_non_interference_as_apex_logic_governance() -> None:
-    payload = load("governance/glaciereq.nervous-system.v1.json")
-    projection = payload["projection_governance"]
-    assert payload["version"] == "1.2.0"
-    assert projection["apex_logic_contract"] == (
-        "GlacierEQ/AKOS/governance/projection_non_interference.v1.json"
-    )
-    assert projection["forbid_projection_to_source_promotion"] is True
-    assert projection["forbid_verified_subset_as_apex_logic_replacement"] is True
-    assert projection["preserve_unverified_target_architecture"] is True
-    assert projection["preserve_experimental_implementation"] is True
+def test_nervous_system_v2_makes_all_routes_revisable_and_operator_objective_first() -> None:
+    payload = load("governance/glaciereq.nervous-system.v2.json")
+    apex = payload["apex_logic"]
+    assert payload["version"] == "2.0.0"
+    assert apex["selection_mode"] == "CURRENT_BEST_REVISABLE"
+    assert apex["challengeable"] is True
+    assert apex["capability_donor_preservation"] is True
+    assert apex["operator_objective_precedence"] is True
+    assert all(node["challengeable"] is True for node in payload["nodes"].values())
 
 
-def test_non_source_repair_classes_are_source_immutable_in_machine_contract() -> None:
-    contract = load("governance/projection_non_interference.v1.json")
-    repairs = contract["repair_classes"]
-    assert repairs["source_defect"]["apex_logic_source_mutation_allowed"] is True
-    for repair_class in (
-        "proof_defect",
-        "projection_defect",
-        "metadata_defect",
-        "authority_defect",
-    ):
-        assert repairs[repair_class]["apex_logic_source_mutation_allowed"] is False
+def test_apex_projection_evolution_allows_proactive_upgrade_without_defect_gate() -> None:
+    contract = load("governance/apex_projection_evolution.v2.json")
+    changes = contract["change_classes"]
+    assert contract["selection_mode"] == "CURRENT_BEST_REVISABLE"
+    assert contract["operator_objective_precedence"] is True
+    assert changes["implementation_upgrade"]["mutation_allowed"] is True
+    assert changes["architecture_upgrade"]["mutation_allowed"] is True
+    assert changes["selection_defect"]["mutation_allowed"] is True
+    assert "current_selection_remains_challengeable" in contract["required_invariants"]
+    assert "freeze_a_working_implementation_only_because_it_was_selected_earlier" in contract["forbidden_transforms"]
