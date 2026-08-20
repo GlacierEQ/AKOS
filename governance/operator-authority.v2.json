@@ -1,0 +1,40 @@
+{
+  "schema_id": "glaciereq.operator-authority.v2",
+  "version": "2.0.0",
+  "authority_holder": "OPERATOR",
+  "operator_project_direction_authority": true,
+  "machine_project_direction_authority": false,
+  "machine_asset_disposition_authority": false,
+  "machine_estate_hierarchy_authority": false,
+  "repository_project_sovereignty": false,
+  "maintainer_project_sovereignty": false,
+  "contract_project_sovereignty": false,
+  "composition_project_sovereignty": false,
+  "receipt_project_sovereignty": false,
+  "validator_project_sovereignty": false,
+  "manifest_project_sovereignty": false,
+  "routing_project_sovereignty": false,
+  "observation_expands_authority": false,
+  "execution_ranking_creates_project_primacy": false,
+  "historical_receipt_creates_current_authority": false,
+  "delegation_required_for_project_level_mutation": true,
+  "distributed_execution_responsibility_allowed": true,
+  "local_implementation_mastery_allowed": true,
+  "interface_stewardship_allowed": true,
+  "composition_stewardship_allowed": true,
+  "delegated_external_execution_allowed": true,
+  "nearest_competent_execution_layer_rule": true,
+  "nearest_competent_execution_layer_creates_authority": false,
+  "anti_minimum": {
+    "mode": "EXPENSIVE",
+    "meaning": "expansive maximum-coherent innovation-seeking execution",
+    "smallest_real_proof_replacement": "strongest real proof available now that materially changes the state of knowledge and unlocks expansion",
+    "smallest_authority_replacement": "nearest competent execution layer inside Operator-delegated scope"
+  },
+  "genius": {
+    "replaces_project_control_canonicalization": true,
+    "creates_project_authority": false,
+    "meaning": "source-grounded high-intelligence composition serving Operator intent"
+  },
+  "transformation_law": "OPERATOR_APEX_TRANSFORMATION_LAW.md"
+}
