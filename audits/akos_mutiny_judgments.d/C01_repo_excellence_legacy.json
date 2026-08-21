@@ -1,0 +1,17 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C01",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "governance/glaciereq.repo-excellence-public-contract.v1.json": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["MONOLITH_SOURCE_AUTHORITY", "MACHINE_REPOSITORY_DISPOSITION", "PROMOTION_AUTHORITY_STATE_MACHINE"],
+      "source_blob": "ba8dfd7d2d949956613cce1194f5f5e5a815e496",
+      "evidence": ["truth boundary says Monolith remains source authority until ownership migration", "principal states include PROMOTED and APEX_LOGIC with AUTHORITY_BOUND/APEX_LOGIC_POSITION_RESOLVED gates", "side exits include SUPERSEDED and RETIREMENT_READY", "disposition policy permits DONOR_ONLY and SUPERSEDE after machine-verified equivalence"],
+      "distinction": "anti-size/anti-tidiness disposal safeguards and unique-value preservation are strong, but equivalence proof cannot create project disposition authority",
+      "reviewed_at": "2026-08-20",
+      "action": "Return repository disposition to Operator; retain evidence-based maturity as descriptive capability state only and mark Monolith historical provenance rather than source authority."
+    }
+  }
+}
