@@ -2,7 +2,13 @@
 
 How AKOS connects to the local Grok / GlacierEQ_Swarm control plane.
 
-## APEX LOGIC paths (operator host)
+## Identity note
+
+`OPERATOR` is the singular proper-name designation of the human directing the project. The host, swarm, bridge, workers, and control plane are infrastructure, not additional operators and not another `OPERATOR`.
+
+AKOS rules and swarm instructions remain framework material. They must not be attributed to OPERATOR merely because an agent retrieves or executes them.
+
+## APEX LOGIC paths (OPERATOR host)
 
 | Resource | Path |
 |----------|------|
