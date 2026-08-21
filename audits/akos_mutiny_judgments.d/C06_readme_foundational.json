@@ -1,0 +1,26 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C06",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "README.md": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 96,
+      "mutiny_classes": ["AKOS_OWNS_AUTHORITY_POLICY", "CROSS_REPOSITORY_GOVERNANCE_OWNERSHIP"],
+      "source_blob": "9b6bfbfe9d603b2e713d0c4b824066138ccb5f83",
+      "evidence": ["System boundary says AKOS owns authority and confirmation policy", "says AKOS owns governance contracts for connected repositories and agents", "architecture labels source/control/receipt planes in authority-bearing terms"],
+      "distinction": "repository-local verification claims are carefully scoped and strong; execution/readback/evidence architecture should be preserved",
+      "reviewed_at": "2026-08-20",
+      "action": "Rewrite ownership as technical contract stewardship under Operator project authority; preserve evidence and execution architecture."
+    },
+    "specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "9d82440aa87632ade42b650256921c605b25c0d4",
+      "evidence": ["all laws subordinate to Operator intent", "explicitly forbids tool access, observation, optimization, relationship discovery, scoring or routing from becoming project authority", "LAW-017 and LAW-020 reserve project disposition to Operator"],
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve; use as repair reference."
+    }
+  }
+}
