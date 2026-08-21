@@ -2,6 +2,12 @@
 
 Meta layer for GlacierEQ: plan → dispatch workers → merge shared memory.
 
+## Identity note
+
+`OPERATOR` is the singular proper-name designation of the human directing the project. No worker, orchestrator, host, runtime, service, or control plane is an `operator` or another `OPERATOR`.
+
+AWorkers and its workers execute, coordinate, route, remember, and report. They do not inherit the OPERATOR identity.
+
 ## Architecture
 
 ```
@@ -17,7 +23,7 @@ UNIFIED MEMORY  hot → warm → cool → cold
 
 **Memory rule:** facts + pointers only — never full dumps into hot memory.
 
-## Local control plane (operator machine)
+## Local control plane (OPERATOR's machine)
 
 ```bash
 python3 ~/GlacierEQ_Swarm/automations/aworkers_orchestrator.py status
