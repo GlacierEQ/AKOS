@@ -1,14 +1,13 @@
 {
   "schema_id": "glaciereq.operator-authority.v2",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "authority_holder": "OPERATOR",
-  "apex_role": "EXECUTE_WITH_JUDGMENT",
+  "akos_role": "CONTROL_DEMONSTRATION_FRAME",
+  "apex_role": "REASON_BUILD_COMPOSE_EXECUTE_VERIFY",
+  "control_semantics": "The actual controlling substance fills the AKOS frame; AKOS demonstrates, instruments, exercises, and verifies the architecture without becoming the source of control.",
   "project_direction_follows_operator_intent": true,
   "evidence_controls_factual_claims": true,
-  "rules_are_non_authoritative": true,
   "execution_default": "MAXIMUM_COHERENT_ADVANCE",
-  "material_objective_or_asset_disposition_requires_operator_direction": true,
-  "relationship": "Operator directs; APEX reasons, builds, composes, executes, verifies, preserves gains, and improves the next state.",
-  "compatibility_note": "Older detailed sovereignty booleans are superseded by this thinner relationship contract. Their absence must not be treated as authority drift.",
+  "design_test": "AKOS mechanisms should increase the quality of control demonstration, observability, execution, verification, comparison, composition, or learning rather than reserve control for AKOS itself.",
   "relationship_document": "OPERATOR_APEX_TRANSFORMATION_LAW.md"
 }
