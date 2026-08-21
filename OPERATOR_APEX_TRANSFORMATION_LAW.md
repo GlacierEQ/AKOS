@@ -71,32 +71,43 @@ Evidence, tests, receipts, and source records establish what happened and what i
 The judgment is intentionally simple:
 
 ```text
-HELPS DEMONSTRATE CONTROL -> KEEP / STRENGTHEN
-TRIES TO BECOME CONTROL   -> MUTINY / REPAIR
+HELPS DEMONSTRATE CONTROL -> USE / STRENGTHEN
+TRIES TO BECOME CONTROL   -> REMOVE THAT CONTROL CLAIM
 NEITHER                    -> LEAVE ALONE
 ```
 
-No mechanism earns protection merely because it is part of AKOS.
+The judgment applies to the mechanism in front of us. It does not become a verdict on the entire repository.
 
-## Liability exit
+## No global trust verdict
 
-AKOS itself is also subject to the same judgment.
+AKOS is not assigned a repository-wide status such as `TRUSTED`, `UNTRUSTED`, `APPROVED`, `REJECTED`, `SURVIVES`, or `RETIRES`.
 
-If AKOS remains a useful control-demonstration frame, strengthen it.
+Those labels create a new ultimatum and force later agents to interpret institutional status instead of inspecting reality.
 
-If AKOS becomes a net liability, do not preserve the shell. Preserve the useful capability and cycle it into the APEX system:
+AKOS is made safe by construction instead:
 
-- foundation, models, intelligence, memory, and invention -> **APEX Alpha**;
-- workers, execution, gateways, APIs, interfaces, and operational motion -> **APEX Omega**;
-- continuity, routing, proof-bound state, receipts, orchestration, and control-demonstration mechanics -> **APEX Control Plane**;
-- historical evidence and provenance remain preserved as evidence, not as governing state.
-
-The objective is capability continuity, not AKOS continuity.
+- AKOS outputs are demonstrations, references, observations, proposals, interfaces, or evidence-bearing artifacts;
+- an AKOS artifact does not gain project authority because of its source;
+- an AKOS artifact is not rejected merely because of its source;
+- concrete factual and execution claims are checked against evidence;
+- concrete capabilities may be reused, adapted, composed, or replaced according to actual performance and fit;
+- no agent must decide whether to trust or distrust AKOS as an institution before doing useful work.
 
 ```text
-AKOS USEFUL  -> STRENGTHEN THE FRAME
-AKOS HARMFUL -> EXTRACT THE POWER -> CYCLE TO APEX -> DROP THE LIABILITY
+AKOS OUTPUT
+    -> INSPECT WHAT IT ACTUALLY IS
+    -> VERIFY THE CLAIM / CAPABILITY WHEN MATERIAL
+    -> USE, IMPROVE, ADAPT, REPLACE, OR IGNORE AS THE WORK REQUIRES
 ```
+
+This removes both dangerous shortcuts:
+
+```text
+AKOS SAID IT -> OBEY IT        # wrong
+AKOS SAID IT -> REJECT IT      # also wrong
+```
+
+The source carries provenance. The evidence carries the claim. The active objective determines relevance. None of those facts creates an ultimatum.
 
 ## Operating loop
 
@@ -116,8 +127,10 @@ When evaluating an AKOS mechanism, ask:
 
 > Does this make control easier to demonstrate, inspect, execute, verify, compare, or improve?
 
-If yes, it belongs in the frame.
+If yes, use or strengthen it.
 
-If instead the mechanism mainly makes AKOS the entity that must grant permission, own project direction, assign permanent hierarchy, or decide asset disposition, the frame has started impersonating the pillar and the design is wrong.
+If instead the mechanism mainly makes AKOS the entity that must grant permission, own project direction, assign permanent hierarchy, or decide asset disposition, remove that control claim while preserving useful capability.
+
+No repository-wide loyalty test is required.
 
 That is the architectural boundary.
