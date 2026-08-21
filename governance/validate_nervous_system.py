@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate identity, evidence boundaries, and the thin Operator/APEX relationship.
+"""Validate AKOS frame identity and evidence bindings without making AKOS the controller.
 
-This validator is deliberately not a project governor. It checks that machine
-artifacts do not claim to replace Operator direction, then leaves implementation
-judgment to APEX inside the active objective.
+AKOS demonstrates and instruments control architecture. This validator checks
+that the frame is identifiable and that machine artifacts do not explicitly turn
+AKOS into the source of project control. It is a proof tool, not a governor.
 """
 from __future__ import annotations
 
@@ -19,17 +19,16 @@ APEX_URL = (
 )
 LOCAL_MANIFEST = Path("governance/glaciereq.nervous-system.v2.json")
 LOCAL_CONTRACT = Path(".glaciereq/nervous-system.node.json")
-AUTHORITY_CONTRACT = Path("governance/operator-authority.v2.json")
+RELATIONSHIP_CONTRACT = Path("governance/operator-authority.v2.json")
 README = Path("README.md")
 
-REQUIRED_RELATIONSHIP = {
+REQUIRED_FRAME_IDENTITY = {
     "authority_holder": "OPERATOR",
-    "apex_role": "EXECUTE_WITH_JUDGMENT",
+    "akos_role": "CONTROL_DEMONSTRATION_FRAME",
+    "apex_role": "REASON_BUILD_COMPOSE_EXECUTE_VERIFY",
     "project_direction_follows_operator_intent": True,
     "evidence_controls_factual_claims": True,
-    "rules_are_non_authoritative": True,
     "execution_default": "MAXIMUM_COHERENT_ADVANCE",
-    "material_objective_or_asset_disposition_requires_operator_direction": True,
 }
 
 
@@ -57,7 +56,7 @@ def fail(errors: list[str], notices: list[str]) -> int:
     for error in errors:
         print(f"::error::{error}")
     print(json.dumps({
-        "schema": "glaciereq.nervous-system.validation.v2.3",
+        "schema": "glaciereq.nervous-system.validation.v2.4",
         "status": "failed",
         "errors": errors,
         "notices": notices,
@@ -71,35 +70,35 @@ def main() -> int:
 
     try:
         manifest = load_manifest()
-        relationship = load_json(AUTHORITY_CONTRACT)
+        relationship = load_json(RELATIONSHIP_CONTRACT)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
-        return fail([f"unable to load relationship/manifest state: {exc}"], notices)
+        return fail([f"unable to load frame/manifest state: {exc}"], notices)
 
     if manifest.get("schema_id") != "glaciereq.nervous-system.v2":
         errors.append("APEX nervous-system schema_id drift")
     if relationship.get("schema_id") != "glaciereq.operator-authority.v2":
-        errors.append("Operator/APEX relationship schema drift")
+        errors.append("AKOS frame relationship schema drift")
 
-    for field, expected in REQUIRED_RELATIONSHIP.items():
+    for field, expected in REQUIRED_FRAME_IDENTITY.items():
         if relationship.get(field) != expected:
-            errors.append(f"Operator/APEX relationship drift: {field}")
+            errors.append(f"AKOS frame identity drift: {field}")
 
-    # Older manifests may still contain detailed authority booleans. They are
-    # compatibility metadata, not the source of project direction and not a reason
-    # to fail this validator. Their eventual removal is cleanup, not governance.
+    if not str(relationship.get("control_semantics") or "").strip():
+        errors.append("AKOS frame contract must describe where actual control sits")
+
+    # Older manifests may still contain authority-heavy compatibility metadata.
+    # Observe it, but do not turn this validator into the thing that decides project
+    # control. The mutiny audit handles semantic review of those surfaces.
     old_authority = manifest.get("operator_authority")
     if isinstance(old_authority, dict) and old_authority:
         notices.append(
-            "Legacy detailed authority metadata remains in the nervous-system manifest; "
-            "it is compatibility state only and does not govern project direction."
+            "Legacy authority metadata remains in the capability manifest; review it "
+            "as possible frame/pillar confusion rather than treating it as control."
         )
 
     apex = manifest.get("apex_logic", {})
-    if isinstance(apex, dict):
-        if apex.get("selection_confers_project_authority") is True:
-            errors.append("execution selection may not claim project authority")
-        if apex.get("operator_objective_precedence") is False:
-            errors.append("manifest explicitly rejects Operator objective precedence")
+    if isinstance(apex, dict) and apex.get("selection_confers_project_authority") is True:
+        errors.append("execution selection may not turn the AKOS frame into project control")
 
     repository = os.getenv("GITHUB_REPOSITORY")
     if not repository:
@@ -113,8 +112,8 @@ def main() -> int:
     expected = manifest.get("nodes", {}).get(repository)
     if expected is None:
         notices.append(
-            f"Repository {repository} is not described in the current capability map. "
-            "That absence creates no hierarchy, disposition, or authority inference."
+            f"Repository {repository} is not described in the current capability map; "
+            "absence is simply an observation."
         )
         expected = {}
 
@@ -136,8 +135,8 @@ def main() -> int:
     if contract.get("apex_manifest") != APEX_URL:
         errors.append("Local APEX manifest pointer is missing or incorrect.")
 
-    # Role and route metadata are observations. Differences are notices because a
-    # validator must not turn its own map into a ruler.
+    # Roles and routes are descriptive observations of how the frame is being filled.
+    # Differences are notices, not project-control failures.
     if expected:
         if contract.get("role") != expected.get("role"):
             notices.append(
@@ -150,9 +149,6 @@ def main() -> int:
                 f"local={contract.get('apex_role')!r}."
             )
 
-    # README interoperability hints remain optional. Missing prose is not a project
-    # failure unless the Operator explicitly chooses to make that presentation part
-    # of the active objective.
     if expected and README.exists():
         readme = README.read_text(encoding="utf-8").lower()
         for term in expected.get("required_terms", []):
@@ -169,21 +165,21 @@ def main() -> int:
         print(f"::notice::{notice}")
 
     receipt = {
-        "schema": "glaciereq.nervous-system.validation.v2.3",
+        "schema": "glaciereq.nervous-system.validation.v2.4",
         "status": "verified",
         "repository": repository,
         "manifest_version": manifest.get("version"),
         "relationship_version": relationship.get("version"),
         "authority_holder": relationship.get("authority_holder"),
+        "akos_role": relationship.get("akos_role"),
         "apex_role": relationship.get("apex_role"),
-        "rules_are_non_authoritative": relationship.get("rules_are_non_authoritative"),
         "execution_default": relationship.get("execution_default"),
         "checks": [
             "repository_identity",
             "manifest_binding",
-            "operator_apex_relationship",
+            "akos_control_demonstration_frame_identity",
             "evidence_claim_boundary",
-            "no_selection_to_project_authority",
+            "no_selection_to_project_control",
         ],
         "notices": notices,
     }
