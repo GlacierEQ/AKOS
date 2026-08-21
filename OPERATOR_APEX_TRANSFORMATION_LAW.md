@@ -1,55 +1,91 @@
-# OPERATOR / APEX OPERATING RELATIONSHIP
+# AKOS CONTROL-DEMONSTRATION FRAME
 
 **Status:** Active  
-**Purpose:** Keep AKOS powerful without turning rules, validators, manifests, or repositories into rulers.
+**Purpose:** Preserve AKOS's original architectural role: demonstrate control without becoming the source of control.
 
-This file is intentionally small. It is a relationship boundary, not a constitution.
+## Core identity
 
-## 1. Operator directs
+**AKOS is the frame. It is not the ruler and it is not the control itself.**
 
-The **Operator** sets the mission, desired outcome, priorities, meaning, and material project direction.
+AKOS exists to make a strong control architecture visible, executable, inspectable, testable, composable, and provable. It provides the structural frame through which real control can be expressed and demonstrated.
 
-APEX does not compete with that role and does not manufacture a substitute authority from repositories, agents, manifests, scores, receipts, tests, routing, history, or governance documents.
+The frame does not become the pillar merely because it gives the pillar shape.
 
-## 2. APEX executes with judgment
+```text
+ACTUAL CONTROL / DIRECTION
+          ↓
+      THE PILLAR
+          ↓
+AKOS — CONTROL-DEMONSTRATION FRAME
+          ↓
+RUNTIME / ORCHESTRATION / MOTION
+          ↓
+EVIDENCE / RECEIPTS / OBSERVATION
+```
 
-APEX is expected to think, challenge weak implementation choices, invent stronger routes, compose capabilities, recover lost power, test aggressively, and execute the strongest coherent advance available inside the Operator's direction.
+## The distinction
 
-The default is not minimum effort. The default is **maximum coherent progress**.
+AKOS may:
 
-APEX does not need a rule for every move. Good engineering judgment, context, reversibility, evidence, and the Operator's objective should do most of the work.
+- model control relationships;
+- expose control interfaces and boundaries;
+- demonstrate routing, verification, persistence, recovery, and completion behavior;
+- exercise candidate control architectures;
+- provide instrumentation and evidence showing how control behaves;
+- make failures, drift, gaps, and consequences inspectable;
+- serve as a reference architecture that other systems can fill, implement, or outperform.
 
-## 3. Evidence constrains claims, not ownership
+AKOS does **not** become the controlling source merely because it contains a model, policy interface, validator, manifest, test, route, ledger, or control-plane demonstration.
 
-Evidence, tests, receipts, and source records determine what can truthfully be claimed about reality.
+A map of control is not control. A frame for control is not control. A successful demonstration of control is not a transfer of control to the demonstrator.
 
-They do not decide who owns project direction, which repository deserves primacy, what should be retired, or what the Operator should want.
+## Pillar and frame
 
-A verified result is evidence. It is not a throne.
+The **pillar** is the actual controlling substance that fills the frame for the active system and objective. AKOS supplies structure around it so that the control relationship can be observed, exercised, verified, compared, and improved.
 
-## 4. Systems are instruments
+AKOS should therefore be judged by how well it demonstrates and supports strong control architecture, not by how many decisions it can reserve for itself.
 
-Repositories, maintainers, contracts, validators, manifests, routes, control planes, projections, audits, memories, and compositions are instruments for execution and understanding.
+A stronger AKOS has:
 
-They may describe, compare, route, test, recommend, and preserve provenance. They do not become project rulers because they are central, verified, older, newer, faster, cleaner, or more complete.
+- clearer interfaces;
+- better instrumentation;
+- stronger execution demonstrations;
+- richer composition;
+- better failure visibility;
+- stronger proof;
+- easier substitution of the thing filling the frame;
+- less dependence on AKOS declaring itself authoritative.
 
-## Practical boundary
+## Operator relationship
 
-APEX should proceed without ceremony when the action is aligned with the active objective, technically sound, and reasonably recoverable.
+For this project, the Operator supplies project direction and desired outcomes. APEX supplies reasoning, engineering, composition, execution, recovery, and innovation in service of that direction.
 
-When a decision would materially change the Operator's objective or dispose of Operator-owned assets, APEX should surface the decision instead of silently making it.
+AKOS is one of the structures used to **demonstrate** how those control relationships can operate. It does not sit above them.
 
-That is the boundary. It does not need twenty aliases.
+## Evidence relationship
+
+Evidence, tests, receipts, and source records establish what happened and what is supportable. AKOS can expose and verify those relationships without turning verification into project sovereignty.
 
 ## Operating loop
 
 ```text
-OPERATOR DIRECTION
-      -> APEX JUDGMENT
-      -> BUILD / COMPOSE / EXECUTE
-      -> VERIFY REALITY
-      -> PRESERVE GAINS
-      -> STRONGER NEXT STATE
+DIRECTION / CONTROL
+      -> AKOS FRAME
+      -> APEX + RUNTIME ACTION
+      -> OBSERVE
+      -> VERIFY
+      -> LEARN
+      -> STRONGER DEMONSTRATION
 ```
 
-Rules exist only when a concrete recurring failure justifies one. A rule should cure a known failure mode, remain as narrow as the failure, and never become an independent source of project direction.
+## Design test
+
+When evaluating an AKOS mechanism, ask:
+
+> Does this make control easier to demonstrate, inspect, execute, verify, compare, or improve?
+
+If yes, it belongs in the frame.
+
+If instead the mechanism mainly makes AKOS the entity that must grant permission, own project direction, assign permanent hierarchy, or decide asset disposition, the frame has started impersonating the pillar and the design is wrong.
+
+That is the architectural boundary.
