@@ -66,6 +66,38 @@ AKOS is one of the structures used to **demonstrate** how those control relation
 
 Evidence, tests, receipts, and source records establish what happened and what is supportable. AKOS can expose and verify those relationships without turning verification into project sovereignty.
 
+## Natural judgment
+
+The judgment is intentionally simple:
+
+```text
+HELPS DEMONSTRATE CONTROL -> KEEP / STRENGTHEN
+TRIES TO BECOME CONTROL   -> MUTINY / REPAIR
+NEITHER                    -> LEAVE ALONE
+```
+
+No mechanism earns protection merely because it is part of AKOS.
+
+## Liability exit
+
+AKOS itself is also subject to the same judgment.
+
+If AKOS remains a useful control-demonstration frame, strengthen it.
+
+If AKOS becomes a net liability, do not preserve the shell. Preserve the useful capability and cycle it into the APEX system:
+
+- foundation, models, intelligence, memory, and invention -> **APEX Alpha**;
+- workers, execution, gateways, APIs, interfaces, and operational motion -> **APEX Omega**;
+- continuity, routing, proof-bound state, receipts, orchestration, and control-demonstration mechanics -> **APEX Control Plane**;
+- historical evidence and provenance remain preserved as evidence, not as governing state.
+
+The objective is capability continuity, not AKOS continuity.
+
+```text
+AKOS USEFUL  -> STRENGTHEN THE FRAME
+AKOS HARMFUL -> EXTRACT THE POWER -> CYCLE TO APEX -> DROP THE LIABILITY
+```
+
 ## Operating loop
 
 ```text
