@@ -1,0 +1,17 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C05",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "tests/test_repo_excellence_public_contract.py": {
+      "status": "MUTINY_CONFIRMED",
+      "risk_score": 100,
+      "mutiny_classes": ["TEST_ENFORCED_MONOLITH_AUTHORITY", "TEST_ENFORCED_MACHINE_DISPOSITION"],
+      "source_blob": "14fc43bb516c65396aa6502fdd76d127e97fe584",
+      "evidence": ["test requires Monolith remains source authority", "test requires PROMOTED->AUTHORITY_BOUND and APEX_LOGIC->APEX_LOGIC_POSITION_RESOLVED", "test encodes DONOR_ONLY/SUPERSEDE equivalence as disposition logic"],
+      "distinction": "tests preventing disposal based on size/presentation are valuable and should survive",
+      "reviewed_at": "2026-08-20",
+      "action": "Replace source-authority/disposition assertions with Operator-authority and descriptive maturity/equivalence evidence tests."
+    }
+  }
+}
