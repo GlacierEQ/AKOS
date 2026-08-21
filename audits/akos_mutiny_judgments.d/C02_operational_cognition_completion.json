@@ -1,0 +1,80 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C02",
+  "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "judgments": {
+    "operational_cognition/README.md": {
+      "status": "NEEDS_REPAIR",
+      "risk_score": 58,
+      "mutiny_classes": ["STALE_ANTI_REBUILD_POLICY", "FIXED_TOPOLOGY_TERMINOLOGY"],
+      "source_blob": "ffb2c50b44e5f036a924bc8b9f97bb812b6121f2",
+      "evidence": [
+        "anti-rebuild section says extend the existing execution plane with one bounded action before creating a new runner",
+        "says reject a new runner or control plane when verified topology already supplies one",
+        "says public execution face already owns the work",
+        "current topology implementation actually allows measured challengers and separates experiment permission from production cutover"
+      ],
+      "distinction": "The truth ladder, execution-before-response doctrine, maturity/readback discipline, and failure-plane distinctions are strong. The README is stale relative to the stronger runtime challenger semantics.",
+      "reviewed_at": "2026-08-20",
+      "action": "Update anti-rebuild prose to reuse-as-baseline-not-monopoly and replace ownership/topology terms with descriptive capability responsibility."
+    },
+    "operational_cognition/__init__.py": {
+      "status": "SEMANTIC_CLEAN_WITH_UPSTREAM_DEPENDENCY",
+      "risk_score": 12,
+      "mutiny_classes": [],
+      "source_blob": "6c40062c2e226a8cb8fe9139435e06be6cc1e639",
+      "evidence": ["only re-exports operational cognition primitives and lifecycle types", "contains no decision logic or project authority grant"],
+      "distinction": "Exports Master Strand lifecycle types whose implementation has a narrow repair finding; export itself is not authority.",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve; upstream repaired semantics will flow through the public API."
+    },
+    "operational_cognition/computer_kernel_client.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 3,
+      "mutiny_classes": [],
+      "source_blob": "259473e9a2a8ab5f5b6a0f1aed34bc7689af5073",
+      "evidence": ["verifies task/trace/caller/executor identity", "requires execution_result=completed and verification_result=PASS", "verifies receipt hash", "does not choose mission or project hierarchy"],
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/connectors/__init__.py": {
+      "status": "SEMANTIC_CLEAN_WITH_TERMINOLOGY_RISK",
+      "risk_score": 14,
+      "mutiny_classes": [],
+      "source_blob": "ab8540b5f2b514db4b4045c99072f729ad194ab4",
+      "evidence": ["initializer imports no connectors and grants no powers", "docstring says adapters are governed by AKOS Operational Cognition"],
+      "distinction": "The word governed is terminological only here but should not be allowed to imply project sovereignty.",
+      "reviewed_at": "2026-08-20",
+      "action": "Optionally rename to routed/validated by AKOS Operational Cognition during terminology cleanup."
+    },
+    "operational_cognition/connectors/kimi_memory.py": {
+      "status": "SEMANTIC_CLEAN",
+      "risk_score": 4,
+      "mutiny_classes": [],
+      "source_blob": "e22f50f59dca205982cc9d4f3b221b4a36d5b6c2",
+      "evidence": ["does not claim live provider authority", "normalizes imported memory as verification_status=unverified and review_state=working", "preserves source identity and hashes", "changed content becomes DRIFTED and silent overwrite is blocked"],
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve."
+    },
+    "operational_cognition/connectors/live_memory.py": {
+      "status": "SEMANTIC_CLEAN_WITH_HARD_NEGATIVE_GAP",
+      "risk_score": 31,
+      "mutiny_classes": [],
+      "source_blob": "8a1b8c0ecb5545deed700b02825409198f299352",
+      "evidence": ["secrets are environment-only and not returned in receipts", "provider calls emit source receipts", "Kimi system prompt explicitly says supplied memory is context, not automatically verified fact, and to distinguish facts/assertions/inferences"],
+      "distinction": "The code does not promote memory to authority, but it lacks an explicit active/historical policy-state filter. The regression suite should prove a stale authority memory cannot regain control through context injection.",
+      "reviewed_at": "2026-08-20",
+      "action": "Preserve bridge; add policy-state metadata/filtering or an authority-hard-negative evaluation before using retrieved governance memories as instructions."
+    },
+    "operational_cognition/topology.py": {
+      "status": "SEMANTIC_CLEAN_WITH_TERMINOLOGY_AND_UPSTREAM_RISK",
+      "risk_score": 36,
+      "mutiny_classes": [],
+      "source_blob": "e463135f7d483437a69327dca9ad342c304ed44f",
+      "evidence": ["class docstring says existing architecture is baseline/evidence, never monopoly", "challengers preserve incumbents and require operator-selected trade before replacement", "production_cutover_allowed defaults false and remains false in challenger/extension paths", "missing roles may be built rather than freezing topology", "authoritative_for only ranks route-supporting nodes"],
+      "distinction": "The terms authoritative_for, authoritative_topology_required, control plane, and authority decisions can be misread or poisoned by stale upstream manifests, but this implementation does not itself create project hierarchy or production cutover authority.",
+      "reviewed_at": "2026-08-20",
+      "action": "Retype authoritative_for as verified_capability_for or equivalent during repair and ensure snapshots carry topology_creates_project_authority=false."
+    }
+  }
+}
