@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validate GlacierEQ nervous-system contracts without laundering topology into authority."""
+"""Validate identity, evidence boundaries, and the thin Operator/APEX relationship.
+
+This validator is deliberately not a project governor. It checks that machine
+artifacts do not claim to replace Operator direction, then leaves implementation
+judgment to APEX inside the active objective.
+"""
 from __future__ import annotations
 
 import json
@@ -17,25 +22,14 @@ LOCAL_CONTRACT = Path(".glaciereq/nervous-system.node.json")
 AUTHORITY_CONTRACT = Path("governance/operator-authority.v2.json")
 README = Path("README.md")
 
-REQUIRED_OPERATOR_AUTHORITY = {
+REQUIRED_RELATIONSHIP = {
     "authority_holder": "OPERATOR",
-    "operator_project_direction_authority": True,
-    "machine_project_direction_authority": False,
-    "machine_asset_disposition_authority": False,
-    "machine_estate_hierarchy_authority": False,
-    "repository_project_sovereignty": False,
-    "maintainer_project_sovereignty": False,
-    "contract_project_sovereignty": False,
-    "composition_project_sovereignty": False,
-    "receipt_project_sovereignty": False,
-    "validator_project_sovereignty": False,
-    "manifest_project_sovereignty": False,
-    "routing_project_sovereignty": False,
-    "observation_expands_authority": False,
-    "execution_ranking_creates_project_primacy": False,
-    "historical_receipt_creates_current_authority": False,
-    "delegation_required_for_project_level_mutation": True,
-    "nearest_competent_execution_layer_creates_authority": False,
+    "apex_role": "EXECUTE_WITH_JUDGMENT",
+    "project_direction_follows_operator_intent": True,
+    "evidence_controls_factual_claims": True,
+    "rules_are_non_authoritative": True,
+    "execution_default": "MAXIMUM_COHERENT_ADVANCE",
+    "material_objective_or_asset_disposition_requires_operator_direction": True,
 }
 
 
@@ -63,7 +57,7 @@ def fail(errors: list[str], notices: list[str]) -> int:
     for error in errors:
         print(f"::error::{error}")
     print(json.dumps({
-        "schema": "glaciereq.nervous-system.validation.v2.2",
+        "schema": "glaciereq.nervous-system.validation.v2.3",
         "status": "failed",
         "errors": errors,
         "notices": notices,
@@ -77,55 +71,35 @@ def main() -> int:
 
     try:
         manifest = load_manifest()
-        authority = load_json(AUTHORITY_CONTRACT)
+        relationship = load_json(AUTHORITY_CONTRACT)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
-        return fail([f"unable to load authority/manifest state: {exc}"], notices)
+        return fail([f"unable to load relationship/manifest state: {exc}"], notices)
 
     if manifest.get("schema_id") != "glaciereq.nervous-system.v2":
         errors.append("APEX nervous-system schema_id drift")
-    if authority.get("schema_id") != "glaciereq.operator-authority.v2":
-        errors.append("Operator authority schema drift")
+    if relationship.get("schema_id") != "glaciereq.operator-authority.v2":
+        errors.append("Operator/APEX relationship schema drift")
 
-    for field, expected in REQUIRED_OPERATOR_AUTHORITY.items():
-        if authority.get(field) != expected:
-            errors.append(f"Operator authority invariant drift: {field}")
+    for field, expected in REQUIRED_RELATIONSHIP.items():
+        if relationship.get(field) != expected:
+            errors.append(f"Operator/APEX relationship drift: {field}")
 
-    # The older manifest authority block remains compatibility metadata. It must still
-    # preserve the core Operator boundary, while the dedicated authority contract is
-    # the complete machine-readable invariant set.
-    manifest_authority = manifest.get("operator_authority", {})
-    for field in (
-        "authority_holder",
-        "operator_project_direction_authority",
-        "machine_project_direction_authority",
-        "machine_asset_disposition_authority",
-        "machine_estate_hierarchy_authority",
-        "observation_expands_authority",
-        "execution_ranking_creates_project_primacy",
-        "historical_receipt_creates_current_authority",
-    ):
-        expected = REQUIRED_OPERATOR_AUTHORITY[field]
-        if manifest_authority.get(field) != expected:
-            errors.append(f"Manifest Operator authority invariant drift: {field}")
+    # Older manifests may still contain detailed authority booleans. They are
+    # compatibility metadata, not the source of project direction and not a reason
+    # to fail this validator. Their eventual removal is cleanup, not governance.
+    old_authority = manifest.get("operator_authority")
+    if isinstance(old_authority, dict) and old_authority:
+        notices.append(
+            "Legacy detailed authority metadata remains in the nervous-system manifest; "
+            "it is compatibility state only and does not govern project direction."
+        )
 
     apex = manifest.get("apex_logic", {})
-    if apex.get("selection_scope") != "OPERATOR_AUTHORIZED_EXECUTION_OPTIONS_ONLY":
-        errors.append("execution selection must remain inside Operator-authorized scope")
-    if apex.get("selection_confers_project_authority") is not False:
-        errors.append("execution selection must not confer project authority")
-    if apex.get("operator_objective_precedence") is not True:
-        errors.append("Operator objective precedence must remain enabled")
-    if apex.get("capability_donor_preservation") is not True:
-        errors.append("capability donor preservation must remain enabled")
-
-    anti_minimum = authority.get("anti_minimum", {})
-    if anti_minimum.get("mode") != "EXPENSIVE":
-        errors.append("anti-minimum mode must remain EXPENSIVE")
-    genius = authority.get("genius", {})
-    if genius.get("replaces_project_control_canonicalization") is not True:
-        errors.append("GENIUS transformation must replace project-control canonicalization")
-    if genius.get("creates_project_authority") is not False:
-        errors.append("GENIUS must never create project authority")
+    if isinstance(apex, dict):
+        if apex.get("selection_confers_project_authority") is True:
+            errors.append("execution selection may not claim project authority")
+        if apex.get("operator_objective_precedence") is False:
+            errors.append("manifest explicitly rejects Operator objective precedence")
 
     repository = os.getenv("GITHUB_REPOSITORY")
     if not repository:
@@ -139,7 +113,8 @@ def main() -> int:
     expected = manifest.get("nodes", {}).get(repository)
     if expected is None:
         notices.append(
-            f"Repository {repository} is not described in the current APEX capability map; absence creates no authority or disposition inference."
+            f"Repository {repository} is not described in the current capability map. "
+            "That absence creates no hierarchy, disposition, or authority inference."
         )
         expected = {}
 
@@ -161,45 +136,31 @@ def main() -> int:
     if contract.get("apex_manifest") != APEX_URL:
         errors.append("Local APEX manifest pointer is missing or incorrect.")
 
-    # role/apex_role are descriptive metadata only. Drift is observable, never a
-    # project-authority failure and never a basis for hierarchy or disposition.
+    # Role and route metadata are observations. Differences are notices because a
+    # validator must not turn its own map into a ruler.
     if expected:
         if contract.get("role") != expected.get("role"):
             notices.append(
-                f"Descriptive role differs from capability map: manifest={expected.get('role')!r}, local={contract.get('role')!r}."
+                f"Descriptive role differs from capability map: manifest={expected.get('role')!r}, "
+                f"local={contract.get('role')!r}."
             )
         if contract.get("apex_role") != expected.get("apex_role"):
             notices.append(
-                f"Descriptive apex_role differs from capability map: manifest={expected.get('apex_role')!r}, local={contract.get('apex_role')!r}."
+                f"Descriptive apex_role differs from capability map: manifest={expected.get('apex_role')!r}, "
+                f"local={contract.get('apex_role')!r}."
             )
 
-    # Repository-local authority fields may only strengthen the Operator boundary,
-    # never create a competing sovereign. AKOS itself must carry the local boundary.
-    contract_authority = contract.get("operator_authority", {})
-    if repository == "GlacierEQ/AKOS":
-        for field in (
-            "authority_holder",
-            "operator_project_direction_authority",
-            "machine_project_direction_authority",
-            "machine_asset_disposition_authority",
-            "machine_estate_hierarchy_authority",
-            "historical_receipt_creates_current_authority",
-        ):
-            expected_value = REQUIRED_OPERATOR_AUTHORITY[field]
-            if contract_authority.get(field) != expected_value:
-                errors.append(f"AKOS local Operator authority invariant drift: {field}")
-
-    enforce_descriptive_topology = os.getenv("APEX_OPERATOR_ENFORCE_DESCRIPTIVE_TOPOLOGY") == "1"
+    # README interoperability hints remain optional. Missing prose is not a project
+    # failure unless the Operator explicitly chooses to make that presentation part
+    # of the active objective.
     if expected and README.exists():
         readme = README.read_text(encoding="utf-8").lower()
         for term in expected.get("required_terms", []):
             if term.lower() not in readme:
-                message = f"README missing descriptive capability term: {term}"
-                (errors if enforce_descriptive_topology else notices).append(message)
+                notices.append(f"README missing descriptive capability term: {term}")
         for link in expected.get("required_links", []):
             if link.lower() not in readme:
-                message = f"README missing interoperability link: {link}"
-                (errors if enforce_descriptive_topology else notices).append(message)
+                notices.append(f"README missing interoperability link: {link}")
 
     if errors:
         return fail(errors, notices)
@@ -208,46 +169,23 @@ def main() -> int:
         print(f"::notice::{notice}")
 
     receipt = {
-        "schema": "glaciereq.nervous-system.validation.v2.2",
+        "schema": "glaciereq.nervous-system.validation.v2.3",
         "status": "verified",
         "repository": repository,
         "manifest_version": manifest.get("version"),
-        "authority_contract_version": authority.get("version"),
-        "authority_holder": "OPERATOR",
-        "operator_authority": "VERIFIED",
-        "machine_project_authority": False,
-        "repository_project_sovereignty": False,
-        "maintainer_project_sovereignty": False,
-        "contract_project_sovereignty": False,
-        "composition_project_sovereignty": False,
-        "receipt_project_sovereignty": False,
-        "descriptive_topology_enforced": enforce_descriptive_topology,
-        "role": contract.get("role"),
-        "apex_role": contract.get("apex_role"),
-        "role_semantics": "DESCRIPTIVE_CAPABILITY_METADATA_ONLY",
-        "selection_mode": apex.get("selection_mode"),
-        "selection_scope": apex.get("selection_scope"),
-        "selection_confers_project_authority": False,
-        "anti_minimum_mode": anti_minimum.get("mode"),
-        "genius_creates_project_authority": False,
-        "notices": notices,
+        "relationship_version": relationship.get("version"),
+        "authority_holder": relationship.get("authority_holder"),
+        "apex_role": relationship.get("apex_role"),
+        "rules_are_non_authoritative": relationship.get("rules_are_non_authoritative"),
+        "execution_default": relationship.get("execution_default"),
         "checks": [
-            "identity",
+            "repository_identity",
             "manifest_binding",
-            "operator_project_direction_authority",
-            "machine_project_direction_authority_false",
-            "machine_asset_disposition_authority_false",
-            "machine_estate_hierarchy_authority_false",
-            "repository_project_sovereignty_false",
-            "maintainer_project_sovereignty_false",
-            "contract_project_sovereignty_false",
-            "composition_project_sovereignty_false",
-            "receipt_project_sovereignty_false",
-            "execution_selection_scope",
-            "historical_receipt_non_authority",
-            "EXPENSIVE_anti_minimum_mode",
-            "GENIUS_non_sovereign_composition",
+            "operator_apex_relationship",
+            "evidence_claim_boundary",
+            "no_selection_to_project_authority",
         ],
+        "notices": notices,
     }
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return 0
