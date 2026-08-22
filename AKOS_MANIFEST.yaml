@@ -2,17 +2,22 @@ apex_logic_id: SYS-AKOS-001
 family_id: FAM-CASEBRAIN
 name: AKOS
 full_name: Apex Knowledge Operating System
-version: 0.7.1
+version: 0.8.0
 status: active_draft
 created_at: "2026-07-04"
-updated_at: "2026-08-12"
+updated_at: "2026-08-22"
 owner: GlacierEQ
 repository: GlacierEQ/AKOS
 default_branch: main
 
 operator: GlacierEQ
+project_direction_authority: OPERATOR
+akos_role: architecture_execution_support
+
 governance:
-  model: progressive_os_L0_L5
+  model: operator_directed_execution_support
+  authority_holder: OPERATOR
+  machine_project_direction_authority: false
   standards:
     - IDENTITY
     - GOVERNANCE
@@ -23,6 +28,12 @@ governance:
   integration_doctrine: best_of_all_worlds
   apex_logic_integration_question: >-
     How do we preserve every verified strength while removing every verified weakness?
+  role_boundary: >-
+    AKOS may reason, compare, compose, instrument, execute authorized work, verify,
+    persist, and expose architecture. It may not appoint itself or another repository
+    as project sovereign, freeze a repository hierarchy, reinterpret Operator intent,
+    or convert technical permissions, evidence, receipts, topology, selection, or
+    lifecycle metadata into project-direction authority.
   hire_surface_excludes:
     - AEON-777
     - legal_case_packs
@@ -37,17 +48,18 @@ repository_workflow:
   rollback: additive_fix_or_git_revert
   apex_logic_ref: main
 
-purpose: >
-  ApexLogic governance repository for AKOS and the CASEBRAIN federation. It
-  owns identities, repository roles, lifecycle state, review gates, promotion
-  records, operational cognition contracts, operational maturity controls,
-  system topology, and adapter contracts; it does not own case facts or
-  evidence originals.
+purpose: >-
+  Apex Knowledge Operating System for operator-directed architecture, operational
+  cognition, innovation, capability composition, execution support, verification,
+  evidence-state separation, topology observation, maturity measurement, and durable
+  receipts. AKOS stewards its own implementation and may publish reusable contracts,
+  but it does not own project direction, other repositories, their identities,
+  lifecycle, promotion, or product authority.
 
-primary_layer: Genome
+primary_layer: Cognitive Kernel
 secondary_layers:
-  - Cognitive Kernel
   - Operational Cognition
+  - Innovation
   - Operational Maturity
   - Architecture Literacy
   - Orchestration
@@ -69,12 +81,13 @@ active_specs:
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
   - AKOS-FEDERATION-CONTRACT-001
+  - AKOS-LAW-020
 
 required_principles:
+  - operator_project_direction_authority
   - identity_first
   - provenance_required
   - append_only_history
-  - metadata_before_promotion
   - pro_code_before_apex_logic
   - one_truth_many_views
   - spiral_engine_evolution
@@ -84,7 +97,7 @@ required_principles:
   - no_novelty_only_refactor
   - integration_before_replacement_when_value_is_complementary
   - regression_requires_explicit_evidence_backed_tradeoff
-  - retirement_requires_value_preservation_or_proven_redundancy
+  - retirement_requires_operator_intent_and_value_preservation
   - direct_to_main_for_single_operator_private_repo
   - no_branch_or_pull_request_without_explicit_operator_request
   - architecture_discovery_before_blocker
@@ -109,13 +122,32 @@ required_principles:
   - target_state_verification
   - exact_blocker_reporting
   - cross_view_verification
+  - selection_never_becomes_sovereignty
+  - topology_never_becomes_authority
+  - receipts_never_become_project_direction
+  - governance_cannot_nullify_operator_objective
+
+non_displacement:
+  operator_intent_may_be_replaced_by_machine: false
+  repository_role_may_be_imposed_by_akos: false
+  repository_lifecycle_may_be_imposed_by_akos: false
+  cross_repository_promotion_may_be_imposed_by_akos: false
+  current_selection_grants_ownership: false
+  topology_grants_authority: false
+  receipt_grants_project_authority: false
+  governance_may_block_safe_authorized_progress_for_process_only: false
+  rule: >-
+    AKOS controls only its own implementation behavior. Cross-system contracts are
+    compatibility and evidence interfaces under Operator direction, never grants of
+    sovereignty over peers.
 
 progress_persistence:
-  required_layers:
-    - detailed_artifact_or_report
-    - machine_readable_manifest_receipt_or_verification_record
-    - append_only_ledger_session_note_or_build_index
-    - source_inventory_backlog_or_next_action_pointer
+  purpose: continuation_and_recovery_not_permission
+  required_when_material:
+    - implementation_or_detailed_source_artifact
+    - machine_readable_receipt_or_verification_record
+    - useful_append_only_history
+    - unresolved_frontier_or_next_action_pointer
   operation_states:
     - completed
     - verified
@@ -123,13 +155,13 @@ progress_persistence:
     - deferred
     - failed
     - proposed
+    - experimental
     - reconciliation_required
   reconciliation:
-    missing_layer_state: reconciliation_required
     silent_omission: forbidden
     preserve_original_records: required
     correction_must_be_dated: required
-    final_state_requires_cross_view_verification: required
+    completion_requires_implementation_and_evidence_alignment: required
 
 execution_standard:
   spec: specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md
@@ -142,10 +174,18 @@ execution_standard:
   safe_bounded_action_when_incomplete: required
   target_state_verification: required
   blocker_record_requires: [constraint, nearest_workable_path, unchanged_state, next_action]
-  strict_gate: scripts/validate_execution_decision.py
-  strict_rejections: [template_language, passive_substitution, empty_evidence, unverified_execution, incomplete_persistence, unstructured_blocker]
-  positive_and_negative_ci_cases: required
-  confirmation_triggers: [destructive, irreversible, material_ambiguity, scope_expansion, objective_change, uncontrolled_external_effect, secret_or_credential, new_charge, service_interruption, missing_rollback_or_verification]
+  validator_scope: execution_record_truthfulness_not_project_permission
+  confirmation_triggers:
+    - destructive
+    - irreversible
+    - material_ambiguity
+    - scope_expansion
+    - objective_change
+    - uncontrolled_external_effect
+    - secret_or_credential
+    - new_charge
+    - service_interruption
+    - missing_rollback_or_verification
 
 apex_logic_locations:
   docs: docs/
@@ -162,8 +202,8 @@ system_topology:
   manifest: manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json
   schema: schemas/akos_system_topology.schema.json
   execution_face: GlacierEQ/public-actions-runner-host
-  control_plane: GlacierEQ/llm-runner-teams
   receipt_plane: GlacierEQ/llm-runner-teams/results
+  topology_semantics: descriptive_and_routable_not_authoritative
   private_actions: forbidden
 
 operational_maturity:
@@ -173,33 +213,46 @@ operational_maturity:
   runtime: operational_cognition/maturity.py
   unsupported_numeric_self_rating: forbidden
   unmeasured_state: unassessed
+  maturity_semantics: evidence_about_capability_not_permission_to_pursue_objective
 
 relationships:
   supersedes: []
   mirrors:
     - GlacierEQ/mastermind:akos/
-  governs:
-    - apex_logic_id: SYS-ECHO-001
-      name: ECHO
-      intended_repository: GlacierEQ/ECHO
-      state: repository_not_yet_observed
-      relation: GOVERNS
+  peers:
+    - repository: GlacierEQ/ECHO
+      relation: FRONTIER_CONTINUITY_AND_INNOVATION_PEER
       boundary_contract: contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md
       architecture_decision: adr/ADR-0012_ECHO_STANDALONE_GOVERNED_PRODUCT.md
-      ownership: >-
-        ECHO owns cross-platform conversation capture, search, labeling,
-        summarization, export, and memory-portability product behavior. AKOS
-        owns ECHO governance, identity, authority, evidence, maturity,
-        interoperability, and completion contracts.
+      authority: OPERATOR
+      semantics: >-
+        ECHO owns its product implementation. AKOS may consume ECHO frontier packets
+        and publish compatibility expectations, but neither repository receives
+        project-direction authority over the other.
+    - repository: GlacierEQ/the-tower-of-babel
+      relation: POLYGLOT_SELECTION_AND_PROOF_PEER
+      authority: OPERATOR
+    - repository: GlacierEQ/aspen-grove-core
+      relation: CONTEXT_ROUTING_AND_GROVE_COORDINATION_PEER
+      authority: OPERATOR
+    - repository: GlacierEQ/pro-code
+      relation: EXECUTABLE_ENGINEERING_PEER
+      authority: OPERATOR
+    - repository: GlacierEQ/Pro_Code
+      relation: ENGINEERING_DOCTRINE_PEER
+      authority: OPERATOR
+    - repository: GlacierEQ/glaciereq-excellence-core
+      relation: PARETO_AND_INNOVATION_MECHANISM_PEER
+      authority: OPERATOR
   depends_on:
     - GlacierEQ/AEON-777@df519315759c077e32de64869998d0d5983af5d4:BRAIN/contracts/CASEBRAIN_UNIFIED_CONTRACT.md
 
-quality_gates:
+quality_dimensions:
   - naming
   - architecture
+  - correctness
   - topology_alignment
   - capability_truth_state
-  - scorecard_evidence
   - artifact_closure
   - persistence
   - failure_handling
@@ -209,25 +262,19 @@ quality_gates:
   - documentation
   - best_of_all_worlds_comparison
   - regression_preservation
-  - retirement_proof
+  - innovation_delta
+  - operator_non_displacement
 
 metadata:
   confidence: working_apex_logic
-  verification_status: draft
+  verification_status: active_repair
   hash: null
-  last_reviewed: "2026-07-30"
+  last_reviewed: "2026-08-22"
 
 next_actions:
-  - create or locate the apex_logic GlacierEQ/ECHO repository before claiming product deployment
-  - bootstrap ECHO from contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md without embedding product runtime in AKOS
-  - merge the public runner registration for akos-operational-cognition-ci
-  - dispatch the exact AKOS main commit through the public action face
-  - preserve the immutable private execution receipt
-  - generate the first receipt-grounded AKOS maturity scorecard
-  - drive one capability from discovered through persisted
-  - drive one artifact through all thirteen stages to ready_for_use
-  - review and merge the CASEBRAIN federation contract
-  - rotate the exposed AEON memory credential before production writes
-  - repair Aspen projection and Supabase access controls before connection
-  - run one audited read-only source-to-recall integration slice through AKOS-OC-001
-  - run one receipt-backed reversible write probe before promoting operational cognition
+  - remove remaining confirmed repository-sovereignty language from active AKOS contracts and ADRs while preserving provenance
+  - integrate ECHO frontier decisions as peer input rather than AKOS-governed product state
+  - decouple Aspen Grove health execution from AKOS ownership
+  - preserve and strengthen operational cognition, innovation, maturity, proof, and receipt mechanisms
+  - run the AKOS mutiny audit after each authority-boundary repair wave
+  - dispatch exact-head verification through the public execution face
