@@ -55,7 +55,7 @@ def test_visibility_policy_cannot_dispose_of_repositories() -> None:
     assert "inventory != authority" in policy
     assert "technical_permission != project_direction" in policy
     assert "visibility_readiness != visibility_authorization" in policy
-    assert "machine scores and pipelines may not publish" in policy.casefold()
+    assert "no akos score, registry row, pipeline state, or agent ranking may make" in policy.casefold()
 
 
 def test_azop_execution_mode_adapts_to_real_repository_constraints() -> None:
@@ -70,7 +70,7 @@ def test_azop_execution_mode_adapts_to_real_repository_constraints() -> None:
 def test_non_destructive_execution_separates_intent_and_technical_permission() -> None:
     contract = read("contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md")
     assert "Technical permission is not project-direction authority" in contract
-    assert "repository protections constrain *how*" in contract.casefold()
+    assert "repository policy constrains *how*" in contract.casefold()
     assert "does not gain authority to redefine *what*" in contract
     assert "receipt proves only the event and scope" in contract.casefold()
 
