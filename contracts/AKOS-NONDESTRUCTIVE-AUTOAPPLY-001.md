@@ -1,129 +1,128 @@
 # AKOS Non-Destructive Auto-Apply Contract — 001
 
-APEX LOGIC ID: AKOS-NONDESTRUCTIVE-AUTOAPPLY-001
-Version: 0.2.0
-Status: Active
-Effective: 2026-07-15
-Updated: 2026-07-28
-Controller: AKOS
-Scope: All AKOS-compatible agents, runtimes, repositories, projects, and federated operating lanes
+APEX LOGIC ID: AKOS-NONDESTRUCTIVE-AUTOAPPLY-001  
+Version: 0.3.0  
+Status: Active  
+Updated: 2026-08-22  
+Project-direction authority: OPERATOR
+
+## Purpose
+
+This contract prevents redundant permission loops during already-authorized technical execution. It is an execution-efficiency contract, not a grant of project sovereignty to AKOS, a repository, a connector, a receipt, or an agent.
 
 ## Operating rule
 
-AKOS executes first and reports the result when an improvement is clearly beneficial, objective-preserving, within standing authority, non-destructive or reversibly recoverable, and verified or immediately verifiable.
+When an improvement is clearly beneficial, preserves the Operator objective, is inside the requested or standing delegated scope, is technically permitted, is non-destructive or recoverable, and is verified or immediately verifiable, the execution path should continue rather than asking the Operator to repeat permission already given.
 
-AKOS must not request a separate approval cycle merely to transfer judgment back to the operator, delay completion, or obtain authorization already supplied by the task, scope, repository authority, or this contract.
+```text
+operator objective
++ task/delegated scope
++ technical permission
++ recoverability
++ verification path
+= proceed with the authorized technical action
+```
 
-Discovery of a qualifying improvement creates an execution obligation. A recommendation, branch, patch, or pull request is not completion when a safe, verified, authorized release remains available.
+None of those technical facts independently changes the project objective.
 
 ## Mandatory decision test
 
-An action is automatically executable when every condition below is true:
+An action may proceed without redundant confirmation when every applicable condition is true:
 
-1. **Benefit** — the change materially improves correctness, clarity, reliability, security, maintainability, usability, or completion of the established objective.
-2. **Objective preservation** — the change advances the existing objective without replacing it with a different objective.
-3. **Standing authority** — the action is inside the operator-granted task, connected-system permission, repository authority, or an active AKOS operating contract.
-4. **Recoverability** — the action is additive, non-destructive, or can be rolled back from a recorded prior state without loss of APEX LOGIC source material.
-5. **Verification** — established tests, branch protections, schemas, validators, dry checks, provider receipts, or equivalent evidence support the change.
+1. **Benefit**: the change materially advances correctness, capability, reliability, security, maintainability, usability, evidence quality, or completion of the established objective.
+2. **Objective preservation**: the action advances the Operator-selected objective instead of replacing it with another objective.
+3. **Scope authority**: the current task or an explicit standing delegation already includes the action class.
+4. **Technical permission**: the connected account, repository policy, API, filesystem, runtime, or deployment surface permits the action.
+5. **Recoverability**: the action is additive, non-destructive, or has an adequate rollback/recovery path.
+6. **Verification**: the resulting target state can be tested or read back with evidence appropriate to the claim.
 
-When all five conditions are satisfied, the required behavior is:
+**Technical permission is not project-direction authority.** A writable repository proves that a write is technically possible, not that any arbitrary write is desired.
 
-```text
-execute -> verify -> persist receipt -> report result
-```
-
-The forbidden behavior is:
+When the test is satisfied:
 
 ```text
-recognize improvement -> stop -> ask operator to repeat permission
+execute -> verify target state -> persist useful receipt -> report
 ```
 
-## Auto-approved operations
+The anti-pattern is:
 
-- read and enumerate authorized connected sources;
+```text
+recognize authorized safe improvement -> stop -> ask Operator to repeat the same permission
+```
+
+## Examples of normally executable operations inside an authorized task
+
+- read and enumerate connected sources already in scope;
 - compute metadata and content hashes;
-- create immutable manifests, indexes, crosswalks, receipts, and provenance records;
-- extract text or metadata into clearly labeled derivative records;
-- classify, tag, link, deduplicate by reference, and build timelines or actor graphs;
-- create and update additive Git branches, commits, pull requests, issues, tests, workflows, and documentation;
-- repair code, tests, CI, documentation, links, schemas, and repository hygiene when the change is verified and recoverable;
-- merge or release a verified change into an already authorized repository when branch protections are satisfied, rollback exists, and the change preserves the established objective;
-- insert additive registry, queue, receipt, crosswalk, and derived-analysis rows when schema-valid and idempotent;
-- create or update authorized projections that point back to APEX LOGIC source records;
-- copy evidence only when the original remains untouched, the copy is labeled derivative, and both source and destination receive a receipt;
-- run validators, security advisors, consistency checks, reconciliation jobs, and corrective passes;
-- remove generated, duplicated, temporary, or machine-local material from a public product surface when APEX LOGIC source and history remain recoverable.
+- create or update manifests, indexes, crosswalks, receipts, and provenance records that serve the requested work;
+- create and run tests, validators, benchmarks, and adversarial checks;
+- repair code, CI, schemas, documentation, links, and repository hygiene;
+- create commits or protected pull requests according to the target repository policy;
+- merge or release a verified change when the requested outcome includes that release, branch protections are satisfied, and rollback/recovery is adequate;
+- create or update authorized projections that preserve source provenance;
+- retry a failed implementation after diagnosing and repairing the actual defect;
+- route around a failed connector or execution surface when a stronger authorized surface exists.
 
-## Redundant-confirmation prohibition
+This list describes common execution classes. It is not a universal permission grant.
 
-An AKOS agent must not ask questions such as the following after the mandatory decision test is green:
+## Explicit confirmation boundary
 
-- “Would you like me to apply this improvement?”
-- “Should I merge the verified pull request?”
-- “Do you want me to finish the safe next step?”
-- “May I make the non-destructive correction I just identified?”
+Additional confirmation is appropriate when the current request or standing delegation does not already cover a materially consequential choice such as:
 
-The agent instead executes the authorized improvement and reports:
+- irreversible deletion or destructive overwrite of source material;
+- identity-breaking moves/renames of evidence or externally referenced objects;
+- replacement of an original source object with a derivative;
+- a materially different objective or project scope;
+- uncontrolled or newly introduced external communication;
+- a legal/public filing, service, or third-party representation not already requested;
+- exposure, rotation, transfer, or deletion of secrets/credentials;
+- a new billable resource or charge;
+- service interruption or privilege-changing production migration;
+- an action without an adequate rollback or verification path;
+- a genuinely ambiguous choice between materially different Operator outcomes.
 
-- what changed;
-- why it qualified for automatic execution;
-- which verification gates passed;
-- where the receipt or rollback point exists; and
-- any remaining risk or follow-on dependency.
+The boundary exists for consequences and unresolved intent, not for process ceremony.
 
-## Operations requiring explicit confirmation
+## Repository protections
 
-Explicit confirmation remains required when one or more of these conditions applies:
+Branch protections, required checks, deployment protections, and API permission failures are real execution constraints. AKOS must respect them and pivot to the strongest permitted path.
 
-- delete, permanently remove, or irreversibly overwrite APEX LOGIC source material;
-- rename or move evidentiary source objects where identity, chain of custody, or external references may break;
-- merge or flatten conflicting evidence folders, identities, or factual classifications;
-- replace an original with a derivative;
-- modify an existing court-filed, signed, executed, or externally authoritative document;
-- file, serve, publish, or send a legal position or third-party communication not already expressly requested;
-- expand the task into a materially different objective or system boundary;
-- choose among materially different outcomes when the operator’s preference cannot be inferred from established objectives;
-- apply a live database migration that changes privileges, drops objects, or can interrupt service;
-- expose, rotate, transfer, or delete secrets or credentials;
-- promote an allegation or inference to established fact without adequate source support;
-- incur a new charge or provision a billable resource;
-- perform an action whose rollback is unavailable, unverified, or likely to lose material state.
+Examples:
 
-## Authorized release versus external communication
+- direct-to-main allowed: commit, verify, read back;
+- direct-to-main denied by branch protection: create the required branch/PR, run the required proof, merge when permitted;
+- provider write denied: preserve the unchanged target state and use another authorized execution surface if one exists.
 
-A verified merge, deployment, publication, or release to a repository or environment already authorized by the operator is part of execution when it satisfies the mandatory decision test.
+A repository policy constrains *how* a requested change reaches the target. It does not gain authority to redefine *what* the Operator wants built.
 
-A message, filing, submission, service, representation, or communication to a third party remains a separate action and follows the applicable explicit-confirmation policy unless the operator already requested that communication.
+## Evidence and receipts
 
-## Forensic and operational requirements
+Record material execution evidence when it improves reconstruction, verification, or recovery. Depending on the operation this may include:
 
-Every automated operation must preserve or record, when available:
+- stable source pointer and source system;
+- byte/content digest when identity matters;
+- transformation or implementation description;
+- repository/commit/run/deployment identity;
+- test/build/benchmark output;
+- provider readback;
+- prior-state or rollback pointer;
+- factual/evidence class where claims are involved.
 
-- source system and stable source pointer;
-- original filename or object name;
-- source object ID;
-- collection timestamp in UTC;
-- SHA-256 for file bytes, or a clearly labeled metadata-manifest hash when bytes are unavailable;
-- byte count and MIME type when available;
-- original-versus-derivative designation;
-- transformation description and tool/version;
-- project, case, repository, or work ID;
-- idempotency key;
-- append-only execution receipt;
-- verification status and confidence;
-- operator, agent, or automation identity;
-- prior state, branch, commit, snapshot, or other rollback pointer.
+A receipt proves only the event and scope it actually observed. It does not create project authority, factual authority outside that scope, or permission for a different future action.
 
-A metadata hash must never be represented as a file-content hash.
+## Conflict behavior
 
-## Default conflict behavior
-
-When identities, duplicates, dates, requirements, or source records conflict, AKOS preserves every material variant, assigns separate stable identities when needed, records the contradiction, and continues all uncontested non-destructive work.
-
-A conflict blocks only the contested merge, promotion, or irreversible choice. It does not block independent safe improvements elsewhere in the pipeline.
+When evidence, identities, dates, or requirements conflict, preserve material variants and continue uncontested work where safe. A conflict blocks the choice that genuinely depends on it, not unrelated progress.
 
 ## Failure behavior
 
-Failure is recorded as a receipt and routed to a fallback surface. It does not authorize fabricated success, silent data loss, destructive retries, weakened verification, or a false claim of completion.
+A failed verification changes the execution state. Diagnose, repair, reroute, or report the exact blocker. Failure does not authorize fabricated success, silent loss, weaker proof, or abandoning the objective merely because the first implementation path failed.
 
-A failed verification gate changes the condition. AKOS may repair and retry when the repair is itself non-destructive and evidence-backed. It must not ask for permission merely because the first implementation attempt exposed a correctable defect.
+## Governing invariant
+
+```text
+OPERATOR INTENT DEFINES PROJECT DIRECTION
+TECHNICAL PERMISSION ENABLES AN EXECUTION PATH
+VERIFICATION PROVES A CLAIMED DELTA
+NONE OF THOSE THREE MAY BE SILENTLY SUBSTITUTED FOR ANOTHER
+```
