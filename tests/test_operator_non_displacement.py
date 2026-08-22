@@ -35,8 +35,9 @@ def test_current_state_explicitly_invalidates_governance_root_model() -> None:
     state = read("CURRENT_STATE.md")
     assert "AKOS is not a governance root over other repositories" in state
     assert "selection is not ownership" in state
-    assert "topology grants authority\": false" in state
-    assert "receipt grants project authority\": false" in state
+    assert '"topology_grants_authority": false' in state
+    assert '"receipt_grants_project_authority": false' in state
+    assert '"machine_project_direction_authority": false' in state
 
 
 def test_echo_is_peer_not_akos_subordinate() -> None:
