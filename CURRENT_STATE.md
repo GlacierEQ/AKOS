@@ -1,85 +1,86 @@
 # AKOS Current State
 
 Status: Active Draft  
-Version: 0.5.0  
-Updated: 2026-08-18
+Version: 0.8.0  
+Updated: 2026-08-22
 
 ## Purpose
 
-This is the single read-first state file for AKOS sessions. Read it after `README.md`, `AKOS_MANIFEST.yaml`, and `BUILD_INDEX.md` before making changes.
+This is the read-first current-state summary for AKOS. It describes what AKOS can do and how it composes with the GlacierEQ mesh. It does **not** grant AKOS project-direction authority.
 
-## APEX Repository
+## Authority Boundary
 
 ```text
-GlacierEQ/AKOS
+PROJECT DIRECTION: OPERATOR
+FACTUAL CLAIMS: SOURCE EVIDENCE
+AKOS: REASON + COMPOSE + EXECUTE AUTHORIZED WORK + VERIFY + PERSIST
 ```
+
+AKOS is not a governance root over other repositories. It cannot appoint repository roles, freeze topology, own another repository's lifecycle, turn receipts into project authority, or use process requirements to nullify a safe authorized objective.
+
+AKOS controls only its own implementation behavior. Cross-repository manifests, topology records, contracts, maturity states, selections, and receipts are **descriptive or compatibility evidence**, not sovereignty.
+
+The machine-readable boundary is `governance/operator-authority.v2.json`. The current manifest is `AKOS_MANIFEST.yaml`.
 
 ## Current Position
 
-AKOS is the proposed governance root for the CASEBRAIN federation and the APEX home for Operational Cognition and Operational Maturity contracts.
+AKOS is the operator-directed architecture and operational-cognition engine for:
 
-It owns identities, contracts, lifecycle, quality gates, promotion, capability truth states, verified system topology, execution gates, scorecard controls, artifact closure, and receipt requirements—not case facts, evidence originals, or unverified runtime truth.
+- reconstructing system context;
+- comparing implementation paths;
+- selecting maximum coherent advance within the Operator-selected objective;
+- composing capabilities across peers;
+- executing authorized work;
+- separating evidence states;
+- verifying target-state deltas;
+- preserving receipts and continuation state;
+- measuring demonstrated maturity without converting maturity into permission;
+- driving frontier innovation from ECHO signals and Tower technology placement.
 
-Operational Cognition is implemented on branch with executable tests and machine contracts. Private workflow execution has been removed. Validation is routed through the APEX public action face. System-first topology cognition prevents wrong-plane failures or memory gaps from being mislabeled as missing infrastructure. Operational Maturity now prevents confidence or architectural ambition from being mislabeled as demonstrated reliability.
+## Preserved High-Value Runtime
 
-## Current Build Layer
+The following mechanisms remain strong and are intentionally preserved:
+
+1. **Operator intent binding** in `operational_cognition/engine.py`.
+2. **Capability selection and source routing** across connected, repository, public, file, and local-runtime surfaces.
+3. **Capability truth ladder** distinguishing declaration, discovery, connection, authentication, authorization, invocation, return, verification, and persistence.
+4. **Evidence-class separation** for verified facts, assertions, contradictions, missing records, inferences, and disputed narratives.
+5. **Maximum coherent advance** in `specs/AKOS-LAW-020_MAXIMUM_COHERENT_ADVANCE.md` and `operational_cognition/innovation.py`.
+6. **Top-tier quality evidence** without treating a scorecard as project authority.
+7. **Provider-receipt and before/after delta binding** for execution claims.
+8. **Artifact closure and recovery state** where the requested artifact genuinely requires a lifecycle.
+9. **System-first routing** that searches the correct execution plane before declaring a blocker.
+10. **Mutiny audit** that detects authority inversion, locked hierarchy, automatic disposition, receipt-as-authority, and project-sovereignty language.
+
+## Removed / Invalidated Position
+
+The following former AKOS claims are invalid as current authority:
+
+- "AKOS owns identities, repository roles, lifecycle, review gates, promotion, or system topology";
+- "AKOS governs ECHO";
+- "AKOS is the CASEBRAIN governance root";
+- "locked system roles" as a source of project decision rights;
+- distributed project sovereignty assigned to GitHub, AKOS, a pull request, AEON, CASEBRAIN, Aspen, or any other system;
+- promotion or retirement authority derived from receipts, CI, maturity, topology, or current selection.
+
+Historical files may preserve those statements as evidence of lineage and prior failure. They do not control present execution.
+
+## Peer Mesh
 
 ```text
-System-first, receipt-grounded operational cognition with maturity and closure controls
+OPERATOR OBJECTIVE
+      |
+      +--> AKOS ---------------- architecture / cognition / innovation / proof
+      +--> ECHO ---------------- frontier continuity / innovation signals
+      +--> Tower of Babel ------ technology placement / polyglot proof
+      +--> Aspen Groves -------- context / specialization / mesh coordination
+      +--> pro-code ------------ executable engineering
+      +--> Pro_Code ------------ engineering doctrine
+      +--> excellence-core ----- Pareto / innovation mechanisms
+      +--> public runner ------- execution proof surface
 ```
 
-## Locked System Roles
-
-1. GitHub repositories: APEX contracts, schemas, code, and source revisions.
-2. CASEBRAIN: validated source-linked memory index.
-3. Notion: navigation, worker review queues, and receipt pointers.
-4. ClickUp: manual execution visibility.
-5. Drive/source systems: source and preparation pointers, not automatic truth authority.
-6. Supabase: optional staging/query projection after hardening.
-7. AKOS Operational Cognition: capability selection, topology discovery, authority gates, orchestration, verification, persistence, and handoff policy.
-8. AKOS Operational Maturity: capability truth states, receipt-grounded scorecards, and artifact closure gates.
-9. `GlacierEQ/public-actions-runner-host`: sole GitHub Actions execution face for private workloads.
-10. `GlacierEQ/llm-runner-teams`: private policy, approval, claim, and immutable-result plane; no executable Actions workflows.
-
-## Active Read Path
-
-1. `README.md`
-2. `AGENTS.md`
-3. `AKOS_MANIFEST.yaml`
-4. `BUILD_INDEX.md`
-5. `CURRENT_STATE.md`
-6. `specs/AKOS-OC-001_OPERATIONAL_COGNITION.md`
-7. `specs/AKOS-OC-002_OPERATIONAL_MATURITY.md`
-8. `manifests/runtime/AKOS_OPERATIONAL_MATURITY.json`
-9. `docs/operational_cognition/SYSTEM_FIRST_MENTALITY.md`
-10. `manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json`
-11. `operational_cognition/README.md`
-12. Relevant integration spec
-
-## Operational Cognition Status
-
-```text
-Implemented on Branch — Maturity and Closure Guards Added — Public Runner Receipt Pending
-```
-
-Implemented:
-
-- deterministic capability selection favoring authoritative, verifiable, and persistent tools;
-- explicit source routing for connected private sources, Files, current public sources, repositories, and local runtimes;
-- operator authorization and explicit approval gates by operation class;
-- provider-receipt requirement for claimed writes;
-- validation and persistence requirements before completion;
-- Architect Assertion preservation as an active allegation without false promotion to independently verified fact;
-- enforcement that private AKOS owns no executable GitHub Actions workflows;
-- system-first topology runtime resolving source, APEX, control, execution, and receipt planes;
-- rejection of private workflows and replacement runners when an existing plane can execute or be extended;
-- correction-to-cognition rule requiring policy, guard, regression test, repaired route, and receipt;
-- capability truth ladder from `DECLARED` through `PERSISTED`;
-- receipt-grounded scorecard separating available ceiling from demonstrated reliability;
-- explicit `UNASSESSED` state for unmeasured controls;
-- standard controls across reasoning, tools, source selection, legal documents, evidence, development, architecture, orchestration, execution, closure, persistent state, and physical science;
-- artifact closure gate covering all thirteen stages through `READY_FOR_USE`;
-- comparison rule prohibiting unsupported world rankings, percentiles, and precise comparative scores.
+Peers can consume, challenge, or compose each other's outputs. A current route may be selected for an operation, but **selection is not ownership**.
 
 ## Capability Truth Ladder
 
@@ -88,78 +89,70 @@ DECLARED -> DISCOVERED -> CONNECTED -> AUTHENTICATED -> AUTHORIZED ->
 INVOKED -> RETURNED -> VERIFIED -> PERSISTED
 ```
 
-A connector listing is not connection proof. Connection is not authentication. Authentication is not authorization. Invocation is not a complete return. A return is not verification. Verification is not persistence.
+This ladder answers "what has been demonstrated?" It does not answer "what is the Operator allowed to pursue?"
 
 ## System-First Sequence
 
 ```text
-DISCOVER -> MAP -> REUSE -> EXTEND -> EXECUTE -> VERIFY -> PERSIST
+CONTEXT -> DISCOVER -> COMPARE -> REUSE -> EXTEND -> EXECUTE -> VERIFY -> PERSIST -> EVOLVE
 ```
 
-A failed attempt in the wrong plane is not proof that the correct plane is absent. When the execution plane exists but the exact lane is missing, AKOS extends the existing public face rather than building a parallel runner.
+A failed path must trigger rerouting or a precise blocker. Process state is not progress unless it contributes to capability or truthful verification.
 
-## Artifact Closure Sequence
+## Confirmation Boundary
 
-```text
-LOCATED -> ACQUIRED -> HASHED -> PRESERVED -> PARSED -> CLASSIFIED ->
-CORRELATED -> DRAFTED -> VERIFIED -> PACKAGED -> STORED -> LOGGED -> READY_FOR_USE
-```
+AKOS may proceed without repeated confirmation when the requested action is already authorized, objective-preserving, recoverable or immediately verifiable, and within available permissions.
 
-A good draft is not complete. Stages 9 through 12 are mandatory release controls, but the artifact remains incomplete until `READY_FOR_USE` is recorded.
+Explicit confirmation remains appropriate for genuinely destructive or irreversible acts, material objective ambiguity, new uncontrolled external effects, secrets/credentials, new charges, service interruption, or a missing rollback/verification path.
 
-## Public Runner Architecture
+## ECHO Relationship
 
-```text
-GlacierEQ/AKOS
-  private source ref + APEX policy
-        |
-        | metadata-only job request
-        v
-GlacierEQ/public-actions-runner-host
-  allowlisted ephemeral checkout + execution
-        |
-        | governed result
-        v
-GlacierEQ/llm-runner-teams
-  private control + immutable detailed receipt
-```
+ECHO is an independent peer product and innovation-continuity system. AKOS may consume ECHO frontier packets and return implementation/experiment/hold/reject decisions. AKOS does not own ECHO identity, product authority, lifecycle, promotion, maturity, or completion.
 
-The public face executes. The private control plane governs and stores receipts. A private workflow, reusable-workflow call, or direct private runner is not an approved execution path.
+The existing ADR and federation documents are being repaired to match this boundary while preserving their useful separation-of-concerns, provenance, verification, and compatibility mechanics.
 
-## Critical Blockers
+## Aspen Relationship
 
-- Merge the public runner action registration and obtain its immutable private receipt.
-- Execute the full committed Operational Cognition and Maturity suite against the exact branch SHA.
-- Generate the first receipt-grounded AKOS maturity scorecard.
-- Drive one real capability through `PERSISTED`.
-- Drive one real artifact through `READY_FOR_USE`.
-- Rotate the memory credential exposed in AEON history.
-- Reconcile CASEBRAIN project discovery and indexing.
-- Resolve overlapping AEON pull requests without weakening PR 51 truth rules.
-- Reconcile SUPERLUMINAL pull requests 51 and 52.
-- Replace Aspen local paths and simulated health with receipt-backed probes.
-- Harden Aspen Supabase RLS, case scoping, hashing, and service-role boundaries.
-- Rotate plaintext credentials exposed in Notion pages.
+Aspen Groves are peer specializations. Aspen health, routing, context, evidence, memory, connector, swarm, legal, persistence, and case-specific mechanisms should be executable in their own repositories or a neutral shared execution surface. AKOS may consume their receipts; it should not be required as the owner of their health runtime.
+
+## Tower Relationship
+
+Tower is the polyglot technology-selection and proof peer. AKOS may ask Tower to compare implementation boundaries and proof classes. Tower does not receive project authority from AKOS, and AKOS does not own Tower's registry or technology decisions.
+
+## Current Repair Wave
+
+This wave is intentionally **anti-overgovernance**:
+
+1. Root AKOS manifest changed from repository ownership/governance claims to operator-directed execution support.
+2. Current state changed from governance-root/locked-topology semantics to peer composition.
+3. Confirmed mutiny findings in active contracts/ADRs are being repaired without deleting history or strong mechanisms.
+4. A regression test will enforce operator non-displacement on current active authority surfaces.
+5. ECHO, Tower, and Aspen are being strengthened as independent capability peers rather than AKOS subordinates.
+
+## Completion Rule
+
+AKOS may claim a capability delta only when the implementation exists and its claimed behavior has been read back or executed with appropriate evidence.
+
+AKOS may never claim that governance itself is the capability delta unless the requested objective is specifically governance work.
 
 ## Highest-Leverage Next Action
 
-Merge the public runner registration, dispatch `akos-operational-cognition-ci` against the exact AKOS head, preserve the private result receipt, generate the first evidence-backed maturity scorecard, and use its missing controls to close one real artifact through `READY_FOR_USE`.
+Finish the active authority-boundary repair, then use AKOS for what it is strongest at: compose the new ECHO innovation engine, Tower technology portfolio logic, and Aspen Grove frontier routing into an operator-directed mesh without recreating a governance hierarchy.
 
 ## Machine Summary
 
 ```json
 {
   "document": "CURRENT_STATE",
-  "version": "0.5.0",
+  "version": "0.8.0",
   "status": "active_draft",
-  "current_layer": "system_first_receipt_grounded_operational_maturity",
-  "operational_cognition": "implemented_maturity_and_closure_guards_added_public_runner_receipt_pending",
-  "capability_truth_ladder": ["declared", "discovered", "connected", "authenticated", "authorized", "invoked", "returned", "verified", "persisted"],
-  "artifact_closure_target": "ready_for_use",
-  "unsupported_numeric_self_rating": "forbidden",
-  "public_action": "akos-operational-cognition-ci",
-  "execution_face": "GlacierEQ/public-actions-runner-host",
-  "receipt_plane": "GlacierEQ/llm-runner-teams",
-  "highest_leverage_next_action": "run exact-head public verification, persist receipt, generate scorecard, close one artifact"
+  "project_direction_authority": "OPERATOR",
+  "akos_role": "architecture_execution_support",
+  "machine_project_direction_authority": false,
+  "selection_grants_ownership": false,
+  "topology_grants_authority": false,
+  "receipt_grants_project_authority": false,
+  "peer_mesh": ["ECHO", "the-tower-of-babel", "aspen-grove-core", "pro-code", "Pro_Code", "glaciereq-excellence-core"],
+  "current_wave": "operator_non_displacement_and_capability_mesh"
 }
 ```
