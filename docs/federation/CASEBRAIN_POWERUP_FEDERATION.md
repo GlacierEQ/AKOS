@@ -1,93 +1,79 @@
 # CASEBRAIN Powerup Federation
 
 Status: review ready, not production  
-Updated: 2026-07-14  
+Updated: 2026-08-22  
 APEX LOGIC family: `FAM-CASEBRAIN`
 
 ## Outcome
 
-The private-repository powerups now have one proposed topology, explicit claim
-boundaries, pinned source revisions and a safe activation order. “Activated”
-means contract-adopted and receipt-verified; it does not mean bulk merged or
-automatically executed.
+The private-repository powerups have a proposed interoperability topology, explicit claim boundaries, pinned evidence where reproducibility requires it, and a bounded activation sequence. “Activated” means the named capability has current execution evidence. It does not mean bulk merged, automatically promoted, or granted project authority.
 
-## Topology
+**Project direction belongs to the Operator.** The systems below carry technical responsibilities only.
 
-1. AKOS governs identity, contracts, lifecycle and promotion.
-2. AEON-777 pull request 51 governs CASEBRAIN truth and provenance.
-3. Aspen Grove owns resource and repository pointers after repair.
-4. Casebuilder and Make-It-Heavy provide bounded read-only worker candidates.
-5. Token Saver provides content-addressed pointer concepts after round-trip
-   testing.
-6. Notion mirrors review queues and receipts; ClickUp mirrors manual execution.
-7. Pro-Code is the operator UI only after signed dispatch is implemented.
+## Capability topology
 
-## Canon and projection rules
+1. AKOS provides architecture, operational cognition, compatibility contracts, evidence-state separation, execution support, and verification mechanisms.
+2. AEON-777 may provide CASEBRAIN schemas and implementation candidates where their exact revisions remain useful and verified.
+3. Aspen Groves provide context, routing, persistence, evidence, legal, memory, connector, swarm, and case-specialized capabilities according to their own repository contracts.
+4. Casebuilder and Make-It-Heavy may provide bounded worker capabilities.
+5. Token Saver may provide content-addressed pointer capabilities after round-trip proof.
+6. Notion and ClickUp may project human-facing queues and execution state.
+7. Pro-Code surfaces engineering behavior where its actual implementation and dispatch path support the objective.
 
-| System | Federated role | Authority |
+No numbered position establishes hierarchy, ownership, or repository disposition.
+
+## Source and projection responsibilities
+
+| System | Technical responsibility | Non-authority boundary |
 |---|---|---|
-| GitHub | Contracts, schemas, code and immutable review history | APEX LOGIC |
-| CASEBRAIN | Validated memory index | APEX LOGIC only for records that pass pinned schemas |
-| Notion | Navigation, work packets, review queue and receipt links | projection |
-| ClickUp | Manual execution visibility | projection |
-| Drive/source systems | Originals and preparation pointers | source-dependent; not automatically factual canon |
-| Supabase | Optional query projection after hardening | blocked |
+| Operator | Project objective, priority, direction, disposition | N/A |
+| GitHub | Code, repository history, CI transport, review history | Storage/review state does not own project intent |
+| CASEBRAIN | Source-linked memory/index capability | Stored records do not become fact merely by ingestion |
+| Notion | Navigation, work packets, review queues, receipt links | Projection only |
+| ClickUp | Human-visible execution state | Projection only |
+| Drive/source systems | Originals and preparation pointers | Factual weight depends on the underlying source |
+| Supabase | Query/persistence capability after appropriate hardening | Storage role does not create project or factual authority |
+| AKOS | Architecture/cognition/verification/execution support | Does not govern peer repositories |
+| Aspen Groves | Context and specialization mesh | Topology and current route do not create hierarchy |
 
-## Safe activation order
+## Strong activation order
 
-1. Review the AKOS manifest repair and federation contract.
-2. Rotate the exposed AEON credential and reconcile project discovery/indexing.
-3. Resolve overlaps around AEON pull requests 49–51; preserve pull request 51's
-   strict truth contracts.
-4. Reconcile SUPERLUMINAL pull requests 51 and 52 as the Casebuilder
-   runtime/governance candidate.
-5. Build one hashed, read-only Casebuilder source adapter and retain all output
-   as pending review.
-6. Harden Aspen Supabase RLS, provenance fields and service-role boundaries.
-7. Add signed dispatch, case ID, trace ID, deployment receipts and an actual
-   kill switch to the lowercase `pro-code` UI.
-8. Sandbox Make-It-Heavy and Token Saver behind budgets, hashes and citations.
-9. Keep `apex-bootup-core` blocked until it has a dry run, explicit allowlist,
-   exit checks and rollback.
+1. Bind the Operator objective and exact source inputs.
+2. Select the strongest current capability path from the available peers.
+3. Resolve any credential or source-integrity defects that materially affect that path.
+4. Reuse strong existing schemas and runtime mechanisms when evidence supports them.
+5. Execute one real bounded slice rather than stopping at a review artifact.
+6. Verify the target behavior, source lineage, and before/after delta.
+7. Persist useful receipts and unresolved frontier state.
+8. Expand the proven capability while preserving rollback and evidence boundaries.
 
-## Notion worker control plane
+The sequence may be reordered when the Operator objective or actual dependency graph requires it. It is not a governance gate.
 
-Reuse the current Aspen SSOT, AKOS Engineering Hub, AWorkers, Casebuilder
-Cathedral, HIVE Command and Worker Registry. Do not create another competing
-master hub.
+## Worker and review projections
 
-The Worker Registry needs these additions:
+Existing Notion or other review surfaces may be reused when they reduce work and accurately reflect current state. Do not create a competing “master hub” merely to satisfy a process convention.
 
-- Worker ID, layer L0–L4, manager, case/lane and capability;
-- status: Design, Dry Run, Verified Live, Paused, Failed or Retired;
-- risk class, run mode, repo and commit, deployment ID;
-- input/output schema references and evidence-mutation permission;
-- external-side-effect flag, human gate and kill switch;
+A useful Worker Registry can track:
+
+- Worker ID, capability, case/lane, and execution surface;
+- state such as Design, Dry Run, Verified Live, Paused, Failed, or Retired;
+- risk class, run mode, repository and commit, deployment/run identity;
+- input/output contracts and evidence-mutation permissions;
+- external-side-effect state and applicable confirmation boundary;
 - last run and last verified receipt.
 
-Add linked Work Packets, immutable Worker Runs, Source/Memory Pointers and Human
-Review/Exceptions. The existing Verification Ledger is the only proof gate for
-`Verified Live`.
+Such fields are operational metadata. They do not grant the registry authority to appoint, retire, promote, or dispose of repositories or project direction.
 
-## Quarantine notes
+## Evidence and quarantine notes
 
-- The Notion “UNIFIED CASE BRAIN — SUPERINTELLIGENCE ORCHESTRATOR” contains
-  unsupported live-status, docket-count, fraud-confidence, escalation and
-  outcome claims. Preserve it read-only and migrate only primary-source-backed
-  rows.
-- Casebuilder relationship/narrative outputs and the case-specific Aspen README
-  contain allegations, correlations and unsupported percentages. They cannot
-  seed verified memories.
-- Plaintext credentials were observed in repository history and Notion pages.
-  Rotate them provider-side and never ingest their values into CASEBRAIN.
+- Unsupported live-status, docket-count, confidence, escalation, or outcome claims in projections remain unverified until source evidence supports them.
+- Relationship/narrative outputs and allegations do not become verified memories merely because a worker generated or stored them.
+- Credentials observed in repository history or projection systems must be rotated provider-side and must not be copied into memory stores.
 - `apex-bootup-core` and `apex-boot-core` are distinct repositories.
-- `Pro_Code` is the standards brain mirror; lowercase `pro-code` is the UI.
+- `Pro_Code` and lowercase `pro-code` are distinct assets whose useful capabilities should be preserved rather than collapsed by name similarity.
 
-## Initial worker fleet
+## Worker execution boundary
 
-Only read-only workers are proposed: Source Intake/Hasher, Timeline Normalizer,
-Contradiction Candidate, Memory Distiller, Notion Review Mirror and Operator
-Control. Every model-derived result is `model_inference/pending_review`.
+Read-only workers may be useful for Source Intake/Hasher, Timeline Normalizer, Contradiction Candidate, Memory Distiller, Review Mirror, and Operator Control work. Model-derived factual propositions retain their evidence class until independently supported.
 
-No automatic filing, service, publication, court contact, evidence release,
-external escalation, deadline assertion or fact promotion is permitted.
+External filing, service, publication, court contact, evidence release, public escalation, deadline assertion, or fact promotion follows the Operator objective and the actual confirmation/safety boundary of the requested action. No internal AKOS lifecycle label independently authorizes or forbids project direction.
