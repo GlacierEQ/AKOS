@@ -63,6 +63,17 @@ def test_echo_is_peer_not_akos_subordinate() -> None:
     assert "AKOS must not promote ECHO" not in echo_contract
 
 
+def test_agent_contract_cannot_launder_authority_through_permissions_or_persistence() -> None:
+    contract = read("contracts/AKOS-AGENT-CONTRACT-001.md")
+    lowered = contract.casefold()
+    assert "connected-system permissions and repository permissions are **technical capability boundaries**" in contract
+    assert "never creates new project authority" in lowered
+    assert "do not originate project authority" in lowered
+    assert "not universal cross-repository gates" in lowered
+    assert "repository authority" not in lowered
+    assert "active akos contracts form standing delegated authority" not in lowered
+
+
 def test_visibility_policy_cannot_dispose_of_repositories() -> None:
     policy = read("REPOS.md")
     assert "Project-direction authority:** OPERATOR" in policy
