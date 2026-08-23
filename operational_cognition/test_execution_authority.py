@@ -20,11 +20,17 @@ def green_context(**overrides: object) -> ExecutionAuthorityContext:
     return ExecutionAuthorityContext(**values)
 
 
+def test_legacy_field_maps_to_operator_delegation_semantics() -> None:
+    context = green_context()
+    assert context.within_standing_authority is True
+    assert context.within_operator_delegation is True
+
+
 def test_green_gates_execute_without_redundant_confirmation() -> None:
     decision = decide_execution_authority(green_context())
 
     assert decision.disposition is AuthorityDisposition.EXECUTE
-    assert decision.reason == "standing_authority_and_green_gates"
+    assert decision.reason == "operator_delegation_and_green_gates"
     assert decision.next_action == "execute_verify_persist_report"
     assert decision.redundant_confirmation_allowed is False
     assert decision.stop_at_proposal_allowed is False
@@ -61,6 +67,15 @@ def test_objective_change_requires_confirmation() -> None:
 
     assert decision.disposition is AuthorityDisposition.CONFIRM
     assert "objective_preserving" in decision.failed_gates
+
+
+def test_outside_operator_delegation_requires_confirmation() -> None:
+    decision = decide_execution_authority(
+        green_context(within_standing_authority=False)
+    )
+
+    assert decision.disposition is AuthorityDisposition.CONFIRM
+    assert "within_operator_delegation" in decision.failed_gates
 
 
 def test_unverified_action_without_verification_path_is_blocked() -> None:
