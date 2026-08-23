@@ -1,12 +1,26 @@
 {
   "schema": "glaciereq.akos-mutiny-chunks.v1",
   "repository": "GlacierEQ/AKOS",
-  "audit_source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
+  "audit_source_head": "f1590302cc2effa8227d821f74e9e6270dc386f8",
   "structural_inventory": {
     "source": "git ls-files via tools/audit_akos_mutiny.py",
     "rule": "Every tracked path receives an audit row; semantic clearance requires an explicit per-file judgment."
   },
   "status": "IN_PROGRESS",
+  "rectification_wave": {
+    "date": "2026-08-23",
+    "objective": "remove AKOS takeover/authority-laundering semantics while preserving strong execution, proof, recovery, and composition mechanisms",
+    "project_direction_authority": "OPERATOR",
+    "supplemental_shards": [
+      "audits/akos_mutiny_judgments.d/C06_takeover_rectification_20260823.json",
+      "audits/akos_mutiny_judgments.d/C08_authority_propagators_20260823.json"
+    ],
+    "external_propagators_repaired": [
+      "GlacierEQ/MiMo-Config:scripts/akos_manifest_generator.py",
+      "GlacierEQ/GlacierEQ_Swarm:automations/repo-public-promotion-flipper.py",
+      "GlacierEQ/job-app-helix:docs/README_MESH_STANDARD.md"
+    ]
+  },
   "chunks": [
     {
       "id": "C01",
@@ -14,7 +28,7 @@
       "scope": ["OPERATOR_APEX_TRANSFORMATION_LAW.md", "governance/", "schemas/apex_logic/", "tools/validate_apex_capability_evolution.py", "tools/build_apex_capability_estate_graph.py", "tools/apex_progress_checkpoint.py"],
       "status": "IN_PROGRESS",
       "priority": 100,
-      "finding_summary": "Confirmed executable hierarchy enforcement and schema self-replication; source-level mutation boundary gaps also found."
+      "finding_summary": "Confirmed executable hierarchy enforcement and schema self-replication. Core authority boundary has been repaired in operator-authority v2, but all evolution/import paths still require semantic clearance."
     },
     {
       "id": "C02",
@@ -22,7 +36,7 @@
       "scope": ["operational_cognition/"],
       "status": "IN_PROGRESS",
       "priority": 100,
-      "finding_summary": "Core execution/innovation engines largely preserve Operator intent and technical authority distinctions; maturity/master-strand/projection have narrow workflow or mutation-boundary residues."
+      "finding_summary": "Core execution/innovation engines preserve Operator intent and strong technical judgment. Execution-authority wording and promotion-proof semantics were repaired; full directory coverage remains incomplete."
     },
     {
       "id": "C03",
@@ -30,7 +44,7 @@
       "scope": ["manifests/", "campaigns/", "objectives/"],
       "status": "IN_PROGRESS",
       "priority": 100,
-      "finding_summary": "apex_max_progress_campaign.v1.json confirmed as machine family-head recovery/strengthening path; FAM-AKOS seed itself is descriptive."
+      "finding_summary": "Historical family-head recovery/strengthening paths remain audit targets. Active root manifest now treats peer roles, selection, topology, and receipts as non-authoritative."
     },
     {
       "id": "C04",
@@ -38,7 +52,7 @@
       "scope": [".github/workflows/"],
       "status": "IN_PROGRESS",
       "priority": 100,
-      "finding_summary": "Estate graph and reusable evolution workflows propagate and enforce infected hierarchy semantics across repositories."
+      "finding_summary": "Cross-repository CI propagation remains a critical audit surface. AKOS-owned Aspen health execution was removed and callers were moved to Aspen Grove core, but the workflow estate is not yet semantically complete."
     },
     {
       "id": "C05",
@@ -46,21 +60,27 @@
       "scope": ["tests/", "operational_cognition/test_*.py"],
       "status": "IN_PROGRESS",
       "priority": 98,
-      "finding_summary": "Capability-evolution, estate-graph, and checkpoint tests encode family-head hierarchy as expected behavior."
+      "finding_summary": "Legacy tests include hierarchy expectations; new operator-non-displacement guards now cover ECHO peer status, permission/contract laundering, governance semantics, and promotion-proof non-authority. Full test-tree judgment remains incomplete."
     },
     {
       "id": "C06",
       "name": "root-doctrine-and-agent-contracts",
       "scope": ["AGENTS.md", "AKOS_MANIFEST.yaml", "APEX_LOGIC.md", "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md", "CURRENT_STATE.md", "GOVERNANCE.md", "README.md", "REPOS.md", "SPECIFICATION.md", "contracts/", "specs/"],
-      "status": "QUEUED",
-      "priority": 98
+      "status": "IN_PROGRESS",
+      "priority": 98,
+      "finding_summary": "High-risk root authority surfaces have been repaired on current main, including manifest/current-state/governance/agent/ECHO/operator-protocol boundaries. Supplemental shard records current blobs and historical failure classes; residual C06 paths still require explicit judgment.",
+      "judgment_shards": [
+        "audits/akos_mutiny_judgments.d/C06_root_contracts.json",
+        "audits/akos_mutiny_judgments.d/C06_takeover_rectification_20260823.json"
+      ]
     },
     {
       "id": "C07",
       "name": "machine-runtime-projections",
       "scope": ["machine/", "manifests/runtime_*", "schemas/operational_*", "schemas/apex_*"],
-      "status": "QUEUED",
-      "priority": 96
+      "status": "IN_PROGRESS",
+      "priority": 96,
+      "finding_summary": "Machine authority projections are being corrected. The auto_granted promotion fixture is now explicitly UNBOUND_FIXTURE and the operational-cognition manifest no longer treats repository permissions or AKOS contracts as independent project-authority sources. Full machine/runtime coverage remains incomplete."
     },
     {
       "id": "C08",
@@ -68,14 +88,16 @@
       "scope": ["tools/", "scripts/", "src/"],
       "status": "IN_PROGRESS",
       "priority": 95,
-      "finding_summary": "Objective planner and challenger review are currently non-sovereign; promotion-authority mechanism requires separate technical/security review but no project-mutiny finding yet."
+      "finding_summary": "PromotionAuthority is now explicitly technical proof binding rather than project authority. External propagators in MiMo-Config and GlacierEQ_Swarm were rewritten to prevent generated metadata, AKOS pointers, category membership, or technical permission from becoming project direction. Remaining tools/scripts/source still require review.",
+      "judgment_shards": ["audits/akos_mutiny_judgments.d/C08_authority_propagators_20260823.json"]
     },
     {
       "id": "C09",
       "name": "docs-prompts-methodologies-stones",
       "scope": ["docs/", "methodologies/", "stones/", "skills/"],
       "status": "QUEUED",
-      "priority": 92
+      "priority": 92,
+      "finding_summary": "Cross-estate README/bridge propagation is being repaired outside AKOS. Current AKOS docs/prompts/methodologies/stones still need complete semantic judgment."
     },
     {
       "id": "C10",
@@ -94,5 +116,5 @@
       "rule": "Every residual tracked file must receive an explicit semantic or non-text judgment before estate completion."
     }
   ],
-  "completion_rule": "COMPLETE only when every tracked path has an explicit semantic judgment, all confirmed mutiny findings have a disposition/repair state, historical authority import paths are checked, and a fresh audit on the target tree contains no pending semantic paths."
+  "completion_rule": "COMPLETE only when every tracked path has an explicit semantic judgment, all confirmed mutiny findings have a disposition/repair state, historical authority import paths are checked, cross-estate propagators no longer recreate the failed model, and a fresh audit on the target tree contains no pending semantic paths."
 }
