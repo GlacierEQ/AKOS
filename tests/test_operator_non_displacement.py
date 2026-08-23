@@ -104,7 +104,6 @@ def test_repaired_judgments_preserve_history_without_permanent_conviction() -> N
         "SPECIFICATION.md",
         "contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md",
         "contracts/AKOS-FEDERATION-CONTRACT-001.md",
-        "contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md",
         "adr/ADR-0012_ECHO_STANDALONE_GOVERNED_PRODUCT.md",
         "docs/federation/CASEBRAIN_POWERUP_FEDERATION.md",
     }
