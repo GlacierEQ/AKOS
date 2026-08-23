@@ -24,10 +24,11 @@ def test_green_gates_execute_without_redundant_confirmation() -> None:
     decision = decide_execution_authority(green_context())
 
     assert decision.disposition is AuthorityDisposition.EXECUTE
-    assert decision.reason == "standing_authority_and_green_gates"
-    assert decision.next_action == "execute_verify_persist_report"
+    assert decision.reason == "standing_authority_and_stable_epistemic_path"
+    assert decision.next_action == "execute_verify_readback_persist_report"
     assert decision.redundant_confirmation_allowed is False
     assert decision.stop_at_proposal_allowed is False
+    assert decision.ambition_preserved is True
 
 
 def test_safe_verified_release_must_not_stop_at_pull_request() -> None:
@@ -36,7 +37,7 @@ def test_safe_verified_release_must_not_stop_at_pull_request() -> None:
     )
 
     assert decision.disposition is AuthorityDisposition.EXECUTE
-    assert decision.next_action == "execute_verify_persist_release_report"
+    assert decision.next_action == "execute_verify_readback_persist_release_report"
     assert decision.stop_at_proposal_allowed is False
 
 
@@ -63,13 +64,18 @@ def test_objective_change_requires_confirmation() -> None:
     assert "objective_preserving" in decision.failed_gates
 
 
-def test_unverified_action_without_verification_path_is_blocked() -> None:
+def test_unverified_action_routes_to_stabilization_not_paralysis() -> None:
     decision = decide_execution_authority(
         green_context(verified=False, immediately_verifiable=False)
     )
 
-    assert decision.disposition is AuthorityDisposition.BLOCK
-    assert decision.reason == "verification_path_missing"
+    assert decision.disposition is AuthorityDisposition.STABILIZE
+    assert decision.reason == "epistemic_support_incomplete"
+    assert decision.next_action == (
+        "observe_experiment_isolate_or_recover_then_execute_and_verify"
+    )
+    assert decision.stop_at_proposal_allowed is False
+    assert decision.ambition_preserved is True
 
 
 def test_immediately_verifiable_action_may_execute() -> None:
@@ -78,3 +84,12 @@ def test_immediately_verifiable_action_may_execute() -> None:
     )
 
     assert decision.disposition is AuthorityDisposition.EXECUTE
+
+
+def test_non_beneficial_candidate_is_rejected_in_favor_of_better_action() -> None:
+    decision = decide_execution_authority(green_context(beneficial=False))
+
+    assert decision.disposition is AuthorityDisposition.BLOCK
+    assert decision.reason == "benefit_not_established"
+    assert decision.next_action == "seek_a_materially_better_action_for_the_same_objective"
+    assert decision.ambition_preserved is True
