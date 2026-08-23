@@ -42,11 +42,23 @@ def test_current_state_explicitly_invalidates_governance_root_model() -> None:
 
 def test_echo_is_peer_not_akos_subordinate() -> None:
     adr = read("adr/ADR-0012_ECHO_STANDALONE_GOVERNED_PRODUCT.md")
-    contract = read("contracts/AKOS-FEDERATION-CONTRACT-001.md")
+    federation = read("contracts/AKOS-FEDERATION-CONTRACT-001.md")
+    echo_contract = read("contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md")
+
     assert "Standalone Peer Product" in adr
     assert "Neither repository governs the other" in adr
-    assert "ECHO | Frontier continuity and product runtime | Not governed by AKOS" in contract
-    assert "Project direction belongs to the Operator" in contract
+    assert "ECHO | Frontier continuity and product runtime | Not governed by AKOS" in federation
+    assert "Project direction belongs to the Operator" in federation
+
+    assert "Peer Compatibility Contract" in echo_contract
+    assert "Project-direction authority:** `OPERATOR`" in echo_contract
+    assert "Neither repository owns, governs, promotes, retires, completes, ranks, or assigns the lifecycle of the other" in echo_contract
+    assert "technical_permission" in echo_contract
+    assert "unknown` is intentionally not converted to `false`" in echo_contract
+    assert "**Governor:**" not in echo_contract
+    assert "**Governed product:**" not in echo_contract
+    assert "### AKOS owns" not in echo_contract
+    assert "AKOS must not promote ECHO" not in echo_contract
 
 
 def test_visibility_policy_cannot_dispose_of_repositories() -> None:
@@ -92,6 +104,7 @@ def test_repaired_judgments_preserve_history_without_permanent_conviction() -> N
         "SPECIFICATION.md",
         "contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md",
         "contracts/AKOS-FEDERATION-CONTRACT-001.md",
+        "contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md",
         "adr/ADR-0012_ECHO_STANDALONE_GOVERNED_PRODUCT.md",
         "docs/federation/CASEBRAIN_POWERUP_FEDERATION.md",
     }
