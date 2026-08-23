@@ -1,8 +1,11 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1-great-stabilizer",
   "snapshot_id": "AKOS-TOPOLOGY-2026-07-21",
-  "status": "active_draft",
-  "verified": true,
+  "status": "HISTORICAL_OBSERVATION_REQUIRES_FRESHNESS_CHECK",
+  "epistemic_state": "OBSERVED_HISTORICALLY",
+  "observation_date": "2026-07-21",
+  "current_verification_claim": false,
+  "topology_creates_project_authority": false,
   "source_refs": [
     "GlacierEQ/AKOS:AKOS_MANIFEST.yaml",
     "GlacierEQ/public-actions-runner-host:README.md",
@@ -13,46 +16,50 @@
   "nodes": [
     {
       "name": "GlacierEQ/AKOS",
-      "roles": ["source", "apex_logic"],
-      "systems": ["akos_policy", "github_actions.private_workload_ci"],
-      "operations": ["read", "analyze", "mutate_reversible"],
-      "active": true,
-      "private": true,
-      "authoritative_for": ["akos_policy"],
-      "source_ref": "AKOS_MANIFEST.yaml"
+      "roles_observed": ["source", "apex_logic"],
+      "systems_observed": ["akos_policy", "github_actions.private_workload_ci"],
+      "operations_observed": ["read", "analyze", "mutate_reversible"],
+      "active_at_snapshot": true,
+      "private_at_snapshot": true,
+      "observed_capability_responsibilities": ["akos_policy"],
+      "source_ref": "AKOS_MANIFEST.yaml",
+      "relationship_semantics": "OBSERVATION_NOT_PROJECT_AUTHORITY"
     },
     {
       "name": "GlacierEQ/public-actions-runner-host",
-      "roles": ["execution_plane"],
-      "systems": ["github_actions.private_workload_ci", "apex_public_execution"],
-      "operations": ["read", "analyze", "mutate_reversible"],
-      "active": true,
-      "private": false,
-      "authoritative_for": ["github_actions.private_workload_ci", "apex_public_execution"],
-      "source_ref": "config/action-face-actions.json"
+      "roles_observed": ["execution_plane"],
+      "systems_observed": ["github_actions.private_workload_ci", "apex_public_execution"],
+      "operations_observed": ["read", "analyze", "mutate_reversible"],
+      "active_at_snapshot": true,
+      "private_at_snapshot": false,
+      "observed_capability_responsibilities": ["github_actions.private_workload_ci", "apex_public_execution"],
+      "source_ref": "config/action-face-actions.json",
+      "relationship_semantics": "OBSERVATION_NOT_PROJECT_AUTHORITY"
     },
     {
       "name": "GlacierEQ/llm-runner-teams",
-      "roles": ["control_plane"],
-      "systems": ["apex_policy", "github_actions.private_workload_ci"],
-      "operations": ["read", "analyze", "mutate_reversible"],
-      "active": true,
-      "private": true,
-      "authoritative_for": ["apex_policy"],
-      "source_ref": "README.md"
+      "roles_observed": ["control_plane"],
+      "systems_observed": ["apex_policy", "github_actions.private_workload_ci"],
+      "operations_observed": ["read", "analyze", "mutate_reversible"],
+      "active_at_snapshot": true,
+      "private_at_snapshot": true,
+      "observed_capability_responsibilities": ["apex_policy"],
+      "source_ref": "README.md",
+      "relationship_semantics": "OBSERVATION_NOT_PROJECT_AUTHORITY"
     },
     {
       "name": "GlacierEQ/llm-runner-teams/results",
-      "roles": ["receipt_plane"],
-      "systems": ["*"],
-      "operations": ["read", "analyze", "mutate_reversible"],
-      "active": true,
-      "private": true,
-      "authoritative_for": ["execution_receipts"],
-      "source_ref": "results/<job_id>.json"
+      "roles_observed": ["receipt_plane"],
+      "systems_observed": ["*"],
+      "operations_observed": ["read", "analyze", "mutate_reversible"],
+      "active_at_snapshot": true,
+      "private_at_snapshot": true,
+      "observed_capability_responsibilities": ["execution_receipts"],
+      "source_ref": "results/<job_id>.json",
+      "relationship_semantics": "OBSERVATION_NOT_PROJECT_AUTHORITY"
     }
   ],
-  "locked_routes": [
+  "observed_routes": [
     {
       "route_id": "AKOS-PRIVATE-CI-001",
       "source": "GlacierEQ/AKOS",
@@ -60,14 +67,21 @@
       "execution": "GlacierEQ/public-actions-runner-host",
       "receipt": "GlacierEQ/llm-runner-teams/results",
       "system": "github_actions.private_workload_ci",
-      "rule": "private AKOS supplies metadata and an exact source ref; the public face executes; the private control plane governs and stores the immutable receipt"
+      "observed_rule": "private AKOS supplied metadata and an exact source ref; the public face executed; the private control plane coordinated and stored the receipt",
+      "epistemic_state": "OBSERVED_HISTORICALLY",
+      "locked": false,
+      "project_authority": false,
+      "current_use_requires_fresh_observation": true
     }
   ],
-  "anti_rebuild_rules": [
-    "discover_existing_architecture_before_declaring_absence",
-    "reuse_existing_execution_plane_before_creating_infrastructure",
-    "extend_catalog_or_adapter_before_minting_runner",
-    "never_add_executable_github_actions_to_private_akos",
-    "never_treat_a_failed_wrong_plane_attempt_as_proof_the_correct_plane_is_missing"
-  ]
+  "stabilizer_rules": [
+    "observe_current_architecture_before_declaring_absence",
+    "prefer_verified_working_capability_over unnecessary_rebuild",
+    "current_source_state_outranks_historical_topology_snapshot",
+    "historical_route_is_candidate_and_lineage_not_permanent_control",
+    "route_change_is_investigation_signal_not_restoration_order",
+    "failed_wrong_plane_attempt_does_not_prove_correct_plane_missing",
+    "preserve_verified_capability_and_receipts_while_testing_stronger_routes"
+  ],
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md"
 }
