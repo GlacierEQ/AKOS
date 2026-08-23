@@ -1,0 +1,89 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C06",
+  "kind": "CURRENT_MAIN_RECTIFICATION_SUPPLEMENT",
+  "reviewed_at": "2026-08-23",
+  "review_basis_head": "bab59e2f7c5f6ef7b7f8f12e0f2737aff9c8cf53",
+  "project_direction_authority": "OPERATOR",
+  "judgments": {
+    "AKOS_MANIFEST.yaml": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "63559b92396d6b5c21d20427d687f0d3da9410d3",
+      "original_mutiny_classes": ["REPOSITORY_SOVEREIGNTY", "CROSS_REPOSITORY_GOVERNANCE_OWNERSHIP"],
+      "evidence": ["machine_project_direction_authority=false", "peer relationships replace governs", "selection/topology/receipts cannot create authority"],
+      "action": "Preserve repaired boundary."
+    },
+    "CURRENT_STATE.md": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "bfe02fbe1fa2fe833af2118ed21ccb4522d87976",
+      "original_mutiny_classes": ["GOVERNANCE_ROOT_CLAIM", "LOCKED_TOPOLOGY"],
+      "evidence": ["AKOS explicitly not governance root", "selection is not ownership", "peer mesh is operator-directed"],
+      "action": "Preserve and continue estate sweep."
+    },
+    "GOVERNANCE.md": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 3,
+      "mutiny_classes": [],
+      "source_blob": "b359db8816c433d9db7d30c35541fbf082a39e82",
+      "original_mutiny_classes": ["AMBIGUOUS_REPOSITORY_AUTHORITY_AS_STANDING_AUTHORITY"],
+      "evidence": ["technical permissions are execution-path constraints", "contracts and persistence do not originate project authority", "AKOS gates are not universal cross-repository permission sources"],
+      "action": "Preserve strong execution law without authority laundering."
+    },
+    "contracts/AKOS-AGENT-CONTRACT-001.md": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "d73fb93d1321500d4ff57f0af6e850b16ea0c3dd",
+      "original_mutiny_classes": ["AMBIGUOUS_REPOSITORY_AUTHORITY_AS_STANDING_AUTHORITY", "CONTRACT_PERSISTENCE_AUTHORITY_LAUNDERING"],
+      "evidence": ["standing delegated scope traces to Operator task/objective", "permissions are technical boundaries", "AKOS contracts cannot originate project authority"],
+      "action": "Regression-test this boundary."
+    },
+    "contracts/AKOS-ECHO-001_INTEGRATION_CONTRACT.md": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "89f820e896697ae52450c9a2ff7885909fd185ec",
+      "original_source_blob": "d2aef7e0d94055975e3933e9ed64182da33574e0",
+      "original_mutiny_classes": ["REPOSITORY_AS_GOVERNOR", "CROSS_REPOSITORY_PROMOTION_RETIREMENT_AUTHORITY"],
+      "evidence": ["peer compatibility contract", "neither repository governs/promotes/retires/completes the other", "unknown runtime proof remains unknown"],
+      "action": "Preserve peer compatibility semantics."
+    },
+    "OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "dc0db642ca6d0bc17d9565aa05f110659bca7143",
+      "original_source_blob": "47d9273286340c6640894b691d6293436a169d7e",
+      "original_mutiny_classes": ["CROSS_REPOSITORY_PROTOCOL_SCOPE_AMBIGUITY"],
+      "evidence": ["final project-direction authority remains Operator", "protocol scope no longer makes AKOS a cross-repository governance source", "proof remains evidence-bound"],
+      "action": "Preserve operator/source distinction."
+    },
+    "governance/operator-authority.v2.json": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "f5145bb4bc6596ff842c96037d90682b49eee6bc",
+      "original_mutiny_classes": ["ROLE_LABEL_DRIFT"],
+      "evidence": ["authority_holder=OPERATOR", "machine_project_direction_authority=false", "AKOS role normalized to architecture execution support"],
+      "action": "Use as machine-readable authority boundary."
+    },
+    "tests/test_operator_non_displacement.py": {
+      "status": "SEMANTIC_GUARD_CURRENT_MAIN",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "2d4edae93c8aa04bbbdc4782e82b47dba48aa175",
+      "evidence": ["guards ECHO peer boundary", "guards permission/contract laundering", "guards governance semantics", "guards promotion-proof non-authority"],
+      "action": "Keep green on every authority-boundary wave."
+    }
+  },
+  "remaining_frontier": [
+    "complete semantic coverage of remaining C06 paths",
+    "check historical-to-current import paths",
+    "continue cross-estate AKOS bridge rectification",
+    "obtain exact-head CI proof after audit-state updates"
+  ]
+}
