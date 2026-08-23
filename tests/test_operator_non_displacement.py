@@ -74,6 +74,19 @@ def test_agent_contract_cannot_launder_authority_through_permissions_or_persiste
     assert "active akos contracts form standing delegated authority" not in lowered
 
 
+def test_governance_describes_execution_without_originating_authority() -> None:
+    governance = read("GOVERNANCE.md")
+    lowered = governance.casefold()
+    assert "Connected-system permissions and repository permissions/protections determine the technical execution path" in governance
+    assert "they do not create project direction" in governance
+    assert "Persistence, validation, or later retrieval of the contract does not create new authority" in governance
+    assert "None originates project-direction authority independently of the Operator" in governance
+    assert "not sources of project permission" in lowered
+    assert "do not appoint AKOS as the release authority for peer repositories" in governance
+    assert "not universal cross-repository" in lowered
+    assert "repository authority" not in lowered
+
+
 def test_visibility_policy_cannot_dispose_of_repositories() -> None:
     policy = read("REPOS.md")
     assert "Project-direction authority:** OPERATOR" in policy
