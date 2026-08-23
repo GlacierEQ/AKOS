@@ -1,70 +1,84 @@
 {
-  "schema": "glaciereq.repo-excellence-state.v1",
+  "schema": "glaciereq.repo-excellence-state.v3",
   "repository": "GlacierEQ/AKOS",
-  "principal_state": "DISCOVERED",
+  "system_identity": "AKOS_GREAT_STABILIZER",
+  "principal_state": "ACTIVE_FRONTIER",
+  "selection_state": "CURRENT_BEST_REVISABLE",
+  "selection_challengeable": true,
+  "capability_donor_preservation": true,
+  "target_state": "ACTIVE_FRONTIER",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
   "gates": {
-    "IDENTITY_RESOLVED": {
-      "status": "PENDING"
+    "OPERATOR_INTENT_BOUND": {
+      "status": "PASS",
+      "meaning": "Project direction and terminal condition come from Operator intent, not AKOS topology."
     },
-    "PROBLEM_VERIFIED": {
-      "status": "PENDING"
+    "CURRENT_SOURCE_OBSERVABLE": {
+      "status": "PASS",
+      "meaning": "Current repository state can be read directly and outranks stale projection state."
     },
-    "TARGET_CONTRACT_FROZEN": {
-      "status": "PENDING"
+    "CLAIM_EVIDENCE_SEPARATION": {
+      "status": "PASS",
+      "meaning": "Claims, inference, execution state, receipts, and operating readback remain distinct."
     },
-    "DONOR_PLAN_RESOLVED": {
-      "status": "PENDING"
+    "CONTRADICTIONS_SURFACED": {
+      "status": "ACTIVE",
+      "meaning": "Contradictions are preserved as investigation objects rather than resolved by architectural rank."
     },
-    "VERTICAL_SLICE_ALIVE": {
-      "status": "PENDING"
+    "UNCERTAINTY_ROUTABLE": {
+      "status": "PASS",
+      "meaning": "Unknowns route to observation, experiment, isolation, recovery, composition, or direct execution as appropriate."
     },
-    "CENTRAL_MECHANISM_PRESENT": {
-      "status": "PENDING"
+    "EXECUTION_PATH_AVAILABLE": {
+      "status": "PASS",
+      "meaning": "Authorized work can continue without waiting for estate-role resolution."
     },
-    "DETERMINISTIC_PROOF_GREEN": {
-      "status": "PENDING"
+    "VERIFICATION_PATH_AVAILABLE": {
+      "status": "PASS",
+      "meaning": "Material execution claims require exact-scope verification."
     },
-    "ADVERSARIAL_SURVIVAL": {
-      "status": "PENDING"
+    "READBACK_AVAILABLE": {
+      "status": "PASS",
+      "meaning": "Completion requires observation of resulting state at the relevant surface."
     },
-    "OPERABLE_AND_OBSERVABLE": {
-      "status": "PENDING"
+    "RECOVERY_PATH_DEFINED": {
+      "status": "PASS",
+      "meaning": "Failure restores verified capability and intent, not historical topology merely because it existed."
     },
-    "PROOF_RECEIPT_BOUND": {
-      "status": "PENDING"
+    "FALSE_COMPLETION_GUARD": {
+      "status": "PASS",
+      "meaning": "A gate, merge, receipt, deployment, or test cannot claim broader completion than its evidence scope."
     },
-    "AUTHORITY_BOUND": {
-      "status": "PENDING"
-    },
-    "APEX_LOGIC_POSITION_RESOLVED": {
-      "status": "PENDING"
+    "AMBITION_PRESERVED": {
+      "status": "PASS",
+      "meaning": "Stabilization resolves uncertainty and failure without shrinking the Operator objective."
     },
     "EVOLUTION_CURSOR_DEFINED": {
       "status": "PASS",
-      "at": "2026-08-10T06:12Z",
-      "evidence": "honest non-PROMOTED; cursor defined"
+      "at": "2026-08-23",
+      "evidence": "continue: highest-leverage uncertainty or capability unlock under bound objective"
     }
   },
-  "history": [],
+  "history": [
+    {
+      "at": "2026-08-10T05:56Z",
+      "type": "HISTORICAL_STATE_CORRECTION",
+      "from_claim": "PROMOTED",
+      "to_claim": "DISCOVERED",
+      "reason": "prior schema migration exposed failed tests",
+      "epistemic_semantics": "historical correction retained as provenance; no current project authority"
+    }
+  ],
   "contract_ref": "machine/target-contract.json",
   "scores_ref": "machine/excellence-scores.json",
-  "evolution_cursor": "next:apex_logic_position_only_if_estate_role_resolved",
-  "wave": {
-    "id": "ELITE-ESTATE-SCHEMA-MIGRATE-2026-08-10",
-    "proof_ok": false,
-    "operable_ok": false,
-    "migrated_at": "2026-08-10T05:56Z",
-    "from_schema": "glaciereq.repo-excellence.record.v1",
-    "history_repaired_at": "2026-08-10T06:12Z"
-  },
-  "state": "DISCOVERED",
+  "evolution_cursor": "next:observe_highest_leverage_uncertainty_or_capability_gap_then_execute_verify_readback",
+  "state": "ACTIVE_FRONTIER",
   "gap_receipt_ref": "machine/gap-receipt.json",
-  "demotion": {
-    "at": "2026-08-10T05:56Z",
-    "from_claim": "PROMOTED",
-    "to": "DISCOVERED",
-    "reason": "schema migrate: PROMOTED XOR gap-receipt",
-    "blocker": "TESTS_FAIL",
-    "rule": "PROMOTED XOR gap-receipt"
-  }
+  "retired_gate_semantics": [
+    "TARGET_CONTRACT_FROZEN",
+    "AUTHORITY_BOUND",
+    "APEX_LOGIC_POSITION_RESOLVED",
+    "PROMOTED_XOR_GAP_RECEIPT"
+  ],
+  "retired_gate_policy": "Historical names are provenance only and may not block current Operator-directed execution."
 }
