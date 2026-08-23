@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate deterministic checkpoints for long APEX execution campaigns."""
+"""Build deterministic Great Stabilizer checkpoints for long execution campaigns."""
 from __future__ import annotations
 
 import argparse
@@ -29,11 +29,20 @@ def validate_campaign(campaign: dict[str, Any]) -> list[str]:
         errors.append(f"campaign schema must be {CAMPAIGN_SCHEMA}")
     if campaign.get("selection_mode") != "CURRENT_BEST_REVISABLE":
         errors.append("campaign selection_mode must remain CURRENT_BEST_REVISABLE")
+    if campaign.get("ambition_policy") != "PRESERVE_OPERATOR_OBJECTIVE_AND_MAKE_IT_RUNNABLE":
+        errors.append("campaign must preserve the Operator objective while stabilizing execution")
+
     routing = campaign.get("family_routing", {})
     if not isinstance(routing, dict) or routing.get("enabled") is not True:
-        errors.append("family routing must be enabled")
-    elif routing.get("capability_truth_privilege_from_head_role") is not False:
-        errors.append("family head routing role may not create capability truth privilege")
+        errors.append("relationship/routing observation must be enabled")
+    else:
+        if routing.get("role_metadata_creates_project_hierarchy") is not False:
+            errors.append("routing role metadata may not create project hierarchy")
+        if routing.get("capability_truth_privilege_from_role") is not False:
+            errors.append("routing role metadata may not create capability truth privilege")
+        if routing.get("recover_heads_from_evidence") is not False:
+            errors.append("evidence may not trigger automatic head restoration")
+
     required = campaign.get("required_checkpoint_fields")
     if not isinstance(required, list) or not required:
         errors.append("required_checkpoint_fields must be non-empty")
@@ -48,9 +57,11 @@ def skeleton(campaign: dict[str, Any]) -> dict[str, Any]:
         "completed_changes": [],
         "verified_receipts": [],
         "source_heads": [],
-        "family_topology_changes": [],
+        "observed_relationship_changes": [],
         "capability_gains": [],
         "capability_preserved": [],
+        "contradictions": [],
+        "uncertainties": [],
         "remaining_failures": [],
         "new_discoveries": [],
         "next_ranked_actions": [],
@@ -72,9 +83,11 @@ def validate_checkpoint(payload: dict[str, Any], campaign: dict[str, Any]) -> li
         "completed_changes",
         "verified_receipts",
         "source_heads",
-        "family_topology_changes",
+        "observed_relationship_changes",
         "capability_gains",
         "capability_preserved",
+        "contradictions",
+        "uncertainties",
         "remaining_failures",
         "new_discoveries",
         "next_ranked_actions",
@@ -94,6 +107,24 @@ def validate_checkpoint(payload: dict[str, Any], campaign: dict[str, Any]) -> li
             if not receipt.get("kind") or not receipt.get("reference"):
                 errors.append(f"verified_receipts[{index}] requires kind and reference")
 
+    for index, contradiction in enumerate(payload.get("contradictions", [])):
+        if not isinstance(contradiction, dict):
+            errors.append(f"contradictions[{index}] must be an object")
+            continue
+        if not contradiction.get("proposition"):
+            errors.append(f"contradictions[{index}] requires proposition")
+        if not contradiction.get("next_decisive_observation"):
+            errors.append(f"contradictions[{index}] requires next_decisive_observation")
+
+    for index, uncertainty in enumerate(payload.get("uncertainties", [])):
+        if not isinstance(uncertainty, dict):
+            errors.append(f"uncertainties[{index}] must be an object")
+            continue
+        if not uncertainty.get("question"):
+            errors.append(f"uncertainties[{index}] requires question")
+        if not uncertainty.get("next_action"):
+            errors.append(f"uncertainties[{index}] requires next_action")
+
     if not isinstance(payload.get("restart_cursor"), str) or not payload.get("restart_cursor", "").strip():
         errors.append("restart_cursor must be a non-empty string")
 
@@ -108,8 +139,12 @@ def build_checkpoint(payload: dict[str, Any], campaign: dict[str, Any]) -> dict[
     body = {
         "schema": CHECKPOINT_SCHEMA,
         "campaign_id": campaign["campaign_id"],
+        "system_identity": campaign.get("system_identity", "AKOS_GREAT_STABILIZER"),
         "selection_mode": campaign["selection_mode"],
-        "family_routing_mode": campaign["family_routing"]["head_role"],
+        "selection_semantics": campaign.get("selection_semantics"),
+        "ambition_policy": campaign.get("ambition_policy"),
+        "routing_semantics": campaign.get("family_routing", {}).get("semantics"),
+        "epistemic_contract": campaign.get("epistemic_contract"),
         **payload,
     }
     return {**body, "checkpoint_sha256": hashlib.sha256(_stable(body)).hexdigest()}
