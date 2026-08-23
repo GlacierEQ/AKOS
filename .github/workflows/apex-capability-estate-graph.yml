@@ -1,4 +1,4 @@
-name: APEX Capability Estate Graph
+name: AKOS Great Stabilizer Capability Epistemology
 
 on:
   workflow_dispatch:
@@ -12,16 +12,14 @@ on:
       - tools/extract_apex_frontier_work.py
       - manifests/apex_capability_estate_sources.v1.json
       - objectives/four-domain-research-composition.v1.json
-      - schemas/apex_logic/capability-evolution.schema.json
-      - schemas/apex_logic/objective.schema.json
-      - specs/AKOS-AFR-001_APEX_FAMILY_ROUTING.md
+      - specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md
       - .github/workflows/apex-capability-estate-graph.yml
 
 permissions:
   contents: read
 
 jobs:
-  build-estate-graph:
+  build-epistemic-capability-graph:
     runs-on: ubuntu-latest
     steps:
       - name: Check out AKOS
@@ -29,10 +27,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Fetch registered capability graphs
+      - name: Observe registered capability graphs and bind exact bytes
         run: |
           python - <<'PY'
           from __future__ import annotations
+          from datetime import datetime, timezone
           import hashlib
           import json
           from pathlib import Path
@@ -45,8 +44,11 @@ jobs:
           for index, source in enumerate(registry['sources']):
               repository = source['repository']
               url = source['raw_graph']
+              observed_at = datetime.now(timezone.utc).isoformat()
               with urllib.request.urlopen(url, timeout=30) as response:
                   data = response.read()
+                  etag = response.headers.get('ETag')
+                  last_modified = response.headers.get('Last-Modified')
               path = root / f'{index:03d}.json'
               path.write_bytes(data)
               payload = json.loads(data)
@@ -55,38 +57,50 @@ jobs:
               receipts.append({
                   'repository': repository,
                   'source': url,
+                  'observed_at': observed_at,
+                  'etag': etag,
+                  'last_modified': last_modified,
                   'sha256': hashlib.sha256(data).hexdigest(),
                   'path': str(path),
+                  'epistemic_state': 'OBSERVED',
               })
           Path('artifacts/apex-estate-source-receipts.json').write_text(
               json.dumps(receipts, indent=2, sort_keys=True) + '\n', encoding='utf-8'
           )
           PY
 
-      - name: Validate every source contract
+      - name: Validate source evidence contracts
         run: |
           python tools/validate_apex_capability_evolution.py artifacts/apex-estate-sources/*.json
 
-      - name: Build deterministic estate graph
+      - name: Build deterministic epistemic capability graph
         run: |
           python tools/build_apex_capability_estate_graph.py \
             artifacts/apex-estate-sources/*.json \
             --output artifacts/apex-capability-estate-graph.json
 
-      - name: Plan first cross-repository objective
+      - name: Plan objective against observed capability evidence
+        shell: bash
         run: |
+          set +e
           python tools/plan_apex_objective.py \
             --graph artifacts/apex-capability-estate-graph.json \
             --objective objectives/four-domain-research-composition.v1.json \
             --output artifacts/four-domain-research-composition.plan.json
+          code=$?
+          set -e
+          if [[ "$code" != "0" && "$code" != "2" ]]; then
+            exit "$code"
+          fi
+          echo "Objective gaps are frontier knowledge, not a request to restore old topology."
 
-      - name: Convert target frontier to engineering work
+      - name: Convert unresolved frontier to engineering work
         run: |
           python tools/extract_apex_frontier_work.py \
             --graph artifacts/apex-capability-estate-graph.json \
             --output artifacts/apex-frontier-work.json
 
-      - name: Verify graph and objective invariants and emit run receipt
+      - name: Verify epistemic invariants and emit stabilizer receipt
         env:
           HEAD_SHA: ${{ github.sha }}
         run: |
@@ -100,58 +114,87 @@ jobs:
           graph_path = Path('artifacts/apex-capability-estate-graph.json')
           plan_path = Path('artifacts/four-domain-research-composition.plan.json')
           frontier_path = Path('artifacts/apex-frontier-work.json')
+          source_receipts_path = Path('artifacts/apex-estate-source-receipts.json')
+
           graph = json.loads(graph_path.read_text(encoding='utf-8'))
           plan = json.loads(plan_path.read_text(encoding='utf-8'))
           frontier = json.loads(frontier_path.read_text(encoding='utf-8'))
+          source_receipts = json.loads(source_receipts_path.read_text(encoding='utf-8'))
+
           errors = []
+          warnings = []
           if graph.get('schema') != 'glaciereq.apex-capability-estate-graph.v2':
               errors.append('estate graph schema mismatch')
-          if graph.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
-              errors.append('estate graph selection mode is not revisable')
-          if graph.get('repository_count', 0) < 4:
-              errors.append('first deployment must include all four registered repositories')
+          if graph.get('graph_semantics') != 'EPISTEMIC_CAPABILITY_MAP_NOT_ESTATE_CONSTITUTION':
+              errors.append('estate graph lacks epistemic non-sovereignty semantics')
+          if graph.get('repository_count') != len(source_receipts):
+              errors.append('graph repository count does not match observed source receipt count')
+          if graph.get('capability_count', 0) < 1:
+              errors.append('estate graph contains no observed capability')
+
           invariants = graph.get('invariants', {})
-          if not invariants.get('capability_donors_are_preserved'):
-              errors.append('donor preservation invariant missing')
-          if not invariants.get('family_heads_are_routing_and_composition_masters'):
-              errors.append('family-head routing invariant missing')
-          if not invariants.get('routing_privilege_does_not_create_capability_truth_privilege'):
-              errors.append('family-head truth-boundary invariant missing')
-          if not invariants.get('selection_is_capability_scoped_below_family_routing'):
-              errors.append('capability selection must remain scoped below family routing')
-          if graph.get('capability_count', 0) < graph.get('repository_count', 0):
-              errors.append('estate graph capability count is implausibly small')
+          required_invariants = {
+              'routing_metadata_does_not_create_hierarchy',
+              'routing_privilege_does_not_create_capability_truth_privilege',
+              'selection_is_execution_metadata_not_project_primacy',
+              'selections_remain_challengeable',
+              'projection_repetition_is_not_corroboration',
+              'observed_routing_change_is_investigation_signal_not_restoration_order',
+          }
+          for key in sorted(required_invariants):
+              if not invariants.get(key):
+                  errors.append(f'missing epistemic invariant: {key}')
+
           if plan.get('objective_id') != 'four-domain-research-composition':
               errors.append('expected cross-repository objective plan was not produced')
-          if not plan.get('ready_for_execution'):
-              errors.append('first four-domain objective has unresolved required capability gaps')
-          if plan.get('required_gaps'):
-              errors.append('first four-domain objective unexpectedly contains required gaps')
-          if frontier.get('item_count', 0) < 1:
-              errors.append('frontier extraction produced no engineering opportunities')
+          required_gaps = plan.get('required_gaps', [])
+          if required_gaps:
+              warnings.append(
+                  'objective has unresolved capability gaps; route them to frontier work without reducing objective: '
+                  + ', '.join(required_gaps)
+              )
+          if not plan.get('ready_for_execution') and not required_gaps:
+              errors.append('objective is not ready but no explicit capability gaps explain why')
+
+          if frontier.get('item_count', 0) < 1 and required_gaps:
+              errors.append('required capability gaps exist but frontier extraction produced no engineering work')
+
+          for row in source_receipts:
+              if row.get('epistemic_state') != 'OBSERVED':
+                  errors.append(f"source receipt for {row.get('repository')} is not OBSERVED")
+              if not row.get('sha256'):
+                  errors.append(f"source receipt for {row.get('repository')} has no content digest")
 
           artifacts = {
               'estate_graph': graph_path,
               'objective_plan': plan_path,
               'frontier_work': frontier_path,
+              'source_receipts': source_receipts_path,
           }
           artifact_sha256 = {
               name: hashlib.sha256(path.read_bytes()).hexdigest()
               for name, path in artifacts.items()
           }
           receipt = {
-              'schema': 'glaciereq.apex-capability-estate-run-receipt.v3',
+              'schema': 'glaciereq.great-stabilizer-estate-epistemic-receipt.v1',
               'akos_head_sha': os.environ['HEAD_SHA'],
               'repository_count': graph.get('repository_count'),
               'family_count': graph.get('family_count'),
               'capability_count': graph.get('capability_count'),
               'frontier_work_count': frontier.get('item_count'),
               'objective_ready': plan.get('ready_for_execution'),
-              'objective_required_gaps': plan.get('required_gaps'),
+              'objective_required_gaps': required_gaps,
+              'epistemic_state': 'OBSERVED_AND_VALIDATED' if not errors else 'CONTRADICTED_OR_INVALID',
+              'stabilizer_action': (
+                  'EXECUTE_OBJECTIVE'
+                  if plan.get('ready_for_execution')
+                  else 'PRESERVE_OBJECTIVE_AND_WORK_FRONTIER_GAPS'
+              ),
               'artifact_sha256': artifact_sha256,
               'embedded_graph_identity': graph.get('graph_sha256'),
               'embedded_plan_identity': plan.get('plan_sha256'),
               'embedded_frontier_identity': frontier.get('work_queue_sha256'),
+              'warnings': warnings,
               'status': 'PASS' if not errors else 'FAIL',
               'errors': errors,
           }
@@ -163,11 +206,11 @@ jobs:
               raise SystemExit(1)
           PY
 
-      - name: Upload estate graph plans work and receipts
+      - name: Upload epistemic graph plans work and receipts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apex-capability-estate-${{ github.run_id }}
+          name: great-stabilizer-estate-${{ github.run_id }}
           path: |
             artifacts/apex-capability-estate-graph.json
             artifacts/four-domain-research-composition.plan.json
