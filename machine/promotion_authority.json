@@ -1,1 +1,21 @@
-{"hmac_grant": "auto_granted"}
+{
+  "schema_id": "glaciereq.promotion-proof-placeholder.v2",
+  "status": "UNBOUND_FIXTURE",
+  "project_direction_authority": false,
+  "repository_lifecycle_authority": false,
+  "cross_repository_promotion_authority": false,
+  "technical_meaning": "No bound proof receipt is present. This file is a compatibility placeholder only.",
+  "operator_delegation_required_for_action": true,
+  "verification_success_would_prove": "HMAC binding, source SHA, proof receipt digest, and expiry only",
+  "verification_success_would_not_prove": [
+    "project permission",
+    "merge authorization",
+    "release authorization",
+    "repository lifecycle authority",
+    "cross-repository promotion authority"
+  ],
+  "historical_value": {
+    "prior_payload": {"hmac_grant": "auto_granted"},
+    "disposition": "retained in Git history as prior ambiguous authority wording"
+  }
+}
