@@ -1,57 +1,100 @@
 {
   "apex_logic_id": "AKOS-OC-004",
-  "name": "AKOS Capability Planes and Projection Separation",
-  "version": "0.1.0",
+  "name": "Great Stabilizer Capability and Epistemic Planes",
+  "version": "0.2.0-great-stabilizer",
   "status": "active",
-  "effective_date": "2026-08-15",
-  "purpose": "Prevent evidence and projection constraints from collapsing apex_logic capability, implemented mechanisms, experiments, or target architecture.",
+  "effective_date": "2026-08-23",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
+  "purpose": "Prevent evidence and projection constraints from collapsing source intent, implemented capability, experiments, target architecture, contradictions, or uncertainty while preserving exact boundaries between what exists, what is known, what is inferred, and what may be changed.",
   "planes": {
-    "apex_logic": {
-      "authority": "source",
-      "contains": ["identity", "lineage", "original_intent", "architecture", "capability_definitions", "design_constraints"]
+    "intent": {
+      "epistemic_role": "operator_bound_direction",
+      "contains": ["goal", "expected_outcome", "architecture_ambition", "priority", "constraints", "terminal_condition"],
+      "machine_may_overwrite": false
+    },
+    "source": {
+      "epistemic_role": "directly_observable_source_state",
+      "contains": ["identity", "lineage", "source_artifacts", "interfaces", "design_constraints"],
+      "project_authority": false
     },
     "implementation": {
-      "authority": "operative_artifacts",
+      "epistemic_role": "operative_artifacts_and_experiments",
       "contains": ["implemented", "experimental", "partial", "prototype", "integration_scaffolding"]
     },
     "evidence": {
-      "authority": "receipts_and_observations",
-      "contains": ["asserted", "observed", "provider_receipt", "verified", "persisted"]
+      "epistemic_role": "receipts_observations_and_measurements",
+      "contains": ["provided", "observed", "corroborated", "provider_receipt", "verified", "persisted", "known_limits"]
+    },
+    "contradiction": {
+      "epistemic_role": "unresolved_conflicting_evidence",
+      "contains": ["conflicting_claims", "scope_overlap", "shared_upstreams", "resolution_hypotheses", "next_decisive_observation"]
+    },
+    "uncertainty": {
+      "epistemic_role": "missing_information_work_queue",
+      "contains": ["question", "why_material", "missing_evidence", "possible_observations", "possible_experiments", "next_action"]
     },
     "projection": {
-      "authority": "derived_only",
+      "epistemic_role": "derived_view_only",
       "contains": ["audience_claims", "qualifications", "redactions", "sanitized_views"],
-      "may_overwrite_source": false
+      "may_overwrite_source": false,
+      "may_increase_epistemic_state": false
     },
     "target": {
-      "authority": "explicit_future_state",
-      "contains": ["intended_capability", "research_direction", "unbuilt_architecture", "next_integration", "performance_target"]
+      "epistemic_role": "operator_bound_or_explicitly_proposed_future_state",
+      "contains": ["intended_capability", "research_direction", "unbuilt_architecture", "next_integration", "performance_target"],
+      "machine_may_redefine_operator_target": false
+    },
+    "lineage": {
+      "epistemic_role": "provenance_and_recovery_history",
+      "contains": ["source_revisions", "verified_checkpoints", "transformations", "supersession_history", "recovery_receipts"],
+      "historical_state_creates_current_authority": false
     }
   },
   "legacy_compatibility": {
     "capability_state_ladder": ["declared", "discovered", "connected", "authenticated", "authorized", "invoked", "returned", "verified", "persisted"],
-    "reinterpretation": "connection_and_evidence_lifecycle_only",
-    "must_not_mean": "complete_description_of_capability_or_product_state"
+    "reinterpretation": "connection_and_execution_evidence_lifecycle_only",
+    "must_not_mean": "complete_description_of_capability_product_state_or_project_authority"
   },
   "repair_policy": {
     "classify_before_mutation": true,
-    "source_defect_can_change_source": true,
+    "source_defect_can_change_source": "ONLY_WITH_OPERATOR_BOUND_MUTATION_SCOPE",
+    "implementation_defect_can_change_implementation": "ONLY_INSIDE_OPERATOR_BOUND_TARGET_AND_OPERATION",
     "proof_defect_can_change_source": false,
     "projection_defect_can_change_source": false,
     "metadata_defect_can_change_source": false,
-    "authority_defect_can_change_source": false,
+    "authority_or_relationship_metadata_defect_can_change_project_structure": false,
     "missing_proof_may_reduce_projection": true,
     "missing_proof_may_erase_implementation": false,
-    "missing_proof_may_erase_target": false
+    "missing_proof_may_erase_target": false,
+    "contradiction_may_be_resolved_by_architectural_rank": false,
+    "unknown_may_be_treated_as_false": false,
+    "recovery_may_restore_obsolete_topology_without_fresh_evidence": false
+  },
+  "mutation_scope_contract": {
+    "required_for_source_or_architecture_change": true,
+    "required_fields": [
+      "operator_intent_ref",
+      "target",
+      "operation",
+      "allowed_mutation_surface",
+      "verification_path",
+      "recovery_path"
+    ],
+    "selection_score_is_sufficient": false,
+    "historical_manifest_is_sufficient": false,
+    "current_route_label_is_sufficient": false
   },
   "evolution": {
     "verification_is_checkpoint_not_ceiling": true,
-    "post_verification_frontiers": ["broader_tests", "integration", "hardening", "performance", "deployment", "research", "target_realization"],
-    "verified_checkpoint_is_preserved_when_advancing": true
+    "post_verification_frontiers": ["broader_tests", "integration", "hardening", "performance", "deployment", "research", "target_realization", "uncertainty_reduction", "contradiction_resolution"],
+    "verified_checkpoint_is_preserved_when_advancing": true,
+    "failure_preserves_objective_and_routes_to_recovery_or_experiment": true,
+    "stability_means_ambition_survives_contact_with_reality": true
   },
   "implementation": {
     "runtime": "operational_cognition/projection.py",
-    "contract": "governance/projection_non_interference.v1.json",
+    "legacy_contract": "governance/projection_non_interference.v1.json",
+    "legacy_contract_semantics": "compatibility_only_not_current_control_contract",
     "tests": "tests/test_projection_non_interference.py"
   }
 }
