@@ -6,15 +6,16 @@ from typing import Iterable
 
 
 class AuthorityDisposition(str, Enum):
-    """The action AKOS must take after evaluating execution authority."""
+    """The action AKOS takes after evaluating execution stability."""
 
     EXECUTE = "execute"
+    STABILIZE = "stabilize"
     CONFIRM = "confirm"
     BLOCK = "block"
 
 
 class ConfirmationTrigger(str, Enum):
-    """Conditions that require an explicit operator decision."""
+    """Conditions that genuinely require an explicit Operator decision."""
 
     DESTRUCTIVE_OR_IRREVERSIBLE = "destructive_or_irreversible"
     MATERIAL_AMBIGUITY = "material_ambiguity"
@@ -32,7 +33,12 @@ class ConfirmationTrigger(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class ExecutionAuthorityContext:
-    """Evidence used to decide whether AKOS executes or asks."""
+    """Evidence used to choose execution, stabilization, confirmation, or refusal.
+
+    AKOS preserves the objective while resolving epistemic uncertainty. A missing
+    verification path is therefore a stabilization problem, not an automatic
+    reason to shrink or abandon the objective.
+    """
 
     beneficial: bool
     objective_preserving: bool
@@ -77,6 +83,7 @@ class ExecutionAuthorityDecision:
     confirmation_triggers: tuple[str, ...] = ()
     redundant_confirmation_allowed: bool = False
     stop_at_proposal_allowed: bool = False
+    ambition_preserved: bool = True
 
     def to_dict(self) -> dict[str, object]:
         return {
@@ -87,19 +94,26 @@ class ExecutionAuthorityDecision:
             "confirmation_triggers": list(self.confirmation_triggers),
             "redundant_confirmation_allowed": self.redundant_confirmation_allowed,
             "stop_at_proposal_allowed": self.stop_at_proposal_allowed,
+            "ambition_preserved": self.ambition_preserved,
         }
 
 
 def decide_execution_authority(
     context: ExecutionAuthorityContext,
 ) -> ExecutionAuthorityDecision:
-    """Apply LAW-011 and the non-destructive auto-apply contract.
+    """Choose the strongest ambition-preserving next action.
 
-    The function deliberately separates three states:
+    States are intentionally distinct:
 
-    - ``execute``: standing authority is sufficient; asking again is forbidden.
-    - ``confirm``: a real confirmation trigger or authority boundary exists.
-    - ``block``: the action lacks benefit or a usable verification path.
+    - ``execute``: evidence is already sufficient, or the action carries an
+      immediate verification path.
+    - ``stabilize``: the objective remains valid but epistemic support is not yet
+      sufficient. AKOS must observe, experiment, isolate, recover, or create
+      readback instead of reducing the objective.
+    - ``confirm``: a genuine project-direction or external-effect boundary needs
+      an Operator decision.
+    - ``block``: no material benefit has been established. Blocking is not used
+      merely because knowledge is incomplete.
     """
 
     triggers = tuple(trigger.value for trigger in context.confirmation_triggers)
@@ -123,7 +137,7 @@ def decide_execution_authority(
         return ExecutionAuthorityDecision(
             disposition=AuthorityDisposition.CONFIRM,
             reason="confirmation_boundary_reached",
-            next_action="request_explicit_confirmation_for_failed_boundary",
+            next_action="resolve_named_boundary_without_reducing_the_bound_objective",
             failed_gates=tuple(confirmation_gates),
         )
 
@@ -131,26 +145,29 @@ def decide_execution_authority(
         return ExecutionAuthorityDecision(
             disposition=AuthorityDisposition.BLOCK,
             reason="benefit_not_established",
-            next_action="do_not_mutate_without_a_material_improvement",
+            next_action="seek_a_materially_better_action_for_the_same_objective",
             failed_gates=("beneficial",),
         )
 
     if not (context.verified or context.immediately_verifiable):
         return ExecutionAuthorityDecision(
-            disposition=AuthorityDisposition.BLOCK,
-            reason="verification_path_missing",
-            next_action="establish_a_verification_path_before_execution",
+            disposition=AuthorityDisposition.STABILIZE,
+            reason="epistemic_support_incomplete",
+            next_action=(
+                "observe_experiment_isolate_or_recover_then_execute_and_verify"
+            ),
             failed_gates=("verified_or_immediately_verifiable",),
+            stop_at_proposal_allowed=False,
         )
 
     next_action = (
-        "execute_verify_persist_release_report"
+        "execute_verify_readback_persist_release_report"
         if context.safe_release_available
-        else "execute_verify_persist_report"
+        else "execute_verify_readback_persist_report"
     )
     return ExecutionAuthorityDecision(
         disposition=AuthorityDisposition.EXECUTE,
-        reason="standing_authority_and_green_gates",
+        reason="standing_authority_and_stable_epistemic_path",
         next_action=next_action,
         redundant_confirmation_allowed=False,
         stop_at_proposal_allowed=False,
