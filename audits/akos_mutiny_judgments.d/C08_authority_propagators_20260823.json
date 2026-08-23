@@ -1,0 +1,42 @@
+{
+  "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
+  "chunk": "C08",
+  "kind": "CURRENT_MAIN_AUTHORITY_PROPAGATOR_REVIEW",
+  "reviewed_at": "2026-08-23",
+  "project_direction_authority": "OPERATOR",
+  "judgments": {
+    "src/promotion_authority.py": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "a18612845d33334cf1782132e56b796c2d717e01",
+      "original_mutiny_classes": ["TECHNICAL_TOKEN_NAMED_AS_PROJECT_AUTHORITY"],
+      "evidence": ["module explicitly defines token as technical proof only", "token cannot authorize merge/release/lifecycle/cross-repo action", "Operator intent supplies project direction"],
+      "action": "Preserve compatibility names but never consume proof tokens as project authority."
+    },
+    "machine/promotion_authority.json": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "06ae2b4f0e67c041397b0c9e562cd2f8d28ead77",
+      "original_mutiny_classes": ["AUTO_GRANTED_MACHINE_AUTHORITY_CLAIM"],
+      "evidence": ["status=UNBOUND_FIXTURE", "all project/lifecycle/cross-repo authority fields false", "historical auto_granted payload preserved only as history"],
+      "action": "Do not promote this fixture into an action authorization."
+    },
+    "manifests/runtime/AKOS_OPERATIONAL_COGNITION.json": {
+      "status": "REPAIRED_CURRENT_MAIN",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "13dfbf018e496be6d5a1c0c021fd5f146061dfb4",
+      "original_mutiny_classes": ["REPOSITORY_PERMISSION_AS_STANDING_AUTHORITY", "CONTRACT_AS_STANDING_AUTHORITY"],
+      "evidence": ["delegated execution scope traces to Operator task/objective", "permissions are technical boundaries", "generated contracts do not originate project direction"],
+      "action": "Keep machine contract aligned with active human-readable authority boundary."
+    }
+  },
+  "external_propagators_repaired_this_wave": [
+    "GlacierEQ/MiMo-Config:scripts/akos_manifest_generator.py",
+    "GlacierEQ/GlacierEQ_Swarm:automations/repo-public-promotion-flipper.py",
+    "GlacierEQ/job-app-helix:docs/README_MESH_STANDARD.md"
+  ],
+  "external_propagator_rule": "Generators may inventory, classify risk, project evidence, or write compatibility metadata; they may not turn generated state, AKOS pointers, category membership, technical permissions, or persistence into project-direction authority."
+}
