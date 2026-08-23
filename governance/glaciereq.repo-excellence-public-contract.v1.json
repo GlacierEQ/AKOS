@@ -1,32 +1,32 @@
 {
   "schema": "glaciereq.repo-excellence-public-contract.v1",
-  "version": "1.0.0",
-  "projection_role": "public_non_secret_governance_projection",
-  "source_authority": {
-    "repository": "GlacierEQ/monolith",
-    "head_sha": "1fb8f2e45694f295b958095270779fc1127fc230",
+  "version": "1.1.0-great-stabilizer",
+  "projection_role": "public_non_secret_epistemic_maturity_projection",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
+  "source_provenance": {
+    "historical_repository": "GlacierEQ/monolith",
+    "historical_head_sha": "1fb8f2e45694f295b958095270779fc1127fc230",
     "state_machine_path": "catalog/repo_excellence_state_machine.json",
-    "state_machine_schema": "glaciereq.repo-excellence.state-machine.v1",
-    "state_machine_version": "1.0.0",
     "disposition_policy_path": "catalog/repo_excellence_disposition_policy.json",
-    "disposition_policy_blob_sha": "eca1a559eadfe4fd915a5e3d423d3daab40dfe43",
-    "disposition_policy_schema": "glaciereq.repo-excellence.disposition-policy.v1",
-    "disposition_policy_version": "1.0.0"
+    "epistemic_state": "HISTORICAL_SOURCE_REFERENCE",
+    "project_authority": false,
+    "current_use": "lineage_and_contract_provenance_only"
   },
   "truth_boundary": [
-    "This file publishes only the non-secret contract required for cross-repository state analysis.",
-    "Monolith remains the source authority for the projected Repository Excellence contract until an explicit later ownership migration.",
-    "AKOS publication makes the contract reachable to public repositories without granting access to private Monolith.",
+    "This file publishes a non-secret capability/evidence maturity contract for cross-repository analysis.",
+    "Historical Monolith revisions are provenance and lineage, not current source authority over repository disposition.",
+    "AKOS publication makes the epistemic contract reachable without granting AKOS or Monolith project-direction authority.",
     "A projection is not evidence that any consuming repository satisfies the contract.",
-    "Consumers must record the AKOS commit and this file's blob SHA used for each census or validation run."
+    "A maturity state describes observed capability/evidence only and never grants repository rank, primacy, ownership, or retirement authority.",
+    "Consumers should record the AKOS revision and this file's blob SHA used for each census or validation run."
   ],
-  "state_machine": {
-    "law": "A repository never advances because prose sounds finished. It advances because a gate changed state.",
+  "maturity_model": {
+    "law": "A repository's capability state advances only when evidence supports the exact state. Maturity never creates project authority or disposition power.",
     "principal_states": [
       "DISCOVERED",
-      "IDENTITY_RESOLVED",
-      "PROBLEM_VERIFIED",
-      "TARGET_CONTRACTED",
+      "IDENTITY_OBSERVED",
+      "PROBLEM_OBSERVED",
+      "TARGET_BOUND",
       "SEEDED",
       "VERTICAL_SLICE",
       "IMPLEMENTED",
@@ -34,52 +34,60 @@
       "ADVERSARIAL_VERIFIED",
       "OPERABLE",
       "PROOF_REPRODUCED",
-      "PROMOTED",
-      "APEX_LOGIC",
+      "OBSERVED_IN_OPERATION",
       "EVOLVING"
     ],
-    "side_exits": [
+    "side_states": [
       "BLOCKED",
       "EXPERIMENT",
       "REFERENCE",
-      "SUPERSEDED",
-      "RETIREMENT_READY",
-      "QUARANTINE"
+      "CONTRADICTED",
+      "STALE",
+      "PARTIAL"
     ],
     "stage_gates": {
       "DISCOVERED": null,
-      "IDENTITY_RESOLVED": "IDENTITY_RESOLVED",
-      "PROBLEM_VERIFIED": "PROBLEM_VERIFIED",
-      "TARGET_CONTRACTED": "TARGET_CONTRACT_FROZEN",
-      "SEEDED": "DONOR_PLAN_RESOLVED",
+      "IDENTITY_OBSERVED": "IDENTITY_RESOLVED",
+      "PROBLEM_OBSERVED": "PROBLEM_VERIFIED",
+      "TARGET_BOUND": "TARGET_INTENT_BOUND",
+      "SEEDED": "CAPABILITY_INPUTS_IDENTIFIED",
       "VERTICAL_SLICE": "VERTICAL_SLICE_ALIVE",
       "IMPLEMENTED": "CENTRAL_MECHANISM_PRESENT",
       "TESTED": "DETERMINISTIC_PROOF_GREEN",
       "ADVERSARIAL_VERIFIED": "ADVERSARIAL_SURVIVAL",
       "OPERABLE": "OPERABLE_AND_OBSERVABLE",
       "PROOF_REPRODUCED": "PROOF_RECEIPT_BOUND",
-      "PROMOTED": "AUTHORITY_BOUND",
-      "APEX_LOGIC": "APEX_LOGIC_POSITION_RESOLVED",
+      "OBSERVED_IN_OPERATION": "OPERATING_READBACK_BOUND",
       "EVOLVING": "EVOLUTION_CURSOR_DEFINED"
     },
     "validation_invariants": [
-      "forward advancement requires the destination gate to be PASS",
-      "a principal state requires every prior stage gate through that state to be PASS",
-      "the first unresolved prerequisite is the next failing gate",
-      "generation or prose cannot advance principal state",
-      "EVOLVING requires a defined evolution cursor"
+      "forward evidence-state advancement requires the destination evidence gate to be satisfied",
+      "a maturity claim must not exceed the strongest evidence-backed stage",
+      "the first unresolved evidence prerequisite is an uncertainty work item, not an order to reduce the objective",
+      "generation or prose cannot advance evidence state",
+      "a commit is not deployment and a deployment is not operating readback",
+      "EVOLVING requires a defined evidence-bearing evolution cursor"
     ]
   },
-  "disposition_policy": {
-    "law": "Repository disposition follows engineering truth, not presentation convenience. Preserve unique value and lineage; prove equivalence before absorption or supersession.",
-    "protected_side_exits": [
-      "SUPERSEDED",
-      "RETIREMENT_READY"
+  "disposition_boundary": {
+    "law": "Repository disposition belongs to the Operator. Engineering evidence may support a recommendation but cannot execute or manufacture project disposition authority.",
+    "machine_allowed_outputs": [
+      "OBSERVE_UNIQUE_VALUE",
+      "COMPARE_EQUIVALENCE",
+      "PRESERVE_LINEAGE",
+      "RECOMMEND_COEXIST",
+      "RECOMMEND_COMPOSE",
+      "RECOMMEND_TRANSPLANT",
+      "RECOMMEND_SUPERSESSION",
+      "REPORT_SECURITY_OR_COMPLIANCE_BOUNDARY"
     ],
-    "protected_novelty_actions": [
-      "DONOR_ONLY",
-      "SUPERSEDE",
-      "RETIRE"
+    "machine_forbidden_outputs": [
+      "RETIRE",
+      "DELETE",
+      "ARCHIVE_AS_PROJECT_DISPOSITION",
+      "SUBORDINATE",
+      "MAKE_DONOR_ONLY",
+      "SUPERSEDE_AS_FINAL_PROJECT_STATE"
     ],
     "forbidden_reason_codes": [
       "SMALL_REPO",
@@ -92,43 +100,32 @@
       "CLEANUP_ONLY",
       "PORTFOLIO_TIDINESS"
     ],
-    "allowed_reason_codes": [
+    "evidence_reason_codes": [
       "VERIFIED_EQUIVALENT_SUCCESSOR",
       "VERIFIED_DUPLICATE",
       "SECURITY_BOUNDARY",
-      "LEGAL_OR_COMPLIANCE_BOUNDARY",
-      "EXPLICIT_OPERATOR_RETIREMENT"
+      "LEGAL_OR_COMPLIANCE_BOUNDARY"
     ],
-    "required_true_fields": [
+    "required_evidence_fields": [
       "unique_value_assessed",
       "unique_value_preserved",
       "lineage_preserved",
       "presentation_independent",
-      "size_or_loc_not_dispositive"
-    ],
-    "required_nonempty_fields": [
+      "size_or_loc_not_dispositive",
       "evidence_refs"
-    ],
-    "equivalence_required_reason_codes": [
-      "VERIFIED_EQUIVALENT_SUCCESSOR",
-      "VERIFIED_DUPLICATE"
-    ],
-    "equivalence_required_actions": [
-      "DONOR_ONLY",
-      "SUPERSEDE"
     ],
     "equivalence_fields": [
       "functional_equivalence_verified",
       "proof_equivalence_verified"
     ],
     "rules": [
-      "Young or incomplete repositories default to maturation, not disposal.",
+      "Young or incomplete repositories default to maturation, experiment, or explicit Operator decision, not machine disposal.",
       "Repository size, LOC, file count, presentation simplicity, recruiter simplicity, or repository-count reduction are never sufficient disposition evidence.",
-      "Unique mechanisms, interfaces, invariants, experiments, proof, and company-specific value must be assessed and preserved before absorption, supersession, or retirement.",
-      "DONOR_ONLY and SUPERSEDE require functional and proof equivalence plus a named successor repository.",
+      "Unique mechanisms, interfaces, invariants, experiments, proof, and company-specific value must be assessed and preserved before any recommendation that changes lifecycle status.",
+      "Functional and proof equivalence may support a supersession recommendation but do not create project disposition authority.",
       "Presentation concerns may change projections but may not choose engineering disposition.",
-      "Retirement requires an evidence-backed reason and preserved lineage; cleanup alone is not a reason.",
-      "All protected dispositions require durable evidence references."
+      "Retirement or deletion requires explicit Operator direction outside this contract.",
+      "All recommendations must preserve durable evidence references and lineage."
     ]
   }
 }
