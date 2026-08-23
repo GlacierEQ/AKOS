@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validate APEX capability-evolution contracts with zero external dependencies."""
+"""Validate capability-evolution contracts as epistemic evidence surfaces.
+
+The validator protects evidence integrity, projection non-escalation, recoverable
+lineage, and challengeable execution routing. It does not create estate hierarchy
+or require a model-selected family head.
+"""
 from __future__ import annotations
 
 import argparse
@@ -11,14 +16,6 @@ SCHEMA = "glaciereq.repository-capability-evolution.v2"
 SELECTION_MODE = "CURRENT_BEST_REVISABLE"
 RETIRED_TOKEN = "canon" + "ical"
 RETIRED_CONTRACT = "projection_non_interference.v1"
-FAMILY_ROLES = {"HEAD", "SPECIALIST", "MEMBER", "CHALLENGER", "DONOR"}
-REQUIRED_HEAD_CAPABILITIES = {
-    "family-topology-discovery",
-    "capability-routing",
-    "multi-member-composition",
-    "evidence-aggregation",
-    "recovery-routing",
-}
 REQUIRED_PLANES = (
     "intent",
     "implementation",
@@ -58,6 +55,7 @@ def _string_list(value: Any) -> bool:
 
 
 def validate_family_routing(payload: dict[str, Any], errors: list[str]) -> None:
+    """Validate routing metadata without turning it into hierarchy authority."""
     routing = payload.get("family_routing")
     if routing is None:
         return
@@ -65,39 +63,30 @@ def validate_family_routing(payload: dict[str, Any], errors: list[str]) -> None:
         errors.append("family_routing must be an object")
         return
 
-    repository = payload.get("repository")
     family_id = routing.get("family_id")
+    if family_id is not None and (not isinstance(family_id, str) or not family_id.strip()):
+        errors.append("family_routing.family_id must be a non-empty string when present")
+
     role = routing.get("role")
+    if role is not None and (not isinstance(role, str) or not role.strip()):
+        errors.append("family_routing.role must be a non-empty descriptive string when present")
+
     head = routing.get("head_repository")
-    if not isinstance(family_id, str) or not family_id.strip():
-        errors.append("family_routing.family_id is required")
-    if role not in FAMILY_ROLES:
-        errors.append("family_routing.role must be one of " + ", ".join(sorted(FAMILY_ROLES)))
-    if not isinstance(head, str) or not head.strip():
-        errors.append("family_routing.head_repository is required")
+    if head is not None and (not isinstance(head, str) or not head.strip()):
+        errors.append("family_routing.head_repository must be a non-empty descriptive reference when present")
 
     for key in ("mastered_capabilities", "routable_capabilities", "invocation_surfaces"):
-        if not _string_list(routing.get(key)):
-            errors.append(f"family_routing.{key} must be a string list")
+        if key in routing and not _string_list(routing.get(key)):
+            errors.append(f"family_routing.{key} must be a string list when present")
 
-    if routing.get("routing_privilege") != "ROUTING_COMPOSITION_ONLY":
-        errors.append("family_routing.routing_privilege must be ROUTING_COMPOSITION_ONLY")
-    if routing.get("capability_truth_privilege") is not False:
-        errors.append("family_routing.capability_truth_privilege must be false")
-    if routing.get("head_implementation_revisable") is not True:
-        errors.append("family_routing.head_implementation_revisable must be true")
+    if "routing_privilege" in routing and routing.get("routing_privilege") != "ROUTING_COMPOSITION_ONLY":
+        errors.append("family_routing.routing_privilege must be ROUTING_COMPOSITION_ONLY when present")
+    if routing.get("capability_truth_privilege") is True:
+        errors.append("family_routing.capability_truth_privilege must never be true")
 
-    if role == "HEAD":
-        if repository != head:
-            errors.append("family HEAD must name itself as head_repository")
-        mastered = set(routing.get("mastered_capabilities", []))
-        missing = sorted(REQUIRED_HEAD_CAPABILITIES - mastered)
-        if missing:
-            errors.append("family HEAD missing routing mastery: " + ", ".join(missing))
-        if routing.get("stable_routing_role") is not True:
-            errors.append("family HEAD must declare stable_routing_role=true")
-    elif isinstance(repository, str) and repository and head == repository:
-        errors.append("non-HEAD family member may not name itself as head_repository")
+    # Critically, this validator does NOT require HEAD self-designation, stable
+    # head status, a mastery checklist, or any particular estate topology.
+    # Those are project/architecture facts only when observed or Operator-declared.
 
 
 def validate_contract(payload: dict[str, Any]) -> list[str]:
@@ -131,7 +120,7 @@ def validate_contract(payload: dict[str, Any]) -> list[str]:
         if selection.get("mode") != SELECTION_MODE:
             errors.append("selection mode must remain CURRENT_BEST_REVISABLE")
         if selection.get("challengeable") is not True:
-            errors.append("current selection must remain challengeable")
+            errors.append("current execution selection must remain challengeable")
         capabilities = selection.get("capabilities")
         if not isinstance(capabilities, list) or not capabilities:
             errors.append("selection.capabilities must be a non-empty list")
