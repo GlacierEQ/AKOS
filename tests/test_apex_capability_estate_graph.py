@@ -72,19 +72,11 @@ def with_family(payload: dict, family_id: str, role: str, head: str) -> dict:
         "family_id": family_id,
         "role": role,
         "head_repository": head,
-        "mastered_capabilities": [
-            "family-topology-discovery",
-            "capability-routing",
-            "multi-member-composition",
-            "evidence-aggregation",
-            "recovery-routing",
-        ] if role == "HEAD" else [payload["selection"]["capabilities"][0]["capability"]],
+        "mastered_capabilities": [payload["selection"]["capabilities"][0]["capability"]],
         "routable_capabilities": [payload["selection"]["capabilities"][0]["capability"]],
         "invocation_surfaces": ["scripts/operate.py"],
         "routing_privilege": "ROUTING_COMPOSITION_ONLY",
         "capability_truth_privilege": False,
-        "stable_routing_role": role == "HEAD",
-        "head_implementation_revisable": True,
     }
     return payload
 
@@ -95,6 +87,7 @@ def test_builder_aggregates_capabilities_across_repositories() -> None:
         contract("GlacierEQ/b", "capability-b", "shared-mechanism"),
     ])
     assert graph["schema"] == "glaciereq.apex-capability-estate-graph.v2"
+    assert graph["graph_semantics"] == "EPISTEMIC_CAPABILITY_MAP_NOT_ESTATE_CONSTITUTION"
     assert graph["repository_count"] == 2
     assert graph["selection_mode"] == "CURRENT_BEST_REVISABLE"
     assert graph["capabilities"]["capability-a"]["selections"][0]["repository"] == "GlacierEQ/a"
@@ -104,16 +97,17 @@ def test_builder_aggregates_capabilities_across_repositories() -> None:
     assert len(graph["graph_sha256"]) == 64
 
 
-def test_builder_preserves_family_head_and_specialist_topology() -> None:
+def test_builder_preserves_routing_as_observation_not_hierarchy() -> None:
     head = with_family(contract("GlacierEQ/head", "family-orchestration", "router"), "alpha", "HEAD", "GlacierEQ/head")
     specialist = with_family(contract("GlacierEQ/specialist", "special-capability", "special-donor"), "alpha", "SPECIALIST", "GlacierEQ/head")
     graph = builder_module.build_graph([head, specialist])
     family = graph["families"]["alpha"]
     assert graph["family_count"] == 1
-    assert family["head_repository"] == "GlacierEQ/head"
+    assert family["reported_ingress_repositories"] == ["GlacierEQ/head"]
+    assert family["self_described_heads"] == ["GlacierEQ/head"]
     assert [row["repository"] for row in family["members"]] == ["GlacierEQ/head", "GlacierEQ/specialist"]
-    assert graph["invariants"]["routing_privilege_does_not_create_capability_truth_privilege"] is True
-    assert graph["invariants"]["selection_is_capability_scoped_below_family_routing"] is True
+    assert family["semantics"] == "EPISTEMIC_ROUTING_OBSERVATION_ONLY"
+    assert graph["invariants"]["routing_metadata_does_not_create_hierarchy"] is True
 
 
 def test_semantic_loss_guard_detects_lost_capability_and_donor() -> None:
@@ -129,14 +123,16 @@ def test_semantic_loss_guard_detects_lost_capability_and_donor() -> None:
     assert report["requires_review"] is True
 
 
-def test_semantic_loss_guard_detects_lost_family_head() -> None:
+def test_routing_change_is_investigation_signal_not_restoration_order() -> None:
     head = with_family(contract("GlacierEQ/head", "family-orchestration", "router"), "alpha", "HEAD", "GlacierEQ/head")
     specialist = with_family(contract("GlacierEQ/specialist", "special-capability", "special-donor"), "alpha", "SPECIALIST", "GlacierEQ/head")
     previous = builder_module.build_graph([head, specialist])
     current = builder_module.build_graph([specialist])
     report = builder_module.compare_graphs(previous, current)
-    assert {"family_id": "alpha", "repository": "GlacierEQ/head"} in report["lost_family_heads"]
     assert report["requires_review"] is True
+    assert report["review_semantics"] == "EPISTEMIC_CHANGE_REVIEW_NOT_TOPOLOGY_RESTORATION"
+    assert report["changed_routing_observations"]
+    assert report["changed_routing_observations"][0]["semantics"] == "INVESTIGATE_CHANGE_DO_NOT_AUTO_RESTORE"
 
 
 def test_semantic_loss_guard_accepts_additive_evolution() -> None:
@@ -153,7 +149,8 @@ def test_semantic_loss_guard_accepts_additive_evolution() -> None:
         "lost_selected_routes": [],
         "lost_donors": [],
         "lost_families": [],
-        "lost_family_heads": [],
         "lost_family_members": [],
+        "changed_routing_observations": [],
         "requires_review": False,
+        "review_semantics": "EPISTEMIC_CHANGE_REVIEW_NOT_TOPOLOGY_RESTORATION",
     }
