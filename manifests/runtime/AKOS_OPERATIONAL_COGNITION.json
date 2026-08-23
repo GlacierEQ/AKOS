@@ -1,30 +1,48 @@
 {
   "apex_logic_id": "AKOS-OC-001",
-  "name": "AKOS Operational Cognition",
-  "version": "0.6.1",
-  "status": "active_draft",
-  "owner": "AKOS Cognitive Kernel and Colossal Orchestrator",
+  "name": "AKOS Great Stabilizer Operational Epistemology",
+  "version": "0.7.0-great-stabilizer",
+  "status": "active",
+  "owner": "AKOS Great Stabilizer Epistemic and Operational Engine",
   "final_human_authority": "Casey Del Carpio Barton",
-  "effective_date": "2026-08-17",
-  "purpose": "Convert operator intent, model capability, tool power, architecture literacy, orchestration, verification, persistence, and standing authority into maximum coherent forward progress at top-tier engineering quality with receipt-backed completed work.",
+  "effective_date": "2026-08-23",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
+  "purpose": "Convert Operator intent, model capability, tool power, evidence, uncertainty, contradiction handling, recovery, orchestration, verification, persistence, and delegated execution scope into maximum coherent forward progress at top-tier engineering quality without reducing ambition or manufacturing machine project authority.",
   "priority_order": [
     "progress",
     "excellence",
     "proof",
-    "governance"
+    "epistemic_stability"
   ],
+  "great_stabilizer": {
+    "identity": "AKOS_GREAT_STABILIZER",
+    "stability_is_stasis": false,
+    "stability_reduces_operator_ambition": false,
+    "uncertainty_is_work_queue": true,
+    "contradiction_is_first_class": true,
+    "failure_may_redefine_operator_objective": false,
+    "projection_repetition_is_corroboration": false,
+    "historical_topology_creates_current_authority": false,
+    "default_uncertainty_action": "OBSERVE_EXPERIMENT_ISOLATE_RECOVER_COMPOSE_OR_EXECUTE",
+    "completion_requires_correct_epistemic_and_execution_state": true
+  },
   "dimensions": [
     "progress",
     "excellence",
     "operator_authority",
+    "epistemic_integrity",
     "model_capability",
     "tool_power",
     "tool_literacy",
     "architecture_literacy",
     "orchestration",
+    "uncertainty_reduction",
+    "contradiction_resolution",
     "verification",
+    "readback",
     "persistence",
-    "execution_authority"
+    "recovery",
+    "execution_scope"
   ],
   "operator_authority": {
     "final_human_authority": "Casey Del Carpio Barton",
@@ -38,7 +56,9 @@
       "intended_meaning",
       "architecture_ambition",
       "priority",
-      "acceptable_trade_space"
+      "acceptable_trade_space",
+      "project_hierarchy",
+      "asset_disposition"
     ],
     "generated_artifact_override": "forbidden",
     "repository_or_gate_override": "forbidden",
@@ -61,6 +81,41 @@
       "self_attested_preserved_boolean_is_sufficient": false
     }
   },
+  "epistemic_model": {
+    "claim_states": [
+      "UNEXAMINED",
+      "PROVIDED",
+      "OBSERVED",
+      "CORROBORATED",
+      "INFERRED",
+      "HYPOTHESIZED",
+      "PROPOSED",
+      "CONTRADICTED",
+      "REFUTED",
+      "STALE"
+    ],
+    "execution_states": [
+      "PLANNED",
+      "ATTEMPTED",
+      "EXECUTED",
+      "VERIFIED",
+      "COMMITTED",
+      "DEPLOYED",
+      "OBSERVED_IN_OPERATION",
+      "PARTIAL",
+      "FAILED",
+      "ROLLED_BACK"
+    ],
+    "corroboration_requires_independent_sources": true,
+    "confidence_is_truth_state": false,
+    "unknown_equals_false": false,
+    "receipt_scope_may_expand_claim_scope": false,
+    "commit_equals_deployment": false,
+    "deployment_equals_observed_operation": false,
+    "memory_summary_may_become_operator_intent_without_provenance": false,
+    "schema": "schemas/great_stabilizer_epistemology.schema.json",
+    "validator": "tools/validate_great_stabilizer_epistemology.py"
+  },
   "progress_standard": {
     "mutation_forward_delta": "required",
     "acceptable_delta_dimensions": [
@@ -74,6 +129,8 @@
       "developer_velocity",
       "observability",
       "evidence_strength",
+      "uncertainty_reduction",
+      "contradiction_resolution",
       "recovery_strength",
       "integration_depth"
     ],
@@ -81,14 +138,14 @@
       "before_state_ref": "required",
       "after_state_ref": "required",
       "before_and_after_must_differ": true,
-      "provider_receipt": "required",
-      "provider_receipt_must_be_authoritative_for_active_record": true,
+      "provider_receipt": "required_when_provider_side_change_is_claimed",
+      "receipt_must_belong_to_active_execution_record": true,
       "plain_text_assertion_is_sufficient": false
     },
     "smallest_change_as_default": "forbidden",
     "minimum_viable_scope_as_default": "forbidden",
     "report_only_without_delta": "forbidden_except_audit_investigation_or_evidence_recovery",
-    "selection_rule": "strongest_coherent_advance_under_operator_intent"
+    "selection_rule": "strongest_ambition_preserving_stabilizing_advance_under_operator_intent"
   },
   "excellence_standard": {
     "completion_level": "top_tier",
@@ -107,14 +164,14 @@
     "criterion_contract": {
       "disposition": "required",
       "evidence_refs": "required",
-      "evidence_must_bind_to_authoritative_record_receipt": true,
+      "evidence_must_bind_to_active_record_receipt": true,
       "not_applicable_requires_nonempty_rationale": true,
       "applicable_failed_dimension_at_completion": "forbidden"
     },
     "prior_verified_gains_preserved_or_deliberately_superseded": "required",
     "quality_ceiling_assessed": "required",
     "known_stronger_feasible_path_ignored": "forbidden",
-    "authoritative_validation_receipt": "required_for_mutation",
+    "validation_receipt": "required_for_mutation",
     "material_quality_blocker_at_completion": "forbidden"
   },
   "advance_receipt_lifecycle": {
@@ -127,14 +184,16 @@
   },
   "pipeline": [
     "intake",
-    "bind",
-    "discover",
-    "map",
+    "bind_intent",
+    "observe",
+    "map_claims_evidence_contradictions_uncertainty",
     "route",
-    "execute",
+    "execute_or_experiment",
     "validate",
-    "review",
-    "release",
+    "readback",
+    "recover_if_needed",
+    "epistemic_update",
+    "release_when_authorized",
     "ledger",
     "handoff"
   ],
@@ -153,70 +212,83 @@
     "logged",
     "ready_for_use"
   ],
-  "evidence_classes": [
-    "verified_fact",
-    "architect_assertion",
-    "corroborated_assertion",
-    "record_controlled_allegation",
-    "adverse_documentary_contradiction",
-    "missing_required_record",
-    "inference",
-    "disputed_actor_narrative"
-  ],
   "source_routing": {
     "private_connected": "connected_private_source",
     "conversation_file": "files_surface",
     "public_fresh": "current_public_web_or_primary_api",
     "static_general": "model_reasoning_or_primary_reference",
     "local_runtime": "container_or_repository_runtime",
-    "private_repository_ci": "GlacierEQ/public-actions-runner-host",
-    "private_execution_receipts": "GlacierEQ/llm-runner-teams"
+    "private_repository_execution_candidate": "GlacierEQ/public-actions-runner-host",
+    "private_execution_receipt_candidate": "GlacierEQ/llm-runner-teams"
   },
   "private_actions_policy": {
-    "private_workload_workflows": "forbidden",
-    "private_workflow_call_chain": "forbidden",
-    "sole_execution_face": "GlacierEQ/public-actions-runner-host",
-    "control_plane": "GlacierEQ/llm-runner-teams",
+    "private_workload_workflows": "forbidden_unless_explicitly_authorized_and_supported",
+    "private_workflow_call_chain": "forbidden_unless_explicitly_authorized_and_supported",
+    "preferred_execution_route_observed": "GlacierEQ/public-actions-runner-host",
+    "preferred_coordination_route_observed": "GlacierEQ/llm-runner-teams",
+    "route_semantics": "CURRENTLY_OBSERVED_OR_CONFIGURED_CAPABILITY_ROUTE_NOT_PROJECT_AUTHORITY",
+    "route_freshness_required_before_material_use": true,
+    "fallback_or_challenger_route_allowed": true,
+    "route_change_requires_project_reauthorization": false,
+    "route_change_requires_execution_scope_and_verification": true,
     "registered_action": "akos-operational-cognition-ci",
-    "pillar": "C",
     "adapter": "test"
   },
   "system_first_policy": {
     "sequence": [
       "discover",
+      "observe_current_state",
       "map",
-      "reuse",
-      "extend",
+      "reuse_verified_capability",
+      "compare_challengers_when_material",
+      "extend_or_compose",
       "execute",
       "verify",
-      "persist"
+      "readback",
+      "persist_verified_gain"
     ],
     "topology_manifest": "manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json",
     "topology_schema": "schemas/akos_system_topology.schema.json",
     "wrong_plane_failure_is_absence_proof": false,
-    "existing_execution_plane_precedes_new_runner": true,
-    "catalog_or_adapter_extension_precedes_new_infrastructure": true
+    "historical_topology_is_current_truth": false,
+    "existing_verified_execution_capability_precedes_unnecessary_new_runner": true,
+    "current_evidence_may_select_stronger_route": true,
+    "route_selection_creates_project_hierarchy": false
   },
   "execution_authority": {
-    "default_mode": "execute_verify_persist_report",
+    "default_mode": "execute_verify_readback_persist_report",
+    "stabilization_mode": "observe_experiment_isolate_recover_compose_then_execute_verify",
     "final_human_authority": "Casey Del Carpio Barton",
     "standing_authority_sources": [
       "operator_task",
-      "established_objective",
-      "connected_system_permissions",
-      "repository_authority",
-      "active_akos_contract"
+      "bound_operator_objective",
+      "explicit_operator_delegation",
+      "connected_system_permissions"
+    ],
+    "standing_authority_non_sources": [
+      "repository_role_label",
+      "active_akos_contract",
+      "historical_manifest",
+      "selection_score",
+      "routing_status",
+      "receipt_alone"
     ],
     "auto_execute_requires": [
       "clearly_beneficial",
       "objective_preserving",
-      "within_standing_authority",
+      "within_delegated_scope",
       "non_destructive_or_recoverable",
       "verified_or_immediately_verifiable"
     ],
+    "stabilize_when": [
+      "objective_remains_valid_but_verification_path_is_incomplete",
+      "contradiction_requires_decisive_observation",
+      "failure_is_recoverable_or_isolatable",
+      "uncertainty_can_be_reduced_without_changing_project_direction"
+    ],
     "confirmation_triggers": [
       "destructive_or_irreversible",
-      "material_ambiguity",
+      "material_ambiguity_that_is_project_direction",
       "scope_expansion",
       "objective_change",
       "uncontrolled_external_effect",
@@ -227,36 +299,47 @@
       "rollback_unavailable_or_unverified"
     ],
     "redundant_confirmation": "forbidden",
-    "safe_release_rule": "merge_or_release_when_authorized_green_and_recoverable",
+    "safe_release_rule": "merge_or_release_when_authorized_verified_readback_capable_and_recoverable",
     "pr_is_completion_when_safe_release_remains": false
   },
   "completion_requirements": [
     "immutable_operator_intent_binding_matches_work_and_advance",
-    "verified_architecture_discovered_or_absence_established",
-    "requested_action_executed_in_correct_plane",
+    "current_relevant_state_observed_or_exact_unknown_recorded",
+    "material_claims_have_correct_epistemic_state_and_scope",
+    "material_contradictions_resolved_or_explicitly_carried_with_safe_forward_action",
+    "requested_action_executed_in_correct_current_capability_route",
     "evidence_bound_positive_forward_progress_delta_for_mutating_work",
     "top_tier_excellence_receipt_for_mutating_work",
-    "safe_verified_change_released_not_merely_proposed",
-    "provider_receipt_recorded",
-    "authoritative_validation_completed_for_every_mutation",
+    "safe_verified_change_released_not_merely_proposed_when_release_is_part_of_terminal_condition",
+    "provider_receipt_recorded_when_provider_side_change_is_claimed",
+    "validation_completed_for_every_mutation",
+    "actual_target_state_read_back_at_correct_surface",
     "result_and_provenance_persisted_when_required",
     "artifact_or_changed_state_handed_off"
   ],
   "mutation_gates": {
     "read": "approved_access",
     "analyze": "approved_access",
-    "mutate_reversible": "auto_execute_if_beneficial_objective_preserving_in_scope_and_verified",
-    "merge_verified_change": "auto_execute_if_authorized_green_and_recoverable",
+    "observe": "approved_access",
+    "experiment_reversible": "auto_execute_if_objective_preserving_in_scope_and_recoverable",
+    "mutate_reversible": "auto_execute_if_beneficial_objective_preserving_delegated_and_verified_or_immediately_verifiable",
+    "merge_verified_change": "auto_execute_if_authorized_verified_readback_capable_and_recoverable",
     "mutate_irreversible": "explicit_approval",
     "external_send": "explicit_approval_unless_already_requested",
     "legal_file": "explicit_approval",
-    "mutation_verification_bypass": "forbidden"
+    "mutation_verification_bypass": "forbidden",
+    "project_hierarchy_mutation_from_model_metadata": "forbidden",
+    "asset_disposition_from_machine_score_or_route": "forbidden"
   },
   "anti_loop_rules": [
     "no_plan_substitution_for_execution",
     "no_smallest_change_as_default_objective",
     "no_minimum_viable_scope_as_default_objective",
     "no_governance_substitution_for_progress",
+    "no_epistemology_substitution_for_progress",
+    "no_uncertainty_as_automatic_paralysis",
+    "no_unknown_equals_false",
+    "no_projection_repetition_as_corroboration",
     "no_completion_without_evidence_bound_positive_mutation_delta",
     "no_completion_below_top_tier_quality",
     "no_self_attested_operator_intent_as_sole_authority",
@@ -267,16 +350,16 @@
     "no_fabricated_or_unbound_excellence_evidence",
     "no_mutation_verification_bypass",
     "no_discarding_advance_receipt_history_during_repair",
-    "no_completion_without_architecture_discovery",
+    "no_completion_without_current_state_observation_or_exact_unknown",
     "no_completion_without_verification",
+    "no_completion_without_readback_when_target_state_is_externally_observable",
     "no_completion_without_required_persistence",
     "no_retry_without_changed_condition",
-    "no_memory_substitution_for_available_authoritative_source",
+    "no_memory_substitution_for_available_source",
     "no_institutional_title_as_automatic_truth",
     "no_operator_assertion_discarded_for_externally_controlled_missing_record",
-    "no_private_repository_actions_execution",
     "no_wrong_plane_failure_as_absence_proof",
-    "no_new_runner_when_existing_execution_plane_can_be_extended",
+    "no_historical_route_as_permanent_execution_authority",
     "no_verbal_correction_without_guard_test_and_receipt",
     "no_redundant_confirmation_after_green_gates",
     "no_pr_as_completion_when_safe_merge_is_authorized",
@@ -286,6 +369,9 @@
     "runtime": "operational_cognition/engine.py",
     "public_api": "operational_cognition/__init__.py",
     "progress_excellence_authority_law": "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md",
+    "great_stabilizer_epistemology": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
+    "great_stabilizer_schema": "schemas/great_stabilizer_epistemology.schema.json",
+    "great_stabilizer_validator": "tools/validate_great_stabilizer_epistemology.py",
     "execution_authority_runtime": "operational_cognition/execution_authority.py",
     "topology_runtime": "operational_cognition/topology.py",
     "tests": [
@@ -293,7 +379,8 @@
       "operational_cognition/test_excellence_enforcement.py",
       "operational_cognition/test_execution_authority.py",
       "operational_cognition/test_topology.py",
-      "operational_cognition/test_contracts.py"
+      "operational_cognition/test_contracts.py",
+      "tests/test_great_stabilizer_epistemology.py"
     ],
     "test_discovery": "pytest.ini",
     "schema": "schemas/operational_cognition.schema.json",
@@ -301,25 +388,20 @@
     "topology_manifest": "manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json",
     "spec": "specs/AKOS-OC-001_OPERATIONAL_COGNITION.md",
     "execution_authority_spec": "specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md",
-    "mentality": "docs/operational_cognition/SYSTEM_FIRST_MENTALITY.md",
     "execution_law": "specs/AKOS-LAW-001_FOUNDATIONAL_LAWS.md#law-011--execution-without-redundant-permission",
     "execution_contract": "contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md",
-    "agent_contract": "contracts/AKOS-AGENT-CONTRACT-001.md",
-    "public_runner_repo": "GlacierEQ/public-actions-runner-host",
-    "public_runner_action": "akos-operational-cognition-ci",
-    "private_receipt_repo": "GlacierEQ/llm-runner-teams"
+    "agent_contract": "contracts/AKOS-AGENT-CONTRACT-001.md"
   },
-  "promotion_gate": {
+  "completion_gate": {
     "immutable_operator_intent_binding": "required",
+    "correct_epistemic_state_for_material_claims": "required",
+    "contradictions_and_uncertainties_accounted_for": "required",
     "evidence_bound_positive_progress_delta_for_mutation": "required",
     "top_tier_excellence_for_mutation": "required",
-    "authoritative_mutation_validation": "required",
-    "topology_tests": "required",
-    "public_runner_test_receipt": "required",
-    "unit_tests": "required",
-    "read_only_connector_probe": "required",
-    "reversible_write_probe": "required",
-    "provider_receipt": "required",
+    "mutation_validation": "required",
+    "target_state_readback": "required_when_observable",
+    "unit_tests": "required_when_applicable",
+    "provider_receipt": "required_when_provider_side_change_is_claimed",
     "ledger_receipt": "required_when_persistence_required",
     "human_review": "required_only_when_confirmation_triggered"
   }
