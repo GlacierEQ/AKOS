@@ -1,20 +1,25 @@
 {
   "apex_logic_id": "AKOS-GIT-001",
-  "name": "Master Strand Repository Architecture",
-  "version": "0.1.0",
-  "status": "active_draft",
-  "effective_date": "2026-07-24",
-  "operator_model": "single_operator_private_repositories",
-  "apex_logic_working_face": "default_branch",
+  "name": "Master Strand Branch Epistemology and Capability Preservation",
+  "version": "0.2.0-great-stabilizer",
+  "status": "active",
+  "effective_date": "2026-08-23",
+  "system_identity": "AKOS_GREAT_STABILIZER",
+  "operator_model": "operator_directed_project_state",
+  "working_face": "repository_default_branch_as_observed_execution_surface",
   "preferred_default_branch": "main",
-  "branch_default": "forbidden",
-  "pull_request_default": "forbidden",
-  "nonapex_logic_branch_states": [
-    "absorb",
+  "default_branch_policy": "OBSERVE_CURRENT_PROVIDER_STATE_AND_OPERATOR_DIRECTION",
+  "pull_request_policy": "USE_WHEN_IT_IMPROVES_VERIFICATION_OR_COLLABORATION_NOT_AS_MANDATORY_GOVERNANCE",
+  "branch_states": [
+    "active",
+    "coexist",
+    "compose",
     "transplant",
     "quarantine",
-    "discard"
+    "superseded",
+    "blocked"
   ],
+  "branch_state_semantics": "EPISTEMIC_AND_LIFECYCLE_METADATA_ONLY; NO STATE AUTHORIZES PROVIDER REF DELETION",
   "master_strand": {
     "alpha": [
       "executable_logic",
@@ -30,49 +35,56 @@
       "verification_result",
       "hashes_and_artifact_locations",
       "supersession_and_rollback",
-      "destination_decision"
+      "lineage",
+      "operator_authorized_lifecycle_decision"
     ]
   },
-  "branch_extinction_sequence": [
+  "assessment_sequence": [
     "inventory",
-    "compare_against_apex_logic_mainline",
+    "observe_exact_source_and_history",
     "identify_unique_function",
-    "classify_ownership",
-    "resolve_disposition",
-    "verify_destination_mainline",
+    "compare_behavior_interfaces_tests_and_lineage",
+    "classify_epistemic_and_execution_state",
+    "identify_composition_or_coexistence_value",
+    "verify_destination_only_when_operator_directed",
     "record_receipt_and_lineage",
-    "close_associated_pr",
-    "align_old_ref_to_apex_logic_head",
-    "delete_old_ref"
+    "preserve_source_ref_as_provenance",
+    "surface_retirement_eligibility_without_provider_deletion_authority"
   ],
   "dispositions": {
-    "absorb": "integrate valuable function into the current repository apex_logic mainline",
-    "transplant": "move valuable function to the apex_logic mainline of the correct repository",
-    "quarantine": "preserve exact lineage outside the active face when unsafe or untrusted",
-    "discard": "remove duplicate, superseded, empty, bot-noise, or rejected work after proof"
+    "active": "current observed working face",
+    "coexist": "preserve independently valuable or unresolved specialist capability",
+    "compose": "combine non-dominated capabilities where verified net gain exists",
+    "transplant": "adapt capability into an Operator-directed destination while preserving source lineage",
+    "quarantine": "isolate risky content while preserving exact provenance and extracting reviewed safe capability",
+    "superseded": "evidence-backed lifecycle state available only after equivalence proof, lineage preservation, and explicit Operator retirement authority",
+    "blocked": "assessment cannot yet determine a safe capability-preserving next action"
   },
   "anti_patterns": [
-    "indefinite_branch_storage",
-    "branch_as_alternate_reality",
+    "branch_as_unexamined_alternate_reality",
     "deletion_before_unique_value_extraction",
     "blind_conflict_overwrite",
-    "bot_branch_as_apex_logic_truth",
-    "release_branch_outranking_working_face",
+    "model_generated_disposition_as_operator_authority",
+    "release_branch_outranking_observed_working_state_without_evidence",
     "copying_capability_without_lineage",
-    "keeping_function_in_wrong_repository"
+    "automatic_repository_or_branch_retirement",
+    "provider_ref_deletion_from_machine_classification"
   ],
-  "deletion_gate": [
-    "unique_value_is_verified_on_destination_or_rejected_with_reason",
-    "source_sha_is_preserved",
-    "destination_or_disposition_receipt_exists",
-    "obsolete_ref_is_aligned",
-    "provider_deletion_is_confirmed"
+  "retirement_gate": [
+    "branch_is_evidence_backed_superseded",
+    "lineage_is_preserved",
+    "unique_value_is_preserved_or_proven_absent",
+    "functional_equivalence_is_verified",
+    "verification_receipt_exists",
+    "explicit_operator_retirement_authority_exists"
   ],
+  "provider_deletion_policy": "NEVER_AUTHORIZED_BY_MASTER_STRAND_ENGINE",
   "implementation": {
     "spec": "specs/AKOS-GIT-001_MASTER_STRAND.md",
     "runtime": "operational_cognition/master_strand.py",
     "tests": "operational_cognition/test_master_strand.py",
     "ledger": "ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md"
   },
-  "truth_boundary": "the architecture is implemented; organization-wide branch consolidation is in progress and is not complete until every owned repository and non-default ref has a disposition and provider-confirmed final state"
+  "truth_boundary": "The runtime performs branch capability assessment, coexistence/composition reasoning, lineage preservation, and retirement eligibility checks. It does not perform or authorize organization-wide branch extinction or provider ref deletion. Historical consolidation language is not current execution authority.",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md"
 }
