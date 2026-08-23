@@ -1,1 +1,18 @@
-{"hmac_grant": "auto_granted"}
+{
+  "schema": "glaciereq.epistemic-promotion-state.v1",
+  "status": "NO_ACTIVE_GRANT",
+  "auto_grant": false,
+  "project_authority": false,
+  "semantics": "Promotion grants may prove only a scope-bound evidence-state transition. They never authorize project direction, hierarchy, mutation, deployment, retirement, or asset disposition.",
+  "secret_policy": "NO_SECRET_MATERIAL_IN_REPOSITORY",
+  "required_for_active_grant": [
+    "claim_id",
+    "from_state",
+    "to_state",
+    "scope",
+    "source_sha",
+    "proof_receipt_digest",
+    "not_after",
+    "mac"
+  ]
+}
