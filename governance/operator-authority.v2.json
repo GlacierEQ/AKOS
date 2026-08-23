@@ -1,13 +1,17 @@
 {
   "schema_id": "glaciereq.operator-authority.v2",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "authority_holder": "OPERATOR",
-  "akos_role": "CONTROL_DEMONSTRATION_FRAME",
+  "akos_role": "ARCHITECTURE_EXECUTION_SUPPORT",
+  "historical_role_aliases": [
+    "CONTROL_DEMONSTRATION_FRAME"
+  ],
   "apex_role": "REASON_BUILD_COMPOSE_EXECUTE_VERIFY",
-  "control_semantics": "The actual controlling substance fills the AKOS frame; AKOS demonstrates, instruments, exercises, and verifies the architecture without becoming the source of control.",
+  "control_semantics": "The Operator supplies project direction. AKOS reasons, composes, instruments, executes authorized technical work, and verifies architecture without becoming the source of project control.",
   "project_direction_follows_operator_intent": true,
   "evidence_controls_factual_claims": true,
+  "machine_project_direction_authority": false,
   "execution_default": "MAXIMUM_COHERENT_ADVANCE",
-  "design_test": "AKOS mechanisms should increase the quality of control demonstration, observability, execution, verification, comparison, composition, or learning rather than reserve control for AKOS itself.",
+  "design_test": "AKOS mechanisms should increase architecture quality, observability, execution, verification, comparison, composition, or learning without reserving project direction, repository lifecycle, promotion, identity, or product authority for AKOS.",
   "relationship_document": "OPERATOR_APEX_TRANSFORMATION_LAW.md"
 }
