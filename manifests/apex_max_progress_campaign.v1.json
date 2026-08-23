@@ -2,24 +2,38 @@
   "schema": "glaciereq.apex-max-progress-campaign.v1",
   "campaign_id": "apex-max-progress-2026-08",
   "status": "PREPARED_ACTIVE",
+  "system_identity": "AKOS_GREAT_STABILIZER",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
   "selection_mode": "CURRENT_BEST_REVISABLE",
+  "selection_semantics": "EXECUTION_ROUTING_METADATA_ONLY",
+  "ambition_policy": "PRESERVE_OPERATOR_OBJECTIVE_AND_MAKE_IT_RUNNABLE",
   "family_routing": {
     "enabled": true,
-    "head_role": "ROUTING_COMPOSITION_MASTER",
-    "capability_truth_privilege_from_head_role": false,
-    "recover_heads_from_evidence": true
+    "semantics": "OBSERVE_AND_USE_DECLARED_OR_VERIFIED_ROUTING_RELATIONSHIPS_ONLY",
+    "role_metadata_creates_project_hierarchy": false,
+    "capability_truth_privilege_from_role": false,
+    "recover_heads_from_evidence": false,
+    "observe_reported_ingress_from_evidence": true,
+    "routing_change_action": "INVESTIGATE_AND_UPDATE_KNOWLEDGE_NOT_AUTO_RESTORE"
   },
   "fitness_dimensions": [
     "mission_impact",
     "capability_gain",
     "dependency_unlock",
-    "family_leverage",
     "evidence_gain",
+    "information_gain",
+    "contradiction_resolution",
     "automation_gain",
     "recovery_gain",
+    "observability_gain",
+    "reversibility",
+    "preservation_of_verified_gains",
+    "composition_leverage",
     "implementation_cost",
     "semantic_loss_risk",
-    "verification_uncertainty"
+    "verification_uncertainty",
+    "false_completion_risk",
+    "paralysis_cost"
   ],
   "required_checkpoint_fields": [
     "objective",
@@ -27,9 +41,11 @@
     "completed_changes",
     "verified_receipts",
     "source_heads",
-    "family_topology_changes",
+    "observed_relationship_changes",
     "capability_gains",
     "capability_preserved",
+    "contradictions",
+    "uncertainties",
     "remaining_failures",
     "new_discoveries",
     "next_ranked_actions",
@@ -37,82 +53,109 @@
   ],
   "workstreams": [
     {
-      "id": "family-recovery",
+      "id": "relationship-epistemology",
       "priority": "P1",
-      "objective": "Recover real repository families and routing heads, then strengthen heads as composition masters.",
-      "acceptance": "Family-level objectives can use multiple specialists through one head without capability loss."
+      "objective": "Observe repository relationships, ingress routes, interfaces, and composition paths without manufacturing hierarchy from repeated metadata.",
+      "acceptance": "The estate graph distinguishes observed relationships, Operator-declared relationships, inferred relationships, contradictions, and unknowns; no relationship is auto-restored merely because it existed historically."
     },
     {
       "id": "estate-data-lake",
       "priority": "P1",
-      "objective": "Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance.",
-      "acceptance": "High-value material is discoverable and original evidence remains distinguishable from derivatives."
+      "objective": "Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance and epistemic state.",
+      "acceptance": "High-value material is discoverable; original evidence remains distinguishable from derivatives; stale and contradictory claims remain visible."
     },
     {
-      "id": "capability-evolution",
+      "id": "capability-epistemology",
       "priority": "P1",
-      "objective": "Propagate capability graphs, family routing, challengers, donors, frontier, and semantic-loss checks.",
-      "acceptance": "High-value families expose current selections, proof, challengers, donors, targets, and recovery state."
+      "objective": "Propagate capability evidence, execution routes, challengers, donors, targets, uncertainty, contradictions, and semantic-change checks.",
+      "acceptance": "High-value capability surfaces expose what works, what proves it, what limits it, what conflicts, what alternatives exist, and what remains to be learned."
     },
     {
-      "id": "cross-family-composition",
+      "id": "cross-capability-composition",
       "priority": "P1",
-      "objective": "Compose family heads through receipt-level interfaces instead of flattening repositories.",
-      "acceptance": "One objective can traverse multiple heads and return a coherent evidence-bearing result."
+      "objective": "Compose verified capability providers through evidence-bearing interfaces without flattening repository identity or inventing permanent owners.",
+      "acceptance": "One objective can traverse multiple capability providers and return a coherent evidence-bearing result with exact provenance and failure isolation."
     },
     {
       "id": "proof-acceleration",
       "priority": "P2",
-      "objective": "Close evidence gaps on strong existing implementations with adversarial tests and exact-source receipts.",
-      "acceptance": "Strong capability can be promoted by fresh proof without losing implementation depth."
+      "objective": "Close evidence gaps on strong existing implementations with adversarial tests, independent corroboration, exact-source receipts, and operating readback.",
+      "acceptance": "Strong capability can advance to the correct epistemic state without claiming more than the evidence proves."
     },
     {
-      "id": "automation-self-repair",
+      "id": "stabilizer-self-repair",
       "priority": "P2",
-      "objective": "Automate state reconstruction, stale-control detection, topology drift, freshness checks, and restart receipts.",
-      "acceptance": "Future runs spend measurably less effort reconstructing known state."
+      "objective": "Automate evidence reconstruction, stale-claim detection, contradiction discovery, route freshness checks, failure recovery, and restart receipts while preventing automatic restoration of obsolete topology.",
+      "acceptance": "Future runs reconstruct verified knowledge faster, preserve ambition, and resume forward execution without turning historical state into project authority."
     }
   ],
   "initial_queue": [
     {
       "rank": 1,
-      "id": "recover-family-topology",
+      "id": "map-estate-epistemology",
       "priority": "P1",
-      "action": "Inspect high-value GlacierEQ repositories and history to recover family membership and real routing heads.",
-      "proof_required": ["source refs", "head rationale", "member capability map"]
+      "action": "Inspect high-value GlacierEQ repositories and history to map capabilities, evidence, relationships, contradictions, unknowns, and currently observed ingress routes.",
+      "proof_required": [
+        "source refs",
+        "epistemic state per material relationship",
+        "capability evidence map",
+        "contradiction and uncertainty list"
+      ]
     },
     {
       "rank": 2,
-      "id": "bind-family-estate-graph",
+      "id": "bind-epistemic-estate-graph",
       "priority": "P1",
-      "action": "Bind recovered families to the APEX estate graph and semantic-loss checks.",
-      "proof_required": ["graph readback", "family head preservation test", "member preservation test"]
+      "action": "Bind observed capability and relationship evidence to the estate graph with change detection that never auto-restores historical hierarchy.",
+      "proof_required": [
+        "graph readback",
+        "routing metadata non-authority invariant",
+        "member and capability preservation test",
+        "changed-relationship investigation receipt"
+      ]
     },
     {
       "rank": 3,
       "id": "inventory-evidence-lake",
       "priority": "P1",
-      "action": "Create provenance-aware inventory of active repositories, archives, cloud stores, evidence packs, indexes, and unprocessed assets.",
-      "proof_required": ["inventory artifact", "source/derivative distinction", "restart-safe processing state"]
+      "action": "Create provenance-aware inventory of active repositories, archives, cloud stores, evidence packs, indexes, memories, and unprocessed assets.",
+      "proof_required": [
+        "inventory artifact",
+        "source/derivative distinction",
+        "freshness metadata",
+        "restart-safe processing state"
+      ]
     },
     {
       "rank": 4,
-      "id": "select-top-unlock-packets",
+      "id": "select-top-uncertainty-unlocks",
       "priority": "P1",
-      "action": "Rank the top three dependency-unlocking implementation packets using the campaign fitness dimensions.",
-      "proof_required": ["fitness rationale", "dependencies", "expected capability gain"]
+      "action": "Rank the top dependency- or uncertainty-unlocking execution packets using Stabilizer value: mission progress plus capability and information gain minus unsupported assumption, false completion, regression, and paralysis cost.",
+      "proof_required": [
+        "selection rationale",
+        "dependencies",
+        "expected capability gain",
+        "expected information gain",
+        "recovery path"
+      ]
     },
     {
       "rank": 5,
-      "id": "execute-first-packet",
+      "id": "execute-first-stabilizer-packet",
       "priority": "P1",
-      "action": "Execute the strongest packet from reconstruction through downstream verification and checkpoint receipt.",
-      "proof_required": ["source mutation", "tests", "downstream readback", "checkpoint"]
+      "action": "Execute the strongest ambition-preserving packet through mutation or experiment, verification, readback, claim-state update, and checkpoint receipt.",
+      "proof_required": [
+        "execution or experiment receipt",
+        "tests",
+        "downstream readback",
+        "updated epistemic states",
+        "checkpoint"
+      ]
     }
   ],
   "restart_cursor": {
-    "state": "READY_FOR_FAMILY_TOPOLOGY_RECOVERY",
-    "next_action_id": "recover-family-topology",
+    "state": "READY_FOR_EPISTEMIC_ESTATE_MAPPING",
+    "next_action_id": "map-estate-epistemology",
     "runbook": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md"
   }
 }
