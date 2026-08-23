@@ -1,12 +1,12 @@
 {
   "apex_logic_id": "AKOS-OC-001",
   "name": "AKOS Operational Cognition",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "status": "active_draft",
   "owner": "AKOS Cognitive Kernel and Colossal Orchestrator",
   "final_human_authority": "Casey Del Carpio Barton",
-  "effective_date": "2026-08-17",
-  "purpose": "Convert operator intent, model capability, tool power, architecture literacy, orchestration, verification, persistence, and standing authority into maximum coherent forward progress at top-tier engineering quality with receipt-backed completed work.",
+  "effective_date": "2026-08-23",
+  "purpose": "Convert operator intent, model capability, tool power, architecture literacy, orchestration, verification, persistence, and Operator-delegated execution scope into maximum coherent forward progress at top-tier engineering quality with receipt-backed completed work.",
   "priority_order": [
     "progress",
     "excellence",
@@ -179,7 +179,8 @@
     "control_plane": "GlacierEQ/llm-runner-teams",
     "registered_action": "akos-operational-cognition-ci",
     "pillar": "C",
-    "adapter": "test"
+    "adapter": "test",
+    "semantics": "AKOS-local technical execution topology only; not cross-repository project authority"
   },
   "system_first_policy": {
     "sequence": [
@@ -200,17 +201,28 @@
   "execution_authority": {
     "default_mode": "execute_verify_persist_report",
     "final_human_authority": "Casey Del Carpio Barton",
-    "standing_authority_sources": [
+    "delegated_scope_sources": [
       "operator_task",
       "established_objective",
-      "connected_system_permissions",
-      "repository_authority",
-      "active_akos_contract"
+      "still_applicable_explicit_operator_authorization"
     ],
+    "technical_constraints_not_authority_sources": [
+      "connected_system_permissions",
+      "repository_or_environment_permissions",
+      "branch_or_repository_protections",
+      "active_akos_contract",
+      "ci_state",
+      "receipts",
+      "topology",
+      "persistence"
+    ],
+    "legacy_runtime_field_semantics": {
+      "within_standing_authority": "within_operator_delegated_execution_scope"
+    },
     "auto_execute_requires": [
       "clearly_beneficial",
       "objective_preserving",
-      "within_standing_authority",
+      "within_operator_delegation",
       "non_destructive_or_recoverable",
       "verified_or_immediately_verifiable"
     ],
@@ -227,8 +239,9 @@
       "rollback_unavailable_or_unverified"
     ],
     "redundant_confirmation": "forbidden",
-    "safe_release_rule": "merge_or_release_when_authorized_green_and_recoverable",
-    "pr_is_completion_when_safe_release_remains": false
+    "safe_release_rule": "merge_or_release_when_operator_delegated_technical_gates_green_and_recoverable",
+    "pr_is_completion_when_safe_release_remains": false,
+    "permission_or_contract_can_create_project_direction": false
   },
   "completion_requirements": [
     "immutable_operator_intent_binding_matches_work_and_advance",
@@ -245,12 +258,13 @@
   "mutation_gates": {
     "read": "approved_access",
     "analyze": "approved_access",
-    "mutate_reversible": "auto_execute_if_beneficial_objective_preserving_in_scope_and_verified",
-    "merge_verified_change": "auto_execute_if_authorized_green_and_recoverable",
+    "mutate_reversible": "auto_execute_if_beneficial_objective_preserving_operator_delegated_and_verified",
+    "merge_verified_change": "auto_execute_if_operator_delegated_green_and_recoverable",
     "mutate_irreversible": "explicit_approval",
     "external_send": "explicit_approval_unless_already_requested",
     "legal_file": "explicit_approval",
-    "mutation_verification_bypass": "forbidden"
+    "mutation_verification_bypass": "forbidden",
+    "semantics": "technical and truthfulness gates over AKOS execution; not independent project-permission sources"
   },
   "anti_loop_rules": [
     "no_plan_substitution_for_execution",
@@ -262,6 +276,9 @@
     "no_self_attested_operator_intent_as_sole_authority",
     "no_model_or_generated_artifact_override_of_operator_intent",
     "no_system_objective_change_without_operator_authority",
+    "no_technical_permission_as_project_direction",
+    "no_persisted_contract_as_project_direction",
+    "no_ci_receipt_or_topology_as_project_direction",
     "no_suppression_of_agent_judgment_challenge_or_innovation",
     "no_known_stronger_feasible_path_ignored_for_convenience",
     "no_fabricated_or_unbound_excellence_evidence",
@@ -310,6 +327,8 @@
     "private_receipt_repo": "GlacierEQ/llm-runner-teams"
   },
   "promotion_gate": {
+    "compatibility_name": true,
+    "semantics": "AKOS-local release-readiness proof requirements only; never project-direction or cross-repository promotion authority",
     "immutable_operator_intent_binding": "required",
     "evidence_bound_positive_progress_delta_for_mutation": "required",
     "top_tier_excellence_for_mutation": "required",
@@ -321,6 +340,8 @@
     "reversible_write_probe": "required",
     "provider_receipt": "required",
     "ledger_receipt": "required_when_persistence_required",
-    "human_review": "required_only_when_confirmation_triggered"
+    "human_review": "required_only_when_confirmation_triggered",
+    "creates_project_authority": false,
+    "applies_to_peer_repositories_by_default": false
   }
 }
