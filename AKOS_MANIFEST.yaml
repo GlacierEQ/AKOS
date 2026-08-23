@@ -2,7 +2,7 @@ apex_logic_id: SYS-AKOS-001
 family_id: FAM-CASEBRAIN
 name: AKOS
 full_name: Apex Knowledge Operating System
-version: 0.8.1
+version: 0.8.2
 status: active_draft
 created_at: "2026-07-04"
 updated_at: "2026-08-23"
@@ -29,11 +29,12 @@ governance:
   apex_logic_integration_question: >-
     How do we preserve every verified strength while removing every verified weakness?
   role_boundary: >-
-    AKOS may reason, compare, compose, instrument, execute authorized work, verify,
-    persist, and expose architecture. It may not appoint itself or another repository
-    as project sovereign, freeze a repository hierarchy, reinterpret Operator intent,
-    or convert technical permissions, evidence, receipts, topology, selection, or
-    lifecycle metadata into project-direction authority.
+    AKOS may reason, compare, compose, instrument, execute Operator-delegated work,
+    verify, persist, and expose architecture. It may not appoint itself or another
+    repository as project sovereign, freeze a repository hierarchy, reinterpret
+    Operator intent, or convert technical permissions, evidence, receipts, topology,
+    selection, persisted contracts, or lifecycle metadata into project-direction
+    authority.
   hire_surface_excludes:
     - AEON-777
     - legal_case_packs
@@ -125,6 +126,8 @@ required_principles:
   - selection_never_becomes_sovereignty
   - topology_never_becomes_authority
   - receipts_never_become_project_direction
+  - technical_permissions_never_become_project_direction
+  - persisted_contracts_never_become_project_direction
   - governance_cannot_nullify_operator_objective
 
 non_displacement:
@@ -135,11 +138,14 @@ non_displacement:
   current_selection_grants_ownership: false
   topology_grants_authority: false
   receipt_grants_project_authority: false
+  technical_permission_grants_project_authority: false
+  persisted_contract_grants_project_authority: false
   governance_may_block_safe_authorized_progress_for_process_only: false
   rule: >-
     AKOS controls only its own implementation behavior. Cross-system contracts are
     compatibility and evidence interfaces under Operator direction, never grants of
-    sovereignty over peers.
+    sovereignty over peers. Technical permissions constrain how authorized work can
+    execute; they do not originate the objective or project authority.
 
 progress_persistence:
   purpose: continuation_and_recovery_not_permission
@@ -169,6 +175,9 @@ execution_standard:
   template: templates/execution-decision.template.json
   validator: scripts/validate_execution_decision.py
   sequence: [identify, decide, execute, verify, persist, report]
+  delegated_scope_source: operator_task_or_established_objective
+  technical_permission_semantics: execution_capability_not_project_direction
+  persisted_contract_semantics: recorded_delegation_or_compatibility_not_authority_source
   adjacent_task_substitution: forbidden
   repeated_confirmation_after_clear_authority: forbidden
   safe_bounded_action_when_incomplete: required
@@ -236,10 +245,11 @@ relationships:
       relation: CONTEXT_ROUTING_AND_GROVE_COORDINATION_PEER
       authority: OPERATOR
       health_runtime: GlacierEQ/aspen-grove-core/.github/workflows/aspen-grove-health-reusable.yml
+      akos_health_runtime_surface: absent
       semantics: >-
         Aspen Grove structural-health execution is Grove-owned. AKOS may consume or
-        mirror receipts and may retain a compatibility shim, but it is not the owner
-        of the Aspen health runtime.
+        mirror receipts, but it is not the owner or forwarding execution surface for
+        the Aspen health runtime.
     - repository: GlacierEQ/pro-code
       relation: EXECUTABLE_ENGINEERING_PEER
       authority: OPERATOR
@@ -275,12 +285,17 @@ metadata:
   verification_status: active_repair
   hash: null
   last_reviewed: "2026-08-23"
+  takeover_rectification:
+    echo_peer_contract_repaired: true
+    aspen_health_runtime_removed_from_akos: true
+    execution_delegation_semantics_repaired: true
+    cross_estate_bridge_repositories_repaired_this_wave: 13
+    bridge_sweep_complete: false
 
 next_actions:
-  - repair remaining repository-authority terminology in GOVERNANCE.md and contracts/AKOS-AGENT-CONTRACT-001.md without weakening execution authority
-  - sweep active GlacierEQ repositories for stale AKOS governance/ownership bridge semantics and convert them to provenance or compatibility pointers
-  - extend mutiny-audit coverage to the repaired ECHO peer contract and check historical-to-current authority import paths
-  - verify all Aspen Grove health callers resolve to the Grove-owned reusable workflow, then retire the AKOS compatibility shim when no stale callers remain
+  - continue sweeping active GlacierEQ repositories for stale AKOS governance, canonical-source, and ownership bridge semantics while preserving repository-specific useful rules
+  - inspect src/promotion_authority.py, OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md, and runtime manifests for remaining gate-or-permission authority laundering
+  - extend mutiny-audit coverage to the repaired ECHO peer contract, governance/runtime repairs, and historical-to-current authority import paths
+  - run exact-head verification and repair any regression introduced by the authority-boundary edits
   - integrate ECHO frontier decisions as peer input rather than AKOS-governed product state
   - preserve and strengthen operational cognition, innovation, maturity, proof, and receipt mechanisms
-  - dispatch exact-head verification through the public execution face
