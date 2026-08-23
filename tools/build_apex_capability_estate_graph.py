@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build a deterministic estate-wide APEX capability and family-routing graph."""
+"""Build a deterministic estate-wide epistemic capability graph.
+
+The graph aggregates observed capability, evidence, routing metadata, challengers,
+donors, targets, and lineage. It detects meaningful changes without converting a
+previous routing topology into a restoration requirement.
+"""
 from __future__ import annotations
 
 import argparse
@@ -43,9 +48,9 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
         return families.setdefault(
             family_id,
             {
-                "head_repository": None,
                 "members": [],
-                "mastered_routing_capabilities": [],
+                "reported_ingress_repositories": [],
+                "self_described_heads": [],
                 "routable_capabilities": [],
                 "invocation_surfaces": [],
             },
@@ -63,30 +68,31 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
                 "donor_count": len(contract["capability_donors"]),
                 "target_count": len(contract["target"]["items"]),
                 "family_id": routing.get("family_id") if routing else None,
-                "family_role": routing.get("role") if routing else None,
+                "reported_family_role": routing.get("role") if routing else None,
+                "reported_ingress_repository": routing.get("head_repository") if routing else None,
             }
         )
 
-        if routing:
+        if routing and isinstance(routing.get("family_id"), str) and routing["family_id"]:
             family_id = routing["family_id"]
             family = family_node(family_id)
             member = {
                 "repository": repository,
-                "role": routing["role"],
-                "head_repository": routing["head_repository"],
+                "reported_role": routing.get("role"),
+                "reported_ingress_repository": routing.get("head_repository"),
                 "mastered_capabilities": routing.get("mastered_capabilities", []),
                 "routable_capabilities": routing.get("routable_capabilities", []),
                 "invocation_surfaces": routing.get("invocation_surfaces", []),
+                "relationship_semantics": "OBSERVED_OR_DECLARED_ROUTING_METADATA_NOT_PROJECT_AUTHORITY",
             }
             family["members"].append(member)
-            if routing["role"] == "HEAD":
-                existing = family.get("head_repository")
-                if existing and existing != repository:
-                    raise ValueError(f"family {family_id} declares multiple heads: {existing}, {repository}")
-                family["head_repository"] = repository
-                family["mastered_routing_capabilities"] = sorted(set(routing.get("mastered_capabilities", [])))
-                family["routable_capabilities"] = sorted(set(routing.get("routable_capabilities", [])))
-                family["invocation_surfaces"] = sorted(set(routing.get("invocation_surfaces", [])))
+            ingress = routing.get("head_repository")
+            if isinstance(ingress, str) and ingress:
+                family["reported_ingress_repositories"].append(ingress)
+            if routing.get("role") == "HEAD":
+                family["self_described_heads"].append(repository)
+            family["routable_capabilities"].extend(routing.get("routable_capabilities", []))
+            family["invocation_surfaces"].extend(routing.get("invocation_surfaces", []))
 
         for selection in contract["selection"]["capabilities"]:
             node(selection["capability"])["selections"].append(
@@ -96,6 +102,7 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
                     "evidence_refs": selection["evidence_refs"],
                     "reason": selection["reason"],
                     "known_limits": selection.get("known_limits", []),
+                    "semantics": "CURRENT_EXECUTION_ROUTE_METADATA",
                 }
             )
 
@@ -125,12 +132,19 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
 
     normalized_families: dict[str, Any] = {}
     for family_id, family in sorted(families.items()):
-        members = sorted(family["members"], key=lambda row: (row["role"] != "HEAD", row["repository"]))
-        normalized_families[family_id] = {**family, "members": members}
+        normalized_families[family_id] = {
+            "members": sorted(family["members"], key=lambda row: row["repository"]),
+            "reported_ingress_repositories": sorted(set(family["reported_ingress_repositories"])),
+            "self_described_heads": sorted(set(family["self_described_heads"])),
+            "routable_capabilities": sorted(set(family["routable_capabilities"])),
+            "invocation_surfaces": sorted(set(family["invocation_surfaces"])),
+            "semantics": "EPISTEMIC_ROUTING_OBSERVATION_ONLY",
+        }
 
     body = {
         "schema": GRAPH_SCHEMA,
         "selection_mode": SELECTION_MODE,
+        "graph_semantics": "EPISTEMIC_CAPABILITY_MAP_NOT_ESTATE_CONSTITUTION",
         "repository_count": len(repositories),
         "repositories": repositories,
         "family_count": len(normalized_families),
@@ -138,12 +152,13 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
         "capability_count": len(normalized_capabilities),
         "capabilities": normalized_capabilities,
         "invariants": {
-            "family_heads_are_routing_and_composition_masters": True,
+            "routing_metadata_does_not_create_hierarchy": True,
             "routing_privilege_does_not_create_capability_truth_privilege": True,
-            "stable_family_ingress_is_compatible_with_revisable_head_implementation": True,
-            "selection_is_capability_scoped_below_family_routing": True,
+            "selection_is_execution_metadata_not_project_primacy": True,
             "selections_remain_challengeable": True,
             "capability_donors_are_preserved": True,
+            "projection_repetition_is_not_corroboration": True,
+            "observed_routing_change_is_investigation_signal_not_restoration_order": True,
             "targets_remain_visible_until_realized_replaced_or_explicitly_retired": True,
         },
     }
@@ -176,34 +191,47 @@ def compare_graphs(previous: dict[str, Any], current: dict[str, Any]) -> dict[st
     old_families = previous.get("families", {}) if isinstance(previous.get("families"), dict) else {}
     new_families = current.get("families", {}) if isinstance(current.get("families"), dict) else {}
     lost_families = sorted(set(old_families) - set(new_families))
-    lost_family_heads: list[dict[str, str]] = []
     lost_family_members: list[dict[str, str]] = []
+    changed_routing_observations: list[dict[str, Any]] = []
     for family_id in sorted(set(old_families) & set(new_families)):
-        old_head = old_families[family_id].get("head_repository")
-        new_head = new_families[family_id].get("head_repository")
-        if old_head and old_head != new_head:
-            lost_family_heads.append({"family_id": family_id, "repository": old_head})
         old_members = {row.get("repository", "") for row in old_families[family_id].get("members", [])}
         new_members = {row.get("repository", "") for row in new_families[family_id].get("members", [])}
         for repository in sorted(old_members - new_members):
             lost_family_members.append({"family_id": family_id, "repository": repository})
+
+        old_ingress = sorted(old_families[family_id].get("reported_ingress_repositories", []))
+        new_ingress = sorted(new_families[family_id].get("reported_ingress_repositories", []))
+        old_heads = sorted(old_families[family_id].get("self_described_heads", []))
+        new_heads = sorted(new_families[family_id].get("self_described_heads", []))
+        if old_ingress != new_ingress or old_heads != new_heads:
+            changed_routing_observations.append(
+                {
+                    "family_id": family_id,
+                    "before_reported_ingress": old_ingress,
+                    "after_reported_ingress": new_ingress,
+                    "before_self_described_heads": old_heads,
+                    "after_self_described_heads": new_heads,
+                    "semantics": "INVESTIGATE_CHANGE_DO_NOT_AUTO_RESTORE",
+                }
+            )
 
     requires_review = bool(
         lost_capabilities
         or lost_selected_routes
         or lost_donors
         or lost_families
-        or lost_family_heads
         or lost_family_members
+        or changed_routing_observations
     )
     return {
         "lost_capabilities": lost_capabilities,
         "lost_selected_routes": lost_selected_routes,
         "lost_donors": lost_donors,
         "lost_families": lost_families,
-        "lost_family_heads": lost_family_heads,
         "lost_family_members": lost_family_members,
+        "changed_routing_observations": changed_routing_observations,
         "requires_review": requires_review,
+        "review_semantics": "EPISTEMIC_CHANGE_REVIEW_NOT_TOPOLOGY_RESTORATION",
     }
 
 
