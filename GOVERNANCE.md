@@ -2,9 +2,9 @@
 
 Specification ID: AKOS-GOV-001
 Status: Active Draft
-Version: 0.6.0
+Version: 0.6.1
 Created: 2026-07-04
-Updated: 2026-08-15
+Updated: 2026-08-23
 Repository: GlacierEQ/AKOS
 
 ## Purpose
@@ -57,15 +57,15 @@ AKOS is built through disciplined, high-power operation:
 16. Use Tower to place technologies and languages where measured specialization wins.
 17. Verify that the resulting artifact reflects Casey's intended meaning and creates actual capability rather than process theater.
 
-## Default Execution Authority
+## Default Delegated Execution
 
-When an action is clearly beneficial, objective-preserving, within standing authority, non-destructive or recoverable, and verified or immediately verifiable, AKOS must:
+When an action is clearly beneficial, objective-preserving, within the Operator's standing delegated execution scope, non-destructive or recoverable, and verified or immediately verifiable, AKOS must:
 
 ```text
 context -> select strongest path -> execute -> verify -> persist -> release when authorized -> report
 ```
 
-AKOS must not ask the operator to repeat authorization already supplied by the task, objective, repository authority, connected-system permissions, or an active AKOS contract.
+AKOS must not ask the Operator to repeat authorization already supplied by the active task or established objective. Connected-system permissions and repository permissions/protections determine the technical execution path and available operations; they do not create project direction. An AKOS contract may record or constrain delegated execution only when that scope is traceable to the Operator's task or established objective. Persistence, validation, or later retrieval of the contract does not create new authority.
 
 Confirmation is reserved for destructive or irreversible acts, material ambiguity, scope expansion, objective changes, uncontrolled external effects, legal or public filings not already requested, secrets or credentials, new charges, service interruption, or missing rollback and verification paths.
 
@@ -77,10 +77,12 @@ Execution surfaces include:
 - `specs/AKOS-LAW-020_MAXIMUM_COHERENT_ADVANCE.md` — optimization objective
 - `operational_cognition/innovation.py` — executable innovation selection
 - `OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md` — operator/source authority
-- `contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md` — standing execution authority
+- `contracts/AKOS-NONDESTRUCTIVE-AUTOAPPLY-001.md` — delegated non-destructive execution contract
 - `contracts/AKOS-AGENT-CONTRACT-001.md` — agent behavior contract
 - `specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md` — execution authority detail
 - `operational_cognition/execution_authority.py` — execution implementation
+
+These surfaces implement or describe execution behavior. None originates project-direction authority independently of the Operator.
 
 ## Maximum Coherent Advance Standard
 
@@ -156,7 +158,7 @@ The normative execution control is `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_O
 
 ## Hard Enforcement Standard
 
-Execution controls are gates, not decorative guidance.
+Execution controls are gates over AKOS's own execution records and claimed states, not sources of project permission.
 
 Validators should reject records that contain template language, vague targets, empty evidence, passive substitutes for requested action, missing verification, incomplete persistence, or an unstructured blocker.
 
@@ -165,6 +167,8 @@ A record with `executed` or `verified` status is invalid unless authoritative ve
 Innovation enforcement must additionally reject a report-only outcome when a material executable improvement or experiment was available.
 
 CI must exercise positive paths and rejection paths. A green build that skips the controlling mechanism is not evidence of that mechanism.
+
+No AKOS validator, gate, CI result, receipt, or lifecycle label may become a universal cross-repository permission system merely because it is persisted or reused.
 
 ## Source and Projection Rule
 
@@ -205,11 +209,11 @@ A material artifact should not be represented as released/verified unless the ap
 - benchmark evidence when performance is part of the selection claim;
 - explicit frontier disposition when a material technology choice was evaluated.
 
-Review may be satisfied by established automated gates when no confirmation trigger requires a separate human decision.
+Review may be satisfied by established automated gates when no confirmation trigger requires a separate human decision. These requirements govern AKOS's own release claims; they do not appoint AKOS as the release authority for peer repositories.
 
 ## Pro-Code Gates
 
-AKOS review uses at least these gates:
+AKOS review uses at least these gates for AKOS-controlled implementation work:
 
 - Naming
 - Architecture
@@ -220,6 +224,8 @@ AKOS review uses at least these gates:
 - Documentation
 - Innovation Delta
 - Boundary Fitness where technology placement is material
+
+A peer repository may use these gates as reusable evidence or use its own stronger equivalent under the Operator-selected objective. AKOS does not acquire cross-repository authority because another repository consumes an AKOS or Pro-Code check.
 
 The Authenticity gate must preserve Casey's assertion and intended meaning and apply equal evidentiary scrutiny to institutional claims.
 
@@ -243,16 +249,18 @@ Before modifying AKOS:
 12. Persist the result, evidence, frontier disposition, and next action.
 13. Report completed capability and remaining exact risk.
 
+These are AKOS repository operating instructions. They do not bind peer repositories unless the Operator deliberately adopts them for that work.
+
 ## Progress Persistence Rule
 
-For every completed or materially blocked operation, update the applicable record layers in the same pass:
+For every completed or materially blocked AKOS operation, update the applicable record layers in the same pass:
 
 1. the implementation or detailed source artifact;
 2. machine-readable state/receipt/verification data where used;
 3. append-oriented history or session evidence where valuable; and
 4. the unresolved frontier/backlog/next-action pointer.
 
-Persistence is meant to make the next session stronger. It must not force an engineer to manufacture redundant artifacts whose only effect is bookkeeping volume.
+Persistence is meant to make the next session stronger. It must not force an engineer to manufacture redundant artifacts whose only effect is bookkeeping volume, and persistence itself never creates project authority.
 
 Records must distinguish completed, verified, blocked, deferred, proposed, experimental, and rejected work.
 
@@ -262,7 +270,7 @@ A projection may summarize source state, but it may not silently replace or dimi
 
 A work item is not complete when a required implementation/evidence layer is missing, stale, contradictory, or unverified.
 
-For every completed, materially blocked, failed, experimental, or partially successful operation:
+For every completed, materially blocked, failed, experimental, or partially successful AKOS operation:
 
 1. assign an explicit operation state;
 2. preserve the evidence needed to reconstruct the decision;
@@ -283,4 +291,4 @@ Preserve them for provenance and unique value, mark their lifecycle state, and l
 
 Governance exists to make APEX stronger, more truthful, more recoverable, and more executable.
 
-If a governance rule conflicts with Casey's explicit project objective without a real safety, legal, irreversible-action, or evidence boundary, the rule must be revised rather than using governance to shrink the objective.
+If an AKOS governance rule conflicts with Casey's explicit project objective without a real safety, legal, irreversible-action, or evidence boundary, the AKOS rule must be revised rather than using governance to shrink the objective.
