@@ -1,37 +1,82 @@
 {
   "apex_logic_id": "AKOS-OC-005",
-  "name": "Estate Projection Contamination Recovery and Evolution",
-  "version": "0.6.0",
+  "name": "Great Stabilizer Projection Contamination Recovery and Epistemic Evolution",
+  "version": "0.7.0-great-stabilizer",
   "status": "ACTIVE",
-  "effective_date": "2026-08-19",
-  "evolution_contract": "governance/apex_projection_evolution.v2.json",
-  "objective": "Recover capability, experimental mechanisms, original intent, and target architecture narrowed by escaped evidence or projection constraints while preserving proven fixes and immediately reopening stronger implementation, architecture, composition, and challenger routes.",
-  "preservation_rule": "Missing proof or projection risk may narrow a projection but may not silently erase implementation, target state, unique capability donors, lineage, or operator intent. Preservation is not a freeze: implementation and architecture may advance whenever a stronger coherent route is verified and prior gains are accounted for.",
+  "effective_date": "2026-08-23",
+  "epistemic_contract": "specs/AKOS-GS-001_GREAT_STABILIZER_EPISTEMOLOGY.md",
+  "objective": "Recover capability, experimental mechanisms, source-grounded intent, evidence state, and target architecture narrowed or distorted by escaped projection constraints while preserving verified gains and keeping the Operator-selected ambition live.",
+  "operator_scope_boundary": {
+    "project_direction_source": "OPERATOR_INTENT",
+    "source_or_architecture_mutation_requires_bound_operation": true,
+    "execution_route_selection_may_be_delegated": true,
+    "execution_route_selection_creates_project_primacy": false,
+    "challenger_strength_creates_replacement_authority": false,
+    "historical_topology_creates_restoration_authority": false
+  },
+  "preservation_rule": "Missing proof or projection risk may narrow a projection but may not silently erase implementation, target state, unique capability donors, lineage, or Operator intent. Preservation is not stasis: implementation may advance inside the bound operation, while project-level architecture replacement remains an Operator decision unless that exact decision has been delegated.",
   "audit_sequence": [
+    "bind_operator_objective_and_operation_scope",
     "locate_relevant_prior_heads_and_receipts",
-    "locate_current_head",
-    "diff_material_source_machine_evidence_and_projection_surfaces",
-    "recover_original_intent_target_state_and_unique_mechanisms",
-    "classify_each_material_change_by_apex_change_class",
-    "preserve_independently_proven_fixes",
-    "restore_losses_to_the_correct_state_plane",
+    "observe_current_head_and_operating_surfaces",
+    "diff_material_source_implementation_evidence_projection_and_target_surfaces",
+    "classify_claims_as_observed_inferred_hypothesized_proposed_contradicted_or_stale",
+    "recover_source_grounded_intent_target_state_and_unique_mechanisms",
+    "preserve_independently_verified_fixes",
+    "surface_contradictions_and_uncertainties",
+    "restore_projection_driven_information_or_capability_loss_to_the_correct_plane",
     "discover_challengers_and_capability_donors",
-    "design_the_strongest_current_route",
-    "implement_and_verify_improvements",
+    "compare_or_experiment_against_challengers",
+    "select_execution_route_only_inside_delegated_scope",
+    "implement_and_verify_authorized_improvements",
+    "read_back_actual_target_state",
     "derive_evidence_bounded_projections",
-    "persist_lineage_recovery_and_evolution_receipts"
+    "persist_lineage_recovery_epistemic_and_execution_receipts"
   ],
   "change_policy": {
-    "SOURCE_DEFECT": "preserve corrected behavior and carry valuable prior intent forward unless separately invalidated",
-    "IMPLEMENTATION_UPGRADE": "allow proactive implementation improvement with objective fit, gain accounting, verification, lineage, and recovery",
-    "ARCHITECTURE_UPGRADE": "allow structural replacement or composition after challenger comparison, compatibility analysis, verification, and recovery planning",
-    "TARGET_ADVANCE": "implement preserved target architecture when feasible and valuable",
-    "SELECTION_DEFECT": "replace or compose the current route when evidence shows a challenger is stronger for the objective",
-    "PROOF_DEFECT": "repair evidence first while preserving capability; implementation may also improve to strengthen observability or reproducibility",
-    "PROJECTION_DEFECT": "repair the projection without forcing richer implementation to shrink",
-    "METADATA_DEFECT": "repair metadata independently unless broader improvement is also justified"
+    "SOURCE_DEFECT": {
+      "epistemic_action": "OBSERVE_AND_LOCALIZE_DEFECT",
+      "execution_action": "repair source only when the active Operator-bound operation authorizes source mutation",
+      "project_authority": false
+    },
+    "IMPLEMENTATION_UPGRADE": {
+      "epistemic_action": "COMPARE_CURRENT_AND_CHALLENGER_EVIDENCE",
+      "execution_action": "implement stronger option when it is inside the bound target and operation, preserving verified gains and recovery",
+      "project_authority": false
+    },
+    "ARCHITECTURE_UPGRADE": {
+      "epistemic_action": "MODEL_COMPARE_TEST_AND_REPORT_ARCHITECTURE_OPTIONS",
+      "execution_action": "compose or replace architecture only when the Operator selected that target or delegated that exact architecture decision",
+      "project_authority": false
+    },
+    "TARGET_ADVANCE": {
+      "epistemic_action": "VERIFY_TARGET_IS_OPERATOR_BOUND_AND_STILL_CURRENT",
+      "execution_action": "advance the bound target when feasible and valuable without silently rewriting the target",
+      "project_authority": false
+    },
+    "SELECTION_DEFECT": {
+      "epistemic_action": "record route mismatch or stronger challenger as evidence",
+      "execution_action": "change the current execution route only inside delegated selection scope; otherwise report the comparison without converting it into project direction",
+      "project_authority": false
+    },
+    "PROOF_DEFECT": {
+      "epistemic_action": "repair evidence and claim state first",
+      "execution_action": "improve implementation when useful for observability reproducibility or the bound objective",
+      "project_authority": false
+    },
+    "PROJECTION_DEFECT": {
+      "epistemic_action": "repair projection from source evidence",
+      "execution_action": "never force richer implementation or target state to shrink merely to match the projection",
+      "project_authority": false
+    },
+    "METADATA_DEFECT": {
+      "epistemic_action": "repair metadata and provenance",
+      "execution_action": "broader mutation requires separate objective-bound justification",
+      "project_authority": false
+    }
   },
   "required_repo_planes": [
+    "intent",
     "implementation",
     "evidence",
     "selection",
@@ -39,53 +84,71 @@
     "capability_donors",
     "projection",
     "target",
-    "lineage"
+    "lineage",
+    "contradictions",
+    "uncertainties"
+  ],
+  "epistemic_invariants": [
+    "projection_state_never_exceeds_source_evidence_state",
+    "projection_repetition_is_not_corroboration",
+    "historical_receipt_is_lineage_not_current_authority",
+    "stronger_challenger_is_evidence_not_project_disposition",
+    "unknown_is_not_false",
+    "contradiction_is_preserved_until_decisive_evidence_resolves_it",
+    "recovery_restores_verified_capability_and_intent_not_obsolete_topology",
+    "failure_or_uncertainty_does_not_reduce_the_operator_objective"
   ],
   "recovery_receipts": [
     {
       "repository": "GlacierEQ/spacex-propulsion-monitor",
-      "status": "RECOVERED",
+      "status": "HISTORICAL_RECOVERY_RECEIPT",
       "recovery_head": "20f805510eacaaece3285f2c13577e3abe1ad8c0",
-      "receipt": "manifests/runtime/recovery_receipts/spacex-propulsion-monitor-2026-08-15.json"
+      "receipt": "manifests/runtime/recovery_receipts/spacex-propulsion-monitor-2026-08-15.json",
+      "epistemic_semantics": "historical execution evidence; current state requires fresh observation"
     },
     {
       "repository": "GlacierEQ/spacex-pad-weather-gate",
-      "status": "RECOVERED",
+      "status": "HISTORICAL_RECOVERY_RECEIPT",
       "recovery_head": "3d0f0c1d58bae45b7be5f4fbd1af228309cd23d8",
-      "receipt": "manifests/runtime/recovery_receipts/spacex-pad-weather-gate-2026-08-15.json"
+      "receipt": "manifests/runtime/recovery_receipts/spacex-pad-weather-gate-2026-08-15.json",
+      "epistemic_semantics": "historical execution evidence; current state requires fresh observation"
     },
     {
       "repository": "GlacierEQ/spacex-orbital-mechanics",
-      "status": "RECOVERED",
+      "status": "HISTORICAL_RECOVERY_RECEIPT",
       "recovery_head": "f1b3412fa63a4ac22c10fe9c02733376db4de6bf",
-      "receipt": "manifests/runtime/recovery_receipts/spacex-orbital-mechanics-2026-08-15.json"
+      "receipt": "manifests/runtime/recovery_receipts/spacex-orbital-mechanics-2026-08-15.json",
+      "epistemic_semantics": "historical execution evidence; current state requires fresh observation"
     },
     {
       "repository": "GlacierEQ/spacex-launch-sequencer",
-      "status": "RECOVERED",
+      "status": "HISTORICAL_RECOVERY_RECEIPT",
       "recovery_head": "9930573679892655733211e4f20aac293e273f5f",
-      "receipt": "manifests/runtime/recovery_receipts/spacex-launch-sequencer-2026-08-15.json"
+      "receipt": "manifests/runtime/recovery_receipts/spacex-launch-sequencer-2026-08-15.json",
+      "epistemic_semantics": "historical execution evidence; current state requires fresh observation"
     }
   ],
   "active_audit": {
     "repository": "GlacierEQ/spacex-telemetry",
     "status": "DISCOVERY_PENDING",
+    "epistemic_state": "UNEXAMINED",
     "classification": "UNCLASSIFIED",
-    "next_action": "compare prior and current heads, preserve proven fixes, restore any projection-driven losses, inventory unique donor mechanisms, evaluate challengers, and advance the strongest verified implementation rather than merely restoring the past"
+    "next_action": "observe prior and current heads, preserve verified fixes, identify any projection-driven information or capability loss, surface contradictions and unknowns, test meaningful challengers, then route or compose only inside the Operator-bound objective and delegated operation"
   },
   "compiler_migration": {
     "status": "ACTIVE",
-    "rule": "Helix and Monolith compile public admission from evidence plus projection state while implementation, selection, challenger, donor, target, and lineage planes remain available for active engineering.",
+    "rule": "Public admission derives from evidence plus projection state while implementation, selection, challenger, donor, target, lineage, contradiction, and uncertainty planes remain visible to engineering.",
     "required_changes": [
       "public admission consumes evidence and projection state instead of requiring implementation to equal the verified subset",
-      "repair_required describes evidence or projection debt unless an implementation defect is independently shown",
+      "repair_required describes evidence or projection debt unless an implementation defect is independently observed",
       "source head drift after recovery or upgrade triggers fresh evidence rather than erasing capability identity",
       "target architecture cannot leak into public claims without evidence but remains available to engineering",
-      "reconciliation may update proof heads receipts and selection without rewriting operator intent",
-      "historical audit receipts remain immutable",
-      "current selections remain challengeable",
-      "unique capability donors remain available for composition"
+      "reconciliation may update proof heads receipts and delegated execution selection without rewriting Operator intent",
+      "historical audit receipts remain immutable lineage",
+      "current execution selections remain challengeable",
+      "unique capability donors remain available for composition",
+      "contradictions and uncertainty remain explicit until resolved"
     ]
   },
-  "completion_rule": "Recovery is complete only when affected losses are restored, proven fixes are preserved, the current route is compared against meaningful challengers, unique donor mechanisms are accounted for, projections remain evidence-bounded, and the system is left stronger and still evolvable."
+  "completion_rule": "Recovery is complete only when affected information or capability loss is repaired, verified gains are preserved, material contradictions and uncertainties have explicit dispositions or next observations, current execution options are compared where useful, unique donor mechanisms are accounted for, projections remain evidence-bounded, actual resulting state is read back, and the Operator-selected ambition remains live."
 }
