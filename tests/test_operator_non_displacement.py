@@ -15,7 +15,9 @@ def test_machine_authority_contract_keeps_project_direction_human() -> None:
     assert authority["authority_holder"] == "OPERATOR"
     assert authority["project_direction_follows_operator_intent"] is True
     assert authority["evidence_controls_factual_claims"] is True
-    assert authority["akos_role"] == "CONTROL_DEMONSTRATION_FRAME"
+    assert authority["machine_project_direction_authority"] is False
+    assert authority["akos_role"] == "ARCHITECTURE_EXECUTION_SUPPORT"
+    assert "CONTROL_DEMONSTRATION_FRAME" in authority["historical_role_aliases"]
 
 
 def test_manifest_describes_execution_support_not_cross_repo_sovereignty() -> None:
