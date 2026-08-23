@@ -2,10 +2,10 @@ apex_logic_id: SYS-AKOS-001
 family_id: FAM-CASEBRAIN
 name: AKOS
 full_name: Apex Knowledge Operating System
-version: 0.8.0
+version: 0.8.1
 status: active_draft
 created_at: "2026-07-04"
-updated_at: "2026-08-22"
+updated_at: "2026-08-23"
 owner: GlacierEQ
 repository: GlacierEQ/AKOS
 default_branch: main
@@ -235,6 +235,11 @@ relationships:
     - repository: GlacierEQ/aspen-grove-core
       relation: CONTEXT_ROUTING_AND_GROVE_COORDINATION_PEER
       authority: OPERATOR
+      health_runtime: GlacierEQ/aspen-grove-core/.github/workflows/aspen-grove-health-reusable.yml
+      semantics: >-
+        Aspen Grove structural-health execution is Grove-owned. AKOS may consume or
+        mirror receipts and may retain a compatibility shim, but it is not the owner
+        of the Aspen health runtime.
     - repository: GlacierEQ/pro-code
       relation: EXECUTABLE_ENGINEERING_PEER
       authority: OPERATOR
@@ -269,12 +274,13 @@ metadata:
   confidence: working_apex_logic
   verification_status: active_repair
   hash: null
-  last_reviewed: "2026-08-22"
+  last_reviewed: "2026-08-23"
 
 next_actions:
-  - remove remaining confirmed repository-sovereignty language from active AKOS contracts and ADRs while preserving provenance
+  - repair remaining repository-authority terminology in GOVERNANCE.md and contracts/AKOS-AGENT-CONTRACT-001.md without weakening execution authority
+  - sweep active GlacierEQ repositories for stale AKOS governance/ownership bridge semantics and convert them to provenance or compatibility pointers
+  - extend mutiny-audit coverage to the repaired ECHO peer contract and check historical-to-current authority import paths
+  - verify all Aspen Grove health callers resolve to the Grove-owned reusable workflow, then retire the AKOS compatibility shim when no stale callers remain
   - integrate ECHO frontier decisions as peer input rather than AKOS-governed product state
-  - decouple Aspen Grove health execution from AKOS ownership
   - preserve and strengthen operational cognition, innovation, maturity, proof, and receipt mechanisms
-  - run the AKOS mutiny audit after each authority-boundary repair wave
   - dispatch exact-head verification through the public execution face
