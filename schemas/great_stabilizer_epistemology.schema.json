@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/GlacierEQ/AKOS/main/schemas/great_stabilizer_epistemology.schema.json",
+  "title": "AKOS Great Stabilizer Epistemic Snapshot",
+  "type": "object",
+  "required": [
+    "schema",
+    "system_identity",
+    "intent",
+    "claims",
+    "evidence",
+    "contradictions",
+    "uncertainties",
+    "execution"
+  ],
+  "properties": {
+    "schema": {
+      "const": "glaciereq.great-stabilizer-epistemic-snapshot.v1"
+    },
+    "system_identity": {
+      "const": "AKOS_GREAT_STABILIZER"
+    },
+    "intent": {
+      "$ref": "#/$defs/intent"
+    },
+    "claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/contradiction"}
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/uncertainty"}
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "lineage_refs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "checkpoint_refs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "intent": {
+      "type": "object",
+      "required": ["intent_id", "source_ref", "goal", "expected_outcome", "content_hash"],
+      "properties": {
+        "intent_id": {"type": "string", "minLength": 1},
+        "source_ref": {"type": "string", "minLength": 1},
+        "goal": {"type": "string", "minLength": 1},
+        "expected_outcome": {"type": "string", "minLength": 1},
+        "content_hash": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+      },
+      "additionalProperties": true
+    },
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "proposition", "state", "scope", "evidence_refs"],
+      "properties": {
+        "claim_id": {"type": "string", "minLength": 1},
+        "subject": {"type": ["string", "null"]},
+        "proposition": {"type": "string", "minLength": 1},
+        "state": {
+          "enum": [
+            "UNEXAMINED",
+            "PROVIDED",
+            "OBSERVED",
+            "CORROBORATED",
+            "INFERRED",
+            "HYPOTHESIZED",
+            "PROPOSED",
+            "CONTRADICTED",
+            "REFUTED",
+            "STALE"
+          ]
+        },
+        "scope": {"type": "string", "minLength": 1},
+        "evidence_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "contradiction_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "derived_from_claim_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Secondary calibration metadata only. Never substitutes for epistemic state or evidence."
+        },
+        "known_limits": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "source_ref",
+        "observed_at",
+        "directness",
+        "scope",
+        "known_limits"
+      ],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "source_ref": {"type": "string", "minLength": 1},
+        "source_revision": {"type": ["string", "null"]},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "directness": {
+          "enum": [
+            "DIRECT_SOURCE_OBSERVATION",
+            "INSTRUMENTED_OBSERVATION",
+            "DERIVED_MEASUREMENT",
+            "SOURCE_ASSERTION",
+            "MODEL_INFERENCE"
+          ]
+        },
+        "independence_group": {"type": ["string", "null"]},
+        "scope": {"type": "string", "minLength": 1},
+        "fresh_until": {"type": ["string", "null"], "format": "date-time"},
+        "reproducible": {"type": ["boolean", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$"},
+        "provider_receipt": {"type": ["string", "null"]},
+        "supports_claim_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "contradicts_claim_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "known_limits": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": true
+    },
+    "contradiction": {
+      "type": "object",
+      "required": [
+        "contradiction_id",
+        "proposition",
+        "claim_refs",
+        "scope_overlap",
+        "next_decisive_observation",
+        "safe_forward_actions"
+      ],
+      "properties": {
+        "contradiction_id": {"type": "string", "minLength": 1},
+        "proposition": {"type": "string", "minLength": 1},
+        "claim_refs": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "scope_overlap": {"type": "string", "minLength": 1},
+        "shared_upstream_dependencies": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "resolution_hypotheses": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "next_decisive_observation": {"type": "string", "minLength": 1},
+        "safe_forward_actions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "additionalProperties": true
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": [
+        "uncertainty_id",
+        "question",
+        "why_material",
+        "missing_evidence",
+        "next_action",
+        "information_gain_priority"
+      ],
+      "properties": {
+        "uncertainty_id": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 1},
+        "why_material": {"type": "string", "minLength": 1},
+        "claim_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "possible_observations": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "possible_experiments": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "reversible_forward_actions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "next_action": {"type": "string", "minLength": 1},
+        "information_gain_priority": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "execution": {
+      "type": "object",
+      "required": ["state", "objective_preserved", "readback_state"],
+      "properties": {
+        "state": {
+          "enum": [
+            "PLANNED",
+            "ATTEMPTED",
+            "EXECUTED",
+            "VERIFIED",
+            "COMMITTED",
+            "DEPLOYED",
+            "OBSERVED_IN_OPERATION",
+            "PARTIAL",
+            "FAILED",
+            "ROLLED_BACK"
+          ]
+        },
+        "objective_preserved": {"type": "boolean"},
+        "execution_receipt_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "verification_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "readback_state": {
+          "enum": ["NOT_APPLICABLE", "PENDING", "OBSERVED", "CONTRADICTED"]
+        },
+        "recovery_ref": {"type": ["string", "null"]},
+        "next_action": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
