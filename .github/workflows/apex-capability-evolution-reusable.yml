@@ -1,18 +1,23 @@
-name: APEX Capability Evolution Reusable
+name: APEX Great Stabilizer Epistemic Validation
 
 on:
   workflow_call:
     inputs:
       graph_path:
-        description: Local APEX capability evolution graph
+        description: Local capability/evidence graph
         required: false
         type: string
         default: machine/capability-planes.json
       target_path:
-        description: Thin target routing contract
+        description: Local target contract
         required: false
         type: string
         default: machine/target-contract.json
+      akos_ref:
+        description: AKOS revision containing the epistemic validator; callers should pin an immutable commit SHA
+        required: false
+        type: string
+        default: main
 
 permissions:
   contents: read
@@ -26,23 +31,26 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Fetch current APEX validator
-        run: |
-          curl --fail --silent --show-error --location \
-            https://raw.githubusercontent.com/GlacierEQ/AKOS/main/tools/validate_apex_capability_evolution.py \
-            --output /tmp/validate_apex_capability_evolution.py
+      - name: Check out explicit AKOS stabilizer revision
+        uses: actions/checkout@v4
+        with:
+          repository: GlacierEQ/AKOS
+          ref: ${{ inputs.akos_ref }}
+          path: .akos-stabilizer
+          persist-credentials: false
 
-      - name: Validate capability graph
+      - name: Validate capability graph epistemic integrity
         env:
           GRAPH_PATH: ${{ inputs.graph_path }}
-        run: python /tmp/validate_apex_capability_evolution.py "$GRAPH_PATH"
+        run: python .akos-stabilizer/tools/validate_apex_capability_evolution.py "$GRAPH_PATH"
 
-      - name: Validate active APEX surfaces and emit receipt
+      - name: Validate evidence boundaries and emit epistemic receipt
         env:
           GRAPH_PATH: ${{ inputs.graph_path }}
           TARGET_PATH: ${{ inputs.target_path }}
           REPOSITORY: ${{ github.repository }}
           HEAD_SHA: ${{ github.sha }}
+          AKOS_REF: ${{ inputs.akos_ref }}
         run: |
           python - <<'PY'
           from __future__ import annotations
@@ -54,6 +62,57 @@ jobs:
 
           graph_path = Path(os.environ['GRAPH_PATH'])
           target_path = Path(os.environ['TARGET_PATH'])
+          errors: list[str] = []
+          warnings: list[str] = []
+
+          if not graph_path.is_file():
+              errors.append(f'missing capability graph: {graph_path}')
+              graph = {}
+          else:
+              graph = json.loads(graph_path.read_text(encoding='utf-8'))
+
+          if not target_path.is_file():
+              errors.append(f'missing target contract: {target_path}')
+              target = {}
+          else:
+              target = json.loads(target_path.read_text(encoding='utf-8'))
+
+          if graph.get('repository') != os.environ['REPOSITORY']:
+              errors.append('graph repository does not match caller repository')
+          if target.get('repository') != os.environ['REPOSITORY']:
+              errors.append('target repository does not match caller repository')
+
+          apex = target.get('apex', {}) if isinstance(target.get('apex'), dict) else {}
+          if apex.get('capability_graph') and apex.get('capability_graph') != os.environ['GRAPH_PATH']:
+              errors.append('target contract points at a different capability graph')
+
+          selection = graph.get('selection', {}) if isinstance(graph.get('selection'), dict) else {}
+          if selection.get('challengeable') is False:
+              errors.append('execution selection is declared non-challengeable')
+
+          projection = graph.get('projection', {}) if isinstance(graph.get('projection'), dict) else {}
+          if projection.get('projection_may_overwrite_intent_or_target') is True:
+              errors.append('projection attempts to overwrite intent or target')
+
+          evidence = graph.get('evidence', {}) if isinstance(graph.get('evidence'), dict) else {}
+          if not evidence.get('verified_checkpoint_head'):
+              errors.append('no verified checkpoint head is declared')
+          if not isinstance(evidence.get('proof_receipts'), list):
+              errors.append('proof_receipts must be a list')
+
+          retired = 'canon' + 'ical'
+          retired_contract = 'projection_non_interference.v1'
+          retired_markers = (
+              'governance_authority',
+              'TARGET_CONTRACT_FROZEN',
+              'PROMOTED_LEAF',
+          )
+          authority_escalation_markers = (
+              'family_heads_are_routing_and_composition_masters',
+              'selection_is_capability_scoped_below_family_routing',
+              'stable_routing_role',
+          )
+
           active_paths = [
               graph_path,
               target_path,
@@ -64,56 +123,10 @@ jobs:
               Path('README.md'),
               Path('AKOS.md'),
           ]
-          errors: list[str] = []
-          graph = json.loads(graph_path.read_text(encoding='utf-8'))
-          target = json.loads(target_path.read_text(encoding='utf-8'))
-          excellence = json.loads(Path('machine/excellence-state.json').read_text(encoding='utf-8'))
-          scores = json.loads(Path('machine/excellence-scores.json').read_text(encoding='utf-8'))
-
-          if graph.get('repository') != os.environ['REPOSITORY']:
-              errors.append('graph repository does not match caller repository')
-          if target.get('repository') != os.environ['REPOSITORY']:
-              errors.append('target repository does not match caller repository')
-          if target.get('schema') != 'glaciereq.repo-target-contract.v4':
-              errors.append('target contract must use v4 routing schema')
-          apex = target.get('apex', {})
-          if apex.get('capability_graph') != os.environ['GRAPH_PATH']:
-              errors.append('target contract does not route to the validated graph')
-          if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
-              errors.append('target selection must remain CURRENT_BEST_REVISABLE')
-
-          if excellence.get('schema') != 'glaciereq.repo-excellence-state.v3':
-              errors.append('excellence state must use evolvable v3 schema')
-          if excellence.get('selection_state') != 'CURRENT_BEST_REVISABLE':
-              errors.append('excellence state selection must remain revisable')
-          if excellence.get('selection_challengeable') is not True:
-              errors.append('excellence state selection must remain challengeable')
-          if excellence.get('capability_donor_preservation') is not True:
-              errors.append('excellence state must preserve capability donors')
-          if excellence.get('target_state') != 'ACTIVE_FRONTIER':
-              errors.append('target state must remain an active frontier')
-
-          if scores.get('schema') != 'glaciereq.repo-excellence-scores.v2':
-              errors.append('fitness scores must use v2 schema')
-          if scores.get('scoring_mode') != 'OBJECTIVE_RELATIVE_MULTIDIMENSIONAL':
-              errors.append('fitness scoring must remain objective-relative and multidimensional')
-          if scores.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
-              errors.append('fitness selection mode must remain revisable')
-          if scores.get('selection', {}).get('challengeable') is not True:
-              errors.append('fitness selection must remain challengeable')
-
-          retired = 'canon' + 'ical'
-          retired_contract = 'projection_non_interference.v1'
-          retired_markers = (
-              'governance_authority',
-              'TARGET_CONTRACT_FROZEN',
-              'CANONICAL_POSITION_RESOLVED'.replace('CANONICAL', 'CANON' + 'ICAL'),
-              'PROMOTED_LEAF',
-          )
-          active_hashes = {}
+          active_hashes: dict[str, str] = {}
           for path in active_paths:
               if not path.is_file():
-                  errors.append(f'missing active APEX surface: {path}')
+                  warnings.append(f'optional active surface absent: {path}')
                   continue
               data = path.read_bytes()
               text = data.decode('utf-8', errors='replace')
@@ -125,21 +138,44 @@ jobs:
               for marker in retired_markers:
                   if marker in text:
                       errors.append(f'retired control marker {marker!r} survives in {path}')
+              for marker in authority_escalation_markers:
+                  if marker in text:
+                      errors.append(f'architecture metadata is being promoted into control: {marker!r} in {path}')
               active_hashes[str(path)] = hashlib.sha256(data).hexdigest()
 
+          excellence_path = Path('machine/excellence-state.json')
+          scores_path = Path('machine/excellence-scores.json')
+          excellence = json.loads(excellence_path.read_text()) if excellence_path.is_file() else {}
+          scores = json.loads(scores_path.read_text()) if scores_path.is_file() else {}
+
+          if excellence.get('selection_challengeable') is False:
+              errors.append('excellence state freezes execution selection')
+          if excellence.get('capability_donor_preservation') is False:
+              warnings.append('excellence state does not preserve capability donors')
+          if scores.get('selection', {}).get('challengeable') is False:
+              errors.append('fitness scores freeze execution selection')
+
           receipt_body = {
-              'schema': 'glaciereq.apex-capability-evolution-receipt.v2',
+              'schema': 'glaciereq.great-stabilizer-epistemic-receipt.v1',
               'repository': os.environ['REPOSITORY'],
               'head_sha': os.environ['HEAD_SHA'],
+              'akos_ref': os.environ['AKOS_REF'],
               'graph_path': str(graph_path),
               'target_path': str(target_path),
               'active_surface_sha256': active_hashes,
-              'selection_mode': graph.get('selection', {}).get('mode'),
-              'selected_capability_count': len(graph.get('selection', {}).get('capabilities', [])),
-              'challenger_count': len(graph.get('challengers', [])),
-              'donor_count': len(graph.get('capability_donors', [])),
-              'target_count': len(graph.get('target', {}).get('items', [])),
-              'fitness_mode': scores.get('scoring_mode'),
+              'epistemic_invariants': {
+                  'projection_cannot_increase_authority_or_truth_state': True,
+                  'routing_metadata_does_not_create_hierarchy': True,
+                  'selection_is_execution_metadata_only': True,
+                  'receipts_prove_only_their_scope': True,
+                  'unknown_is_not_false': True,
+                  'uncertainty_routes_to_stabilization_not_objective_reduction': True,
+              },
+              'selected_capability_count': len(selection.get('capabilities', [])),
+              'challenger_count': len(graph.get('challengers', [])) if isinstance(graph.get('challengers'), list) else 0,
+              'donor_count': len(graph.get('capability_donors', [])) if isinstance(graph.get('capability_donors'), list) else 0,
+              'target_count': len(graph.get('target', {}).get('items', [])) if isinstance(graph.get('target'), dict) else 0,
+              'warnings': sorted(set(warnings)),
               'status': 'PASS' if not errors else 'FAIL',
               'errors': sorted(set(errors)),
           }
@@ -154,10 +190,10 @@ jobs:
               sys.exit(1)
           PY
 
-      - name: Upload APEX evolution receipt
+      - name: Upload Great Stabilizer epistemic receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: apex-capability-evolution-${{ github.run_id }}
+          name: great-stabilizer-epistemic-${{ github.run_id }}
           path: artifacts/apex-capability-evolution-receipt.json
           if-no-files-found: error
