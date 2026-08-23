@@ -28,6 +28,8 @@ def test_manifest_describes_execution_support_not_cross_repo_sovereignty() -> No
     assert "selection_never_becomes_sovereignty" in manifest
     assert "topology_never_becomes_authority" in manifest
     assert "receipts_never_become_project_direction" in manifest
+    assert "technical_permissions_never_become_project_direction" in manifest
+    assert "persisted_contracts_never_become_project_direction" in manifest
     assert "\n  governs:" not in manifest
     assert "relation: GOVERNS" not in manifest
     assert "owns identities, repository roles, lifecycle state" not in manifest
@@ -39,6 +41,8 @@ def test_current_state_explicitly_invalidates_governance_root_model() -> None:
     assert "selection is not ownership" in state
     assert '"topology_grants_authority": false' in state
     assert '"receipt_grants_project_authority": false' in state
+    assert '"technical_permission_grants_project_authority": false' in state
+    assert '"persisted_contract_grants_project_authority": false' in state
     assert '"machine_project_direction_authority": false' in state
 
 
@@ -85,6 +89,31 @@ def test_governance_describes_execution_without_originating_authority() -> None:
     assert "do not appoint AKOS as the release authority for peer repositories" in governance
     assert "not universal cross-repository" in lowered
     assert "repository authority" not in lowered
+
+
+def test_operator_protocol_is_reference_not_cross_repo_governance() -> None:
+    protocol = read("OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md")
+    lowered = protocol.casefold()
+    assert "It is not a cross-repository governance grant" in protocol
+    assert "does not bind a peer repository by itself" in protocol
+    assert "Technical permissions answer whether the system **can** perform the operation" in protocol
+    assert "AKOS does not create that delegation by writing or persisting this protocol" in protocol
+    assert "not a universal AKOS permission gate imposed on peer repositories" in protocol
+    assert "akos is not a cross-repository governance root" in lowered
+    assert "every agent, model, worker, connector, or projection governed by them" not in lowered
+
+
+def test_promotion_proof_is_cryptographic_evidence_not_project_authority() -> None:
+    module = read("src/promotion_authority.py")
+    placeholder = json.loads(read("machine/promotion_authority.json"))
+    lowered = module.casefold()
+    assert "not project authority" in lowered
+    assert "success proves the binding only" in lowered
+    assert placeholder["status"] == "UNBOUND_FIXTURE"
+    assert placeholder["project_direction_authority"] is False
+    assert placeholder["repository_lifecycle_authority"] is False
+    assert placeholder["cross_repository_promotion_authority"] is False
+    assert "hmac_grant" not in placeholder
 
 
 def test_visibility_policy_cannot_dispose_of_repositories() -> None:
