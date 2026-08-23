@@ -1,7 +1,7 @@
 # AKOS Current State
 
 Status: Active Draft  
-Version: 0.8.1  
+Version: 0.8.2  
 Updated: 2026-08-23
 
 ## Purpose
@@ -13,12 +13,12 @@ This is the read-first current-state summary for AKOS. It describes what AKOS ca
 ```text
 PROJECT DIRECTION: OPERATOR
 FACTUAL CLAIMS: SOURCE EVIDENCE
-AKOS: REASON + COMPOSE + EXECUTE AUTHORIZED WORK + VERIFY + PERSIST
+AKOS: REASON + COMPOSE + EXECUTE OPERATOR-DELEGATED WORK + VERIFY + PERSIST
 ```
 
 AKOS is not a governance root over other repositories. It cannot appoint repository roles, freeze topology, own another repository's lifecycle, turn receipts into project authority, or use process requirements to nullify a safe authorized objective.
 
-AKOS controls only its own implementation behavior. Cross-repository manifests, topology records, contracts, maturity states, selections, and receipts are **descriptive or compatibility evidence**, not sovereignty.
+AKOS controls only its own implementation behavior. Cross-repository manifests, topology records, contracts, maturity states, selections, technical permissions, and receipts are **descriptive, capability, compatibility, or evidence state**, not sovereignty.
 
 The machine-readable boundary is `governance/operator-authority.v2.json`. The current manifest is `AKOS_MANIFEST.yaml`.
 
@@ -30,7 +30,7 @@ AKOS is the operator-directed architecture and operational-cognition engine for:
 - comparing implementation paths;
 - selecting maximum coherent advance within the Operator-selected objective;
 - composing capabilities across peers;
-- executing authorized work;
+- executing Operator-delegated work;
 - separating evidence states;
 - verifying target-state deltas;
 - preserving receipts and continuation state;
@@ -61,7 +61,8 @@ The following former AKOS claims are invalid as current authority:
 - "AKOS is the CASEBRAIN governance root";
 - "locked system roles" as a source of project decision rights;
 - distributed project sovereignty assigned to GitHub, AKOS, a pull request, AEON, CASEBRAIN, Aspen, or any other system;
-- promotion or retirement authority derived from receipts, CI, maturity, topology, or current selection.
+- promotion or retirement authority derived from receipts, CI, maturity, topology, current selection, technical permissions, or persisted contracts;
+- cross-repository authority imported merely by an `AKOS.md` bridge or standards pointer.
 
 Historical files may preserve those statements as evidence of lineage and prior failure. They do not control present execution.
 
@@ -91,6 +92,19 @@ INVOKED -> RETURNED -> VERIFIED -> PERSISTED
 
 This ladder answers "what has been demonstrated?" It does not answer "what is the Operator allowed to pursue?"
 
+## Execution-Delegation Semantics
+
+Standing delegated execution scope originates in the Operator's active task, established objective, or still-applicable explicit authorization.
+
+```text
+OPERATOR INTENT -> DELEGATED EXECUTION SCOPE
+TECHNICAL PERMISSION -> HOW/WHERE EXECUTION MAY OCCUR
+VERIFICATION -> WHAT WAS PROVED
+PERSISTENCE -> WHAT CAN BE RECOVERED
+```
+
+`GOVERNANCE.md`, `contracts/AKOS-AGENT-CONTRACT-001.md`, and `specs/AKOS-OC-001A_EXECUTION_AUTHORITY_ADDENDUM.md` now state that repository permissions, connector permissions, CI, receipts, topology, and persisted AKOS contracts do not originate project authority. `operational_cognition/execution_authority.py` keeps the legacy `within_standing_authority` field only as a compatibility name and exposes its typed meaning as `within_operator_delegation`.
+
 ## System-First Sequence
 
 ```text
@@ -101,7 +115,7 @@ A failed path must trigger rerouting or a precise blocker. Process state is not 
 
 ## Confirmation Boundary
 
-AKOS may proceed without repeated confirmation when the requested action is already authorized, objective-preserving, recoverable or immediately verifiable, and within available permissions.
+AKOS may proceed without repeated confirmation when the requested action is already within Operator-delegated scope, objective-preserving, recoverable or immediately verifiable, and technically executable with available permissions.
 
 Explicit confirmation remains appropriate for genuinely destructive or irreversible acts, material objective ambiguity, new uncontrolled external effects, secrets/credentials, new charges, service interruption, or a missing rollback/verification path.
 
@@ -115,7 +129,31 @@ The ECHO ADR, federation contract, and `AKOS-ECHO-001` contract now express the 
 
 Aspen Groves are peer specializations. Aspen health, routing, context, evidence, memory, connector, swarm, legal, persistence, and case-specific mechanisms should be executable in their own repositories or a neutral shared execution surface. AKOS may consume their receipts; it is not the owner of their health runtime.
 
-The structural-health implementation is now owned by `GlacierEQ/aspen-grove-core/.github/workflows/aspen-grove-health-reusable.yml`. Current health callers in `aspen-grove-apex-unified-v9`, `aspen-grove-memory`, `aspen-grove-connectors`, `aspen-grove-supabase`, `aspen-grove-swarm`, `aspen-grove-evidence`, and `aspen-grove-legal` have been repinned to the Grove-owned implementation. The three callers that still referenced AKOS also had unnecessary `contents: write` and `secrets: inherit` removed. AKOS retains only a compatibility shim that delegates to the Grove-owned workflow.
+The structural-health implementation is owned by `GlacierEQ/aspen-grove-core/.github/workflows/aspen-grove-health-reusable.yml`. Current health callers in `aspen-grove-apex-unified-v9`, `aspen-grove-memory`, `aspen-grove-connectors`, `aspen-grove-supabase`, `aspen-grove-swarm`, `aspen-grove-evidence`, and `aspen-grove-legal` were repinned to the Grove-owned implementation. The three callers that still referenced AKOS also had unnecessary `contents: write` and `secrets: inherit` removed. The AKOS compatibility shim was then deleted, removing the AKOS-owned Aspen health workflow surface entirely.
+
+## Cross-Estate Bridge Rectification
+
+The bridge pattern that said `Canonical architecture: GlacierEQ/AKOS`, imported `GOVERNANCE` as a repository standard, or told mirrors to "point back to AKOS — do not fork truth" is being converted into explicit non-authoritative compatibility/provenance pointers.
+
+Current durable repairs in this wave include:
+
+- `GlacierEQ/token_saver`;
+- `GlacierEQ/xai-colossus-cooling`;
+- `GlacierEQ/xai-colossus-security`;
+- `GlacierEQ/spacex-thermal-protection`;
+- `GlacierEQ/xai-colossus-2`;
+- `GlacierEQ/xai-colossus-nanosphere`;
+- `GlacierEQ/colossus-gateway`;
+- `GlacierEQ/apex-cli`;
+- `GlacierEQ/xai-colossus-energy`;
+- `GlacierEQ/GlacierEQ_Swarm`;
+- `GlacierEQ/nvidia-deep-reasoning`;
+- `GlacierEQ/spiral-engine`;
+- `GlacierEQ/grokodile`.
+
+Each repaired pointer preserves historical provenance while stating that AKOS governance, topology, technical permissions, receipts, compatibility, and persistence do not create cross-repository project authority.
+
+This is a partial estate sweep, not a completion claim.
 
 ## Tower Relationship
 
@@ -128,16 +166,18 @@ This wave is intentionally **anti-overgovernance**:
 1. Root AKOS manifest changed from repository ownership/governance claims to operator-directed execution support.
 2. Current state changed from governance-root/locked-topology semantics to peer composition.
 3. The active ECHO compatibility contract no longer appoints AKOS as Governor or ECHO as a governed product.
-4. Aspen structural-health execution has been moved out of AKOS ownership and into Aspen Grove core, with current peer callers repinned.
-5. Regression tests now cover the ECHO peer-compatibility boundary directly.
-6. ECHO, Tower, and Aspen are being strengthened as independent capability peers rather than AKOS subordinates.
+4. Aspen structural-health execution was moved out of AKOS ownership and the AKOS compatibility surface was removed after known callers were repinned.
+5. Agent/governance/execution-delegation surfaces were repaired so technical permission and persisted contracts cannot manufacture project authority.
+6. Runtime semantics now explicitly type the legacy standing-authority boolean as Operator delegation.
+7. Cross-estate AKOS bridges are being converted from governance/canonical pointers into non-authoritative compatibility/provenance pointers.
+8. Regression tests cover the ECHO boundary, agent-contract authority laundering, governance authority laundering, and runtime delegation semantics.
 
 ## Remaining Takeover-Rectification Frontier
 
-- remove ambiguous `repository authority` / contract-derived standing-authority terminology from active AKOS execution contracts without weakening delegated execution;
-- sweep active GlacierEQ repositories for stale AKOS governance/ownership bridge semantics and convert them into provenance or compatibility pointers;
-- extend the mutiny audit so the repaired ECHO compatibility contract receives an explicit semantic judgment and historical authority-import paths are checked;
-- verify no current Aspen health caller still targets the AKOS implementation before deleting the compatibility shim;
+- continue the active-estate AKOS bridge sweep, preserving repository-specific useful rules instead of blind replacement;
+- inspect remaining active authority surfaces such as `src/promotion_authority.py`, `OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md`, and machine runtime manifests for semantics that can still make gates or technical permission look like project authority;
+- extend the mutiny audit so the repaired ECHO compatibility contract and the newer governance/runtime repairs receive explicit semantic judgments with original-source provenance;
+- verify current exact-head tests/workflows and repair any regression introduced by the authority-boundary edits;
 - continue capability composition only through peer interfaces selected under Operator direction.
 
 ## Completion Rule
@@ -148,14 +188,14 @@ AKOS may never claim that governance itself is the capability delta unless the r
 
 ## Highest-Leverage Next Action
 
-Finish the remaining authority-language and cross-estate bridge sweep, then use AKOS for what it is strongest at: compose the ECHO innovation engine, Tower technology portfolio logic, and Aspen Grove frontier routing into an operator-directed mesh without recreating a governance hierarchy.
+Continue the cross-estate bridge and runtime-authority sweep, run exact-head proof, then use AKOS for what it is strongest at: compose the ECHO innovation engine, Tower technology portfolio logic, and Aspen Grove frontier routing into an operator-directed mesh without recreating a governance hierarchy.
 
 ## Machine Summary
 
 ```json
 {
   "document": "CURRENT_STATE",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "status": "active_draft",
   "project_direction_authority": "OPERATOR",
   "akos_role": "architecture_execution_support",
@@ -163,9 +203,14 @@ Finish the remaining authority-language and cross-estate bridge sweep, then use 
   "selection_grants_ownership": false,
   "topology_grants_authority": false,
   "receipt_grants_project_authority": false,
+  "technical_permission_grants_project_authority": false,
+  "persisted_contract_grants_project_authority": false,
   "echo_peer_contract_repaired": true,
   "aspen_health_runtime_owner": "GlacierEQ/aspen-grove-core",
-  "akos_aspen_health_role": "compatibility_shim_only",
+  "akos_aspen_health_role": "none",
+  "known_aspen_callers_repointed": 7,
+  "cross_estate_bridge_repositories_repaired_this_wave": 13,
+  "bridge_sweep_complete": false,
   "peer_mesh": ["ECHO", "the-tower-of-babel", "aspen-grove-core", "pro-code", "Pro_Code", "glaciereq-excellence-core"],
   "current_wave": "operator_non_displacement_and_capability_mesh"
 }
