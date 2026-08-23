@@ -6,7 +6,7 @@ from typing import Iterable
 
 
 class AuthorityDisposition(str, Enum):
-    """The action AKOS must take after evaluating execution authority."""
+    """The action AKOS must take after evaluating execution delegation."""
 
     EXECUTE = "execute"
     CONFIRM = "confirm"
@@ -32,7 +32,15 @@ class ConfirmationTrigger(str, Enum):
 
 @dataclass(frozen=True, slots=True)
 class ExecutionAuthorityContext:
-    """Evidence used to decide whether AKOS executes or asks."""
+    """Evidence used to decide whether AKOS executes or asks.
+
+    ``within_standing_authority`` is retained as a compatibility field name. Its
+    current meaning is: the action is within Operator-delegated execution scope
+    established by the active task/objective or a still-applicable explicit
+    Operator authorization. Repository permissions, connector permissions, AKOS
+    contracts, CI, receipts, topology, or persistence cannot set this to ``True``
+    by themselves; those surfaces describe technical capability or evidence.
+    """
 
     beneficial: bool
     objective_preserving: bool
@@ -42,6 +50,12 @@ class ExecutionAuthorityContext:
     immediately_verifiable: bool = False
     safe_release_available: bool = False
     confirmation_triggers: tuple[ConfirmationTrigger, ...] = ()
+
+    @property
+    def within_operator_delegation(self) -> bool:
+        """Typed semantic alias for the legacy compatibility field."""
+
+        return self.within_standing_authority
 
     @classmethod
     def from_triggers(
@@ -93,13 +107,18 @@ class ExecutionAuthorityDecision:
 def decide_execution_authority(
     context: ExecutionAuthorityContext,
 ) -> ExecutionAuthorityDecision:
-    """Apply LAW-011 and the non-destructive auto-apply contract.
+    """Apply LAW-011 and the non-destructive execution contract.
 
     The function deliberately separates three states:
 
-    - ``execute``: standing authority is sufficient; asking again is forbidden.
-    - ``confirm``: a real confirmation trigger or authority boundary exists.
+    - ``execute``: Operator-delegated execution scope and green technical gates
+      are sufficient; asking again is redundant.
+    - ``confirm``: a real confirmation trigger or Operator-delegation boundary
+      exists.
     - ``block``: the action lacks benefit or a usable verification path.
+
+    This function consumes a delegation determination; it does not manufacture
+    project authority from technical permissions or stored AKOS state.
     """
 
     triggers = tuple(trigger.value for trigger in context.confirmation_triggers)
@@ -114,8 +133,8 @@ def decide_execution_authority(
     confirmation_gates: list[str] = []
     if not context.objective_preserving:
         confirmation_gates.append("objective_preserving")
-    if not context.within_standing_authority:
-        confirmation_gates.append("within_standing_authority")
+    if not context.within_operator_delegation:
+        confirmation_gates.append("within_operator_delegation")
     if not context.recoverable:
         confirmation_gates.append("recoverable")
 
@@ -150,7 +169,7 @@ def decide_execution_authority(
     )
     return ExecutionAuthorityDecision(
         disposition=AuthorityDisposition.EXECUTE,
-        reason="standing_authority_and_green_gates",
+        reason="operator_delegation_and_green_gates",
         next_action=next_action,
         redundant_confirmation_allowed=False,
         stop_at_proposal_allowed=False,
