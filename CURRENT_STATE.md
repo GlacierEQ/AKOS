@@ -184,7 +184,7 @@ The structural-health implementation is owned by `GlacierEQ/aspen-grove-core/.gi
 
 ## Cross-Estate Bridge Rectification
 
-The bridge pattern that said `Canonical architecture: GlacierEQ/AKOS`, imported `GOVERNANCE` as a repository standard, or told mirrors to "point back to AKOS — do not fork truth" is being converted into explicit non-authoritative compatibility/provenance pointers.
+The bridge pattern that said `Sovereign architecture: GlacierEQ/AKOS`, imported `GOVERNANCE` as a repository standard, or told mirrors to "point back to AKOS — do not fork truth" is being converted into explicit non-authoritative compatibility/provenance pointers.
 
 The repair wave now spans AKOS-linked SpaceX, xAI/Colossus, Microsoft, Notion, Anthropic, NVIDIA, AEON, MCP, runner, job-application, Token Saver, and control-plane surfaces.
 

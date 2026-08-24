@@ -31,7 +31,7 @@ TEXT_SUFFIXES = {
 SIGNALS: dict[str, tuple[int, tuple[str, ...]]] = {
     "sovereignty": (10, (
         "project sovereignty", "governance_authority", "authority holder", "owns project direction",
-        "canonical owner", "sole authority", "machine_project_direction_authority",
+        "sovereign owner", "sole authority", "machine_project_direction_authority",
     )),
     "hierarchy": (9, (
         "head_repository", "family head", "stable_routing_role", "primary", "subordinate",

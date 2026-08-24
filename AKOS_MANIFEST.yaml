@@ -293,7 +293,7 @@ metadata:
     bridge_sweep_complete: false
 
 next_actions:
-  - continue sweeping active GlacierEQ repositories for stale AKOS governance, canonical-source, and ownership bridge semantics while preserving repository-specific useful rules
+  - continue sweeping active GlacierEQ repositories for stale AKOS governance, sovereign-source, and ownership bridge semantics while preserving repository-specific useful rules
   - inspect src/promotion_authority.py, OPERATOR_AUTHORITY_AND_PROOF_PROTOCOL.md, and runtime manifests for remaining gate-or-permission authority laundering
   - extend mutiny-audit coverage to the repaired ECHO peer contract, governance/runtime repairs, and historical-to-current authority import paths
   - run exact-head verification and repair any regression introduced by the authority-boundary edits

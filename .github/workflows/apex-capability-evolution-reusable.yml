@@ -107,7 +107,7 @@ jobs:
           retired_markers = (
               'governance_authority',
               'TARGET_CONTRACT_FROZEN',
-              'CANONICAL_POSITION_RESOLVED'.replace('CANONICAL', 'CANON' + 'ICAL'),
+              'CANONICAL_POSITION_RESOLVED'.replace('SOVEREIGN', 'CANON' + 'ICAL'),
               'PROMOTED_LEAF',
           )
           active_hashes = {}
