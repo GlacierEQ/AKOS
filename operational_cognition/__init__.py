@@ -67,6 +67,15 @@ from .engine import (
     completion_summary,
     route_source,
 )
+from .epistemology import (
+    EliteEpistemologyEngine,
+    EpistemicAssessment,
+    EpistemicSourceKind,
+    EpistemicState,
+    EvidenceItem,
+    EvidencePolarity,
+    Proposition,
+)
 from .execution_authority import (
     AuthorityDisposition,
     ConfirmationTrigger,
@@ -177,8 +186,14 @@ __all__ = [
     "DeploymentCalibration",
     "DimensionScore",
     "DynamicAdjustmentEngine",
+    "EliteEpistemologyEngine",
+    "EpistemicAssessment",
+    "EpistemicSourceKind",
+    "EpistemicState",
     "EvidenceClass",
+    "EvidenceItem",
     "EvidenceLevel",
+    "EvidencePolarity",
     "ExecutionAuthorityContext",
     "ExecutionAuthorityDecision",
     "ExecutionRoute",
@@ -204,6 +219,7 @@ __all__ = [
     "PowerDimension",
     "ProgressDelta",
     "ProposalKind",
+    "Proposition",
     "QualityCriterionAssessment",
     "QualityDisposition",
     "QualityLevel",
