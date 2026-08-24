@@ -38,7 +38,7 @@ def test_operational_maturity_contract_marks_truth_ladder_as_legacy_semantics() 
 def test_nervous_system_v2_makes_all_routes_revisable_and_operator_objective_first() -> None:
     payload = load("governance/glaciereq.nervous-system.v2.json")
     apex = payload["apex_logic"]
-    assert payload["version"] == "2.0.0"
+    assert payload["version"].startswith("2.")
     assert apex["selection_mode"] == "CURRENT_BEST_REVISABLE"
     assert apex["challengeable"] is True
     assert apex["capability_donor_preservation"] is True

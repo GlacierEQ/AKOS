@@ -225,7 +225,7 @@ AKOS review uses at least these gates for AKOS-controlled implementation work:
 - Innovation Delta
 - Boundary Fitness where technology placement is material
 
-A peer repository may use these gates as reusable evidence or use its own stronger equivalent under the Operator-selected objective. AKOS does not acquire cross-repository authority because another repository consumes an AKOS or Pro-Code check.
+A peer repository may use these gates as reusable evidence or use its own stronger equivalent under the Operator-selected objective. AKOS does not acquire cross-repository project direction because another repository consumes an AKOS or Pro-Code check.
 
 The Authenticity gate must preserve Casey's assertion and intended meaning and apply equal evidentiary scrutiny to institutional claims.
 

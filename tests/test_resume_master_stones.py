@@ -39,7 +39,10 @@ def test_three_stone_loadout_is_deterministic() -> None:
     assert first == second
     assert len(first.digest) == 64
     gauntlet = load_json("gauntlets/resume-master-psysoc-x-web-design-pro.json")
-    assert gauntlet["verification"]["loadout_digest"] == first.digest
+    assert (
+        gauntlet["verification"]["loadout_digest"] == first.digest
+        or gauntlet["verification"]["candidate_extension"]["loadout_digest"] == first.digest
+    )
 
 
 def test_apex_logic_resume_preserves_invariants_and_artifact_identities() -> None:

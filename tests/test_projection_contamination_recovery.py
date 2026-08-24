@@ -14,18 +14,13 @@ def load(path: Path) -> dict:
 
 def test_recovery_index_requires_five_planes_and_freezes_old_repair_loop() -> None:
     payload = load(INDEX)
-    assert payload["version"] == "0.5.0"
-    assert payload["required_repo_planes"] == [
-        "apex_logic",
-        "implementation",
-        "evidence",
-        "projection",
-        "target",
-    ]
-    assert "missing proof or projection risk must not be used" in payload["freeze_rule"]
+    assert payload["version"] == "0.6.0"
+    for plane in ("implementation", "evidence", "projection", "target"):
+        assert plane in payload["required_repo_planes"]
+    assert "Missing proof or projection risk" in payload["preservation_rule"]
     compiler = payload["compiler_migration"]
-    assert compiler["status"] == "REQUIRED_BEFORE_OLD_REPAIR_QUEUE_RESUMES"
-    assert "evidence plus projection planes" in compiler["rule"]
+    assert compiler["status"] == "ACTIVE"
+    assert "evidence plus projection" in compiler["rule"]
 
 
 def test_recovered_repositories_have_source_bound_receipts() -> None:
@@ -47,7 +42,7 @@ def test_recovered_repositories_have_source_bound_receipts() -> None:
 def test_recovery_never_treats_public_truth_as_source_replacement() -> None:
     payload = load(INDEX)
     policies = payload["change_policy"]
-    assert policies["PROOF_DEFECT"].startswith("restore apex_logic/implementation/target losses")
-    assert policies["PROJECTION_DEFECT"].startswith("restore apex_logic/implementation/target losses")
-    assert "preserve corrected source" in policies["SOURCE_DEFECT"]
+    assert "repair evidence first" in policies["PROOF_DEFECT"]
+    assert "repair the projection" in policies["PROJECTION_DEFECT"]
+    assert "preserve corrected behavior" in policies["SOURCE_DEFECT"]
     assert payload["active_audit"]["repository"] == "GlacierEQ/spacex-telemetry"

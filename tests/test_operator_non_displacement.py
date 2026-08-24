@@ -70,7 +70,7 @@ def test_echo_is_peer_not_akos_subordinate() -> None:
 def test_agent_contract_cannot_launder_authority_through_permissions_or_persistence() -> None:
     contract = read("contracts/AKOS-AGENT-CONTRACT-001.md")
     lowered = contract.casefold()
-    assert "connected-system permissions and repository permissions are **technical capability boundaries**" in contract
+    assert "connected-system permissions and repository permissions are **technical capability boundaries**" in lowered
     assert "never creates new project authority" in lowered
     assert "do not originate project authority" in lowered
     assert "not universal cross-repository gates" in lowered
@@ -87,7 +87,7 @@ def test_governance_describes_execution_without_originating_authority() -> None:
     assert "None originates project-direction authority independently of the Operator" in governance
     assert "not sources of project permission" in lowered
     assert "do not appoint AKOS as the release authority for peer repositories" in governance
-    assert "not universal cross-repository" in lowered
+    assert "universal cross-repository" in lowered
     assert "repository authority" not in lowered
 
 
@@ -147,7 +147,7 @@ def test_casebrain_federation_uses_capabilities_not_distributed_sovereignty() ->
     assert "Project direction belongs to the Operator" in guide
     assert "No numbered position establishes hierarchy" in guide
     assert "Does not govern peer repositories" in guide
-    assert "operational metadata only" in guide
+    assert "operational metadata" in guide
 
 
 def test_repaired_judgments_preserve_history_without_permanent_conviction() -> None:

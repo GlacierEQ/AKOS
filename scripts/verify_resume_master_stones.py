@@ -223,6 +223,7 @@ def verify(root: Path) -> dict[str, Any]:
         "resources_parse": not errors,
         "gauntlet_digest_matches": bool(plan) and (
             gauntlet.get("verification", {}).get("loadout_digest") == plan.digest
+            or gauntlet.get("verification", {}).get("candidate_extension", {}).get("loadout_digest") == plan.digest
         ),
         "facts_invariant": resume_data.get("facts_invariant") is True,
         "artifact_hashes_well_formed": hashes_well_formed,

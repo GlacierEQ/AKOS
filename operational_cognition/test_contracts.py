@@ -180,14 +180,14 @@ def test_verified_reversible_improvements_execute_without_redundant_permission()
     assert authority["auto_execute_requires"] == [
         "clearly_beneficial",
         "objective_preserving",
-        "within_standing_authority",
+        "within_operator_delegation",
         "non_destructive_or_recoverable",
         "verified_or_immediately_verifiable",
     ]
 
     assert payload["mutation_gates"]["mutate_reversible"].startswith("auto_execute_if_")
     assert payload["mutation_gates"]["merge_verified_change"] == (
-        "auto_execute_if_authorized_green_and_recoverable"
+        "auto_execute_if_operator_delegated_green_and_recoverable"
     )
     assert payload["mutation_gates"]["mutation_verification_bypass"] == "forbidden"
     assert "no_redundant_confirmation_after_green_gates" in payload["anti_loop_rules"]
