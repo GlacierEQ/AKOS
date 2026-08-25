@@ -1,15 +1,35 @@
 apex_logic_id: FAM-AKOS
 name: AKOS Core Family
-version: 0.1.0
-status: active_seed
+version: 0.2.0
+status: active_reconciled
 created_at: "2026-07-04"
-updated_at: "2026-07-04"
+updated_at: "2026-08-24"
 owner: GlacierEQ
 
 purpose: >
-  Organize the core architecture artifacts that define AKOS itself.
+  Organize and route the core architecture, cognition, selection, evidence,
+  family-routing, and evolution capabilities that define AKOS itself.
 
-akos_role: Core architecture family
+akos_role: core_architecture_family
+
+routing:
+  current_head: GlacierEQ/AKOS
+  head_role: ROUTING_COMPOSITION_MASTER
+  selection_state: CURRENT_HEAD_REVISABLE
+  stable_ingress: true
+  capability_truth_privilege: false
+  implementation_revisable: true
+  confidence: high_repository_native
+  rationale: >
+    AKOS owns the family manifests, capability-evolution schemas, estate graph,
+    family-routing law, campaign execution contract, and checkpoint machinery
+    that compose the core family.
+  composition_surfaces:
+    - APEX_LOGIC.md
+    - specs/AKOS-AFR-001_APEX_FAMILY_ROUTING.md
+    - tools/build_apex_capability_estate_graph.py
+    - tools/plan_apex_objective.py
+    - tools/apex_progress_checkpoint.py
 
 members:
   - AKOS-CK-001
@@ -17,9 +37,23 @@ members:
   - AKOS-META-001
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
+  - AKOS-AFR-001
+
+active_system_surfaces:
+  - schemas/apex_logic/capability-evolution.schema.json
+  - manifests/families/FAM-AKOS.yaml
+  - manifests/families/FAM-SPACEX.yaml
+  - manifests/families/FAM-XAI-COLOSSUS.yaml
+  - campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md
+  - manifests/apex_max_progress_campaign.v1.json
+
+metadata:
+  confidence: high_repository_native
+  review_status: reconciled
+  routing_and_capability_truth_are_separate: true
 
 next_actions:
-  - add schemas
-  - add ADRs
-  - add build ledger
-  - add family manifests
+  - continue recovering external family topology from repository evidence
+  - add family topology drift validation to the estate graph workflow
+  - compose family-head receipts across multiple families
+  - preserve historical core IDs while migrating active surfaces to APEX semantics
