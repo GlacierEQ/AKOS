@@ -3,19 +3,19 @@
   "campaign_id": "apex-max-progress-2026-08",
   "inventory_scope": "CURRENT_CONVERSATION_FILES_PLUS_RETRIEVED_CONTEXT",
   "preservation_policy": "ORIGINALS_IMMUTABLE_DERIVATIVES_DISTINGUISHED",
-  "hash_status": "NOT_COMPUTED_IN_THIS_PASS",
-  "hash_blocker": "The current container/Python hashing path did not return a usable execution result; file identities and provider metadata are preserved and hash computation remains queued.",
+  "hash_status": "BLOCKED_EXECUTION_RUNTIME",
+  "hash_blocker": "Files materialization succeeded, but both container shell and Python execution surfaces returned runtime ClientError before SHA-256 computation. Do not invent hashes; exact file IDs, materialized paths, and byte sizes are preserved.",
   "assets": [
     {"file_id":"file_00000000a3f481fda8510e704ed83907","name":"Pasted text(20260818-104243).txt","source_kind":"upload","class":"CONTEXT_MEMORY_EXPORT","processing_state":"SEMANTICALLY_RETRIEVED","provenance_basis":"files.list + files.search","original_or_derivative":"SOURCE_CONTEXT_EXPORT"},
     {"file_id":"file_000000000f0081fd8436538ba4a73f1d","name":"HYDRA-ACCOUNTABILITY-PLANE-v0.1.zip","source_kind":"generated","class":"ARCHITECTURE_ACCOUNTABILITY_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"UNKNOWN"},
     {"file_id":"file_000000009ca081fda8c52276e81089f0","name":"grok-aspen-memory-bridge.zip","source_kind":"generated","class":"MEMORY_BRIDGE_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"UNKNOWN"},
-    {"file_id":"file_0000000078d081fd8ecfa540caf68ef4","name":"onedrive_forensic_phase1_20260731.zip","source_kind":"generated","class":"FORENSIC_PROCESSING_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"LIKELY_DERIVED_FORENSIC_PACKAGE"},
+    {"file_id":"file_0000000078d081fd8ecfa540caf68ef4","name":"onedrive_forensic_phase1_20260731.zip","source_kind":"generated","class":"FORENSIC_PROCESSING_PACKAGE","processing_state":"MATERIALIZED_HASH_BLOCKED","classification_basis":"FILENAME_ONLY","original_or_derivative":"LIKELY_DERIVED_FORENSIC_PACKAGE","materialized_path":"/mnt/data/apex-evidence-provenance/onedrive_forensic_phase1_20260731.zip","size_bytes":22303},
     {"file_id":"file_00000000829c81fda88041f653814569","name":"AIONIC_STORY_VAULT_2026-07-19.zip","source_kind":"generated","class":"STORY_CONTEXT_VAULT","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"UNKNOWN"},
     {"file_id":"file_00000000dc4881fd992d066d6aac06eb","name":"InputAssistant.framework.zip","source_kind":"generated","class":"SOFTWARE_FRAMEWORK_ARCHIVE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"SOURCE_OR_BUILD_ARCHIVE_UNKNOWN"},
     {"file_id":"file_00000000b94c81fd98a194570aa0f58e","name":"OMNI_FUSION_IPHONE_AGENT_v4.0.0-r1.zip","source_kind":"generated","class":"AGENT_RUNTIME_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"VERSIONED_PACKAGE"},
     {"file_id":"file_00000000df2881fd99af986aaf6f799f","name":"CATACLYSM_COMPLETE_ACTOR_COMPILE_V0_2_2026-07-27.zip","source_kind":"generated","class":"ACTOR_COMPILE_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"DERIVED_COMPILE_LIKELY"},
-    {"file_id":"file_00000000210481fdb5f4689c437dcc06","name":"2625331331-combined-combined.pdf","source_kind":"generated","class":"LEGAL_COURT_RECORD_COMPILATION","processing_state":"PARSED_PARTIAL_REVIEW","page_count_observed":319,"case_id_observed":"1FDV-23-0001009","provenance_basis":"parsed document pages and docket/NEF text","original_or_derivative":"COMBINED_COMPILATION"},
-    {"file_id":"file_000000001e6081fd98ea8e504bdd37f0","name":"1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip","source_kind":"generated","class":"LEGAL_ORIGINAL_SOURCE_ARCHIVE_CANDIDATE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"CLAIMED_ORIGINAL_SOURCE_ARCHIVE_UNVERIFIED"},
+    {"file_id":"file_00000000210481fdb5f4689c437dcc06","name":"2625331331-combined-combined.pdf","source_kind":"generated","class":"LEGAL_COURT_RECORD_COMPILATION","processing_state":"MATERIALIZED_PARSED_PARTIAL_HASH_BLOCKED","page_count_observed":319,"case_id_observed":"1FDV-23-0001009","provenance_basis":"parsed document pages and docket/NEF text + files.materialize","original_or_derivative":"COMBINED_COMPILATION","materialized_path":"/mnt/data/apex-evidence-provenance/2625331331-combined-combined.pdf","size_bytes":31599954},
+    {"file_id":"file_000000001e6081fd98ea8e504bdd37f0","name":"1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip","source_kind":"generated","class":"LEGAL_ORIGINAL_SOURCE_ARCHIVE_CANDIDATE","processing_state":"MATERIALIZED_HASH_BLOCKED","classification_basis":"FILENAME_ONLY","original_or_derivative":"CLAIMED_ORIGINAL_SOURCE_ARCHIVE_UNVERIFIED","materialized_path":"/mnt/data/apex-evidence-provenance/1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip","size_bytes":69445119},
     {"file_id":"file_00000000e41481fdaef07cc1ed0d51cb","name":"e4e99619-1668-45c3-af6c-579689dab341_Export-2f7f647f-ad13-4ace-b79b-77a71b65332e.zip","source_kind":"generated","class":"EXTERNAL_EXPORT_ARCHIVE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"EXPORT"},
     {"file_id":"file_0000000025c881fda1f37b4b5b909b13","name":"GOD_LEVEL_MOTIONS_RECOVERY_2024_2025_2026-08-05.zip","source_kind":"generated","class":"LEGAL_WORK_PRODUCT_RECOVERY_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"DERIVED_RECOVERY_PACKAGE_LIKELY"},
     {"file_id":"file_00000000a26081fdbf9100301dc7eb78","name":"EXHIBIT_20260701_03_1FDV_23_0001009_MASTER_STRATEGIC_FANO_97b9198e.zip","source_kind":"generated","class":"LEGAL_EXHIBIT_PACKAGE","processing_state":"UNINSPECTED_ARCHIVE","classification_basis":"FILENAME_ONLY","original_or_derivative":"EXHIBIT_DERIVATIVE_LIKELY"},
@@ -29,10 +29,10 @@
     "Legal source context warns not to treat candidate filing assemblies or missing docket records as verified originals without native record evidence."
   ],
   "next_processing_order": [
-    "1FDV original-source archive candidate and combined PDF provenance comparison",
-    "OneDrive forensic phase1 package",
-    "ChatGPT/Grok exports and memory bridge packages",
-    "software/agent packages",
-    "remaining derived legal/work-product packages"
+    "Retry byte hashing/archive manifest extraction for the three already-materialized priority assets using the first available executable runtime.",
+    "Compare 1FDV original-source archive candidate against combined PDF provenance without treating either label as self-authenticating.",
+    "Inspect OneDrive forensic phase1 archive manifest and lineage.",
+    "Process ChatGPT/Grok exports and memory bridge packages.",
+    "Process software/agent packages and remaining derived legal/work-product packages."
   ]
 }
