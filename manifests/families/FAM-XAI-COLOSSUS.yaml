@@ -1,14 +1,15 @@
 apex_logic_id: FAM-XAI-COLOSSUS
 name: xAI Colossus Family
-version: 0.1.0
-status: draft
+version: 0.2.0
+status: active_reconciled
 created_at: "2026-07-04"
-updated_at: "2026-07-04"
+updated_at: "2026-08-24"
 owner: GlacierEQ
 
 purpose: >
-  Classify xAI Colossus-themed repositories as an infrastructure-organism
-  architecture family within AKOS.
+  Route the xAI and Colossus infrastructure-organism family through explicit
+  strategic and infrastructure heads while preserving specialist repositories
+  as independent capability masters.
 
 akos_role: infrastructure_organism_family
 primary_layers:
@@ -18,12 +19,33 @@ primary_layers:
   - Runtime
   - Synapse
 
+routing:
+  current_head: GlacierEQ/Pro-xAI
+  head_role: ROUTING_COMPOSITION_MASTER
+  selection_state: CURRENT_HEAD_REVISABLE
+  stable_ingress: true
+  capability_truth_privilege: false
+  implementation_revisable: true
+  confidence: high_source_declared
+  rationale: >
+    Pro-xAI explicitly describes itself as the master Pro-tier hub for the xAI,
+    Colossus, and Grok ecosystem and identifies Pro-Colossus beneath it as the
+    infrastructure flagship and registry layer.
+  subfamily_heads:
+    - repository: GlacierEQ/Pro-Colossus
+      scope: colossus_infrastructure
+      role: ROUTING_COMPOSITION_MASTER
+      capability_truth_privilege: false
+      implementation_revisable: true
+      confidence: high_source_declared
+
 repositories:
+  - Pro-xAI
+  - Pro-Colossus
   - xai-colossus-security
   - xai-legal-intelligence
   - xai-colossus-nanosphere
   - xai-colossus-waterplant
-  - Pro-xAI
   - xai-colossus-servers
   - xai-colossal-cooling
   - xai-colossus-community
@@ -38,12 +60,16 @@ repositories:
 contracts:
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
+  - AKOS-AFR-001
 
 metadata:
-  confidence: working
-  review_status: draft
+  confidence: high_for_head_relationship
+  review_status: reconciled_head_relationship
+  routing_and_capability_truth_are_separate: true
+  specialist_capability_inventory_complete: false
 
 next_actions:
-  - add AKOS_MANIFEST.yaml to representative repo
-  - add CONTRACT.yaml to representative repo
-  - run Pro-Code review
+  - inventory Pro-xAI child routing and invocation surfaces
+  - inventory Pro-Colossus infrastructure specialist surfaces
+  - bind receipt-level family composition without flattening child repositories
+  - identify challengers and donors from implementation evidence
