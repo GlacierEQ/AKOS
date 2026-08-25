@@ -1,7 +1,8 @@
 {
   "schema": "glaciereq.apex-max-progress-campaign.v1",
   "campaign_id": "apex-max-progress-2026-08",
-  "status": "RECONCILE_BUILD_ACTIVE",
+  "status": "RECONCILE_BUILD_PHASE1_COMPLETE",
+  "current_phase": "1/5_RECONCILE_BUILD_COMPLETE",
   "selection_mode": "CURRENT_BEST_REVISABLE",
   "family_routing": {
     "enabled": true,
@@ -37,60 +38,56 @@
   ],
   "workstreams": [
     {
-      "id": "family-recovery",
-      "priority": "P1",
-      "objective": "Recover real repository families and routing heads, then strengthen heads as composition masters.",
-      "acceptance": "Family-level objectives can use multiple specialists through one head without capability loss.",
-      "state": "IN_PROGRESS_ASPEN_RECOVERED_CASEBRAIN_PENDING"
+      "id":"family-recovery","priority":"P1",
+      "objective":"Recover real repository families and routing heads, then strengthen heads as composition masters.",
+      "acceptance":"Family-level objectives can use multiple specialists through one head without capability loss.",
+      "state":"ADVANCED_AKOS_ASPEN_SPACEX_XAI_RECOVERED_CASEBRAIN_PENDING"
     },
     {
-      "id": "estate-data-lake",
-      "priority": "P1",
-      "objective": "Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance.",
-      "acceptance": "High-value material is discoverable and original evidence remains distinguishable from derivatives.",
-      "state": "INVENTORY_CREATED_HASH_AND_ARCHIVE_INSPECTION_PENDING"
+      "id":"estate-data-lake","priority":"P1",
+      "objective":"Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance.",
+      "acceptance":"High-value material is discoverable and original evidence remains distinguishable from derivatives.",
+      "state":"PHASE1_METADATA_AND_CLOUD_ROOTS_COMPLETE_DEEP_PROVENANCE_PENDING"
     },
     {
-      "id": "capability-evolution",
-      "priority": "P1",
-      "objective": "Propagate capability graphs, family routing, challengers, donors, frontier, and semantic-loss checks.",
-      "acceptance": "High-value families expose current selections, proof, challengers, donors, targets, and recovery state.",
-      "state": "FIRST_DEPLOYMENT_ACTIVE_FAMILY_GRAPH_BINDING_PENDING"
+      "id":"capability-evolution","priority":"P1",
+      "objective":"Propagate capability graphs, family routing, challengers, donors, frontier, and semantic-loss checks.",
+      "acceptance":"High-value families expose current selections, proof, challengers, donors, targets, and recovery state.",
+      "state":"FIRST_DEPLOYMENT_ACTIVE_RECOVERED_FAMILY_GRAPH_BINDING_NEXT"
     },
     {
-      "id": "cross-family-composition",
-      "priority": "P1",
-      "objective": "Compose family heads through receipt-level interfaces instead of flattening repositories.",
-      "acceptance": "One objective can traverse multiple heads and return a coherent evidence-bearing result.",
-      "state": "PENDING"
+      "id":"cross-family-composition","priority":"P1",
+      "objective":"Compose family heads through receipt-level interfaces instead of flattening repositories.",
+      "acceptance":"One objective can traverse multiple heads and return a coherent evidence-bearing result.",
+      "state":"SPACEX_INTRA_FAMILY_COMPOSITION_VERIFIED_CROSS_FAMILY_PENDING"
     },
     {
-      "id": "proof-acceleration",
-      "priority": "P2",
-      "objective": "Close evidence gaps on strong existing implementations with adversarial tests and exact-source receipts.",
-      "acceptance": "Strong capability can be promoted by fresh proof without losing implementation depth.",
-      "state": "ASPEN_PROVIDER_PROOF_BLOCKED_BY_PREEXISTING_BUILDKITE_FAILURE"
+      "id":"proof-acceleration","priority":"P2",
+      "objective":"Close evidence gaps on strong existing implementations with adversarial tests and exact-source receipts.",
+      "acceptance":"Strong capability can be promoted by fresh proof without losing implementation depth.",
+      "state":"SPACEX_HEAD_CI_AND_PUBLIC_TRUTH_VERIFIED_ASPEN_PROVIDER_STATUS_SEPARATE"
     },
     {
-      "id": "automation-self-repair",
-      "priority": "P2",
-      "objective": "Automate state reconstruction, stale-control detection, topology drift, freshness checks, and restart receipts.",
-      "acceptance": "Future runs spend measurably less effort reconstructing known state.",
-      "state": "CHECKPOINT_AND_FAMILY_ROUTER_RAILS_ACTIVE"
+      "id":"automation-self-repair","priority":"P2",
+      "objective":"Automate state reconstruction, stale-control detection, topology drift, freshness checks, and restart receipts.",
+      "acceptance":"Future runs spend measurably less effort reconstructing known state.",
+      "state":"CHECKPOINT_FAMILY_ROUTER_AND_RERANK_RAILS_ACTIVE"
     }
   ],
   "initial_queue": [
-    {"rank":1,"id":"recover-family-topology","priority":"P1","state":"PARTIAL_COMPLETE","proof_required":["source refs","head rationale","member capability map"]},
-    {"rank":2,"id":"bind-family-estate-graph","priority":"P1","state":"PENDING","proof_required":["graph readback","family head preservation test","member preservation test"]},
-    {"rank":3,"id":"inventory-evidence-lake","priority":"P1","state":"INVENTORY_COMPLETE_PROCESSING_PENDING","proof_required":["inventory artifact","source/derivative distinction","restart-safe processing state"]},
-    {"rank":4,"id":"select-top-unlock-packets","priority":"P1","state":"COMPLETE_RERANKED","proof_required":["fitness rationale","dependencies","expected capability gain"]},
-    {"rank":5,"id":"execute-first-packet","priority":"P1","state":"IMPLEMENTED_SOURCE_VERIFIED_EXTERNAL_PROOF_BLOCKED","proof_required":["source mutation","tests","downstream readback","checkpoint"]}
+    {"rank":1,"id":"recover-family-topology","priority":"P1","state":"COMPLETE_ADVANCED","proof_required":["source refs","head rationale","member capability map"]},
+    {"rank":2,"id":"bind-family-estate-graph","priority":"P1","state":"NEXT_SELECTED_PACKET","proof_required":["graph readback","family head preservation test","member preservation test"]},
+    {"rank":3,"id":"inventory-evidence-lake","priority":"P1","state":"PHASE1_COMPLETE_DEEP_PROCESSING_PENDING","proof_required":["inventory artifact","source/derivative distinction","restart-safe processing state"]},
+    {"rank":4,"id":"select-top-unlock-packets","priority":"P1","state":"COMPLETE_RERANKED_AT_971bcdc149ec7a9f0088052f83820a8527c45d05","proof_required":["fitness rationale","dependencies","expected capability gain"]},
+    {"rank":5,"id":"execute-first-packet","priority":"P1","state":"COMPLETE_SPACEX_HEAD_VERIFIED_AT_83b415125c49926a7b27df418e7fcd6f6e167ab9","proof_required":["source mutation","tests","downstream readback","checkpoint"]}
   ],
   "restart_cursor": {
-    "state": "READY_FOR_EVIDENCE_PROVENANCE_PROCESSING",
-    "next_action_id": "process-evidence-lake-provenance",
-    "runbook": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md",
-    "latest_checkpoint_input": "checkpoints/apex-max-progress/0001-reconcile-build.input.json",
-    "current_unlock_manifest": "manifests/apex_top_unlock_packets.v1.json"
+    "state":"READY_FOR_RECOVERED_FAMILY_ESTATE_GRAPH_BINDING",
+    "next_action_id":"bind-recovered-families-to-estate-graph",
+    "runbook":"campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md",
+    "latest_checkpoint_input":"checkpoints/apex-max-progress/0001-reconcile-build.input.json",
+    "current_unlock_manifest":"manifests/apex_top_unlock_packets.v1.json",
+    "family_recovery_manifest":"manifests/apex_family_topology_recovery.v1.json",
+    "evidence_inventory_manifest":"manifests/apex_evidence_lake_inventory.v1.json"
   }
 }
