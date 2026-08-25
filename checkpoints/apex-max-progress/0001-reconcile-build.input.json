@@ -1,0 +1,69 @@
+{
+  "objective": "Execute the prior five max-progress actions: recover families, wire a real family head, inventory evidence/data, rank the top unlocks, and execute the strongest packet end to end.",
+  "priority": "P1",
+  "completed_changes": [
+    "Recovered and persisted current family topology evidence, including a fully sourced Aspen Grove family and unresolved-but-preserved execution-mesh, Pro-Code Double Helix, and FAM-CASEBRAIN relationships.",
+    "Created provenance-aware inventory for the 16 current conversation/context/archive/document assets without mutating originals.",
+    "Ranked the top three dependency-unlocking implementation packets and selected Aspen family-head runtime restoration.",
+    "Restored an executable Glacier Mansion router bound to the live Aspen v2 constellation.",
+    "Added family-router adversarial tests, then repaired them to run under the repository's actual unittest discovery harness.",
+    "Repaired Aspen bootstrap to consume the v2 nodes model and to distinguish configured credentials from verified connector health.",
+    "Updated Glacier Mansion documentation to point to the real router instead of absent historical files.",
+    "Extended elite-core CI to execute and validate a multi-specialist family-routing receipt."
+  ],
+  "verified_receipts": [
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@2546591a22a880443c4fd72eb8f7e57f2f781a7d manifests/apex_family_topology_recovery.v1.json"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@11120d4e4fae7634fa17a34442ccdf88d48b0602 manifests/apex_evidence_lake_inventory.v1.json"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@7107dd229cbede6d5c641d606a68e51f844a31e4 manifests/apex_top_unlock_packets.v1.json"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core glacier-mansion/router.py blob 8fa8fa98b5bd455f2a273c1540b332bbca56f063"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core bootup/bootup_with_vault.py blob 6f4f83af87387fd89eb25a30acd623055f40afe3"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core tests/test_glacier_mansion_router.py blob ab180ded894b2d91694faf12aa6d39a2f404a0d0"},
+    {"kind":"provider-status","reference":"Buildkite build 11 for c0df434af41fede3612b03fd0d7ca27ae940defb = failure; repaired rather than accepted"},
+    {"kind":"provider-status","reference":"Buildkite build 13 for 3dda3c12e911a2b8cde0af4124c2d04df892690f = pending at checkpoint creation"}
+  ],
+  "source_heads": [
+    {"repository":"GlacierEQ/AKOS","sha":"7107dd229cbede6d5c641d606a68e51f844a31e4","state":"family/evidence/unlock manifests written before checkpoint 0001"},
+    {"repository":"GlacierEQ/aspen-grove-core","sha":"3dda3c12e911a2b8cde0af4124c2d04df892690f","state":"family router + v2 boot repair + CI proof integration"}
+  ],
+  "family_topology_changes": [
+    "Aspen Grove is recovered as a nine-node family with GlacierEQ/aspen-grove-core as the current coordination/context routing head from live source evidence.",
+    "Glacier Mansion is restored as an executable routing/composition surface rather than documentation pointing at missing files.",
+    "Execution mesh, Pro-Code Double Helix, and FAM-CASEBRAIN relationships are preserved with head unresolved where current evidence does not establish one."
+  ],
+  "capability_gains": [
+    "deterministic family-head routing",
+    "multi-specialist composition plans",
+    "family route receipts bound to constellation bytes",
+    "fail-closed unknown-domain handling",
+    "truthful configured-vs-verified connector state",
+    "CI-executed family router proof path",
+    "provenance-aware current evidence-lake inventory"
+  ],
+  "capability_preserved": [
+    "all nine Aspen Grove nodes and their specialist roles",
+    "Aspen Unified v9 as runtime challenger/composer rather than replacement",
+    "Pro_Code and pro-code as distinct complementary assets",
+    "original uploaded/generated files unchanged",
+    "Operator project-direction authority and non-authority of machine routing labels"
+  ],
+  "remaining_failures": [
+    "Buildkite build 11 failed; direct logs are not exposed through the current GitHub connector and the Buildkite web build is not publicly readable through the available web path.",
+    "Buildkite build 13 for the repaired CI path was still pending when this checkpoint input was written.",
+    "Content hashes for current conversation archive assets remain uncomputed because the available local hashing execution path returned no usable result; file IDs and provider metadata are preserved.",
+    "FAM-CASEBRAIN and other estate families still require deeper source/history recovery before any durable head is recorded."
+  ],
+  "new_discoveries": [
+    "Current Aspen v2 constellation is materially ahead of its README/boot documentation: it already encodes nodes, routing edges, challenger/donor semantics, and current coordination route.",
+    "The documented Glacier Mansion implementation files were absent from current org code search.",
+    "Aspen boot was stale against v2 and would access constellation['groves'] even though live topology uses constellation['nodes'].",
+    "Existing elite-core CI uses unittest discovery, so pytest-style standalone functions would have been decorative proof unless converted or explicitly executed."
+  ],
+  "next_ranked_actions": [
+    "Close Buildkite build 13 to PASS or diagnose/repair the next concrete failure.",
+    "Recover FAM-CASEBRAIN member topology and any Operator-designated routing head from AEON-777/current case-system source.",
+    "Materialize/hash and inspect the highest-priority original-source/legal evidence assets while preserving originals.",
+    "Bind recovered family topology into the APEX estate capability graph v2 with family semantic-loss checks.",
+    "Reconcile Aspen root README/public contract drift to the live v2 constellation and restored router."
+  ],
+  "restart_cursor": "close-aspen-buildkite-13"
+}
