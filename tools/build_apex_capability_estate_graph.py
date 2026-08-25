@@ -11,6 +11,7 @@ from typing import Any
 from validate_apex_capability_evolution import validate_contract
 
 GRAPH_SCHEMA = "glaciereq.apex-capability-estate-graph.v2"
+TOPOLOGY_SCHEMA = "glaciereq.apex-family-topology-recovery.v1"
 SELECTION_MODE = "CURRENT_BEST_REVISABLE"
 
 
@@ -28,7 +29,116 @@ def load_contract(path: Path) -> dict[str, Any]:
     return payload
 
 
-def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
+def load_family_topology(path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"family topology root must be an object: {path}")
+    if payload.get("schema") != TOPOLOGY_SCHEMA:
+        raise ValueError(f"family topology schema must be {TOPOLOGY_SCHEMA}")
+    if payload.get("selection_mode") != SELECTION_MODE:
+        raise ValueError("family topology selection mode must remain CURRENT_BEST_REVISABLE")
+    families = payload.get("families")
+    if not isinstance(families, list):
+        raise ValueError("family topology families must be a list")
+    return payload
+
+
+def _normalized_recovered_member(value: Any, routing_head: str | None) -> dict[str, Any] | None:
+    if isinstance(value, str) and value:
+        return {"repository": value, "role": "MEMBER", "source": "recovery_manifest"}
+    if not isinstance(value, dict):
+        return None
+    repository = value.get("repository")
+    if not isinstance(repository, str) or not repository:
+        return None
+    role = str(value.get("role") or "MEMBER")
+    if routing_head and repository == routing_head:
+        role = "HEAD"
+    return {**value, "repository": repository, "role": role, "source": "recovery_manifest"}
+
+
+def merge_recovered_topology(
+    families: dict[str, dict[str, Any]],
+    topology: dict[str, Any] | None,
+) -> dict[str, dict[str, Any]]:
+    if topology is None:
+        return families
+
+    for recovered in topology.get("families", []):
+        if not isinstance(recovered, dict):
+            continue
+        family_id = recovered.get("family_id")
+        if not isinstance(family_id, str) or not family_id:
+            raise ValueError("recovered family is missing family_id")
+        routing_head = recovered.get("routing_head")
+        if routing_head is not None and not isinstance(routing_head, str):
+            raise ValueError(f"family {family_id} routing_head must be string or null")
+
+        family = families.setdefault(
+            family_id,
+            {
+                "head_repository": None,
+                "members": [],
+                "mastered_routing_capabilities": [],
+                "routable_capabilities": [],
+                "invocation_surfaces": [],
+            },
+        )
+        existing_head = family.get("head_repository")
+        if existing_head and routing_head and existing_head != routing_head:
+            raise ValueError(
+                f"family {family_id} head conflict between capability contracts "
+                f"({existing_head}) and recovered topology ({routing_head})"
+            )
+        if routing_head:
+            family["head_repository"] = routing_head
+
+        family["recovery_status"] = recovered.get("status")
+        family["head_semantics"] = recovered.get("head_semantics")
+        family["head_truth_privilege"] = recovered.get("head_truth_privilege", False)
+        family["source_evidence"] = recovered.get("source_evidence", recovered.get("routing_evidence", []))
+        family["recovery_note"] = recovered.get("note")
+        if "subfamily_heads" in recovered:
+            family["subfamily_heads"] = recovered.get("subfamily_heads", [])
+
+        by_repository = {
+            row.get("repository"): row
+            for row in family.get("members", [])
+            if isinstance(row, dict) and row.get("repository")
+        }
+        for value in recovered.get("members", []):
+            member = _normalized_recovered_member(value, routing_head)
+            if member is None:
+                continue
+            repository = member["repository"]
+            if repository in by_repository:
+                existing = by_repository[repository]
+                if member.get("role") == "HEAD":
+                    existing["role"] = "HEAD"
+                existing["recovery_metadata"] = {
+                    key: val
+                    for key, val in member.items()
+                    if key not in {"repository", "role", "source"}
+                }
+            else:
+                family.setdefault("members", []).append(member)
+                by_repository[repository] = member
+
+        if routing_head and routing_head not in by_repository:
+            head_member = {
+                "repository": routing_head,
+                "role": "HEAD",
+                "source": "recovery_manifest",
+            }
+            family.setdefault("members", []).append(head_member)
+
+    return families
+
+
+def build_graph(
+    contracts: list[dict[str, Any]],
+    recovered_topology: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     repositories: list[dict[str, Any]] = []
     capabilities: dict[str, dict[str, list[dict[str, Any]]]] = {}
     families: dict[str, dict[str, Any]] = {}
@@ -77,6 +187,7 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
                 "mastered_capabilities": routing.get("mastered_capabilities", []),
                 "routable_capabilities": routing.get("routable_capabilities", []),
                 "invocation_surfaces": routing.get("invocation_surfaces", []),
+                "source": "capability_contract",
             }
             family["members"].append(member)
             if routing["role"] == "HEAD":
@@ -115,6 +226,8 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
             if isinstance(capability, str) and capability:
                 node(capability)["targets"].append({"repository": repository, **target})
 
+    merge_recovered_topology(families, recovered_topology)
+
     normalized_capabilities = {
         capability: {
             key: sorted(rows, key=lambda row: (row.get("repository", ""), json.dumps(row, sort_keys=True)))
@@ -125,7 +238,10 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
 
     normalized_families: dict[str, Any] = {}
     for family_id, family in sorted(families.items()):
-        members = sorted(family["members"], key=lambda row: (row["role"] != "HEAD", row["repository"]))
+        members = sorted(
+            family.get("members", []),
+            key=lambda row: (row.get("role") != "HEAD", row.get("repository", "")),
+        )
         normalized_families[family_id] = {**family, "members": members}
 
     body = {
@@ -142,6 +258,7 @@ def build_graph(contracts: list[dict[str, Any]]) -> dict[str, Any]:
             "routing_privilege_does_not_create_capability_truth_privilege": True,
             "stable_family_ingress_is_compatible_with_revisable_head_implementation": True,
             "selection_is_capability_scoped_below_family_routing": True,
+            "recovered_family_topology_is_preserved_without_fabricating_heads": True,
             "selections_remain_challengeable": True,
             "capability_donors_are_preserved": True,
             "targets_remain_visible_until_realized_replaced_or_explicitly_retired": True,
@@ -210,11 +327,13 @@ def compare_graphs(previous: dict[str, Any], current: dict[str, Any]) -> dict[st
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("contracts", nargs="+", type=Path)
+    parser.add_argument("--family-topology", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--previous", type=Path)
     args = parser.parse_args()
 
-    graph = build_graph([load_contract(path) for path in args.contracts])
+    topology = load_family_topology(args.family_topology) if args.family_topology else None
+    graph = build_graph([load_contract(path) for path in args.contracts], topology)
     if args.previous:
         previous = json.loads(args.previous.read_text(encoding="utf-8"))
         graph["semantic_loss_check"] = compare_graphs(previous, graph)
