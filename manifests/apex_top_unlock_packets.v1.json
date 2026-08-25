@@ -2,70 +2,71 @@
   "schema": "glaciereq.apex-top-unlock-packets.v1",
   "campaign_id": "apex-max-progress-2026-08",
   "ranking_formula": "Forward Value = 40% Impact + 30% Durability + 20% Leverage + 10% Confidence",
+  "completed_or_advanced": [
+    {
+      "id": "restore-aspen-family-head-runtime",
+      "state": "IMPLEMENTED_SOURCE_VERIFIED_PROVIDER_PROOF_BLOCKED",
+      "source_head": "GlacierEQ/aspen-grove-core@3dda3c12e911a2b8cde0af4124c2d04df892690f",
+      "provider_evidence": "Buildkite was already failing from build 1 through the pre-change builds 5, 6, and 7; builds 11 and 13 also failed. Current private logs are unavailable through exposed connectors.",
+      "gains": ["v2 family router", "multi-specialist route receipt", "unittest proof integration", "truthful bootstrap connector state"]
+    },
+    {
+      "id": "reconcile-aspen-public-contract-drift",
+      "state": "IMPLEMENTED_SOURCE_VERIFIED_PROVIDER_PROOF_PENDING",
+      "source_head": "GlacierEQ/aspen-grove-core@a0ae8207b03175149f67fd957c5b810761894522",
+      "provider_evidence": "Buildkite build 14 pending at re-ranking time."
+    }
+  ],
   "packets": [
     {
       "rank": 1,
-      "id": "restore-aspen-family-head-runtime",
-      "forward_value": 96,
-      "impact": 95,
-      "durability": 95,
-      "leverage": 98,
-      "confidence": 95,
-      "target": "GlacierEQ/aspen-grove-core",
-      "problem_evidence": [
-        "Live v2 constellation uses nodes, but bootup_with_vault.py reads constellation['groves'].",
-        "Glacier Mansion README declares router implementation files that are absent from current org code search.",
-        "Aspen Core is the current coordination/context route for nine Grove nodes, so restoring the head unlocks an entire family."
-      ],
+      "id": "process-evidence-lake-provenance",
+      "forward_value": 95.0,
+      "impact": 94,
+      "durability": 98,
+      "leverage": 92,
+      "confidence": 96,
+      "target": "GlacierEQ/AKOS:manifests/apex_evidence_lake_inventory.v1.json",
       "execution": [
-        "Implement deterministic Glacier Mansion family router against ASPEN_GROVE_CONSTELLATION.json v2.",
-        "Add adversarial routing tests.",
-        "Repair bootup to use the v2 node model and stop equating configured credentials with verified connector health.",
-        "Update router documentation and current head readback."
+        "Materialize/hash the highest-priority original-source and forensic assets when an execution path is available.",
+        "Inspect archive manifests without modifying originals.",
+        "Bind original/derivative relationships, date coverage, and processing state.",
+        "Route evidence/legal sources through Aspen evidence/legal/case specialists."
       ],
-      "completion_test": "Router source + tests + repaired boot source exist on current main; combined status/readback inspected and any test failure repaired when observable."
+      "completion_test": "High-priority assets have content hashes, provenance class, original/derivative relationship, processing state, and specialist route."
     },
     {
       "rank": 2,
-      "id": "process-evidence-lake-provenance",
-      "forward_value": 93,
-      "impact": 90,
-      "durability": 97,
-      "leverage": 90,
-      "confidence": 98,
-      "target": "GlacierEQ/AKOS:manifests/apex_evidence_lake_inventory.v1.json",
-      "problem_evidence": [
-        "Current conversation contains 16 context/archive/document assets with uneven processing state.",
-        "Legal original-source, derivative, AI-export, forensic, and software archives must not be conflated."
-      ],
+      "id": "recover-casebrain-family",
+      "forward_value": 94.1,
+      "impact": 93,
+      "durability": 96,
+      "leverage": 95,
+      "confidence": 91,
+      "target": "GlacierEQ/AKOS:manifests/apex_family_topology_recovery.v1.json + GlacierEQ/AEON-777:BRAIN/contracts/CASEBRAIN_UNIFIED_CONTRACT.md",
       "execution": [
-        "Hash/materialize assets when runtime permits.",
-        "Inspect archive manifests without modifying originals.",
-        "Link original/derivative relationships and processing state.",
-        "Route evidence/legal assets through Aspen evidence/legal/case specialists."
+        "Read current CASEBRAIN contract and linked current repositories.",
+        "Recover members, specialist roles, interfaces, and any Operator-designated routing head from source/history evidence.",
+        "Preserve unresolved head state when evidence is insufficient."
       ],
-      "completion_test": "Every high-priority asset has content hash, class, provenance, original/derivative relationship, processing status, and next route."
+      "completion_test": "FAM-CASEBRAIN has sourced members, roles, interfaces, head status, and unresolved gaps in the recovery manifest."
     },
     {
       "rank": 3,
-      "id": "reconcile-aspen-public-contract-drift",
-      "forward_value": 91,
-      "impact": 88,
-      "durability": 92,
-      "leverage": 92,
-      "confidence": 99,
-      "target": "GlacierEQ/aspen-grove-core:README.md + Glacier Mansion docs/contracts",
-      "problem_evidence": [
-        "Current README still describes retired v1/governance/sovereign-root semantics while the machine constellation is v2 and explicitly Operator-directed with descriptive machine topology.",
-        "Stale public language can misroute agents even when the machine contract is corrected."
-      ],
+      "id": "bind-families-to-estate-graph",
+      "forward_value": 93.7,
+      "impact": 90,
+      "durability": 97,
+      "leverage": 94,
+      "confidence": 98,
+      "target": "GlacierEQ/AKOS:tools/build_apex_capability_estate_graph.py + family topology source manifest",
       "execution": [
-        "Align README with v2 constellation and family-head routing semantics.",
-        "Preserve specialist roles and current coordination-head behavior.",
-        "Remove references to nonexistent router source files after real router is restored."
+        "Feed recovered family topology into the estate graph without duplicating capability contracts.",
+        "Emit heads/members alongside capability selections.",
+        "Extend semantic-loss checks for lost family/member/head routing state."
       ],
-      "completion_test": "README references v2/current router surfaces and contains no active v1 coordination contract dependency."
+      "completion_test": "Estate graph readback contains recovered families and tests detect lost head/member topology."
     }
   ],
-  "selected_for_immediate_execution": "restore-aspen-family-head-runtime"
+  "selected_for_immediate_execution": "process-evidence-lake-provenance"
 }
