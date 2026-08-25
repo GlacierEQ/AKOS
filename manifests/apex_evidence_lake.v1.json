@@ -1,0 +1,92 @@
+{
+  "schema": "glaciereq.apex-evidence-lake.v1",
+  "inventory_state": "PHASE1_RECONCILED",
+  "as_of": "2026-08-24T15:49:00-10:00",
+  "principles": {
+    "preserve_originals": true,
+    "derivatives_do_not_replace_sources": true,
+    "duplicate_derivatives_are_not_independent_corroboration": true,
+    "provenance_required": true,
+    "uninspected_sources_remain_visible": true
+  },
+  "surfaces": {
+    "github": {
+      "state": "CONNECTED_READ_WRITE",
+      "primary_control_repository": "GlacierEQ/AKOS",
+      "durable_evidence_lanes": [
+        "runs/read_only",
+        "ledger",
+        "receipts",
+        "manifests",
+        "checkpoints"
+      ]
+    },
+    "google_drive": {
+      "state": "CONNECTED_READ",
+      "root": {
+        "id": "1HS4LIOR74c0Fj4ozH7C5EmFw-Nr2Liza",
+        "name": "00_CASE_CONTROL_CENTER"
+      },
+      "observed_children": [
+        {"id": "1hjvWllvuNUVirpC7z6ONNNvQe9jZzQwG", "name": "00_START_HERE"},
+        {"id": "1CRkvzfb7LrecnYK3U_wjOw41HFmKVMb6", "name": "01_ACTIVE_CASE"},
+        {"id": "1QmnePQsycAW93q57gWfOP0P9yxl9HnAJ", "name": "02_EVIDENCE_ORIGINALS"},
+        {"id": "1n3M8fz-JmcjlpofXQevnc0I1EyRbdfJb", "name": "03_WORKING_DOCUMENTS"},
+        {"id": "19JCrVysHsQyust7H52NNblbutAJnpiGC", "name": "04_SYSTEMS_AND_PROJECTS"},
+        {"id": "1E3djcv3E0J2aOu5Qpc9LJsORxCnIp0QC", "name": "05_BUSINESS_HICLASS"},
+        {"id": "1Ex1ou-LAbgBdOyKnsgjn0Bfl8qm_UKbW", "name": "06_ARCHIVE"},
+        {"id": "1eUUUEcdrlS8v64iEug0vmNse1-9qVhdm", "name": "07_PERSONAL_AND_OPS"},
+        {"id": "1zjOi5IDCZ8kP362NPP5-ZN5E4OMIij2B", "name": "10_FORENSIC_QUARANTINE__BLACK_FLAG"},
+        {"id": "1fR5rWu3C7h8v9IUXht0CpXgBgdEoAaYt", "name": "99_REVIEW_QUARANTINE"},
+        {"id": "1fIYeQsuqZeC6gBA0yUz4qkc6f7AsVmXt", "name": "OMNI_PROJECT_FORWARD_ZENITH_Kekoa_1FDV-23-0001009"}
+      ],
+      "deep_inventory_state": "PENDING"
+    },
+    "dropbox": {
+      "state": "CONNECTED_READ",
+      "root_mounts": [
+        {"file_id": "id:Y9nAiJXSq-oAAAAAAAAACw", "path": "ns:14898860723//Cyber.lazer.mermicor team folder", "display": "/Cyber.lazer.mermicor team folder"},
+        {"file_id": "id:Y9nAiJXSq-oAAAAAAAAADQ", "path": "ns:14898860723//Google takeout", "display": "/Google takeout"},
+        {"file_id": "id:Y9nAiJXSq-oAAAAAAAAACA", "path": "ns:14898860723//Cherry Chan", "display": "/Cherry Chan"}
+      ],
+      "google_takeout_immediate_children": 0,
+      "deep_inventory_state": "PENDING"
+    },
+    "conversation_files": {
+      "state": "METADATA_RECONCILED",
+      "materialization_limit_bytes": 104857600,
+      "archive_entry_scan_state": "BLOCKED_WORKING_RUNTIME_EXECUTION",
+      "files": [
+        {"file_id": "file_00000000a3f481fda8510e704ed83907", "name": "Pasted text(20260818-104243).txt", "size_bytes": 15024, "kind": "text", "state": "AVAILABLE"},
+        {"file_id": "file_000000000f0081fd8436538ba4a73f1d", "name": "HYDRA-ACCOUNTABILITY-PLANE-v0.1.zip", "size_bytes": 30090, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_000000009ca081fda8c52276e81089f0", "name": "grok-aspen-memory-bridge.zip", "size_bytes": 30414, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_0000000078d081fd8ecfa540caf68ef4", "name": "onedrive_forensic_phase1_20260731.zip", "size_bytes": 22303, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_00000000829c81fda88041f653814569", "name": "AIONIC_STORY_VAULT_2026-07-19.zip", "size_bytes": 308118, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_00000000dc4881fd992d066d6aac06eb", "name": "InputAssistant.framework.zip", "size_bytes": 1904718, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_00000000b94c81fd98a194570aa0f58e", "name": "OMNI_FUSION_IPHONE_AGENT_v4.0.0-r1.zip", "size_bytes": 2899776, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_00000000df2881fd99af986aaf6f799f", "name": "CATACLYSM_COMPLETE_ACTOR_COMPILE_V0_2_2026-07-27.zip", "size_bytes": 256744, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED"},
+        {"file_id": "file_00000000210481fdb5f4689c437dcc06", "name": "2625331331-combined-combined.pdf", "size_bytes": 31599954, "kind": "legal_record_compilation", "page_count": 319, "state": "PARSED_AND_RAW_MATERIALIZED", "access": "PRIVATE_RESTRICTED"},
+        {"file_id": "file_000000001e6081fd98ea8e504bdd37f0", "name": "1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip", "size_bytes": 69445119, "kind": "archive", "declared_role": "ORIGINAL_SOURCE_ARCHIVE_BY_FILENAME", "state": "RAW_MATERIALIZED_UNINSPECTED", "access": "PRIVATE_RESTRICTED"},
+        {"file_id": "file_00000000e41481fdaef07cc1ed0d51cb", "name": "e4e99619-1668-45c3-af6c-579689dab341_Export-2f7f647f-ad13-4ace-b79b-77a71b65332e.zip", "size_bytes": 204817777, "kind": "archive", "state": "MATERIALIZATION_BLOCKED_SIZE_LIMIT"},
+        {"file_id": "file_0000000025c881fda1f37b4b5b909b13", "name": "GOD_LEVEL_MOTIONS_RECOVERY_2024_2025_2026-08-05.zip", "size_bytes": 28770118, "kind": "archive", "state": "RAW_MATERIALIZED_UNINSPECTED", "access": "PRIVATE_RESTRICTED"},
+        {"file_id": "file_00000000a26081fdbf9100301dc7eb78", "name": "EXHIBIT_20260701_03_1FDV_23_0001009_MASTER_STRATEGIC_FANO_97b9198e.zip", "size_bytes": 183613700, "kind": "archive", "state": "MATERIALIZATION_BLOCKED_SIZE_LIMIT", "access": "PRIVATE_RESTRICTED"},
+        {"file_id": "file_00000000184481fdb11c9a55cae5f091", "name": "Grok.zip", "size_bytes": 352903418, "kind": "archive", "state": "MATERIALIZATION_BLOCKED_SIZE_LIMIT"},
+        {"file_id": "file_00000000c49881fd8c298565a4749e2e", "name": "Archive watch audio.zip", "size_bytes": 379261810, "kind": "archive", "state": "MATERIALIZATION_BLOCKED_SIZE_LIMIT"},
+        {"file_id": "file_000000001d7481fdb4585e32f0dd4ff6", "name": "Chatgpt export 3.zip", "size_bytes": 386245279, "kind": "archive", "state": "MATERIALIZATION_BLOCKED_SIZE_LIMIT"}
+      ]
+    }
+  },
+  "unresolved_dependencies": [
+    "Deep recursive Google Drive inventory has not yet been executed.",
+    "Deep recursive Dropbox inventory has not yet been executed.",
+    "Archive entry listing and SHA-256 hashing are blocked because the working execution runtime failed after materialization; file identities and exact byte sizes remain preserved.",
+    "Large conversation archives above 100 MiB require an alternate byte-preserving inspection path."
+  ],
+  "next_processing_priority": [
+    "Index 02_EVIDENCE_ORIGINALS and 01_ACTIVE_CASE without moving sources.",
+    "Inspect the 1FDV original-source archive through an archive-capable runtime while preserving source bytes.",
+    "Compare parsed court compilation against original-source archive and other collected versions at byte/page level.",
+    "Inventory Dropbox evidence-bearing mounts and version history before any organization mutation.",
+    "Create derivative/index lineage records as sources are processed."
+  ]
+}
