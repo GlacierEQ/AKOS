@@ -62,7 +62,7 @@
     },
     {
       "family_id": "aspen-grove",
-      "status": "RECOVERED_CURRENT_SOURCE",
+      "status": "RECOVERED_CURRENT_SOURCE_HEAD_RUNTIME_RESTORED",
       "routing_head": "GlacierEQ/aspen-grove-core",
       "head_semantics": "CURRENT_COORDINATION_CONTEXT_AND_INTER_GROVE_ROUTER",
       "head_truth_privilege": false,
@@ -79,9 +79,58 @@
       ],
       "routing_evidence": [
         "GlacierEQ/aspen-grove-core:ASPEN_GROVE_CONSTELLATION.json@96c80a23baf5892a6d8f2fe0fc440bac058c70bb",
-        "GlacierEQ/aspen-grove-core:README.md@e2f13742acff3733ff8c277fc62005f3857fd563",
-        "GlacierEQ/aspen-grove-core:glacier-mansion/README.md@9b56c517810bf29eda3022528c6aa756508c914c"
-      ]
+        "GlacierEQ/aspen-grove-core:glacier-mansion/router.py@8fa8fa98b5bd455f2a273c1540b332bbca56f063",
+        "GlacierEQ/aspen-grove-core:README.md@6f75d775e254704115ad47f5d71af7acda285c7c"
+      ],
+      "verification_plane": "SOURCE_RESTORED_BUILDKITE_PREEXISTING_RED"
+    },
+    {
+      "family_id": "FAM-CASEBRAIN",
+      "status": "RECOVERED_CURRENT_SOURCE",
+      "routing_head": "GlacierEQ/AEON-777",
+      "head_semantics": "CASEBRAIN_SOURCE_LINKED_INTELLIGENCE_CONTROL_AND_ROUTING_ROOT",
+      "head_truth_privilege": false,
+      "head_evidence": [
+        "GlacierEQ/AEON-777:BRAIN/README.md@b665808710cbf567995c0d7f1b1c3146cce8afee",
+        "GlacierEQ/AEON-777:BRAIN/UNIFIED_CASE_BRAIN_COMPLETE.md@fa7f585ce37c1212b7eeec3141af001a31997c16",
+        "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/README.md@b7693aa6ac0eb3b1973104b55144089eff1e0ab3"
+      ],
+      "repository_members": [
+        {"repository":"GlacierEQ/AEON-777","role":"CASEBRAIN_SOURCE_LINKED_INTELLIGENCE_CONTROL_ROOT"},
+        {"repository":"GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009","role":"CASE_CONTEXT_SPECIALIST"},
+        {"repository":"GlacierEQ/ECHO","role":"SOURCE_LINKED_EXECUTION_HANDOFF_AND_PACKAGE_ASSEMBLY_PEER"}
+      ],
+      "resource_specialists": [
+        {"system":"original evidence bytes and official/certified court records","role":"FACTUAL_AUTHENTICITY_SOURCE","status":"SOURCE_DEPENDENT"},
+        {"system":"Box","role":"LEGAL_EVIDENCE_AND_ACTOR_PROOFBOOK_STORE","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Notion","role":"HUMAN_COMMAND_PLANE","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Google Drive","role":"READABLE_STRUCTURED_LEGAL_DOCUMENT_MIRROR","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Dropbox","role":"RAW_FORENSIC_MIRROR_AND_RECOVERY_SOURCE","status":"DEGRADED_AT_2026_07_28_BINDING"},
+        {"system":"ClickUp","role":"EXECUTION_QUEUE","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Gmail","role":"SOURCE_AND_AUTOMATION_MAIL_SURFACE","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Supabase","role":"APEX_LEDGER_AND_ROUTE_RUNTIME","status":"HEALTHY_AT_2026_07_28_BINDING"},
+        {"system":"Smithery","role":"ALTERNATE_ROUTE_FABRIC","status":"AUTHORIZED_DYNAMIC_AT_2026_07_28_BINDING"},
+        {"system":"memory systems","role":"REDACTED_SUMMARIES_AND_POINTERS_ONLY","status":"NOT_SOLE_EVIDENTIARY_SOURCE"}
+      ],
+      "routing_invariants": [
+        "Original evidence and official/certified records outrank derived summaries for factual authenticity.",
+        "AEON-777 routes CASEBRAIN schemas, manifests, source pointers, graph structure, connector contracts, and non-sensitive work product.",
+        "ECHO receives source-linked recommendations for strongest coherent package assembly and execution handoff.",
+        "Connector receipts verify only the proposition actually observed; they do not become substantive completion claims.",
+        "Degraded routes remain degraded and are not reported as complete."
+      ],
+      "current_binding_evidence": "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/CONNECTED_RESOURCE_BINDINGS_V1.json@aacbe6a7888b562d552d746ea28bbd4819fb547b",
+      "stale_dependency_detected": {
+        "repository":"GlacierEQ/AKOS",
+        "declared_path":"GlacierEQ/AEON-777@df519315759c077e32de64869998d0d5983af5d4:BRAIN/contracts/CASEBRAIN_UNIFIED_CONTRACT.md",
+        "status":"MISSING_AT_DECLARED_PATH_AND_REF",
+        "current_replacement_surfaces":[
+          "GlacierEQ/AEON-777:BRAIN/README.md",
+          "GlacierEQ/AEON-777:BRAIN/UNIFIED_CASE_BRAIN_COMPLETE.md",
+          "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/README.md",
+          "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/CONNECTED_RESOURCE_BINDINGS_V1.json"
+        ]
+      }
     },
     {
       "family_id": "glaciereq-execution-mesh",
@@ -99,21 +148,13 @@
         {"repository":"GlacierEQ/pro-code","role":"EXECUTABLE_ENGINEERING"}
       ],
       "preservation_rule": "Keep the pair distinct; complementary responsibility is evidence of composition value, not duplication."
-    },
-    {
-      "family_id": "FAM-CASEBRAIN",
-      "status": "DECLARED_FAMILY_ID_RELATIONSHIP_INCOMPLETE",
-      "routing_head": null,
-      "declared_by": "GlacierEQ/AKOS:AKOS_MANIFEST.yaml",
-      "related_source": "GlacierEQ/AEON-777:BRAIN/contracts/CASEBRAIN_UNIFIED_CONTRACT.md",
-      "note": "Family identifier and dependency are current source facts; member topology and durable head remain unresolved and must be recovered before mutation."
     }
   ],
   "next_recovery_targets": [
-    "FAM-CASEBRAIN current member graph and Operator-designated head evidence",
-    "remaining FAM-SPACEX specialist capability and receipt surfaces",
-    "Pro-xAI and Pro-Colossus executable routing surfaces",
-    "Pro-Code Double Helix routing ingress if a durable head exists",
-    "execution-mesh head/coordinator relationships beyond descriptive composition"
+    "Repair AKOS stale FAM-CASEBRAIN dependency pointer to current AEON-777 contract surfaces.",
+    "Remaining FAM-SPACEX specialist capability and receipt surfaces.",
+    "Pro-xAI and Pro-Colossus executable routing surfaces.",
+    "Pro-Code Double Helix routing ingress if a durable head exists.",
+    "Execution-mesh head/coordinator relationships beyond descriptive composition."
   ]
 }
