@@ -1,69 +1,83 @@
 {
-  "objective": "Execute the prior five max-progress actions: recover families, wire a real family head, inventory evidence/data, rank the top unlocks, and execute the strongest packet end to end.",
+  "objective": "Execute and reconcile the five max-progress actions: recover real families, wire heads, map the evidence/data lake, rank the top dependency unlocks, and execute the strongest feasible packet end to end.",
   "priority": "P1",
   "completed_changes": [
-    "Recovered and persisted current family topology evidence, including a fully sourced Aspen Grove family and unresolved-but-preserved execution-mesh, Pro-Code Double Helix, and FAM-CASEBRAIN relationships.",
-    "Created provenance-aware inventory for the 16 current conversation/context/archive/document assets without mutating originals.",
-    "Ranked the top three dependency-unlocking implementation packets and selected Aspen family-head runtime restoration.",
-    "Restored an executable Glacier Mansion router bound to the live Aspen v2 constellation.",
-    "Added family-router adversarial tests, then repaired them to run under the repository's actual unittest discovery harness.",
-    "Repaired Aspen bootstrap to consume the v2 nodes model and to distinguish configured credentials from verified connector health.",
-    "Updated Glacier Mansion documentation to point to the real router instead of absent historical files.",
-    "Extended elite-core CI to execute and validate a multi-specialist family-routing receipt."
+    "Preserved the prior Aspen Grove recovery and executable Glacier Mansion family-router work already present in checkpoint 0001.",
+    "Reconciled existing AKOS family manifests instead of creating a competing registry: FAM-AKOS now records GlacierEQ/AKOS as current routing head; FAM-SPACEX records GlacierEQ/spacex-mission-control; FAM-XAI-COLOSSUS records GlacierEQ/Pro-xAI with GlacierEQ/Pro-Colossus as infrastructure subhead.",
+    "Built FAM-SPACEX head-routing contract and deterministic specialist-receipt composer in GlacierEQ/spacex-mission-control.",
+    "Added adversarial SpaceX family-routing tests including tamper rejection, unregistered-member rejection, member-identity preservation, and no head capability-truth privilege.",
+    "Repaired the SpaceX composer after the adversarial test exposed an alternate-call-path invariant gap; routing invariants are now enforced both on file load and at runtime composition boundaries.",
+    "Verified exact SpaceX family-head source head 83b415125c49926a7b27df418e7fcd6f6e167ab9 through GitHub Actions CI run 32799828553 and Public Mission Ops Truth Gate run 32799827840, both success.",
+    "Expanded the existing family topology recovery manifest with sourced AKOS, SpaceX, and xAI/Colossus head relationships while preserving unresolved execution-mesh, Pro-Code Double Helix, and FAM-CASEBRAIN head state.",
+    "Reconciled the existing evidence-lake inventory with all current conversation file identities and exact byte sizes, Google Drive 00_CASE_CONTROL_CENTER root/control folders, and Dropbox root mounts.",
+    "Detected a duplicate evidence-lake manifest created during live version drift, merged its unique information into manifests/apex_evidence_lake_inventory.v1.json, then deleted the duplicate.",
+    "Re-ranked the existing apex_top_unlock_packets.v1.json with the mandated Forward Value formula; estate-graph binding is now the highest-value next packet."
   ],
   "verified_receipts": [
-    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@2546591a22a880443c4fd72eb8f7e57f2f781a7d manifests/apex_family_topology_recovery.v1.json"},
-    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@11120d4e4fae7634fa17a34442ccdf88d48b0602 manifests/apex_evidence_lake_inventory.v1.json"},
-    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@7107dd229cbede6d5c641d606a68e51f844a31e4 manifests/apex_top_unlock_packets.v1.json"},
-    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core glacier-mansion/router.py blob 8fa8fa98b5bd455f2a273c1540b332bbca56f063"},
-    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core bootup/bootup_with_vault.py blob 6f4f83af87387fd89eb25a30acd623055f40afe3"},
-    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core tests/test_glacier_mansion_router.py blob ab180ded894b2d91694faf12aa6d39a2f404a0d0"},
-    {"kind":"provider-status","reference":"Buildkite build 11 for c0df434af41fede3612b03fd0d7ca27ae940defb = failure; repaired rather than accepted"},
-    {"kind":"provider-status","reference":"Buildkite build 13 for 3dda3c12e911a2b8cde0af4124c2d04df892690f = pending at checkpoint creation"}
+    {"kind":"github-main-readback","reference":"GlacierEQ/spacex-mission-control machine/family-routing.json created at ef92d56ffb10f9049bbd27ab3cd3bffee81611bf"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/spacex-mission-control scripts/compose_family_receipts.py hardened at 83b415125c49926a7b27df418e7fcd6f6e167ab9"},
+    {"kind":"github-actions","reference":"GlacierEQ/spacex-mission-control CI run 32799828553 success on 83b415125c49926a7b27df418e7fcd6f6e167ab9"},
+    {"kind":"github-actions","reference":"GlacierEQ/spacex-mission-control Public Mission Ops Truth Gate run 32799827840 success on 83b415125c49926a7b27df418e7fcd6f6e167ab9"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS FAM-SPACEX reconciled at 530f8aa2abf2bc21537bb00d967aa54b72994a28"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS FAM-XAI-COLOSSUS reconciled at 03f20839e56304ed6817308fa72d3c77d758096e"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS FAM-AKOS reconciled at 6e5e7eb9a77b3b55d2604a4e2c4c2d97bc6f2448"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS apex_evidence_lake_inventory.v1.json reconciled at 0c0486a10b8660ce40a8aa68a4f2eb699bc38746"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS duplicate apex_evidence_lake.v1.json removed at a2aaed29b8b6a08a6bd6b508020e4010c0d18f25"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS apex_family_topology_recovery.v1.json reconciled at c46b0095ac673c2d4a5f0c654070a8422b5250bc"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS apex_top_unlock_packets.v1.json reranked at 971bcdc149ec7a9f0088052f83820a8527c45d05"}
   ],
   "source_heads": [
-    {"repository":"GlacierEQ/AKOS","sha":"7107dd229cbede6d5c641d606a68e51f844a31e4","state":"family/evidence/unlock manifests written before checkpoint 0001"},
-    {"repository":"GlacierEQ/aspen-grove-core","sha":"3dda3c12e911a2b8cde0af4124c2d04df892690f","state":"family router + v2 boot repair + CI proof integration"}
+    {"repository":"GlacierEQ/AKOS","sha":"971bcdc149ec7a9f0088052f83820a8527c45d05","state":"family topology, evidence inventory, and unlock queue reconciled before checkpoint update"},
+    {"repository":"GlacierEQ/spacex-mission-control","sha":"83b415125c49926a7b27df418e7fcd6f6e167ab9","state":"verified SpaceX family routing/composition head"},
+    {"repository":"GlacierEQ/aspen-grove-core","sha":"3dda3c12e911a2b8cde0af4124c2d04df892690f","state":"prior preserved Aspen family-router implementation"}
   ],
   "family_topology_changes": [
-    "Aspen Grove is recovered as a nine-node family with GlacierEQ/aspen-grove-core as the current coordination/context routing head from live source evidence.",
-    "Glacier Mansion is restored as an executable routing/composition surface rather than documentation pointing at missing files.",
-    "Execution mesh, Pro-Code Double Helix, and FAM-CASEBRAIN relationships are preserved with head unresolved where current evidence does not establish one."
+    "Aspen Grove prior recovery remains preserved with GlacierEQ/aspen-grove-core as current coordination/context routing head.",
+    "FAM-AKOS now has sourced current routing head GlacierEQ/AKOS.",
+    "FAM-SPACEX now has sourced and executable current routing head GlacierEQ/spacex-mission-control with four receipt-wired specialists.",
+    "FAM-XAI-COLOSSUS now has source-declared strategic head GlacierEQ/Pro-xAI and infrastructure subhead GlacierEQ/Pro-Colossus.",
+    "FAM-CASEBRAIN, execution mesh, and Pro-Code Double Helix remain explicitly unresolved where durable head evidence is insufficient."
   ],
   "capability_gains": [
-    "deterministic family-head routing",
-    "multi-specialist composition plans",
-    "family route receipts bound to constellation bytes",
-    "fail-closed unknown-domain handling",
-    "truthful configured-vs-verified connector state",
-    "CI-executed family router proof path",
-    "provenance-aware current evidence-lake inventory"
+    "verified SpaceX family-head receipt composition",
+    "specialist receipt tamper detection",
+    "runtime family-head privilege enforcement",
+    "multi-family sourced topology recovery",
+    "Google Drive control-root inventory",
+    "Dropbox root-mount inventory",
+    "exact byte-size inventory for current conversation assets",
+    "duplicate durable-artifact reconciliation",
+    "fresh dependency-unlock ranking"
   ],
   "capability_preserved": [
-    "all nine Aspen Grove nodes and their specialist roles",
-    "Aspen Unified v9 as runtime challenger/composer rather than replacement",
+    "all prior Aspen family recovery gains",
+    "CURRENT_BEST_REVISABLE capability selection",
+    "specialist mastery beneath family heads",
+    "challenger and donor preservation semantics",
     "Pro_Code and pro-code as distinct complementary assets",
-    "original uploaded/generated files unchanged",
-    "Operator project-direction authority and non-authority of machine routing labels"
+    "original conversation/cloud sources unchanged",
+    "unresolved head state where evidence is insufficient"
   ],
   "remaining_failures": [
-    "Buildkite build 11 failed; direct logs are not exposed through the current GitHub connector and the Buildkite web build is not publicly readable through the available web path.",
-    "Buildkite build 13 for the repaired CI path was still pending when this checkpoint input was written.",
-    "Content hashes for current conversation archive assets remain uncomputed because the available local hashing execution path returned no usable result; file IDs and provider metadata are preserved.",
-    "FAM-CASEBRAIN and other estate families still require deeper source/history recovery before any durable head is recorded."
+    "Working container shell and Python execution paths returned ClientError after file materialization, so SHA-256 hashing and archive-entry scans remain blocked; no hashes were invented.",
+    "Conversation archives above 100 MiB cannot be materialized through the current Files limit, though exact provider byte sizes are recorded.",
+    "Google Drive and Dropbox have only been inventoried at control/root levels; deep provenance traversal remains pending.",
+    "FAM-CASEBRAIN still requires current source/history recovery before any durable head is recorded.",
+    "SpaceX family routing currently composes four verified specialist receipts; remaining FAM-SPACEX members require capability discovery and routing integration."
   ],
   "new_discoveries": [
-    "Current Aspen v2 constellation is materially ahead of its README/boot documentation: it already encodes nodes, routing edges, challenger/donor semantics, and current coordination route.",
-    "The documented Glacier Mansion implementation files were absent from current org code search.",
-    "Aspen boot was stale against v2 and would access constellation['groves'] even though live topology uses constellation['nodes'].",
-    "Existing elite-core CI uses unittest discovery, so pytest-style standalone functions would have been decorative proof unless converted or explicitly executed."
+    "The live AKOS campaign had advanced beyond the earlier snapshot and already contained canonical topology/evidence/unlock/checkpoint artifacts; the turn reconciled into them rather than preserving parallel copies.",
+    "spacex-mission-control already contains a cross-domain fusion engine, telemetry aggregation, and mission orchestration, supporting its current family-head routing role.",
+    "Pro-xAI explicitly declares itself the master ecosystem hub, while Pro-Colossus declares itself the Colossus flagship/registry and identifies Pro-xAI as parent strategic hub.",
+    "Google Drive My Drive currently routes through a single 00_CASE_CONTROL_CENTER root with explicit evidence-original, active-case, quarantine, archive, and project lanes.",
+    "Dropbox root currently exposes three mounted roots; Google takeout has no immediate children in the observed listing."
   ],
   "next_ranked_actions": [
-    "Close Buildkite build 13 to PASS or diagnose/repair the next concrete failure.",
-    "Recover FAM-CASEBRAIN member topology and any Operator-designated routing head from AEON-777/current case-system source.",
-    "Materialize/hash and inspect the highest-priority original-source/legal evidence assets while preserving originals.",
-    "Bind recovered family topology into the APEX estate capability graph v2 with family semantic-loss checks.",
-    "Reconcile Aspen root README/public contract drift to the live v2 constellation and restored router."
+    "Bind recovered family topology into the APEX estate capability graph v2 and semantic-loss tests.",
+    "Deepen evidence provenance using provider-native Google Drive and Dropbox identities/revisions while local hashing remains blocked.",
+    "Recover FAM-CASEBRAIN member topology and any sourced routing head from AEON-777/current case-system source.",
+    "Expand the SpaceX routing head from four receipt-wired specialists to the remaining sourced FAM-SPACEX members.",
+    "Build xAI/Colossus executable head-to-subhead receipt routing around Pro-xAI and Pro-Colossus."
   ],
-  "restart_cursor": "close-aspen-buildkite-13"
+  "restart_cursor": "bind-recovered-families-to-estate-graph"
 }
