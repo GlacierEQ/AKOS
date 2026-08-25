@@ -1,0 +1,74 @@
+{
+  "objective": "Complete RECONCILE_BUILD by preserving all five executed actions, separating Aspen source gains from the pre-existing Buildkite verification-plane failure, advancing evidence provenance, and leaving an exact next cursor.",
+  "priority": "P1",
+  "completed_changes": [
+    "Confirmed Aspen Buildkite failure predates this packet: observed builds 1, 5, 6, and 7 were already red before the new router work; builds 11, 13, and 14 are also red.",
+    "Restored and read back the Aspen v2 Glacier Mansion router and v2 family bootstrap.",
+    "Converted family-router tests to the repository's actual unittest discovery harness and added the router proof to elite-core CI.",
+    "Reconciled Aspen root README to the live v2 family topology and executable router while retaining links to every current specialist and wider execution-mesh peer.",
+    "Updated the active unlock ranking after Aspen source restoration and public-contract reconciliation.",
+    "Advanced campaign machine state from READY_FOR_FAMILY_TOPOLOGY_RECOVERY to READY_FOR_EVIDENCE_PROVENANCE_PROCESSING.",
+    "Materialized the three highest-priority evidence/provenance assets and persisted exact byte sizes/paths; hashing remains blocked by execution-runtime ClientError."
+  ],
+  "verified_receipts": [
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core glacier-mansion/router.py blob 8fa8fa98b5bd455f2a273c1540b332bbca56f063"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core bootup/bootup_with_vault.py blob 6f4f83af87387fd89eb25a30acd623055f40afe3"},
+    {"kind":"github-main-readback","reference":"GlacierEQ/aspen-grove-core README.md blob 6f75d775e254704115ad47f5d71af7acda285c7c"},
+    {"kind":"provider-status-history","reference":"Buildkite aspen-grove-core build 1 on 48e30f94f9e507d50b542c78380a13b5a583dd14 = failure"},
+    {"kind":"provider-status-history","reference":"Buildkite builds 5/6/7 on 8115efdf8158b0ea6ec92d8a78d7c8f1a3b7918b / 0a69bfc446a3e6c2f977740666e46782b6c9c070 / c0070a3619f6ffd7bdad1991e1c09aae94a9bc46 = failure"},
+    {"kind":"provider-status-history","reference":"Buildkite builds 11/13/14 on c0df434af41fede3612b03fd0d7ca27ae940defb / 3dda3c12e911a2b8cde0af4124c2d04df892690f / a0ae8207b03175149f67fd957c5b810761894522 = failure"},
+    {"kind":"files-materialize","reference":"1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip -> /mnt/data/apex-evidence-provenance/1FDV-23-0001009_ORIGINAL_SOURCE_ARCHIVE_2026-07-21.zip, 69445119 bytes"},
+    {"kind":"files-materialize","reference":"2625331331-combined-combined.pdf -> /mnt/data/apex-evidence-provenance/2625331331-combined-combined.pdf, 31599954 bytes"},
+    {"kind":"files-materialize","reference":"onedrive_forensic_phase1_20260731.zip -> /mnt/data/apex-evidence-provenance/onedrive_forensic_phase1_20260731.zip, 22303 bytes"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@80010c6c8f98c51f6dde9ab04f80ddb60b9dc02b re-ranked unlock manifest"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@65fea43d58622a4ea5625401d6057fc141a89bea advanced campaign cursor"},
+    {"kind":"github-main-write","reference":"GlacierEQ/AKOS@0641e2d1d24e273bcc48a1a0f30ae934c89129c5 advanced evidence inventory"}
+  ],
+  "source_heads": [
+    {"repository":"GlacierEQ/aspen-grove-core","sha":"a0ae8207b03175149f67fd957c5b810761894522","state":"v2 family router/bootstrap/CI integration plus reconciled README; provider Buildkite remains red on a pre-existing red pipeline"},
+    {"repository":"GlacierEQ/AKOS","sha":"0641e2d1d24e273bcc48a1a0f30ae934c89129c5","state":"family topology, evidence inventory, unlock ranking, and campaign cursor advanced before checkpoint 0002"}
+  ],
+  "family_topology_changes": [
+    "Aspen Grove family is durably recovered with aspen-grove-core as the source-established current coordination/routing head and eight specialist/challenger members beneath it.",
+    "The head now has an actual family-routing implementation bound directly to the live v2 constellation rather than only documentation.",
+    "FAM-CASEBRAIN, Pro-Code Double Helix, and execution-mesh relationships remain preserved without invented heads where current source is incomplete."
+  ],
+  "capability_gains": [
+    "Aspen deterministic family routing and multi-specialist composition",
+    "route receipts bound to constellation bytes",
+    "fail-closed unknown-domain behavior",
+    "v2 family bootstrap",
+    "configured-vs-verified connector truth separation",
+    "source-controlled family-router unittest and CI proof path",
+    "materialized priority evidence sources with exact byte metadata",
+    "current machine restart cursor and re-ranked unlock queue"
+  ],
+  "capability_preserved": [
+    "all current Aspen specialist identities and routing edges",
+    "Aspen Unified v9 challenger/composer role",
+    "Pro_Code and pro-code distinct complementary roles",
+    "Operator authority boundary in current AKOS family routing contract",
+    "uploaded/generated evidence originals remain unchanged",
+    "Buildkite historical failure evidence is preserved instead of rewritten as a new regression"
+  ],
+  "remaining_failures": [
+    "Aspen Buildkite is a pre-existing red verification plane: every observed provider build from initial build 1 through current build 14 is failure. The exposed GitHub connector provides status and target URL but not private Buildkite job logs.",
+    "No executable hashing runtime is currently usable in this session: container shell and both Python execution surfaces returned ClientError after file materialization.",
+    "Content-level archive manifests for the materialized ZIP assets remain uninspected because archive execution is blocked.",
+    "FAM-CASEBRAIN current member graph/head evidence remains unresolved.",
+    "Recovered families are not yet fed into the APEX estate capability graph source pipeline."
+  ],
+  "new_discoveries": [
+    "The Aspen Buildkite pipeline appears never to have reached green in the observable provider history, so source-side family work and provider-plane repair must be tracked separately.",
+    "Aspen public README drift was independent of the v2 machine topology and has now been reconciled.",
+    "The files service can materialize large evidence sources even while the general container/Python runtime is unavailable, providing a viable preservation path during runtime failure."
+  ],
+  "next_ranked_actions": [
+    "Recover FAM-CASEBRAIN current topology/head evidence from AEON-777 and linked current case-system sources.",
+    "Bind recovered family topology into the APEX estate graph and extend family semantic-loss tests.",
+    "Repair or replace the pre-existing Aspen Buildkite verification plane using the strongest observable source-controlled proof route without weakening tests.",
+    "Retry SHA-256 and archive-manifest extraction for the three already-materialized evidence sources using the first working executable runtime.",
+    "Build first receipt-level cross-family composition route after a second family head is source-verified."
+  ],
+  "restart_cursor": "recover-casebrain-family"
+}
