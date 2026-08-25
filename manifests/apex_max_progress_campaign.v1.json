@@ -1,7 +1,7 @@
 {
   "schema": "glaciereq.apex-max-progress-campaign.v1",
   "campaign_id": "apex-max-progress-2026-08",
-  "status": "PREPARED_ACTIVE",
+  "status": "RECONCILE_BUILD_ACTIVE",
   "selection_mode": "CURRENT_BEST_REVISABLE",
   "family_routing": {
     "enabled": true,
@@ -40,79 +40,57 @@
       "id": "family-recovery",
       "priority": "P1",
       "objective": "Recover real repository families and routing heads, then strengthen heads as composition masters.",
-      "acceptance": "Family-level objectives can use multiple specialists through one head without capability loss."
+      "acceptance": "Family-level objectives can use multiple specialists through one head without capability loss.",
+      "state": "IN_PROGRESS_ASPEN_RECOVERED_CASEBRAIN_PENDING"
     },
     {
       "id": "estate-data-lake",
       "priority": "P1",
       "objective": "Inventory and organize repository, archive, cloud, evidence, memory, and generated-data sources with provenance.",
-      "acceptance": "High-value material is discoverable and original evidence remains distinguishable from derivatives."
+      "acceptance": "High-value material is discoverable and original evidence remains distinguishable from derivatives.",
+      "state": "INVENTORY_CREATED_HASH_AND_ARCHIVE_INSPECTION_PENDING"
     },
     {
       "id": "capability-evolution",
       "priority": "P1",
       "objective": "Propagate capability graphs, family routing, challengers, donors, frontier, and semantic-loss checks.",
-      "acceptance": "High-value families expose current selections, proof, challengers, donors, targets, and recovery state."
+      "acceptance": "High-value families expose current selections, proof, challengers, donors, targets, and recovery state.",
+      "state": "FIRST_DEPLOYMENT_ACTIVE_FAMILY_GRAPH_BINDING_PENDING"
     },
     {
       "id": "cross-family-composition",
       "priority": "P1",
       "objective": "Compose family heads through receipt-level interfaces instead of flattening repositories.",
-      "acceptance": "One objective can traverse multiple heads and return a coherent evidence-bearing result."
+      "acceptance": "One objective can traverse multiple heads and return a coherent evidence-bearing result.",
+      "state": "PENDING"
     },
     {
       "id": "proof-acceleration",
       "priority": "P2",
       "objective": "Close evidence gaps on strong existing implementations with adversarial tests and exact-source receipts.",
-      "acceptance": "Strong capability can be promoted by fresh proof without losing implementation depth."
+      "acceptance": "Strong capability can be promoted by fresh proof without losing implementation depth.",
+      "state": "ASPEN_PROVIDER_PROOF_BLOCKED_BY_PREEXISTING_BUILDKITE_FAILURE"
     },
     {
       "id": "automation-self-repair",
       "priority": "P2",
       "objective": "Automate state reconstruction, stale-control detection, topology drift, freshness checks, and restart receipts.",
-      "acceptance": "Future runs spend measurably less effort reconstructing known state."
+      "acceptance": "Future runs spend measurably less effort reconstructing known state.",
+      "state": "CHECKPOINT_AND_FAMILY_ROUTER_RAILS_ACTIVE"
     }
   ],
   "initial_queue": [
-    {
-      "rank": 1,
-      "id": "recover-family-topology",
-      "priority": "P1",
-      "action": "Inspect high-value GlacierEQ repositories and history to recover family membership and real routing heads.",
-      "proof_required": ["source refs", "head rationale", "member capability map"]
-    },
-    {
-      "rank": 2,
-      "id": "bind-family-estate-graph",
-      "priority": "P1",
-      "action": "Bind recovered families to the APEX estate graph and semantic-loss checks.",
-      "proof_required": ["graph readback", "family head preservation test", "member preservation test"]
-    },
-    {
-      "rank": 3,
-      "id": "inventory-evidence-lake",
-      "priority": "P1",
-      "action": "Create provenance-aware inventory of active repositories, archives, cloud stores, evidence packs, indexes, and unprocessed assets.",
-      "proof_required": ["inventory artifact", "source/derivative distinction", "restart-safe processing state"]
-    },
-    {
-      "rank": 4,
-      "id": "select-top-unlock-packets",
-      "priority": "P1",
-      "action": "Rank the top three dependency-unlocking implementation packets using the campaign fitness dimensions.",
-      "proof_required": ["fitness rationale", "dependencies", "expected capability gain"]
-    },
-    {
-      "rank": 5,
-      "id": "execute-first-packet",
-      "priority": "P1",
-      "action": "Execute the strongest packet from reconstruction through downstream verification and checkpoint receipt.",
-      "proof_required": ["source mutation", "tests", "downstream readback", "checkpoint"]
-    }
+    {"rank":1,"id":"recover-family-topology","priority":"P1","state":"PARTIAL_COMPLETE","proof_required":["source refs","head rationale","member capability map"]},
+    {"rank":2,"id":"bind-family-estate-graph","priority":"P1","state":"PENDING","proof_required":["graph readback","family head preservation test","member preservation test"]},
+    {"rank":3,"id":"inventory-evidence-lake","priority":"P1","state":"INVENTORY_COMPLETE_PROCESSING_PENDING","proof_required":["inventory artifact","source/derivative distinction","restart-safe processing state"]},
+    {"rank":4,"id":"select-top-unlock-packets","priority":"P1","state":"COMPLETE_RERANKED","proof_required":["fitness rationale","dependencies","expected capability gain"]},
+    {"rank":5,"id":"execute-first-packet","priority":"P1","state":"IMPLEMENTED_SOURCE_VERIFIED_EXTERNAL_PROOF_BLOCKED","proof_required":["source mutation","tests","downstream readback","checkpoint"]}
   ],
   "restart_cursor": {
-    "state": "READY_FOR_FAMILY_TOPOLOGY_RECOVERY",
-    "next_action_id": "recover-family-topology",
-    "runbook": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md"
+    "state": "READY_FOR_EVIDENCE_PROVENANCE_PROCESSING",
+    "next_action_id": "process-evidence-lake-provenance",
+    "runbook": "campaigns/APEX_MAX_PROGRESS_CAMPAIGN.md",
+    "latest_checkpoint_input": "checkpoints/apex-max-progress/0001-reconcile-build.input.json",
+    "current_unlock_manifest": "manifests/apex_top_unlock_packets.v1.json"
   }
 }
