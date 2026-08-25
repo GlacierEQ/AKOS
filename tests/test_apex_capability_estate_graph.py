@@ -89,6 +89,34 @@ def with_family(payload: dict, family_id: str, role: str, head: str) -> dict:
     return payload
 
 
+def recovered_topology() -> dict:
+    return {
+        "schema": "glaciereq.apex-family-topology-recovery.v1",
+        "selection_mode": "CURRENT_BEST_REVISABLE",
+        "families": [
+            {
+                "family_id": "recovered-family",
+                "status": "RECOVERED_CURRENT_SOURCE",
+                "routing_head": "GlacierEQ/recovered-head",
+                "head_semantics": "ROUTING_COMPOSITION_MASTER",
+                "head_truth_privilege": False,
+                "members": [
+                    {"repository": "GlacierEQ/recovered-head", "role": "HEAD", "domain": "ROUTING"},
+                    {"repository": "GlacierEQ/recovered-specialist", "role": "SPECIALIST", "domain": "SPECIAL"},
+                ],
+                "source_evidence": ["source:head"],
+            },
+            {
+                "family_id": "unresolved-family",
+                "status": "HEAD_UNRESOLVED",
+                "routing_head": None,
+                "members": ["GlacierEQ/unresolved-a", "GlacierEQ/unresolved-b"],
+                "note": "evidence does not establish a durable head",
+            },
+        ],
+    }
+
+
 def test_builder_aggregates_capabilities_across_repositories() -> None:
     graph = builder_module.build_graph([
         contract("GlacierEQ/a", "capability-a", "shared-mechanism"),
@@ -116,6 +144,61 @@ def test_builder_preserves_family_head_and_specialist_topology() -> None:
     assert graph["invariants"]["selection_is_capability_scoped_below_family_routing"] is True
 
 
+def test_recovered_family_is_bound_without_duplicate_capability_contracts() -> None:
+    graph = builder_module.build_graph(
+        [contract("GlacierEQ/capability-source", "capability-a", "donor-a")],
+        recovered_topology(),
+    )
+    family = graph["families"]["recovered-family"]
+    assert family["head_repository"] == "GlacierEQ/recovered-head"
+    assert {row["repository"] for row in family["members"]} == {
+        "GlacierEQ/recovered-head", "GlacierEQ/recovered-specialist"
+    }
+    assert family["recovery_status"] == "RECOVERED_CURRENT_SOURCE"
+    assert family["head_truth_privilege"] is False
+    assert graph["invariants"]["recovered_family_topology_is_preserved_without_fabricating_heads"] is True
+
+
+def test_unresolved_recovered_family_does_not_fabricate_head() -> None:
+    graph = builder_module.build_graph(
+        [contract("GlacierEQ/capability-source", "capability-a", "donor-a")],
+        recovered_topology(),
+    )
+    family = graph["families"]["unresolved-family"]
+    assert family["head_repository"] is None
+    assert {row["repository"] for row in family["members"]} == {
+        "GlacierEQ/unresolved-a", "GlacierEQ/unresolved-b"
+    }
+
+
+def test_recovered_topology_and_capability_contract_merge_when_heads_agree() -> None:
+    head = with_family(
+        contract("GlacierEQ/recovered-head", "family-routing", "router"),
+        "recovered-family",
+        "HEAD",
+        "GlacierEQ/recovered-head",
+    )
+    graph = builder_module.build_graph([head], recovered_topology())
+    family = graph["families"]["recovered-family"]
+    assert family["head_repository"] == "GlacierEQ/recovered-head"
+    assert len([row for row in family["members"] if row["repository"] == "GlacierEQ/recovered-head"]) == 1
+
+
+def test_conflicting_recovered_and_contract_heads_are_rejected() -> None:
+    conflicting = with_family(
+        contract("GlacierEQ/other-head", "family-routing", "router"),
+        "recovered-family",
+        "HEAD",
+        "GlacierEQ/other-head",
+    )
+    try:
+        builder_module.build_graph([conflicting], recovered_topology())
+    except ValueError as exc:
+        assert "head conflict" in str(exc)
+    else:
+        raise AssertionError("conflicting recovered and capability-contract heads were accepted")
+
+
 def test_semantic_loss_guard_detects_lost_capability_and_donor() -> None:
     previous = builder_module.build_graph([
         contract("GlacierEQ/a", "capability-a", "unique-donor"),
@@ -136,6 +219,21 @@ def test_semantic_loss_guard_detects_lost_family_head() -> None:
     current = builder_module.build_graph([specialist])
     report = builder_module.compare_graphs(previous, current)
     assert {"family_id": "alpha", "repository": "GlacierEQ/head"} in report["lost_family_heads"]
+    assert report["requires_review"] is True
+
+
+def test_semantic_loss_guard_detects_lost_recovered_member() -> None:
+    previous = builder_module.build_graph([], recovered_topology())
+    changed = recovered_topology()
+    changed["families"][0]["members"] = [
+        {"repository": "GlacierEQ/recovered-head", "role": "HEAD", "domain": "ROUTING"}
+    ]
+    current = builder_module.build_graph([], changed)
+    report = builder_module.compare_graphs(previous, current)
+    assert {
+        "family_id": "recovered-family",
+        "repository": "GlacierEQ/recovered-specialist",
+    } in report["lost_family_members"]
     assert report["requires_review"] is True
 
 
