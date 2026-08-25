@@ -1,14 +1,15 @@
 apex_logic_id: FAM-SPACEX
 name: SpaceX Family
-version: 0.1.0
-status: draft
+version: 0.2.0
+status: active_reconciled
 created_at: "2026-07-04"
-updated_at: "2026-07-04"
+updated_at: "2026-08-24"
 owner: GlacierEQ
 
 purpose: >
-  Classify SpaceX-themed repositories as a hard-systems architecture family
-  within AKOS.
+  Route SpaceX-themed hard-systems capabilities through a stable family head
+  while preserving specialist mastery, evidence, challengers, donors, and
+  independently revisable capability selection.
 
 akos_role: hard_systems_family
 primary_layers:
@@ -16,6 +17,27 @@ primary_layers:
   - Piston
   - Gene
   - Synapse
+
+routing:
+  current_head: GlacierEQ/spacex-mission-control
+  head_role: ROUTING_COMPOSITION_MASTER
+  selection_state: CURRENT_HEAD_REVISABLE
+  stable_ingress: true
+  capability_truth_privilege: false
+  implementation_revisable: true
+  confidence: high_current
+  rationale: >
+    spacex-mission-control already implements telemetry aggregation, mission-state
+    orchestration, cross-domain fusion, controlled simulation actions, and now a
+    deterministic specialist-receipt composition surface.
+  composition_surface: scripts/compose_family_receipts.py
+  routing_contract: machine/family-routing.json
+  verification:
+    exact_head: 83b415125c49926a7b27df418e7fcd6f6e167ab9
+    ci_run: 32799828553
+    ci_conclusion: success
+    public_truth_run: 32799827840
+    public_truth_conclusion: success
 
 repositories:
   - spacex-telemetry
@@ -26,20 +48,40 @@ repositories:
   - spacex-orbital-mechanics
   - spacex-mission-control
   - spacex-launch-sequencer
+  - spacex-pad-weather-gate
   - spacex-satellite-mesh
   - spacex-recovery-dynamics
   - spacex-orbital-assembly
   - spacex-thermal-protection
 
+receipt_wired_specialists:
+  - repository: GlacierEQ/spacex-propulsion-monitor
+    mastery: deterministic-local-multi-sensor-health-evaluation
+    receipt_schema: glaciereq.health-operate-receipt.v1
+  - repository: GlacierEQ/spacex-pad-weather-gate
+    mastery: deterministic-local-environmental-constraint-evaluation
+    receipt_schema: glaciereq.weather-operate-receipt.v1
+  - repository: GlacierEQ/spacex-launch-sequencer
+    mastery: deterministic-local-countdown-orchestration
+    receipt_schema: glaciereq.countdown-operate-receipt.v1
+  - repository: GlacierEQ/spacex-orbital-mechanics
+    mastery: repository-native-lambert-two-body
+    additional_mastery: kepler-equation-solving
+    receipt_schema: glaciereq.orbital-operate-receipt.v1
+
 contracts:
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
+  - AKOS-AFR-001
 
 metadata:
-  confidence: working
-  review_status: draft
+  confidence: high_current
+  review_status: reconciled
+  routing_and_capability_truth_are_separate: true
+  semantic_loss_protection_required: true
 
 next_actions:
-  - add AKOS_MANIFEST.yaml to representative repo
-  - add CONTRACT.yaml to representative repo
-  - run Pro-Code review
+  - discover capability surfaces for remaining family members
+  - wire remaining verified specialists into the head receipt router
+  - migrate mission-control itself onto the APEX capability-evolution graph
+  - add family-level composition receipt workflow
