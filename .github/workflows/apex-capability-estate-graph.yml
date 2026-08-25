@@ -11,6 +11,7 @@ on:
       - tools/plan_apex_objective.py
       - tools/extract_apex_frontier_work.py
       - manifests/apex_capability_estate_sources.v1.json
+      - manifests/apex_family_topology_recovery.v1.json
       - objectives/four-domain-research-composition.v1.json
       - schemas/apex_logic/capability-evolution.schema.json
       - schemas/apex_logic/objective.schema.json
@@ -67,10 +68,11 @@ jobs:
         run: |
           python tools/validate_apex_capability_evolution.py artifacts/apex-estate-sources/*.json
 
-      - name: Build deterministic estate graph
+      - name: Build deterministic capability and recovered-family estate graph
         run: |
           python tools/build_apex_capability_estate_graph.py \
             artifacts/apex-estate-sources/*.json \
+            --family-topology manifests/apex_family_topology_recovery.v1.json \
             --output artifacts/apex-capability-estate-graph.json
 
       - name: Plan first cross-repository objective
@@ -119,6 +121,16 @@ jobs:
               errors.append('family-head truth-boundary invariant missing')
           if not invariants.get('selection_is_capability_scoped_below_family_routing'):
               errors.append('capability selection must remain scoped below family routing')
+          if graph.get('family_count', 0) < 5:
+              errors.append('recovered family topology was not merged into the estate graph')
+          required_families = {'FAM-AKOS', 'FAM-SPACEX', 'FAM-XAI-COLOSSUS', 'aspen-grove', 'FAM-CASEBRAIN'}
+          missing_families = sorted(required_families - set(graph.get('families', {})))
+          if missing_families:
+              errors.append('missing recovered families: ' + ', '.join(missing_families))
+          if graph.get('families', {}).get('FAM-CASEBRAIN', {}).get('head_repository') != 'GlacierEQ/AEON-777':
+              errors.append('FAM-CASEBRAIN recovered routing head missing')
+          if graph.get('families', {}).get('aspen-grove', {}).get('head_repository') != 'GlacierEQ/aspen-grove-core':
+              errors.append('Aspen recovered routing head missing')
           if graph.get('capability_count', 0) < graph.get('repository_count', 0):
               errors.append('estate graph capability count is implausibly small')
           if plan.get('objective_id') != 'four-domain-research-composition':
@@ -140,10 +152,11 @@ jobs:
               for name, path in artifacts.items()
           }
           receipt = {
-              'schema': 'glaciereq.apex-capability-estate-run-receipt.v3',
+              'schema': 'glaciereq.apex-capability-estate-run-receipt.v4',
               'akos_head_sha': os.environ['HEAD_SHA'],
               'repository_count': graph.get('repository_count'),
               'family_count': graph.get('family_count'),
+              'family_ids': sorted(graph.get('families', {})),
               'capability_count': graph.get('capability_count'),
               'frontier_work_count': frontier.get('item_count'),
               'objective_ready': plan.get('ready_for_execution'),
