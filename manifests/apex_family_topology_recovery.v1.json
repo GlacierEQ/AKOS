@@ -90,15 +90,16 @@
       "routing_head": "GlacierEQ/AEON-777",
       "head_semantics": "CASEBRAIN_SOURCE_LINKED_INTELLIGENCE_CONTROL_AND_ROUTING_ROOT",
       "head_truth_privilege": false,
-      "head_evidence": [
+      "source_evidence": [
         "GlacierEQ/AEON-777:BRAIN/README.md@b665808710cbf567995c0d7f1b1c3146cce8afee",
         "GlacierEQ/AEON-777:BRAIN/UNIFIED_CASE_BRAIN_COMPLETE.md@fa7f585ce37c1212b7eeec3141af001a31997c16",
-        "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/README.md@b7693aa6ac0eb3b1973104b55144089eff1e0ab3"
+        "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/README.md@b7693aa6ac0eb3b1973104b55144089eff1e0ab3",
+        "GlacierEQ/AEON-777:shared/casebrain/1FDV-23-0001009/CONNECTED_RESOURCE_BINDINGS_V1.json@aacbe6a7888b562d552d746ea28bbd4819fb547b"
       ],
-      "repository_members": [
-        {"repository":"GlacierEQ/AEON-777","role":"CASEBRAIN_SOURCE_LINKED_INTELLIGENCE_CONTROL_ROOT"},
-        {"repository":"GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009","role":"CASE_CONTEXT_SPECIALIST"},
-        {"repository":"GlacierEQ/ECHO","role":"SOURCE_LINKED_EXECUTION_HANDOFF_AND_PACKAGE_ASSEMBLY_PEER"}
+      "members": [
+        {"repository":"GlacierEQ/AEON-777","role":"HEAD","domain":"CASEBRAIN_SOURCE_LINKED_INTELLIGENCE_CONTROL_ROOT"},
+        {"repository":"GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009","role":"SPECIALIST","domain":"CASE_CONTEXT"},
+        {"repository":"GlacierEQ/ECHO","role":"SPECIALIST","domain":"SOURCE_LINKED_EXECUTION_HANDOFF_AND_PACKAGE_ASSEMBLY"}
       ],
       "resource_specialists": [
         {"system":"original evidence bytes and official/certified court records","role":"FACTUAL_AUTHENTICITY_SOURCE","status":"SOURCE_DEPENDENT"},
