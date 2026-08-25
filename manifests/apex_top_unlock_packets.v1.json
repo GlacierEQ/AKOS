@@ -7,36 +7,87 @@
       "id": "restore-aspen-family-head-runtime",
       "state": "IMPLEMENTED_SOURCE_VERIFIED_PROVIDER_PROOF_BLOCKED",
       "source_head": "GlacierEQ/aspen-grove-core@3dda3c12e911a2b8cde0af4124c2d04df892690f",
-      "provider_evidence": "Buildkite was already failing from build 1 through the pre-change builds 5, 6, and 7; builds 11 and 13 also failed. Current private logs are unavailable through exposed connectors.",
       "gains": ["v2 family router", "multi-specialist route receipt", "unittest proof integration", "truthful bootstrap connector state"]
     },
     {
-      "id": "reconcile-aspen-public-contract-drift",
-      "state": "IMPLEMENTED_SOURCE_VERIFIED_PROVIDER_PROOF_PENDING",
-      "source_head": "GlacierEQ/aspen-grove-core@a0ae8207b03175149f67fd957c5b810761894522",
-      "provider_evidence": "Buildkite build 14 pending at re-ranking time."
+      "id": "wire-spacex-family-head-composition",
+      "state": "IMPLEMENTED_AND_GITHUB_ACTIONS_VERIFIED",
+      "source_head": "GlacierEQ/spacex-mission-control@83b415125c49926a7b27df418e7fcd6f6e167ab9",
+      "verification": [
+        "CI run 32799828553 = success",
+        "Public Mission Ops Truth Gate run 32799827840 = success"
+      ],
+      "gains": [
+        "FAM-SPACEX routing contract",
+        "four-specialist deterministic receipt composition",
+        "tamper detection",
+        "member identity preservation",
+        "runtime routing-privilege invariants"
+      ]
+    },
+    {
+      "id": "reconcile-family-topology",
+      "state": "ADVANCED_CURRENT_SOURCE",
+      "source_head": "GlacierEQ/AKOS@c46b0095ac673c2d4a5f0c654070a8422b5250bc",
+      "gains": [
+        "FAM-AKOS head recovered",
+        "FAM-SPACEX head recovered and wired",
+        "FAM-XAI-COLOSSUS strategic head and infrastructure subhead recovered",
+        "prior Aspen recovery preserved",
+        "unresolved families remain explicitly unresolved"
+      ]
+    },
+    {
+      "id": "process-evidence-lake-provenance-phase1",
+      "state": "METADATA_AND_CLOUD_ROOTS_RECONCILED_HASHING_BLOCKED",
+      "source_head": "GlacierEQ/AKOS@0c0486a10b8660ce40a8aa68a4f2eb699bc38746",
+      "gains": [
+        "exact byte sizes for all 16 current conversation assets",
+        "Google Drive 00_CASE_CONTROL_CENTER root and immediate control folders inventoried",
+        "Dropbox root mounts inventoried",
+        "original/derivative uncertainty preserved",
+        "duplicate evidence manifest removed after merge"
+      ],
+      "blocker": "Working shell/Python execution runtime returned ClientError, preventing byte hashes and archive entry scans."
     }
   ],
   "packets": [
     {
       "rank": 1,
-      "id": "process-evidence-lake-provenance",
-      "forward_value": 95.0,
-      "impact": 94,
+      "id": "bind-recovered-families-to-estate-graph",
+      "forward_value": 97.3,
+      "impact": 96,
       "durability": 98,
-      "leverage": 92,
-      "confidence": 96,
-      "target": "GlacierEQ/AKOS:manifests/apex_evidence_lake_inventory.v1.json",
+      "leverage": 99,
+      "confidence": 97,
+      "target": "GlacierEQ/AKOS:tools/build_apex_capability_estate_graph.py + manifests/apex_family_topology_recovery.v1.json",
       "execution": [
-        "Materialize/hash the highest-priority original-source and forensic assets when an execution path is available.",
-        "Inspect archive manifests without modifying originals.",
-        "Bind original/derivative relationships, date coverage, and processing state.",
-        "Route evidence/legal sources through Aspen evidence/legal/case specialists."
+        "Load recovered family topology as an estate-graph input without copying capability contracts.",
+        "Emit AKOS, Aspen, SpaceX, and xAI/Colossus heads/members alongside capability selections.",
+        "Preserve unresolved families without fabricating heads.",
+        "Extend semantic-loss tests to fail on lost recovered head/member relationships."
       ],
-      "completion_test": "High-priority assets have content hashes, provenance class, original/derivative relationship, processing state, and specialist route."
+      "completion_test": "Estate graph v2 readback contains recovered families and tests detect loss of recovered heads/members while unresolved heads remain null."
     },
     {
       "rank": 2,
+      "id": "deepen-evidence-lake-provenance",
+      "forward_value": 94.8,
+      "impact": 94,
+      "durability": 98,
+      "leverage": 92,
+      "confidence": 94,
+      "target": "GlacierEQ/AKOS:manifests/apex_evidence_lake_inventory.v1.json + Google Drive 02_EVIDENCE_ORIGINALS/01_ACTIVE_CASE + Dropbox evidence mounts",
+      "execution": [
+        "Deep-list evidence-bearing cloud folders without moving sources.",
+        "Capture file IDs, revisions/content hashes where providers expose them, date coverage, and source/derivative relationships.",
+        "Use alternate provider-native metadata where the local 100 MiB/runtime boundary blocks materialization.",
+        "Keep byte-level comparison work queued until an executable archive/hash path is available."
+      ],
+      "completion_test": "Highest-priority cloud evidence has provider identity, provenance class, revision/hash metadata where exposed, and processing state without source mutation."
+    },
+    {
+      "rank": 3,
       "id": "recover-casebrain-family",
       "forward_value": 94.1,
       "impact": 93,
@@ -49,24 +100,8 @@
         "Recover members, specialist roles, interfaces, and any Operator-designated routing head from source/history evidence.",
         "Preserve unresolved head state when evidence is insufficient."
       ],
-      "completion_test": "FAM-CASEBRAIN has sourced members, roles, interfaces, head status, and unresolved gaps in the recovery manifest."
-    },
-    {
-      "rank": 3,
-      "id": "bind-families-to-estate-graph",
-      "forward_value": 93.7,
-      "impact": 90,
-      "durability": 97,
-      "leverage": 94,
-      "confidence": 98,
-      "target": "GlacierEQ/AKOS:tools/build_apex_capability_estate_graph.py + family topology source manifest",
-      "execution": [
-        "Feed recovered family topology into the estate graph without duplicating capability contracts.",
-        "Emit heads/members alongside capability selections.",
-        "Extend semantic-loss checks for lost family/member/head routing state."
-      ],
-      "completion_test": "Estate graph readback contains recovered families and tests detect lost head/member topology."
+      "completion_test": "FAM-CASEBRAIN has sourced members, roles, interfaces, head status, and unresolved gaps in the existing recovery manifest."
     }
   ],
-  "selected_for_immediate_execution": "process-evidence-lake-provenance"
+  "selected_for_immediate_execution": "bind-recovered-families-to-estate-graph"
 }
