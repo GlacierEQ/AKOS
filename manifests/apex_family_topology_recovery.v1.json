@@ -1,0 +1,83 @@
+{
+  "schema": "glaciereq.apex-family-topology-recovery.v1",
+  "generated_for_campaign": "apex-max-progress-2026-08",
+  "selection_mode": "CURRENT_BEST_REVISABLE",
+  "authority": {
+    "project_direction": "OPERATOR",
+    "machine_head_designation_authority": false,
+    "rule": "Record durable heads only where current source or Operator direction already establishes the routing role; otherwise preserve the relationship with head unresolved."
+  },
+  "families": [
+    {
+      "family_id": "aspen-grove",
+      "status": "RECOVERED_CURRENT_SOURCE",
+      "routing_head": "GlacierEQ/aspen-grove-core",
+      "head_semantics": "CURRENT_COORDINATION_CONTEXT_AND_INTER_GROVE_ROUTER",
+      "head_truth_privilege": false,
+      "members": [
+        {"repository": "GlacierEQ/aspen-grove-core", "role": "coordination_memory_context_router", "domain": "SYSTEM_COORDINATION"},
+        {"repository": "GlacierEQ/aspen-grove-apex-unified-v9", "role": "integrated_runtime_composition", "domain": "UNIFIED_RUNTIME"},
+        {"repository": "GlacierEQ/aspen-grove-memory", "role": "memory_specialization", "domain": "MEMORY_INTELLIGENCE"},
+        {"repository": "GlacierEQ/aspen-grove-connectors", "role": "connector_specialization", "domain": "CONNECTORS_MCP"},
+        {"repository": "GlacierEQ/aspen-grove-supabase", "role": "persistence_specialization", "domain": "APEX_PERSISTENCE"},
+        {"repository": "GlacierEQ/aspen-grove-swarm", "role": "agent_orchestration_specialization", "domain": "AGENT_SWARM"},
+        {"repository": "GlacierEQ/aspen-grove-evidence", "role": "evidence_forensics_specialization", "domain": "FORENSICS_EVIDENCE"},
+        {"repository": "GlacierEQ/aspen-grove-legal", "role": "legal_work_product_specialization", "domain": "LEGAL_WORK_PRODUCT"},
+        {"repository": "GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009", "role": "case_context_specialization", "domain": "CASE_1FDV_23_0001009"}
+      ],
+      "routing_evidence": [
+        "GlacierEQ/aspen-grove-core:ASPEN_GROVE_CONSTELLATION.json@96c80a23baf5892a6d8f2fe0fc440bac058c70bb",
+        "GlacierEQ/aspen-grove-core:README.md@e2f13742acff3733ff8c277fc62005f3857fd563",
+        "GlacierEQ/aspen-grove-core:glacier-mansion/README.md@9b56c517810bf29eda3022528c6aa756508c914c"
+      ],
+      "observed_failure": "The documented Glacier Mansion router implementation is absent from current org code search, and bootup_with_vault.py expects the retired constellation['groves'] shape while the live v2 contract uses nodes."
+    },
+    {
+      "family_id": "glaciereq-execution-mesh",
+      "status": "OBSERVED_RELATIONSHIP_HEAD_UNRESOLVED",
+      "routing_head": null,
+      "members": [
+        "GlacierEQ/AKOS",
+        "GlacierEQ/aspen-grove-core",
+        "GlacierEQ/apex-boot-core",
+        "GlacierEQ/Pro_Code",
+        "GlacierEQ/pro-code",
+        "GlacierEQ/the-tower-of-babel",
+        "GlacierEQ/ECHO"
+      ],
+      "source_evidence": [
+        "GlacierEQ/AKOS:AKOS_MANIFEST.yaml@e66d8d8268d9286076f0047b2f5e43cb9a69da9f",
+        "GlacierEQ/apex-boot-core:README.md@af491f7932a6739500b6ea654cd159b327b2ed11",
+        "GlacierEQ/aspen-grove-core:ASPEN_GROVE_CONSTELLATION.json@96c80a23baf5892a6d8f2fe0fc440bac058c70bb"
+      ],
+      "note": "Current evidence establishes complementary mesh roles, but not one durable family head."
+    },
+    {
+      "family_id": "pro-code-double-helix",
+      "status": "OBSERVED_COMPLEMENTARY_PAIR_HEAD_UNRESOLVED",
+      "routing_head": null,
+      "members": [
+        {"repository": "GlacierEQ/Pro_Code", "role": "ENGINEERING_DOCTRINE"},
+        {"repository": "GlacierEQ/pro-code", "role": "EXECUTABLE_ENGINEERING"}
+      ],
+      "source_evidence": [
+        "GlacierEQ/AKOS:AKOS_MANIFEST.yaml@e66d8d8268d9286076f0047b2f5e43cb9a69da9f",
+        "GlacierEQ/apex-boot-core:README.md@af491f7932a6739500b6ea654cd159b327b2ed11"
+      ],
+      "preservation_rule": "Keep the pair distinct; complementary responsibility is evidence of composition value, not duplication."
+    },
+    {
+      "family_id": "FAM-CASEBRAIN",
+      "status": "DECLARED_FAMILY_ID_RELATIONSHIP_INCOMPLETE",
+      "routing_head": null,
+      "declared_by": "GlacierEQ/AKOS:AKOS_MANIFEST.yaml",
+      "related_source": "GlacierEQ/AEON-777:BRAIN/contracts/CASEBRAIN_UNIFIED_CONTRACT.md",
+      "note": "Family identifier and dependency are current source facts; member topology and durable head remain unresolved and must be recovered before mutation."
+    }
+  ],
+  "next_recovery_targets": [
+    "FAM-CASEBRAIN current member graph and Operator-designated head evidence",
+    "Pro-Code Double Helix routing ingress, if a durable head exists",
+    "execution-mesh head/coordinator relationships beyond descriptive capability composition"
+  ]
+}
