@@ -9,47 +9,85 @@
   },
   "families": [
     {
+      "family_id": "FAM-AKOS",
+      "status": "RECOVERED_CURRENT_SOURCE",
+      "routing_head": "GlacierEQ/AKOS",
+      "head_semantics": "CORE_ARCHITECTURE_ROUTING_COMPOSITION_MASTER",
+      "head_truth_privilege": false,
+      "source_evidence": [
+        "GlacierEQ/AKOS:AKOS_MANIFEST.yaml",
+        "GlacierEQ/AKOS:APEX_LOGIC.md",
+        "GlacierEQ/AKOS:specs/AKOS-AFR-001_APEX_FAMILY_ROUTING.md",
+        "GlacierEQ/AKOS:manifests/families/FAM-AKOS.yaml@6e5e7eb9a77b3b55d2604a4e2c4c2d97bc6f2448"
+      ]
+    },
+    {
+      "family_id": "FAM-SPACEX",
+      "status": "RECOVERED_AND_HEAD_WIRED",
+      "routing_head": "GlacierEQ/spacex-mission-control",
+      "head_semantics": "ROUTING_COMPOSITION_MASTER",
+      "head_truth_privilege": false,
+      "members": [
+        {"repository":"GlacierEQ/spacex-mission-control","role":"HEAD","domain":"MISSION_OPERATIONS_AND_CROSS_DOMAIN_COMPOSITION"},
+        {"repository":"GlacierEQ/spacex-propulsion-monitor","role":"SPECIALIST","domain":"EQUIPMENT_HEALTH"},
+        {"repository":"GlacierEQ/spacex-pad-weather-gate","role":"SPECIALIST","domain":"ENVIRONMENTAL_CONSTRAINTS"},
+        {"repository":"GlacierEQ/spacex-launch-sequencer","role":"SPECIALIST","domain":"COUNTDOWN_ORCHESTRATION"},
+        {"repository":"GlacierEQ/spacex-orbital-mechanics","role":"SPECIALIST","domain":"ORBITAL_MECHANICS_LAMBERT"}
+      ],
+      "source_evidence": [
+        "GlacierEQ/spacex-mission-control:README.md@be34b1ae38f114d193710598f4e57938da382f34",
+        "GlacierEQ/spacex-mission-control:src/omega/cross_domain_fusion.py@b1ee375da12d972e3aefde0b24aabd05e7a88fda",
+        "GlacierEQ/spacex-mission-control:machine/family-routing.json@ef92d56ffb10f9049bbd27ab3cd3bffee81611bf",
+        "GlacierEQ/spacex-mission-control:scripts/compose_family_receipts.py@83b415125c49926a7b27df418e7fcd6f6e167ab9",
+        "GitHub Actions CI run 32799828553 success on 83b415125c49926a7b27df418e7fcd6f6e167ab9",
+        "GitHub Actions Public Mission Ops Truth Gate run 32799827840 success on 83b415125c49926a7b27df418e7fcd6f6e167ab9"
+      ],
+      "remaining_member_discovery": "Existing FAM-SPACEX seed contains additional repositories whose current capability and receipt surfaces remain to be mapped."
+    },
+    {
+      "family_id": "FAM-XAI-COLOSSUS",
+      "status": "RECOVERED_HEAD_RELATIONSHIP_SOURCE_DECLARED",
+      "routing_head": "GlacierEQ/Pro-xAI",
+      "head_semantics": "STRATEGIC_ECOSYSTEM_ROUTING_COMPOSITION_MASTER",
+      "head_truth_privilege": false,
+      "subfamily_heads": [
+        {"repository":"GlacierEQ/Pro-Colossus","scope":"COLOSSUS_INFRASTRUCTURE","role":"ROUTING_COMPOSITION_MASTER","head_truth_privilege":false}
+      ],
+      "source_evidence": [
+        "GlacierEQ/Pro-xAI:README.md@98cbc5bb1cd86a60294714080c904d528d168d6a",
+        "GlacierEQ/Pro-Colossus:README.md@9723e522f21c8c426692aa9278d3b748ec7f03fb",
+        "GlacierEQ/AKOS:manifests/families/FAM-XAI-COLOSSUS.yaml@03f20839e56304ed6817308fa72d3c77d758096e"
+      ],
+      "remaining_member_discovery": "Child registry is source-declared; executable routing and receipt composition remain to be verified and strengthened."
+    },
+    {
       "family_id": "aspen-grove",
       "status": "RECOVERED_CURRENT_SOURCE",
       "routing_head": "GlacierEQ/aspen-grove-core",
       "head_semantics": "CURRENT_COORDINATION_CONTEXT_AND_INTER_GROVE_ROUTER",
       "head_truth_privilege": false,
       "members": [
-        {"repository": "GlacierEQ/aspen-grove-core", "role": "coordination_memory_context_router", "domain": "SYSTEM_COORDINATION"},
-        {"repository": "GlacierEQ/aspen-grove-apex-unified-v9", "role": "integrated_runtime_composition", "domain": "UNIFIED_RUNTIME"},
-        {"repository": "GlacierEQ/aspen-grove-memory", "role": "memory_specialization", "domain": "MEMORY_INTELLIGENCE"},
-        {"repository": "GlacierEQ/aspen-grove-connectors", "role": "connector_specialization", "domain": "CONNECTORS_MCP"},
-        {"repository": "GlacierEQ/aspen-grove-supabase", "role": "persistence_specialization", "domain": "APEX_PERSISTENCE"},
-        {"repository": "GlacierEQ/aspen-grove-swarm", "role": "agent_orchestration_specialization", "domain": "AGENT_SWARM"},
-        {"repository": "GlacierEQ/aspen-grove-evidence", "role": "evidence_forensics_specialization", "domain": "FORENSICS_EVIDENCE"},
-        {"repository": "GlacierEQ/aspen-grove-legal", "role": "legal_work_product_specialization", "domain": "LEGAL_WORK_PRODUCT"},
-        {"repository": "GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009", "role": "case_context_specialization", "domain": "CASE_1FDV_23_0001009"}
+        {"repository":"GlacierEQ/aspen-grove-core","role":"coordination_memory_context_router","domain":"SYSTEM_COORDINATION"},
+        {"repository":"GlacierEQ/aspen-grove-apex-unified-v9","role":"integrated_runtime_composition","domain":"UNIFIED_RUNTIME"},
+        {"repository":"GlacierEQ/aspen-grove-memory","role":"memory_specialization","domain":"MEMORY_INTELLIGENCE"},
+        {"repository":"GlacierEQ/aspen-grove-connectors","role":"connector_specialization","domain":"CONNECTORS_MCP"},
+        {"repository":"GlacierEQ/aspen-grove-supabase","role":"persistence_specialization","domain":"APEX_PERSISTENCE"},
+        {"repository":"GlacierEQ/aspen-grove-swarm","role":"agent_orchestration_specialization","domain":"AGENT_SWARM"},
+        {"repository":"GlacierEQ/aspen-grove-evidence","role":"evidence_forensics_specialization","domain":"FORENSICS_EVIDENCE"},
+        {"repository":"GlacierEQ/aspen-grove-legal","role":"legal_work_product_specialization","domain":"LEGAL_WORK_PRODUCT"},
+        {"repository":"GlacierEQ/AspenGrove-KEKOA-1FDV-23-0001009","role":"case_context_specialization","domain":"CASE_1FDV_23_0001009"}
       ],
       "routing_evidence": [
         "GlacierEQ/aspen-grove-core:ASPEN_GROVE_CONSTELLATION.json@96c80a23baf5892a6d8f2fe0fc440bac058c70bb",
         "GlacierEQ/aspen-grove-core:README.md@e2f13742acff3733ff8c277fc62005f3857fd563",
         "GlacierEQ/aspen-grove-core:glacier-mansion/README.md@9b56c517810bf29eda3022528c6aa756508c914c"
-      ],
-      "observed_failure": "The documented Glacier Mansion router implementation is absent from current org code search, and bootup_with_vault.py expects the retired constellation['groves'] shape while the live v2 contract uses nodes."
+      ]
     },
     {
       "family_id": "glaciereq-execution-mesh",
       "status": "OBSERVED_RELATIONSHIP_HEAD_UNRESOLVED",
       "routing_head": null,
-      "members": [
-        "GlacierEQ/AKOS",
-        "GlacierEQ/aspen-grove-core",
-        "GlacierEQ/apex-boot-core",
-        "GlacierEQ/Pro_Code",
-        "GlacierEQ/pro-code",
-        "GlacierEQ/the-tower-of-babel",
-        "GlacierEQ/ECHO"
-      ],
-      "source_evidence": [
-        "GlacierEQ/AKOS:AKOS_MANIFEST.yaml@e66d8d8268d9286076f0047b2f5e43cb9a69da9f",
-        "GlacierEQ/apex-boot-core:README.md@af491f7932a6739500b6ea654cd159b327b2ed11",
-        "GlacierEQ/aspen-grove-core:ASPEN_GROVE_CONSTELLATION.json@96c80a23baf5892a6d8f2fe0fc440bac058c70bb"
-      ],
+      "members": ["GlacierEQ/AKOS","GlacierEQ/aspen-grove-core","GlacierEQ/apex-boot-core","GlacierEQ/Pro_Code","GlacierEQ/pro-code","GlacierEQ/the-tower-of-babel","GlacierEQ/ECHO"],
       "note": "Current evidence establishes complementary mesh roles, but not one durable family head."
     },
     {
@@ -57,12 +95,8 @@
       "status": "OBSERVED_COMPLEMENTARY_PAIR_HEAD_UNRESOLVED",
       "routing_head": null,
       "members": [
-        {"repository": "GlacierEQ/Pro_Code", "role": "ENGINEERING_DOCTRINE"},
-        {"repository": "GlacierEQ/pro-code", "role": "EXECUTABLE_ENGINEERING"}
-      ],
-      "source_evidence": [
-        "GlacierEQ/AKOS:AKOS_MANIFEST.yaml@e66d8d8268d9286076f0047b2f5e43cb9a69da9f",
-        "GlacierEQ/apex-boot-core:README.md@af491f7932a6739500b6ea654cd159b327b2ed11"
+        {"repository":"GlacierEQ/Pro_Code","role":"ENGINEERING_DOCTRINE"},
+        {"repository":"GlacierEQ/pro-code","role":"EXECUTABLE_ENGINEERING"}
       ],
       "preservation_rule": "Keep the pair distinct; complementary responsibility is evidence of composition value, not duplication."
     },
@@ -77,7 +111,9 @@
   ],
   "next_recovery_targets": [
     "FAM-CASEBRAIN current member graph and Operator-designated head evidence",
-    "Pro-Code Double Helix routing ingress, if a durable head exists",
-    "execution-mesh head/coordinator relationships beyond descriptive capability composition"
+    "remaining FAM-SPACEX specialist capability and receipt surfaces",
+    "Pro-xAI and Pro-Colossus executable routing surfaces",
+    "Pro-Code Double Helix routing ingress if a durable head exists",
+    "execution-mesh head/coordinator relationships beyond descriptive composition"
   ]
 }
