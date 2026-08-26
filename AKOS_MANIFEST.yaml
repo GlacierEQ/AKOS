@@ -12,10 +12,10 @@ default_branch: main
 
 operator: GlacierEQ
 project_direction_authority: OPERATOR
-akos_role: architecture_execution_support
+akos_role: architecture_framework_and_optional_reference_implementation
 
 governance:
-  model: operator_directed_execution_support
+  model: operator_selected_framework_support
   authority_holder: OPERATOR
   machine_project_direction_authority: false
   standards:
@@ -50,12 +50,10 @@ repository_workflow:
   apex_logic_ref: main
 
 purpose: >-
-  Apex Knowledge Operating System for operator-directed architecture, operational
-  cognition, innovation, capability composition, execution support, verification,
-  evidence-state separation, topology observation, maturity measurement, and durable
-  receipts. AKOS stewards its own implementation and may publish reusable contracts,
-  but it does not own project direction, other repositories, their identities,
-  lifecycle, promotion, or product authority.
+  Framework for operator-directed architecture, evidence, operating practice, optional
+  reference implementations, capability composition, verification, topology observation,
+  maturity measurement, and useful continuity records. AKOS stewards its own implementation
+  and may publish references, but it does not own project direction or peer systems.
 
 primary_layer: Cognitive Kernel
 secondary_layers:
@@ -174,7 +172,8 @@ execution_standard:
   schema: schemas/akos_execution_decision.schema.json
   template: templates/execution-decision.template.json
   validator: scripts/validate_execution_decision.py
-  sequence: [identify, decide, execute, verify, persist, report]
+  mode: optional_reference_practice
+  sequence: [identify, decide, act_when_directed, check, record_when_useful, report]
   delegated_scope_source: operator_task_or_established_objective
   technical_permission_semantics: execution_capability_not_project_direction
   persisted_contract_semantics: recorded_delegation_or_compatibility_not_authority_source
@@ -183,7 +182,7 @@ execution_standard:
   safe_bounded_action_when_incomplete: required
   target_state_verification: required
   blocker_record_requires: [constraint, nearest_workable_path, unchanged_state, next_action]
-  validator_scope: execution_record_truthfulness_not_project_permission
+  validator_scope: local_implementation_record_quality_not_project_permission
   confirmation_triggers:
     - destructive
     - irreversible
