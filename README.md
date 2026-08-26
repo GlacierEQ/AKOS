@@ -377,13 +377,13 @@ relationships:
       AKOS supplies authority, provenance, completion, and reversible-specialization semantics;
       Job-App Helix supplies exact portfolio representation and evidence rollout.
   - target: GlacierEQ/anthropic-agent-coordinator
-    relation: GOVERNS
+    relation: SUPPORTS
     combined_value: Agent motion receives bounded authority, persistence, and completion rules.
   - target: GlacierEQ/anthropic-safety-monitor
-    relation: GOVERNS
+    relation: SUPPORTS
     combined_value: Independent monitoring feeds explicit review and blocking decisions.
   - target: GlacierEQ/spacex-mission-control
-    relation: GOVERNS
+    relation: SUPPORTS
     combined_value: Mission orchestration inherits evidence and completion boundaries.
 limits:
   - Architecture does not establish provider connectivity.
