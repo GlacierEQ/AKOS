@@ -3,7 +3,7 @@
 **APEX LOGIC repository:** [GlacierEQ/AKOS](https://github.com/GlacierEQ/AKOS)  
 **Status:** recalibrated working framework
 
-AKOS is a framework for architecture, evidence handling, operating practice, and optional reference code. It is not the highest authority, an enforcement system, or a cross-repository governance root.
+AKOS is a framework for architecture, evidence handling, operating practice, and optional reference code. It is not the highest authority. It is not an enforcement system. It is not a cross-repository governance root.
 
 ## Authority boundary
 
