@@ -1,8 +1,8 @@
 # AKOS Build Index
 
-Status: Active Draft  
-Version: 0.5.2  
-Updated: 2026-08-12
+Status: Recalibrated Working Index  
+Version: 0.6.0  
+Updated: 2026-08-25
 
 ## Purpose
 
@@ -16,7 +16,7 @@ This file is the navigation index for the AKOS architecture repository. It recor
 | `AKOS_MANIFEST.yaml` | System manifest | active draft |
 | `BUILD_INDEX.md` | Repository navigation index | active draft |
 | `CURRENT_STATE.md` | Read-first operational state | active draft |
-| `GOVERNANCE.md` | Promotion and review rules | active |
+| `GOVERNANCE.md` | Framework charter and boundaries | recalibrated |
 | `ROADMAP.md` | Build sequence | active |
 
 ## Existing Historical Files
@@ -117,18 +117,17 @@ AKOS owns no executable private-repository Actions workflows. Private CI and val
 
 A wrong-plane failure is not evidence that the correct execution plane is missing. An available tool is not a verified capability. A good draft is not a completed artifact. Unmeasured maturity remains `UNASSESSED` rather than receiving an invented numeric score.
 
-## Decisive Execution Control Pack
+## Optional Working Practice Pack
 
 | Artifact | Path | Role |
 |---|---|---|
-| Decisive execution standard | `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md` | Normative action-and-logic loop |
-| Execution decision schema | `schemas/akos_execution_decision.schema.json` | Machine-readable decision and verification contract |
-| Execution decision template | `templates/execution-decision.template.json` | Reusable action record |
-| Execution decision validator | `scripts/validate_execution_decision.py` | Dependency-free enforcement |
-| Hardening receipt | `ledger/2026-08-12_DECISIVE_EXECUTION_HARDENING.md` | Append-only deployment record |
-| Strict execution gate | `scripts/validate_execution_decision.py` | rejects placeholder, passive, unverified, incomplete, and structurally weak records |
+| Working practice | `specs/AKOS-EXECUTION-STANDARD-001_DECISIVE_OPERATION.md` | Optional reference pattern for clear, checked work |
+| Execution decision schema | `schemas/akos_execution_decision.schema.json` | Optional record shape for AKOS-owned work |
+| Execution decision template | `templates/execution-decision.template.json` | Reusable starter record |
+| Execution decision validator | `scripts/validate_execution_decision.py` | Local quality check for the records it covers |
+| Historical hardening receipt | `ledger/2026-08-12_DECISIVE_EXECUTION_HARDENING.md` | Preserved implementation history |
 
-The control pack requires agents and workers to identify the operative verb, choose one supported path, execute authorized safe work, verify the authoritative target, persist the result, and report exact blockers. A review, inventory, draft, or backlog entry is not a substitute for execution. The strict gate rejects template language, passive substitution, unverified execution, incomplete persistence, and blockers without a nearest workable path.
+The pack is descriptive and optional. Local checks may protect AKOS implementation quality, but they do not enforce Casey, peer repositories, legal decisions, or human conduct. A task may use a different process, pause, or remain outside AKOS.
 
 ## CASEBRAIN Federation Pack
 
@@ -177,4 +176,4 @@ No runtime task becomes complete merely because a plan, draft, status report, or
 
 ## Current Priority
 
-Merge the public action registration, dispatch `akos-operational-cognition-ci` against the exact AKOS branch SHA, preserve the private receipt, generate the first receipt-grounded maturity scorecard, and complete one real artifact through `READY_FOR_USE`.
+Pause expansion while the framework recalibration settles. Keep useful implementation history, use AKOS only where it supports the active objective, and avoid treating indexes, validators, receipts, or workflow labels as authority.
