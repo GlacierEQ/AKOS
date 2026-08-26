@@ -10,19 +10,19 @@
 **Verified matrix:** Python `3.11`, `3.12`, and `3.13`  
 **Promotion basis:** `118/118` full AKOS tests, `10/10` focused Forge tests, and `4/4` PSYSOC-X calibration cases on tested revision `5b960219635fcd95a9a98a2d7c1bfc5d19111c84`
 
-AKOS is the governance and operational-cognition layer for large, interconnected engineering systems. It converts identity, provenance, authority, execution, verification, persistence, and completion from informal expectations into inspectable contracts and executable behavior.
+AKOS is a framework for architecture, evidence, operating practice, and optional reference implementations across interconnected engineering systems. It offers inspectable contracts and executable examples without becoming an authority over people, objectives, or peer repositories.
 
 <!-- README-MESH:BEGIN -->
 
 <!-- README-ACT:HUMAN -->
 
-## The Operating System That Refuses to Call a Draft Done
+## A Framework for Clear, Verifiable Work
 
 *Recruiter lens · what AKOS changes, why it matters, and where the proof lives*
 
 A sophisticated collection of tools can still fail as a system: work gets duplicated, actions happen in the wrong place, drafts are reported as completion, and corrections disappear between sessions. AKOS addresses that coordination failure.
 
-It gives a large engineering portfolio one durable operating model without flattening the projects inside it:
+It offers a shared vocabulary and optional working model without flattening the projects inside it:
 
 - every important object has a stable identity and provenance;
 - plans, actions, verification, persistence, and completion are different states;
@@ -34,7 +34,7 @@ It gives a large engineering portfolio one durable operating model without flatt
 
 ### Why it matters
 
-AKOS demonstrates systems architecture beyond a single application. It shows how governance becomes code, how trust becomes an evidence property, and how a portfolio improves recursively without rewriting history or obscuring responsibility.
+AKOS demonstrates systems architecture beyond a single application. It shows how working conventions can be represented in code, how trust becomes an evidence property, and how a portfolio improves recursively without rewriting history or obscuring responsibility.
 
 ### Proof in 60 seconds
 
