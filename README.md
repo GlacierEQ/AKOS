@@ -26,9 +26,9 @@ It offers a shared vocabulary and optional working model without flattening the 
 
 - every important object has a stable identity and provenance;
 - plans, actions, verification, persistence, and completion are different states;
-- safe and recoverable work can proceed under explicit standing authority;
-- high-risk or irreversible work remains gated;
-- corrections become policy, executable guards, regression tests, and receipts;
+- safe and recoverable work can follow an explicit standing-authority pattern when the operator selects it;
+- high-risk or irreversible work can remain appropriately gated;
+- corrections can become documented policy, optional guards, regression tests, and receipts;
 - incomplete work reports its exact missing stage instead of an invented percentage;
 - practiced AI instincts can become versioned, reversible, testable Infinity Stones.
 
@@ -72,22 +72,22 @@ It does **not** claim external-provider connectivity, deployment scale, producti
 
 <!-- README-ACT:MASTER -->
 
-## Where Governance Becomes Executable
+## Where Framework Practice Becomes Inspectable
 
 *Master section · architecture, authority, correctness, failure behavior, and tradeoffs*
 
 ### System boundary
 
-AKOS owns:
+AKOS provides within its own framework:
 
-- APEX LOGIC identity and provenance rules;
-- authority and confirmation policy;
+- APEX LOGIC identity and provenance patterns;
+- optional authority and confirmation patterns for its own reference implementation;
 - source and capability routing;
 - evidence-backed maturity transitions;
 - execution, validation, persistence, and handoff semantics;
 - artifact-closure stages and exact blocker reporting;
 - correction-to-policy persistence;
-- governance contracts for connected repositories and agents;
+- compatibility notes for connected repositories and agents;
 - Infinity Stone identity, composition, boundaries, and repository-local verification.
 
 AKOS does **not** convert a declared integration into a connected one, a connected provider into an authorized one, an architecture diagram into executed state, or a deterministic calibration engine into a claim of psychological prediction. Those transitions require their own receipts.
@@ -278,7 +278,7 @@ profile: glaciereq.readme-impact.v2.1
 repository: GlacierEQ/AKOS
 APEX LOGIC_branch: main
 purpose: >-
-  Govern identity, provenance, authority, execution, verification,
+  Provide optional patterns for identity, provenance, authority, execution, verification,
   persistence, completion, reversible specialization, and recursive improvement.
 status:
   state: VERIFIED
@@ -372,7 +372,7 @@ evidence:
     - tests/test_*.py
 relationships:
   - target: GlacierEQ/job-app-helix
-    relation: GOVERNS
+    relation: SUPPORTS
     combined_value: >-
       AKOS supplies authority, provenance, completion, and reversible-specialization semantics;
       Job-App Helix supplies exact portfolio representation and evidence rollout.
@@ -419,7 +419,7 @@ limits:
 
 *Mesh section · how governance, memory, engineering, language boundaries, and specializations combine without collapsing authority*
 
-AKOS governs the stone forge, but it does not pretend to contain every specialized capability itself. It inherits memory, boot, engineering doctrine, execution practice, and polyglot governance through an explicit nervous system:
+AKOS supports the stone forge, but it does not pretend to contain every specialized capability itself. It inherits memory, boot, engineering doctrine, execution practice, and polyglot governance through an explicit nervous system:
 
 ```text
 MEMORY → TOOL → CURE → INNOVATE → RESPOND
