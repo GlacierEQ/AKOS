@@ -10,7 +10,7 @@
 **Verified matrix:** Python `3.11`, `3.12`, and `3.13`  
 **Promotion basis:** `118/118` full AKOS tests, `10/10` focused Forge tests, and `4/4` PSYSOC-X calibration cases on tested revision `5b960219635fcd95a9a98a2d7c1bfc5d19111c84`
 
-AKOS is a framework for architecture, evidence, operating practice, and optional reference implementations across interconnected engineering systems. It offers inspectable contracts and executable examples without becoming an authority over people, objectives, or peer repositories.
+AKOS is a framework for architecture, evidence, operating practice, and optional reference implementations across interconnected engineering systems. It offers inspectable contracts and executable examples without becoming an authority over people, objectives, or peer repositories. It is a support framework, not an enforcement layer.
 
 <!-- README-MESH:BEGIN -->
 
