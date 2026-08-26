@@ -33,8 +33,6 @@ AKOS can, when selected for the work:
 AKOS does not:
 
 - act as an enforcement layer over people or peer repositories;
-
-AKOS does not act as an enforcement layer.
 - turn a framework preference into a mandatory project rule;
 - replace human, legal, product, or repository authority;
 - treat a category map as a source of truth;
