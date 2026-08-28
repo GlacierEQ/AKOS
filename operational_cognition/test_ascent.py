@@ -92,9 +92,7 @@ def test_ascent_engine_moves_multiple_ceiling_dimensions_at_once():
 
 
 def test_duplicate_dimension_observations_do_not_duplicate_dispatch():
-    objective = PossibilityObjective(
-        capability_weights={"reasoning": 1.0, "retrieval": 1.0}
-    )
+    objective = PossibilityObjective(capability_weights={"reasoning": 1.0, "retrieval": 1.0})
     portfolio = ApexAscentEngine().plan(
         [
             CeilingObservation(
@@ -112,10 +110,7 @@ def test_duplicate_dimension_observations_do_not_duplicate_dispatch():
         {PowerDimension.INTELLIGENCE: objective},
     )
     assert portfolio.ceiling.covered_dimensions == (PowerDimension.INTELLIGENCE,)
-    signatures = {
-        (item.target, item.composition.node_ids)
-        for item in portfolio.experiments
-    }
+    signatures = {(item.target, item.composition.node_ids) for item in portfolio.experiments}
     assert len(signatures) == len(portfolio.experiments)
 
 
@@ -140,9 +135,7 @@ def test_ascent_engine_preserves_prior_power_and_measures_emergence():
     assert "preserve every non-dominated prior capability during the experiment" in (
         experiment.obligations
     )
-    assert "measure emergent gain against each component in isolation" in (
-        experiment.obligations
-    )
+    assert "measure emergent gain against each component in isolation" in (experiment.obligations)
     assert any("competing compositions" in item for item in experiment.obligations)
 
 
@@ -161,9 +154,7 @@ def test_missing_possibility_objective_creates_search_work_not_paralysis():
     assert portfolio.active is True
     assert portfolio.experiments == ()
     assert portfolio.unresolved_targets[0].dimension is PowerDimension.AUTONOMY
-    assert "search the estate and frontier" in (
-        portfolio.unresolved_targets[0].next_action
-    )
+    assert "search the estate and frontier" in (portfolio.unresolved_targets[0].next_action)
 
 
 def test_off_target_estate_does_not_emit_fake_ascent_experiment():
@@ -192,6 +183,4 @@ def test_off_target_estate_does_not_emit_fake_ascent_experiment():
         },
     )
     assert portfolio.experiments == ()
-    assert portfolio.unresolved_targets[0].reason == (
-        "no_estate_candidate_covers_target"
-    )
+    assert portfolio.unresolved_targets[0].reason == ("no_estate_candidate_covers_target")

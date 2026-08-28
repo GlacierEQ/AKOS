@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a deterministic estate-wide APEX capability and family-routing graph."""
+
 from __future__ import annotations
 
 import argparse
@@ -16,7 +17,9 @@ SELECTION_MODE = "CURRENT_BEST_REVISABLE"
 
 
 def _stable(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def load_contract(path: Path) -> dict[str, Any]:
@@ -96,7 +99,9 @@ def merge_recovered_topology(
         family["recovery_status"] = recovered.get("status")
         family["head_semantics"] = recovered.get("head_semantics")
         family["head_truth_privilege"] = recovered.get("head_truth_privilege", False)
-        family["source_evidence"] = recovered.get("source_evidence", recovered.get("routing_evidence", []))
+        family["source_evidence"] = recovered.get(
+            "source_evidence", recovered.get("routing_evidence", [])
+        )
         family["recovery_note"] = recovered.get("note")
         if "subfamily_heads" in recovered:
             family["subfamily_heads"] = recovered.get("subfamily_heads", [])
@@ -163,7 +168,11 @@ def build_graph(
 
     for contract in sorted(contracts, key=lambda row: row["repository"]):
         repository = contract["repository"]
-        routing = contract.get("family_routing") if isinstance(contract.get("family_routing"), dict) else None
+        routing = (
+            contract.get("family_routing")
+            if isinstance(contract.get("family_routing"), dict)
+            else None
+        )
         repositories.append(
             {
                 "repository": repository,
@@ -193,10 +202,16 @@ def build_graph(
             if routing["role"] == "HEAD":
                 existing = family.get("head_repository")
                 if existing and existing != repository:
-                    raise ValueError(f"family {family_id} declares multiple heads: {existing}, {repository}")
+                    raise ValueError(
+                        f"family {family_id} declares multiple heads: {existing}, {repository}"
+                    )
                 family["head_repository"] = repository
-                family["mastered_routing_capabilities"] = sorted(set(routing.get("mastered_capabilities", [])))
-                family["routable_capabilities"] = sorted(set(routing.get("routable_capabilities", [])))
+                family["mastered_routing_capabilities"] = sorted(
+                    set(routing.get("mastered_capabilities", []))
+                )
+                family["routable_capabilities"] = sorted(
+                    set(routing.get("routable_capabilities", []))
+                )
                 family["invocation_surfaces"] = sorted(set(routing.get("invocation_surfaces", [])))
 
         for selection in contract["selection"]["capabilities"]:
@@ -230,7 +245,9 @@ def build_graph(
 
     normalized_capabilities = {
         capability: {
-            key: sorted(rows, key=lambda row: (row.get("repository", ""), json.dumps(row, sort_keys=True)))
+            key: sorted(
+                rows, key=lambda row: (row.get("repository", ""), json.dumps(row, sort_keys=True))
+            )
             for key, rows in value.items()
         }
         for capability, value in sorted(capabilities.items())
@@ -288,9 +305,13 @@ def compare_graphs(previous: dict[str, Any], current: dict[str, Any]) -> dict[st
             (row.get("repository", ""), row.get("source", "")) for row in new_node.get("donors", [])
         }
         for repository, source in sorted(old_donor_pairs - new_donor_pairs):
-            lost_donors.append({"capability": capability, "repository": repository, "source": source})
+            lost_donors.append(
+                {"capability": capability, "repository": repository, "source": source}
+            )
 
-    old_families = previous.get("families", {}) if isinstance(previous.get("families"), dict) else {}
+    old_families = (
+        previous.get("families", {}) if isinstance(previous.get("families"), dict) else {}
+    )
     new_families = current.get("families", {}) if isinstance(current.get("families"), dict) else {}
     lost_families = sorted(set(old_families) - set(new_families))
     lost_family_heads: list[dict[str, str]] = []
@@ -300,8 +321,12 @@ def compare_graphs(previous: dict[str, Any], current: dict[str, Any]) -> dict[st
         new_head = new_families[family_id].get("head_repository")
         if old_head and old_head != new_head:
             lost_family_heads.append({"family_id": family_id, "repository": old_head})
-        old_members = {row.get("repository", "") for row in old_families[family_id].get("members", [])}
-        new_members = {row.get("repository", "") for row in new_families[family_id].get("members", [])}
+        old_members = {
+            row.get("repository", "") for row in old_families[family_id].get("members", [])
+        }
+        new_members = {
+            row.get("repository", "") for row in new_families[family_id].get("members", [])
+        }
         for repository in sorted(old_members - new_members):
             lost_family_members.append({"family_id": family_id, "repository": repository})
 

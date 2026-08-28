@@ -100,8 +100,7 @@ class RepositoryVerificationToolTests(unittest.TestCase):
             tests = root / "tests"
             tests.mkdir()
             (tests / "test_outcomes.py").write_text(
-                "def test_passes():\n    assert True\n\n"
-                "def test_fails():\n    assert False\n",
+                "def test_passes():\n    assert True\n\ndef test_fails():\n    assert False\n",
                 encoding="utf-8",
             )
             output = root / "receipt.json"
@@ -169,9 +168,7 @@ class ReadmeContractToolTests(unittest.TestCase):
 
             errors = verify_readme(readme)
 
-            self.assertTrue(
-                any("forbidden generic visible headings" in error for error in errors)
-            )
+            self.assertTrue(any("forbidden generic visible headings" in error for error in errors))
 
 
 if __name__ == "__main__":

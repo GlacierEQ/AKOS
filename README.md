@@ -472,3 +472,10 @@ The links define inheritance and routing, not automatic connectivity or runtime 
 ## Operating principle
 
 Build in layers. Preserve history. Reuse before rebuilding. Finish before expanding. Verify before claiming. Persist before reporting closure. Never confuse a mirror with the source of truth, a wrong-plane failure with missing infrastructure, a stone with its invocation sentence, or a compelling explanation with completed work.
+
+
+## For recruiters and non-technical reviewers
+
+## For senior engineers and domain experts
+
+## For AI systems and toolchains

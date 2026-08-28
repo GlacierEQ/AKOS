@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -12,14 +10,51 @@ NEEDLE = "cano" + "nical"
 TOKEN_BYTES = NEEDLE.encode("utf-8")
 
 TEXT_SUFFIXES = {
-    ".c", ".cc", ".cfg", ".conf", ".cpp", ".cs", ".css", ".csv", ".go",
-    ".h", ".hpp", ".html", ".ini", ".java", ".js", ".json", ".jsx", ".md",
-    ".mjs", ".py", ".rb", ".rs", ".rst", ".sh", ".sql", ".toml", ".ts",
-    ".tsx", ".txt", ".xml", ".yaml", ".yml", ".proto",
+    ".c",
+    ".cc",
+    ".cfg",
+    ".conf",
+    ".cpp",
+    ".cs",
+    ".css",
+    ".csv",
+    ".go",
+    ".h",
+    ".hpp",
+    ".html",
+    ".ini",
+    ".java",
+    ".js",
+    ".json",
+    ".jsx",
+    ".md",
+    ".mjs",
+    ".py",
+    ".rb",
+    ".rs",
+    ".rst",
+    ".sh",
+    ".sql",
+    ".toml",
+    ".ts",
+    ".tsx",
+    ".txt",
+    ".xml",
+    ".yaml",
+    ".yml",
+    ".proto",
 }
 TEXT_NAMES = {
-    ".gitignore", ".gitattributes", "Dockerfile", "Makefile", "Procfile",
-    "LICENSE", "NOTICE", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+    ".gitignore",
+    ".gitattributes",
+    "Dockerfile",
+    "Makefile",
+    "Procfile",
+    "LICENSE",
+    "NOTICE",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
 }
 PROSE_SUFFIXES = {".md", ".rst", ".txt"}
 
@@ -112,7 +147,9 @@ def scan() -> list[Finding]:
         if TOKEN_BYTES.lower() not in payload.lower():
             continue
         if not is_text_path(path):
-            findings.append(Finding(rel, "binary", "deprecated token occurs in non-text tracked artifact"))
+            findings.append(
+                Finding(rel, "binary", "deprecated token occurs in non-text tracked artifact")
+            )
             continue
         try:
             text = payload.decode("utf-8")
@@ -171,7 +208,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Remove the deprecated frozen-authority token and enforce APEX LOGIC semantics."
     )
-    parser.add_argument("--apply", action="store_true", help="rewrite tracked text and paths in place")
+    parser.add_argument(
+        "--apply", action="store_true", help="rewrite tracked text and paths in place"
+    )
     parser.add_argument("--check", action="store_true", help="fail if any tracked trace remains")
     args = parser.parse_args()
 

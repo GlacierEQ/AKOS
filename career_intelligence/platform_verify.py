@@ -32,10 +32,18 @@ def verify_career_platform(
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        return {"state": "FAILED", "checks": {"metadata_readable": False}, "errors": [f"metadata unreadable: {exc}"]}
+        return {
+            "state": "FAILED",
+            "checks": {"metadata_readable": False},
+            "errors": [f"metadata unreadable: {exc}"],
+        }
 
     entries = manifest.get("files")
-    checks["manifest_shape"] = manifest.get("schema") == "glaciereq.career-intelligence-platform.v2" and isinstance(entries, list) and bool(entries)
+    checks["manifest_shape"] = (
+        manifest.get("schema") == "glaciereq.career-intelligence-platform.v2"
+        and isinstance(entries, list)
+        and bool(entries)
+    )
     if not checks["manifest_shape"]:
         errors.append("invalid platform manifest")
         entries = []
@@ -61,12 +69,22 @@ def verify_career_platform(
             paths_safe = False
             continue
         expected = entry.get("sha256")
-        if not isinstance(expected, str) or len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected):
+        if (
+            not isinstance(expected, str)
+            or len(expected) != 64
+            or any(char not in "0123456789abcdef" for char in expected)
+        ):
             hashes_valid = False
             continue
-        if not path.is_file() or path.stat().st_size != entry.get("bytes") or sha256_file(path) != expected:
+        if (
+            not path.is_file()
+            or path.stat().st_size != entry.get("bytes")
+            or sha256_file(path) != expected
+        ):
             files_match = False
-    checks.update(paths_safe=paths_safe, hash_contract=hashes_valid, declared_files_match=files_match)
+    checks.update(
+        paths_safe=paths_safe, hash_contract=hashes_valid, declared_files_match=files_match
+    )
     if not paths_safe:
         errors.append("unsafe or duplicate manifest path")
     if not hashes_valid:
@@ -103,9 +121,13 @@ def verify_career_platform(
             marker in combined
             for marker in ("google-analytics", "googletagmanager", "facebook.com/tr", "segment.io")
         )
-        checks["portfolio_features"] = all(
-            marker in html for marker in ("skill-filter", "theme-toggle", "Architecture", "resumes/")
-        ) and "serviceWorker.register" in app
+        checks["portfolio_features"] = (
+            all(
+                marker in html
+                for marker in ("skill-filter", "theme-toggle", "Architecture", "resumes/")
+            )
+            and "serviceWorker.register" in app
+        )
     except (OSError, UnicodeDecodeError) as exc:
         checks["portfolio_no_trackers"] = checks["portfolio_features"] = False
         errors.append(f"portfolio unreadable: {exc}")
@@ -115,8 +137,14 @@ def verify_career_platform(
         errors.append("portfolio feature contract failed")
 
     checks["manifest_digest"] = sha256_file(manifest_path) == receipt.get("manifest_sha256")
-    checks["bundle_digest"] = bundle_path.is_file() and sha256_file(bundle_path) == receipt.get("deployment_bundle_sha256")
-    checks["receipt_policy"] = receipt.get("facts_invariant") is True and receipt.get("network_queries") == 0 and receipt.get("external_writes") == 0
+    checks["bundle_digest"] = bundle_path.is_file() and sha256_file(bundle_path) == receipt.get(
+        "deployment_bundle_sha256"
+    )
+    checks["receipt_policy"] = (
+        receipt.get("facts_invariant") is True
+        and receipt.get("network_queries") == 0
+        and receipt.get("external_writes") == 0
+    )
     for name in ("manifest_digest", "bundle_digest", "receipt_policy"):
         if not checks[name]:
             errors.append(f"failed {name}")

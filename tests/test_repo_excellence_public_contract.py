@@ -17,7 +17,9 @@ def test_projection_is_explicitly_non_secret_and_source_bound() -> None:
     assert len(source["head_sha"]) == 40
     assert source["state_machine_path"] == "catalog/repo_excellence_state_machine.json"
     assert source["disposition_policy_path"] == "catalog/repo_excellence_disposition_policy.json"
-    assert any("Monolith remains the source authority" in item for item in contract["truth_boundary"])
+    assert any(
+        "Monolith remains the source authority" in item for item in contract["truth_boundary"]
+    )
 
 
 def test_state_machine_requires_monotonic_prerequisites() -> None:

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from operational_cognition.innovation import (
     FrontierCandidate,
@@ -134,5 +134,5 @@ def test_policy_forbids_cost_from_dominating_innovation_value():
 
 def test_frontier_age_is_deterministic():
     item = candidate("age", gain=GainVector(capability=0.5))
-    now = datetime(2026, 8, 16, tzinfo=timezone.utc)
+    now = datetime(2026, 8, 16, tzinfo=UTC)
     assert frontier_age_days(item, now=now) == 1.0

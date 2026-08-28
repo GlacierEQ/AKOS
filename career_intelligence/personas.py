@@ -39,7 +39,9 @@ def load_reader_profiles(path: Path = _READER_PROFILES) -> dict[str, ReaderProfi
     return profiles
 
 
-def resolve_reader_profile(value: str, *, profiles: dict[str, ReaderProfile] | None = None) -> ReaderProfile:
+def resolve_reader_profile(
+    value: str, *, profiles: dict[str, ReaderProfile] | None = None
+) -> ReaderProfile:
     """Resolve an audience by exact id, label, or a conservative role mapping."""
 
     available = profiles or load_reader_profiles()

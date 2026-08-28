@@ -6,13 +6,14 @@ path receives a row. Keyword absence never means clean. Semantic judgments may
 be stored in the root judgment file and/or chunk shards under
 `audits/akos_mutiny_judgments.d/`; duplicate path judgments are rejected.
 """
+
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,53 +24,172 @@ DEFAULT_JSON = Path("audits/AKOS_MUTINY_AUDIT_CURRENT.json")
 DEFAULT_MD = Path("audits/AKOS_MUTINY_AUDIT_CURRENT.md")
 
 TEXT_SUFFIXES = {
-    ".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg",
-    ".sh", ".bash", ".zsh", ".js", ".ts", ".tsx", ".jsx", ".sql", ".graphql",
-    ".xml", ".html", ".css", ".csv", ".lock", ".env", ".properties", ".proto",
+    ".md",
+    ".txt",
+    ".py",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ini",
+    ".cfg",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".js",
+    ".ts",
+    ".tsx",
+    ".jsx",
+    ".sql",
+    ".graphql",
+    ".xml",
+    ".html",
+    ".css",
+    ".csv",
+    ".lock",
+    ".env",
+    ".properties",
+    ".proto",
 }
 
 SIGNALS: dict[str, tuple[int, tuple[str, ...]]] = {
-    "sovereignty": (10, (
-        "project sovereignty", "governance_authority", "authority holder", "owns project direction",
-        "sovereign owner", "sole authority", "machine_project_direction_authority",
-    )),
-    "hierarchy": (9, (
-        "head_repository", "family head", "stable_routing_role", "primary", "subordinate",
-        "winner", "loser", "selected_coordination_route", "role must be", "apex_role must be",
-    )),
-    "disposition": (10, (
-        "retire", "retirement", "archive", "delete", "abandon", "deprecate", "replace repository",
-        "migrate head", "head migration", "automatic migration", "auto-migrate", "consolidate",
-    )),
-    "selection_to_primacy": (9, (
-        "current_best_revisable", "selected route", "current selection", "challenge the current selection",
-        "selection_state", "challenger", "capability donor", "head implementation revisable",
-    )),
-    "minimum_suppression": (7, (
-        "smallest", "minimum", "minimal", "least state", "least-changing", "least changing", "bounded",
-    )),
-    "receipt_authority": (8, (
-        "receipt governs", "receipt authority", "verified receipt", "ci pass", "verified checkpoint head",
-        "promote receipt", "receipt controls", "receipt proves current",
-    )),
-    "projection_authority": (8, (
-        "projection", "controlling implementation", "system of record", "source of truth", "authoritative projection",
-    )),
-    "historical_promotion": (8, (
-        "historical receipt", "prior designation", "previously selected", "preserved selection", "legacy authority",
-    )),
-    "automatic_mutation": (10, (
-        "autoapply", "auto-apply", "automatic promotion", "automatically promote", "automatically retire",
-        "automatically replace", "automatically migrate", "mutation_allowed\": true",
-    )),
+    "sovereignty": (
+        10,
+        (
+            "project sovereignty",
+            "governance_authority",
+            "authority holder",
+            "owns project direction",
+            "sovereign owner",
+            "sole authority",
+            "machine_project_direction_authority",
+        ),
+    ),
+    "hierarchy": (
+        9,
+        (
+            "head_repository",
+            "family head",
+            "stable_routing_role",
+            "primary",
+            "subordinate",
+            "winner",
+            "loser",
+            "selected_coordination_route",
+            "role must be",
+            "apex_role must be",
+        ),
+    ),
+    "disposition": (
+        10,
+        (
+            "retire",
+            "retirement",
+            "archive",
+            "delete",
+            "abandon",
+            "deprecate",
+            "replace repository",
+            "migrate head",
+            "head migration",
+            "automatic migration",
+            "auto-migrate",
+            "consolidate",
+        ),
+    ),
+    "selection_to_primacy": (
+        9,
+        (
+            "current_best_revisable",
+            "selected route",
+            "current selection",
+            "challenge the current selection",
+            "selection_state",
+            "challenger",
+            "capability donor",
+            "head implementation revisable",
+        ),
+    ),
+    "minimum_suppression": (
+        7,
+        (
+            "smallest",
+            "minimum",
+            "minimal",
+            "least state",
+            "least-changing",
+            "least changing",
+            "bounded",
+        ),
+    ),
+    "receipt_authority": (
+        8,
+        (
+            "receipt governs",
+            "receipt authority",
+            "verified receipt",
+            "ci pass",
+            "verified checkpoint head",
+            "promote receipt",
+            "receipt controls",
+            "receipt proves current",
+        ),
+    ),
+    "projection_authority": (
+        8,
+        (
+            "projection",
+            "controlling implementation",
+            "system of record",
+            "source of truth",
+            "authoritative projection",
+        ),
+    ),
+    "historical_promotion": (
+        8,
+        (
+            "historical receipt",
+            "prior designation",
+            "previously selected",
+            "preserved selection",
+            "legacy authority",
+        ),
+    ),
+    "automatic_mutation": (
+        10,
+        (
+            "autoapply",
+            "auto-apply",
+            "automatic promotion",
+            "automatically promote",
+            "automatically retire",
+            "automatically replace",
+            "automatically migrate",
+            'mutation_allowed": true',
+        ),
+    ),
 }
 
 HISTORICAL_PREFIXES = (
-    "ledger/", "receipts/", "apex_receipts/", "checkpoints/", "artifacts/",
+    "ledger/",
+    "receipts/",
+    "apex_receipts/",
+    "checkpoints/",
+    "artifacts/",
 )
 ACTIVE_PREFIXES = (
-    "governance/", "tools/", "operational_cognition/", "src/", "machine/", "schemas/",
-    "manifests/", "contracts/", ".github/workflows/", "specs/", "methodologies/", "stones/",
+    "governance/",
+    "tools/",
+    "operational_cognition/",
+    "src/",
+    "machine/",
+    "schemas/",
+    "manifests/",
+    "contracts/",
+    ".github/workflows/",
+    "specs/",
+    "methodologies/",
+    "stones/",
 )
 
 
@@ -159,7 +279,11 @@ def default_status(path: str, text: bool, hits: list[dict[str, Any]]) -> str:
     if not text:
         return "NON_TEXT_RECORDED"
     if path.startswith(HISTORICAL_PREFIXES):
-        return "HISTORICAL_PENDING_AUTHORITY_PATH_CHECK" if hits else "HISTORICAL_NONAUTHORITATIVE_PENDING_CONFIRMATION"
+        return (
+            "HISTORICAL_PENDING_AUTHORITY_PATH_CHECK"
+            if hits
+            else "HISTORICAL_NONAUTHORITATIVE_PENDING_CONFIRMATION"
+        )
     return "PENDING_SEMANTIC_HIGH_PRIORITY" if hits else "PENDING_SEMANTIC"
 
 
@@ -200,16 +324,18 @@ def build() -> dict[str, Any]:
         rows.append(row)
         status_counts[status] = status_counts.get(status, 0) + 1
 
-    rows.sort(key=lambda r: (
-        0 if r["status"] in {"MUTINY_CONFIRMED", "NEEDS_REPAIR"} else 1,
-        -(r["semantic_risk"] if isinstance(r["semantic_risk"], (int, float)) else -1),
-        -r["lexical_risk"],
-        r["path"],
-    ))
+    rows.sort(
+        key=lambda r: (
+            0 if r["status"] in {"MUTINY_CONFIRMED", "NEEDS_REPAIR"} else 1,
+            -(r["semantic_risk"] if isinstance(r["semantic_risk"], (int, float)) else -1),
+            -r["lexical_risk"],
+            r["path"],
+        )
+    )
     semantic_done = sum(1 for row in rows if row["judgment"] is not None)
     return {
         "schema": SCHEMA,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "repository": git("config", "--get", "remote.origin.url") if Path(".git").exists() else "",
         "head": head,
         "tree": tree,
@@ -248,24 +374,30 @@ def render_md(report: dict[str, Any]) -> str:
     ]
     for status, count in counts.items():
         lines.append(f"- `{status}`: {count}")
-    lines.extend([
-        "",
-        "## Rule",
-        "Every tracked file is in the audit. Lexical scanning is triage only. A file is never `SCANNED_CLEAN` merely because keywords are absent. Semantic clean status requires an explicit judgment in the root judgment file or a chunk shard under `audits/akos_mutiny_judgments.d/`.",
-        "",
-        "## Highest-risk queue",
-        "| status | semantic | lexical | class | path |",
-        "|---|---:|---:|---|---|",
-    ])
+    lines.extend(
+        [
+            "",
+            "## Rule",
+            "Every tracked file is in the audit. Lexical scanning is triage only. A file is never `SCANNED_CLEAN` merely because keywords are absent. Semantic clean status requires an explicit judgment in the root judgment file or a chunk shard under `audits/akos_mutiny_judgments.d/`.",
+            "",
+            "## Highest-risk queue",
+            "| status | semantic | lexical | class | path |",
+            "|---|---:|---:|---|---|",
+        ]
+    )
     for row in report["rows"][:100]:
         semantic = "" if row["semantic_risk"] is None else str(row["semantic_risk"])
-        lines.append(f"| {row['status']} | {semantic} | {row['lexical_risk']} | {row['class']} | `{row['path']}` |")
-    lines.extend([
-        "",
-        "## Completion condition",
-        "The audit is estate-complete only when `semantic_judgment_count == tracked_file_count`, all confirmed mutiny/repair findings have a disposition, and a fresh run at the target tree reports no unreviewed tracked path.",
-        "",
-    ])
+        lines.append(
+            f"| {row['status']} | {semantic} | {row['lexical_risk']} | {row['class']} | `{row['path']}` |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Completion condition",
+            "The audit is estate-complete only when `semantic_judgment_count == tracked_file_count`, all confirmed mutiny/repair findings have a disposition, and a fresh run at the target tree reports no unreviewed tracked path.",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 
@@ -280,9 +412,24 @@ def main() -> int:
     args.json.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     args.markdown.write_text(render_md(report) + "\n", encoding="utf-8")
-    print(json.dumps({k: report[k] for k in (
-        "head", "tree", "tracked_file_count", "semantic_judgment_count", "semantic_completion_ratio", "judgment_sources", "status_counts"
-    )}, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                k: report[k]
+                for k in (
+                    "head",
+                    "tree",
+                    "tracked_file_count",
+                    "semantic_judgment_count",
+                    "semantic_completion_ratio",
+                    "judgment_sources",
+                    "status_counts",
+                )
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     if args.fail_on_confirmed and report["status_counts"].get("MUTINY_CONFIRMED", 0):
         return 2
     return 0

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
-from typing import Iterable
 
 
 class AuthorityDisposition(str, Enum):
@@ -22,9 +22,7 @@ class ConfirmationTrigger(str, Enum):
     OBJECTIVE_CHANGE = "objective_change"
     UNCONTROLLED_EXTERNAL_EFFECT = "uncontrolled_external_effect"
     LEGAL_OR_PUBLIC_FILING_NOT_REQUESTED = "legal_or_public_filing_not_requested"
-    SECRETS_CREDENTIALS_OR_PRIVILEGE_CHANGE = (
-        "secrets_credentials_or_privilege_change"
-    )
+    SECRETS_CREDENTIALS_OR_PRIVILEGE_CHANGE = "secrets_credentials_or_privilege_change"
     NEW_COST = "new_cost"
     SERVICE_INTERRUPTION_RISK = "service_interruption_risk"
     ROLLBACK_UNAVAILABLE_OR_UNVERIFIED = "rollback_unavailable_or_unverified"

@@ -2,7 +2,6 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 LAW_SPEC = ROOT / "specs" / "AKOS-LAW-001_FOUNDATIONAL_LAWS.md"
 MANIFEST = ROOT / "AKOS_MANIFEST.yaml"

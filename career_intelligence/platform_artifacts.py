@@ -11,7 +11,9 @@ def markdown_resume(
     graph: dict[str, Any], *, role: str, profile_id: str, proof_limit: int, experience_limit: int
 ) -> str:
     identity = graph["identity"]
-    proof = prioritize_proof(graph.get("proof", []), resolve_reader_profile(profile_id))[:proof_limit]
+    proof = prioritize_proof(graph.get("proof", []), resolve_reader_profile(profile_id))[
+        :proof_limit
+    ]
     lines = [
         f"# {identity['display_name']}",
         f"**{role}** · {identity['location']} · {identity['email']} · {identity['phone']}",
@@ -38,7 +40,9 @@ def markdown_resume(
     for label, values in graph.get("capabilities", {}).items():
         lines.append(f"- **{label.replace('_', ' ').title()}:** {', '.join(values)}")
     lines.extend(["", "## Education"])
-    lines.extend(f"- {item['program']} — {item['institution']}" for item in graph.get("education", []))
+    lines.extend(
+        f"- {item['program']} — {item['institution']}" for item in graph.get("education", [])
+    )
     lines.extend(
         [
             "",
@@ -49,7 +53,9 @@ def markdown_resume(
     return "\n".join(lines).rstrip() + "\n"
 
 
-def cover_letter(graph: dict[str, Any], *, role: str, company: str, proof_ids: tuple[str, ...]) -> str:
+def cover_letter(
+    graph: dict[str, Any], *, role: str, company: str, proof_ids: tuple[str, ...]
+) -> str:
     identity = graph["identity"]
     by_id = {str(item.get("id")): item for item in graph.get("proof", [])}
     selected = [by_id[item] for item in proof_ids if item in by_id] or graph.get("proof", [])[:2]

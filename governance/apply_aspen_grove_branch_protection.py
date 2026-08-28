@@ -22,7 +22,9 @@ class Result:
     detail: str
 
 
-def request_json(url: str, token: str, method: str, body: dict[str, Any] | None = None) -> tuple[int, Any]:
+def request_json(
+    url: str, token: str, method: str, body: dict[str, Any] | None = None
+) -> tuple[int, Any]:
     data = None if body is None else json.dumps(body).encode("utf-8")
     request = urllib.request.Request(
         url,
@@ -74,12 +76,18 @@ def protection_payload(required_check: str) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Apply the APEX Aspen Grove verification check to registered Groves.")
+    parser = argparse.ArgumentParser(
+        description="Apply the APEX Aspen Grove verification check to registered Groves."
+    )
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--branch", default="main")
-    parser.add_argument("--required-check", default=os.getenv("ASPEN_GROVE_REQUIRED_CHECK", DEFAULT_CHECK))
+    parser.add_argument(
+        "--required-check", default=os.getenv("ASPEN_GROVE_REQUIRED_CHECK", DEFAULT_CHECK)
+    )
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--receipt", type=Path, default=Path("artifacts/aspen-grove-branch-protection-receipt.json"))
+    parser.add_argument(
+        "--receipt", type=Path, default=Path("artifacts/aspen-grove-branch-protection-receipt.json")
+    )
     args = parser.parse_args()
 
     token = os.getenv("GROVE_ADMIN_TOKEN", "").strip()
@@ -96,18 +104,30 @@ def main() -> int:
 
     for repository in repositories:
         if args.dry_run:
-            results.append(Result(repository, "DRY_RUN", f"would require {args.required_check!r} on {args.branch}"))
+            results.append(
+                Result(
+                    repository, "DRY_RUN", f"would require {args.required_check!r} on {args.branch}"
+                )
+            )
             continue
 
         url = f"{API_ROOT}/repos/{repository}/branches/{args.branch}/protection"
         status, payload = request_json(url, token, "PUT", protection_payload(args.required_check))
         if 200 <= status < 300:
             verification_status, verification = request_json(url, token, "GET")
-            contexts = (((verification or {}).get("required_status_checks") or {}).get("contexts") or [])
+            contexts = ((verification or {}).get("required_status_checks") or {}).get(
+                "contexts"
+            ) or []
             if verification_status == 200 and args.required_check in contexts:
-                results.append(Result(repository, "APPLIED", f"required check verified: {args.required_check}"))
+                results.append(
+                    Result(repository, "APPLIED", f"required check verified: {args.required_check}")
+                )
             else:
-                results.append(Result(repository, "VERIFY_FAILED", f"HTTP {verification_status}: {verification}"))
+                results.append(
+                    Result(
+                        repository, "VERIFY_FAILED", f"HTTP {verification_status}: {verification}"
+                    )
+                )
         else:
             results.append(Result(repository, "FAILED", f"HTTP {status}: {payload}"))
 
@@ -119,7 +139,9 @@ def main() -> int:
         "required_check": args.required_check,
         "dry_run": args.dry_run,
         "results": [result.__dict__ for result in results],
-        "status": "PASS" if all(result.status in {"APPLIED", "DRY_RUN"} for result in results) else "FAIL",
+        "status": "PASS"
+        if all(result.status in {"APPLIED", "DRY_RUN"} for result in results)
+        else "FAIL",
     }
     args.receipt.parent.mkdir(parents=True, exist_ok=True)
     args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")

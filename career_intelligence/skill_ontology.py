@@ -36,7 +36,9 @@ def load_skill_ontology(path: Path = _DEFAULT_ONTOLOGY) -> dict[str, SkillRecord
             category=str(item["category"]),
             aliases=tuple(str(value) for value in item.get("aliases", [])),
             related=tuple(str(value) for value in item.get("related", [])),
-            seniority_signals=tuple(str(value) for value in item.get("seniority_signals", default_seniority)),
+            seniority_signals=tuple(
+                str(value) for value in item.get("seniority_signals", default_seniority)
+            ),
             interview_topics=tuple(
                 str(value)
                 for value in item.get(
@@ -47,7 +49,9 @@ def load_skill_ontology(path: Path = _DEFAULT_ONTOLOGY) -> dict[str, SkillRecord
                     ],
                 )
             ),
-            evidence_requirements=tuple(str(value) for value in item.get("evidence_requirements", default_evidence)),
+            evidence_requirements=tuple(
+                str(value) for value in item.get("evidence_requirements", default_evidence)
+            ),
         )
         records[record.id] = record
     return records
@@ -115,7 +119,9 @@ def _flatten_graph_text(graph_data: dict[str, Any]) -> tuple[str, dict[str, str]
     for item in graph_data.get("experience", []):
         if not isinstance(item, dict):
             continue
-        fragments.extend(str(value) for value in item.get("highlights", []) if isinstance(value, str))
+        fragments.extend(
+            str(value) for value in item.get("highlights", []) if isinstance(value, str)
+        )
 
     return " ".join(fragments), evidence_text
 
@@ -134,7 +140,9 @@ def match_skills_to_evidence(
         record = records.get(skill_id)
         if record is None:
             continue
-        aliases = tuple(sorted({normalize_term(value) for value in (record.id, record.label, *record.aliases)}))
+        aliases = tuple(
+            sorted({normalize_term(value) for value in (record.id, record.label, *record.aliases)})
+        )
         aliases = tuple(value for value in aliases if value)
         source_terms = tuple(alias for alias in aliases if f" {alias} " in normalized_all)
         evidence_ids = tuple(

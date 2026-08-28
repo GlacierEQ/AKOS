@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build and validate deterministic checkpoints for long APEX execution campaigns."""
+
 from __future__ import annotations
 
 import argparse
@@ -13,7 +14,9 @@ CAMPAIGN_SCHEMA = "glaciereq.apex-max-progress-campaign.v1"
 
 
 def _stable(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -94,7 +97,10 @@ def validate_checkpoint(payload: dict[str, Any], campaign: dict[str, Any]) -> li
             if not receipt.get("kind") or not receipt.get("reference"):
                 errors.append(f"verified_receipts[{index}] requires kind and reference")
 
-    if not isinstance(payload.get("restart_cursor"), str) or not payload.get("restart_cursor", "").strip():
+    if (
+        not isinstance(payload.get("restart_cursor"), str)
+        or not payload.get("restart_cursor", "").strip()
+    ):
         errors.append("restart_cursor must be a non-empty string")
 
     return sorted(set(errors))

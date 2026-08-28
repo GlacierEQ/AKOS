@@ -30,21 +30,19 @@ class MasterStrandTests(unittest.TestCase):
         return BranchAssessment(**base)
 
     def test_primary_working_face_is_active(self) -> None:
-        decision = self.engine.decide(
-            self.assessment(branch="main", primary_branch="main")
-        )
+        decision = self.engine.decide(self.assessment(branch="main", primary_branch="main"))
         self.assertEqual(decision.disposition, BranchDisposition.ACTIVE)
         self.assertFalse(decision.retirement_eligible)
 
     def test_zero_text_delta_does_not_create_deletion_authority(self) -> None:
-        decision = self.engine.decide(
-            self.assessment(ahead_by=0, changed_files=())
-        )
+        decision = self.engine.decide(self.assessment(ahead_by=0, changed_files=()))
         self.assertEqual(decision.disposition, BranchDisposition.COEXIST)
         self.assertFalse(decision.retirement_eligible)
         self.assertIn("not_proof_of_no_unique_value", decision.reason)
 
-    def test_zero_delta_can_be_lifecycle_superseded_only_with_full_proof_and_authority(self) -> None:
+    def test_zero_delta_can_be_lifecycle_superseded_only_with_full_proof_and_authority(
+        self,
+    ) -> None:
         decision = self.engine.decide(
             self.assessment(
                 ahead_by=0,
@@ -76,7 +74,9 @@ class MasterStrandTests(unittest.TestCase):
         self.assertEqual(decision.disposition, BranchDisposition.COEXIST)
         self.assertIn("specialist", decision.reason)
 
-    def test_unverified_divergence_becomes_composition_candidate_not_forced_absorption(self) -> None:
+    def test_unverified_divergence_becomes_composition_candidate_not_forced_absorption(
+        self,
+    ) -> None:
         decision = self.engine.decide(self.assessment(verified=False))
         self.assertEqual(decision.disposition, BranchDisposition.COMPOSE)
         self.assertFalse(decision.retirement_eligible)
@@ -111,16 +111,16 @@ class MasterStrandTests(unittest.TestCase):
         )
 
     def test_secret_risk_quarantines_and_preserves_lineage(self) -> None:
-        decision = self.engine.decide(
-            self.assessment(security_or_secret_risk=True)
-        )
+        decision = self.engine.decide(self.assessment(security_or_secret_risk=True))
         self.assertEqual(decision.disposition, BranchDisposition.QUARANTINE)
         self.assertFalse(decision.retirement_eligible)
         self.assertTrue(
             any("preserve exact source SHA" in action for action in decision.required_actions)
         )
 
-    def test_retirement_gate_requires_equivalence_lineage_value_and_operator_authority(self) -> None:
+    def test_retirement_gate_requires_equivalence_lineage_value_and_operator_authority(
+        self,
+    ) -> None:
         result = self.gate.evaluate(
             RetirementReceipt(
                 repository="GlacierEQ/AKOS",

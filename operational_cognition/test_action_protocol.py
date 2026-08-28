@@ -7,8 +7,20 @@ from operational_cognition.action_protocol import (
 )
 
 
-def attempt(stage: ActionStage, outcome: AttemptOutcome, *, receipt: str | None = None, blocker: str | None = None) -> ActionAttempt:
-    return ActionAttempt(stage=stage, action=f"perform {stage.value}", outcome=outcome, receipt=receipt, blocker=blocker)
+def attempt(
+    stage: ActionStage,
+    outcome: AttemptOutcome,
+    *,
+    receipt: str | None = None,
+    blocker: str | None = None,
+) -> ActionAttempt:
+    return ActionAttempt(
+        stage=stage,
+        action=f"perform {stage.value}",
+        outcome=outcome,
+        receipt=receipt,
+        blocker=blocker,
+    )
 
 
 def test_blocks_response_without_memory_tool_cure_and_innovation() -> None:
@@ -44,7 +56,9 @@ def test_requires_more_cure_effort_before_failure_report() -> None:
     ]
     gate = MemoryFirstActionProtocol(ActionPolicy(maximum_cure_attempts=3)).evaluate(attempts)
     assert not gate.allowed
-    assert gate.exact_blocker == "additional bounded cure effort is required before reporting failure"
+    assert (
+        gate.exact_blocker == "additional bounded cure effort is required before reporting failure"
+    )
 
 
 def test_allows_response_after_successful_cure() -> None:

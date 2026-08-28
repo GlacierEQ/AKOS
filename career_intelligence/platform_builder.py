@@ -85,7 +85,9 @@ def build_career_platform(
 
     output_dir = output_dir.resolve()
     output_dir.parent.mkdir(parents=True, exist_ok=True)
-    temporary = Path(tempfile.mkdtemp(prefix=f".{output_dir.name}.building-", dir=output_dir.parent))
+    temporary = Path(
+        tempfile.mkdtemp(prefix=f".{output_dir.name}.building-", dir=output_dir.parent)
+    )
     try:
         files: list[Path] = [
             _json(temporary / "apex_logic/career-graph.json", graph.data),
@@ -317,7 +319,10 @@ def build_career_platform(
         if verification["state"] != "VERIFIED":
             raise CareerGraphError(
                 "career platform verification failed: "
-                + ("; ".join(verification["errors"]) or json.dumps(verification["checks"], sort_keys=True))
+                + (
+                    "; ".join(verification["errors"])
+                    or json.dumps(verification["checks"], sort_keys=True)
+                )
             )
         publish_directory(temporary, output_dir)
         return PlatformBuildResult(

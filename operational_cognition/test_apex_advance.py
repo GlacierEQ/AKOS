@@ -43,18 +43,14 @@ def candidate(
 
 
 def test_uncertainty_routes_to_experiment_instead_of_hold():
-    result = APEXAdvanceEngine().decide(
-        [candidate("uncertain", confidence=0.2, fit=0.3)]
-    )
+    result = APEXAdvanceEngine().decide([candidate("uncertain", confidence=0.2, fit=0.3)])
 
     assert result.decision.action is InnovationAction.EXPERIMENT
     assert result.experiment is not None
     assert result.experiment.production_mutation_allowed is False
     assert "insufficient_evidence_confidence" in result.experiment.blockers
     assert "acquire primary-source or runtime evidence" in result.experiment.objectives
-    assert "prototype alternate adapters and boundary placements" in (
-        result.experiment.objectives
-    )
+    assert "prototype alternate adapters and boundary placements" in (result.experiment.objectives)
 
 
 def test_irreversible_preview_routes_to_disposable_harness():

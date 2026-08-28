@@ -22,7 +22,8 @@ def build_star_library(graph_data: dict[str, Any]) -> list[dict[str, Any]]:
                 "title": str(item.get("label", "Evidence-backed result")),
                 "situation": f"A consequential system required a verifiable outcome: {item.get('label', '')}.",
                 "task": "Convert ambiguous requirements into a bounded, testable, reviewable artifact.",
-                "action": action or "Observed the system, bounded authority, implemented the narrowest useful mechanism, and verified the result.",
+                "action": action
+                or "Observed the system, bounded authority, implemented the narrowest useful mechanism, and verified the result.",
                 "result": str(item.get("claim", "")),
                 "evidence_state": str(item.get("evidence_state", "UNSPECIFIED")),
                 "source_id": str(item.get("id", "")),
@@ -98,7 +99,9 @@ def render_interview_markdown(packet: dict[str, Any]) -> str:
     """Render a readable interview packet."""
 
     lines = [f"# Interview Packet — {packet['target_role']}", ""]
-    lines.extend(["## Decision Criteria", *[f"- {item}" for item in packet["decision_criteria"]], ""])
+    lines.extend(
+        ["## Decision Criteria", *[f"- {item}" for item in packet["decision_criteria"]], ""]
+    )
     lines.append("## STAR Story Library")
     for story in packet["star_stories"]:
         lines.extend(
@@ -114,9 +117,13 @@ def render_interview_markdown(packet: dict[str, Any]) -> str:
         )
     lines.extend(["", "## Architecture Talks"])
     for talk in packet["architecture_talks"]:
-        lines.extend(["", f"### {talk['system']}", talk["opening"], f"Evidence: {talk['evidence']}"])
+        lines.extend(
+            ["", f"### {talk['system']}", talk["opening"], f"Evidence: {talk['evidence']}"]
+        )
         lines.extend(f"- {question}" for question in talk["questions"])
-    lines.extend(["", "## System Design Topics", *[f"- {item}" for item in packet["system_design_topics"]]])
+    lines.extend(
+        ["", "## System Design Topics", *[f"- {item}" for item in packet["system_design_topics"]]]
+    )
     lines.extend(["", "## Behavioral Prompts"])
     for item in packet["behavioral_prompts"]:
         lines.extend([f"- **{item['prompt']}** {item['answer_strategy']}"])

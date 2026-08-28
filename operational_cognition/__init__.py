@@ -43,6 +43,7 @@ from .ceiling import (
     PowerDimension,
 )
 from .engine import (
+    TOP_TIER_QUALITY_CRITERIA,
     AdvanceReceipt,
     ArtifactReceipt,
     ArtifactStage,
@@ -52,8 +53,8 @@ from .engine import (
     Decision,
     DecisionState,
     EvidenceClass,
-    OperationClass,
     OperationalCognitionEngine,
+    OperationClass,
     OperatorIntentBinding,
     PhaseReceipt,
     PipelinePhase,
@@ -62,7 +63,6 @@ from .engine import (
     QualityDisposition,
     QualityLevel,
     SourceKind,
-    TOP_TIER_QUALITY_CRITERIA,
     WorkItem,
     completion_summary,
     route_source,
@@ -134,6 +134,9 @@ from .topology import (
 )
 
 __all__ = [
+    "TOP_TIER_QUALITY_CRITERIA",
+    "APEXAdvanceEngine",
+    "APEXDecision",
     "ActionAttempt",
     "ActionPolicy",
     "ActionStage",
@@ -143,8 +146,6 @@ __all__ = [
     "AdaptationReason",
     "AdaptationReceipt",
     "AdvanceReceipt",
-    "APEXAdvanceEngine",
-    "APEXDecision",
     "ApexAscentEngine",
     "ArchitectureSnapshot",
     "ArtifactClosureGate",
@@ -158,8 +159,8 @@ __all__ = [
     "AspirationAction",
     "AspirationAssessment",
     "AspirationState",
-    "AudienceScope",
     "AttemptOutcome",
+    "AudienceScope",
     "AuthorityDisposition",
     "BranchAssessment",
     "BranchDisposition",
@@ -236,7 +237,6 @@ __all__ = [
     "SystemFirstOrchestrator",
     "SystemNode",
     "SystemRole",
-    "TOP_TIER_QUALITY_CRITERIA",
     "UnresolvedAscentTarget",
     "WorkItem",
     "completion_summary",

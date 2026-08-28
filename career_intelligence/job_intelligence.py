@@ -32,7 +32,14 @@ def analyze_job(
     matched_ids = {item.skill_id for item in matches if item.score > 0}
     missing = tuple(sorted(set(requested) - matched_ids))
     proof_ids = tuple(
-        sorted({evidence_id for item in matches for evidence_id in item.evidence_ids if not evidence_id.startswith("system:")})
+        sorted(
+            {
+                evidence_id
+                for item in matches
+                for evidence_id in item.evidence_ids
+                if not evidence_id.startswith("system:")
+            }
+        )
     )
     topics = tuple(
         dict.fromkeys(

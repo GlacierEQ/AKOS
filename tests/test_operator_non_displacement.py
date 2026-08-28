@@ -58,7 +58,10 @@ def test_echo_is_peer_not_akos_subordinate() -> None:
 
     assert "Peer Compatibility Contract" in echo_contract
     assert "Project-direction authority:** `OPERATOR`" in echo_contract
-    assert "Neither repository owns, governs, promotes, retires, completes, ranks, or assigns the lifecycle of the other" in echo_contract
+    assert (
+        "Neither repository owns, governs, promotes, retires, completes, ranks, or assigns the lifecycle of the other"
+        in echo_contract
+    )
     assert "technical_permission" in echo_contract
     assert "unknown` is intentionally not converted to `false`" in echo_contract
     assert "**Governor:**" not in echo_contract
@@ -70,7 +73,10 @@ def test_echo_is_peer_not_akos_subordinate() -> None:
 def test_agent_contract_cannot_launder_authority_through_permissions_or_persistence() -> None:
     contract = read("contracts/AKOS-AGENT-CONTRACT-001.md")
     lowered = contract.casefold()
-    assert "connected-system permissions and repository permissions are **technical capability boundaries**" in lowered
+    assert (
+        "connected-system permissions and repository permissions are **technical capability boundaries**"
+        in lowered
+    )
     assert "never creates new project authority" in lowered
     assert "do not originate project authority" in lowered
     assert "not universal cross-repository gates" in lowered
@@ -81,9 +87,15 @@ def test_agent_contract_cannot_launder_authority_through_permissions_or_persiste
 def test_governance_describes_execution_without_originating_authority() -> None:
     governance = read("GOVERNANCE.md")
     lowered = governance.casefold()
-    assert "Connected-system permissions and repository permissions/protections determine the technical execution path" in governance
+    assert (
+        "Connected-system permissions and repository permissions/protections determine the technical execution path"
+        in governance
+    )
     assert "they do not create project direction" in governance
-    assert "Persistence, validation, or later retrieval of the contract does not create new authority" in governance
+    assert (
+        "Persistence, validation, or later retrieval of the contract does not create new authority"
+        in governance
+    )
     assert "None originates project-direction authority independently of the Operator" in governance
     assert "not sources of project permission" in lowered
     assert "do not appoint AKOS as the release authority for peer repositories" in governance
@@ -96,7 +108,9 @@ def test_operator_protocol_is_reference_not_cross_repo_governance() -> None:
     lowered = protocol.casefold()
     assert "It is not a cross-repository governance grant" in protocol
     assert "does not bind a peer repository by itself" in protocol
-    assert "Technical permissions answer whether the system **can** perform the operation" in protocol
+    assert (
+        "Technical permissions answer whether the system **can** perform the operation" in protocol
+    )
     assert "AKOS does not create that delegation by writing or persisting this protocol" in protocol
     assert "not a universal AKOS permission gate imposed on peer repositories" in protocol
     assert "akos is not a cross-repository governance root" in lowered
@@ -122,7 +136,10 @@ def test_visibility_policy_cannot_dispose_of_repositories() -> None:
     assert "inventory != authority" in policy
     assert "technical_permission != project_direction" in policy
     assert "visibility_readiness != visibility_authorization" in policy
-    assert "no akos score, registry row, pipeline state, or agent ranking may make" in policy.casefold()
+    assert (
+        "no akos score, registry row, pipeline state, or agent ranking may make"
+        in policy.casefold()
+    )
 
 
 def test_azop_execution_mode_adapts_to_real_repository_constraints() -> None:

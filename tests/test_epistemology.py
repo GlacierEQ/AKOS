@@ -124,9 +124,7 @@ def test_model_inference_stays_inferred() -> None:
 
 
 def test_hypothesis_without_evidence_stays_hypothesis() -> None:
-    result = EliteEpistemologyEngine().assess(
-        Proposition("p7", "Possible donor", hypothesis=True)
-    )
+    result = EliteEpistemologyEngine().assess(Proposition("p7", "Possible donor", hypothesis=True))
 
     assert result.state is EpistemicState.HYPOTHESIZED
 

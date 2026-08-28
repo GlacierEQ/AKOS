@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Iterable, Sequence
 
 
 class EpistemicState(str, Enum):
@@ -71,7 +71,7 @@ class EvidenceItem:
     verification: bool = False
     integrity_verified: bool = False
     note: str = ""
-    observed_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    observed_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def __post_init__(self) -> None:
         required = {
@@ -134,9 +134,7 @@ class EliteEpistemologyEngine:
         items = tuple(evidence)
         if not items:
             state = (
-                EpistemicState.HYPOTHESIZED
-                if proposition.hypothesis
-                else EpistemicState.UNKNOWN
+                EpistemicState.HYPOTHESIZED if proposition.hypothesis else EpistemicState.UNKNOWN
             )
             return EpistemicAssessment(
                 proposition=proposition,
@@ -158,13 +156,9 @@ class EliteEpistemologyEngine:
             )
 
         support_groups = self._best_by_independence(items, EvidencePolarity.SUPPORTS)
-        contradiction_groups = self._best_by_independence(
-            items, EvidencePolarity.CONTRADICTS
-        )
+        contradiction_groups = self._best_by_independence(items, EvidencePolarity.CONTRADICTS)
         support_weight = round(sum(item.weight for item in support_groups.values()), 6)
-        contradiction_weight = round(
-            sum(item.weight for item in contradiction_groups.values()), 6
-        )
+        contradiction_weight = round(sum(item.weight for item in contradiction_groups.values()), 6)
         support_count = len(support_groups)
         contradiction_count = len(contradiction_groups)
 
@@ -178,8 +172,7 @@ class EliteEpistemologyEngine:
         )
         direct_support = any(item.directness >= 0.8 for item in support_groups.values())
         inferential_support = any(
-            item.source_kind == EpistemicSourceKind.MODEL_INFERENCE
-            or item.directness < 0.5
+            item.source_kind == EpistemicSourceKind.MODEL_INFERENCE or item.directness < 0.5
             for item in support_groups.values()
         )
 
@@ -191,8 +184,7 @@ class EliteEpistemologyEngine:
             state = EpistemicState.DISPUTED
             reasons.append("material support and contradiction both remain live")
             conflicts.extend(
-                f"{item.evidence_id}:{item.source_ref}"
-                for item in contradiction_groups.values()
+                f"{item.evidence_id}:{item.source_ref}" for item in contradiction_groups.values()
             )
             next_probe.append(
                 "resolve the conflict with the most direct native source, provider "
@@ -240,9 +232,7 @@ class EliteEpistemologyEngine:
             next_probe.append("seek independent corroboration")
 
         confidence = self._confidence(support_weight, contradiction_weight, state)
-        raw_support_count = sum(
-            item.polarity == EvidencePolarity.SUPPORTS for item in items
-        )
+        raw_support_count = sum(item.polarity == EvidencePolarity.SUPPORTS for item in items)
         raw_contradiction_count = sum(
             item.polarity == EvidencePolarity.CONTRADICTS for item in items
         )

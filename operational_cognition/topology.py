@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Iterable
 
 from .engine import OperationClass, WorkItem
 
@@ -71,9 +71,7 @@ class ArchitectureSnapshot:
     source_refs: tuple[str, ...]
     nodes: tuple[SystemNode, ...]
     verified: bool
-    recorded_at: str = field(
-        default_factory=lambda: datetime.now(timezone.utc).isoformat()
-    )
+    recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def validate(self) -> None:
         if not self.snapshot_id.strip():
@@ -89,20 +87,14 @@ class ArchitectureSnapshot:
             raise ValueError("architecture snapshot has no active nodes")
 
     def nodes_for_role(self, role: SystemRole) -> tuple[SystemNode, ...]:
-        return tuple(
-            node for node in self.nodes if node.active and node.has_role(role)
-        )
+        return tuple(node for node in self.nodes if node.active and node.has_role(role))
 
     def supporting_nodes(
         self,
         role: SystemRole,
         work: WorkItem,
     ) -> tuple[SystemNode, ...]:
-        return tuple(
-            node
-            for node in self.nodes_for_role(role)
-            if node.supports(work)
-        )
+        return tuple(node for node in self.nodes_for_role(role) if node.supports(work))
 
 
 @dataclass(frozen=True)
@@ -262,9 +254,7 @@ class SystemFirstOrchestrator:
                 ),
             )
 
-        existing_execution_planes = snapshot.nodes_for_role(
-            SystemRole.EXECUTION_PLANE
-        )
+        existing_execution_planes = snapshot.nodes_for_role(SystemRole.EXECUTION_PLANE)
         if existing_execution_planes:
             execution = self._prefer_authoritative(
                 existing_execution_planes,
@@ -290,9 +280,7 @@ class SystemFirstOrchestrator:
             source_node=source.name if source else None,
             control_node=control.name if control else None,
             receipt_node=receipt.name if receipt else None,
-            exact_blocker=(
-                "the verified architecture contains no active execution plane"
-            ),
+            exact_blocker=("the verified architecture contains no active execution plane"),
         )
 
     def evaluate_proposal(
@@ -354,9 +342,7 @@ class SystemFirstOrchestrator:
             allowed=False,
             reason="proposal_does_not_improve_the_resolved_architecture",
             required_action=(
-                route.next_action
-                or route.exact_blocker
-                or "use the strongest resolved route"
+                route.next_action or route.exact_blocker or "use the strongest resolved route"
             ),
             route=route,
             mode=InfrastructureMode.BLOCKED,
@@ -417,8 +403,7 @@ class SystemFirstOrchestrator:
         incumbent = self._prefer_authoritative(control_nodes, work.target_system)
         if incumbent:
             suffix = (
-                " The execution-plane blocker remains independent and must be "
-                "resolved separately."
+                " The execution-plane blocker remains independent and must be resolved separately."
                 if route.state == RouteState.BLOCKED
                 else ""
             )

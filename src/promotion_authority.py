@@ -11,6 +11,7 @@ permissions determine technical feasibility. CI/proof receipts demonstrate state
 This module must never convert any of those evidence/capability surfaces into project
 authority.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -18,7 +19,6 @@ import hmac
 import json
 import time
 from dataclasses import dataclass
-
 
 # Compatibility fixture only (NOT production, NOT an authorization secret).
 # Kept so historical receipts/tests can be re-verified. Possession or verification of
@@ -60,7 +60,7 @@ class PromotionGrant:
         )
 
     @classmethod
-    def from_dict(cls, d: dict) -> "PromotionGrant":
+    def from_dict(cls, d: dict) -> PromotionGrant:
         return cls(
             repository=d["repository"],
             source_sha=d["source_sha"],
@@ -112,8 +112,7 @@ class PromotionAuthority:
         if t > grant.not_after:
             return False, "GRANT_EXPIRED"
         body = (
-            f"{grant.repository}|{grant.source_sha}|"
-            f"{grant.proof_receipt_digest}|{grant.not_after}"
+            f"{grant.repository}|{grant.source_sha}|{grant.proof_receipt_digest}|{grant.not_after}"
         )
         mac = hmac.new(self._secret, body.encode(), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(mac, grant.mac):
@@ -123,7 +122,7 @@ class PromotionAuthority:
 
 def verify_bound_grant(
     grant_dict: dict,
-    proof_receipt_path: str | bytes | "Path",
+    proof_receipt_path: str | bytes | Path,
     *,
     secret: bytes = LOCAL_OPERATOR_SECRET,
     now: float | None = None,

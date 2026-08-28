@@ -5,6 +5,7 @@ AKOS demonstrates and instruments control architecture. This validator checks
 that the frame is identifiable and that machine artifacts do not explicitly turn
 AKOS into the source of project control. It is a proof tool, not a governor.
 """
+
 from __future__ import annotations
 
 import json
@@ -55,12 +56,17 @@ def fail(errors: list[str], notices: list[str]) -> int:
         print(f"::notice::{notice}")
     for error in errors:
         print(f"::error::{error}")
-    print(json.dumps({
-        "schema": "glaciereq.nervous-system.validation.v2.4",
-        "status": "failed",
-        "errors": errors,
-        "notices": notices,
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "schema": "glaciereq.nervous-system.validation.v2.4",
+                "status": "failed",
+                "errors": errors,
+                "notices": notices,
+            },
+            indent=2,
+        )
+    )
     return 1
 
 
@@ -103,11 +109,19 @@ def main() -> int:
     repository = os.getenv("GITHUB_REPOSITORY")
     if not repository:
         try:
-            repository = load_json(LOCAL_CONTRACT).get("repository") if LOCAL_CONTRACT.exists() else None
+            repository = (
+                load_json(LOCAL_CONTRACT).get("repository") if LOCAL_CONTRACT.exists() else None
+            )
         except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
             return fail(errors + [f"unable to load local contract: {exc}"], notices)
     if not repository:
-        return fail(errors + ["Repository identity unavailable: set GITHUB_REPOSITORY or add local node contract."], notices)
+        return fail(
+            errors
+            + [
+                "Repository identity unavailable: set GITHUB_REPOSITORY or add local node contract."
+            ],
+            notices,
+        )
 
     expected = manifest.get("nodes", {}).get(repository)
     if expected is None:

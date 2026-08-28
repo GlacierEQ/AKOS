@@ -37,9 +37,7 @@ def test_green_gates_execute_without_redundant_confirmation() -> None:
 
 
 def test_safe_verified_release_must_not_stop_at_pull_request() -> None:
-    decision = decide_execution_authority(
-        green_context(safe_release_available=True)
-    )
+    decision = decide_execution_authority(green_context(safe_release_available=True))
 
     assert decision.disposition is AuthorityDisposition.EXECUTE
     assert decision.next_action == "execute_verify_persist_release_report"
@@ -48,11 +46,7 @@ def test_safe_verified_release_must_not_stop_at_pull_request() -> None:
 
 def test_named_confirmation_trigger_requires_operator_decision() -> None:
     decision = decide_execution_authority(
-        green_context(
-            confirmation_triggers=(
-                ConfirmationTrigger.DESTRUCTIVE_OR_IRREVERSIBLE,
-            )
-        )
+        green_context(confirmation_triggers=(ConfirmationTrigger.DESTRUCTIVE_OR_IRREVERSIBLE,))
     )
 
     assert decision.disposition is AuthorityDisposition.CONFIRM
@@ -61,18 +55,14 @@ def test_named_confirmation_trigger_requires_operator_decision() -> None:
 
 
 def test_objective_change_requires_confirmation() -> None:
-    decision = decide_execution_authority(
-        green_context(objective_preserving=False)
-    )
+    decision = decide_execution_authority(green_context(objective_preserving=False))
 
     assert decision.disposition is AuthorityDisposition.CONFIRM
     assert "objective_preserving" in decision.failed_gates
 
 
 def test_outside_operator_delegation_requires_confirmation() -> None:
-    decision = decide_execution_authority(
-        green_context(within_standing_authority=False)
-    )
+    decision = decide_execution_authority(green_context(within_standing_authority=False))
 
     assert decision.disposition is AuthorityDisposition.CONFIRM
     assert "within_operator_delegation" in decision.failed_gates

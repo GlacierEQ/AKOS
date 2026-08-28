@@ -49,19 +49,13 @@ class DynamicAdjustmentEngineTests(unittest.TestCase):
 
     def test_activity_pressure_shortens_interval(self) -> None:
         engine = DynamicAdjustmentEngine()
-        quiet = engine.decide(
-            [RuntimeSignal(capability="a")], activity_pressure=0.0
-        )
-        busy = engine.decide(
-            [RuntimeSignal(capability="a")], activity_pressure=1.0
-        )
+        quiet = engine.decide([RuntimeSignal(capability="a")], activity_pressure=0.0)
+        busy = engine.decide([RuntimeSignal(capability="a")], activity_pressure=1.0)
         self.assertGreater(quiet.next_interval_seconds, busy.next_interval_seconds)
 
     def test_manual_override_requires_signal(self) -> None:
         engine = DynamicAdjustmentEngine()
-        decision = engine.decide(
-            [RuntimeSignal(capability="known")], manual_override="missing"
-        )
+        decision = engine.decide([RuntimeSignal(capability="known")], manual_override="missing")
         self.assertEqual(decision.action, AdaptationAction.BLOCK)
         self.assertIsNotNone(decision.exact_blocker)
 

@@ -4,9 +4,9 @@ from pathlib import Path
 
 from infinity_stones.projections import (
     ProjectionLayer,
+    apex_logic_stone_payload,
     build_projection,
     build_projection_bundle,
-    apex_logic_stone_payload,
 )
 from infinity_stones.receipts import apex_logic_json
 from infinity_stones.registry import StoneRegistry
@@ -25,8 +25,7 @@ class InfinityStoneProjectionTests(unittest.TestCase):
         self.assertEqual(bundle["layers"], ["recruiter", "master", "machine", "mesh"])
         self.assertEqual(set(bundle["projections"]), set(bundle["layers"]))
         apex_logic_digests = {
-            projection["apex_logic_digest"]
-            for projection in bundle["projections"].values()
+            projection["apex_logic_digest"] for projection in bundle["projections"].values()
         }
         self.assertEqual(apex_logic_digests, {bundle["apex_logic_digest"]})
 
@@ -70,9 +69,9 @@ class InfinityStoneProjectionTests(unittest.TestCase):
         self.assertIn("PROJECTION_LAYER_MASTER = 2;", proto)
         self.assertIn("PROJECTION_LAYER_MACHINE = 3;", proto)
         self.assertIn("PROJECTION_LAYER_MESH = 4;", proto)
-        projection_message = proto.split(
-            "message InfinityStoneProjection {", maxsplit=1
-        )[1].split("}", maxsplit=1)[0]
+        projection_message = proto.split("message InfinityStoneProjection {", maxsplit=1)[1].split(
+            "}", maxsplit=1
+        )[0]
         field_numbers = [
             int(value)
             for value in re.findall(
@@ -85,9 +84,7 @@ class InfinityStoneProjectionTests(unittest.TestCase):
 
     def test_mesh_layer_exposes_capability_and_compatibility_edges(self) -> None:
         projection = build_projection(self.manifest, ProjectionLayer.MESH)
-        relationships = {
-            edge["relationship"] for edge in projection.payload["graph"]["edges"]
-        }
+        relationships = {edge["relationship"] for edge in projection.payload["graph"]["edges"]}
         self.assertIn("provides", relationships)
         self.assertIn("governed-by", relationships)
         self.assertIn("emits", relationships)

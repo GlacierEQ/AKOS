@@ -12,21 +12,15 @@ from infinity_stones import StoneRegistry, compose_loadout
 from infinity_stones.models import ManifestError
 from infinity_stones.receipts import digest, write_atomic_json
 
-
 LOADOUT_STONES = ("PSYSOC-X", "resume master", "web design pro")
 LOADOUT_UPGRADES = ("resume do it again",)
 HEX_64 = re.compile(r"^[0-9a-f]{64}$")
 APPROVED_ARTIFACT_SHA256 = {
-    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.docx":
-        "a458bf7b79aaeb83675cfa1c87305fb8a6c52d3515f26a738fc94a52d9942cbe",
-    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.pdf":
-        "56799cbe9d8ed2a65e72e504490ac94ee3c28a08ead81a81ce577bf59b321ab5",
-    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_ATS.txt":
-        "7296e3b1fd952b2a313d4e6ea253346be851e9cee83179516cc041a7cd86cb05",
-    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_MANIFEST.json":
-        "f98c39f9bddb7b511b7a634f25992512762dfef6b6685e1420386075f0b680b8",
-    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.zip":
-        "d92ed3260e003567a6a7a6756504bfb4838b611dd34ed746f4d301454fc593a9",
+    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.docx": "a458bf7b79aaeb83675cfa1c87305fb8a6c52d3515f26a738fc94a52d9942cbe",
+    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.pdf": "56799cbe9d8ed2a65e72e504490ac94ee3c28a08ead81a81ce577bf59b321ab5",
+    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_ATS.txt": "7296e3b1fd952b2a313d4e6ea253346be851e9cee83179516cc041a7cd86cb05",
+    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_MANIFEST.json": "f98c39f9bddb7b511b7a634f25992512762dfef6b6685e1420386075f0b680b8",
+    "CASEY_BARTON_RESUME_MASTER_PSYSOC_X_V18_WEB_DESIGN_PRO_2026-08-06.zip": "d92ed3260e003567a6a7a6756504bfb4838b611dd34ed746f4d301454fc593a9",
 }
 REQUIRED_RESOURCE_PATHS = (
     "stones/resume-master/personas/personas.json",
@@ -85,9 +79,7 @@ def _artifact_checks(resume_data: dict[str, Any]) -> tuple[bool, bool]:
     return True, actual == APPROVED_ARTIFACT_SHA256
 
 
-def _declared_case_checks(
-    cases_data: dict[str, Any], html: str, css: str
-) -> dict[str, bool]:
+def _declared_case_checks(cases_data: dict[str, Any], html: str, css: str) -> dict[str, bool]:
     cases = cases_data.get("cases")
     if not isinstance(cases, list) or not cases:
         return {"declared-cases-present": False}
@@ -156,23 +148,23 @@ def verify(root: Path) -> dict[str, Any]:
     if not missing:
         resources = {
             "gauntlet": (
-                root / "gauntlets" /
-                "resume-master-psysoc-x-web-design-pro.json",
+                root / "gauntlets" / "resume-master-psysoc-x-web-design-pro.json",
                 "json",
             ),
             "resume-data": (
-                root / "stones" / "resume-master" / "resources" /
-                "casey-barton.resume-master.v18.json",
+                root
+                / "stones"
+                / "resume-master"
+                / "resources"
+                / "casey-barton.resume-master.v18.json",
                 "json",
             ),
             "design-system": (
-                root / "stones" / "web-design-pro" / "resources" /
-                "design-system.json",
+                root / "stones" / "web-design-pro" / "resources" / "design-system.json",
                 "json",
             ),
             "web-projection": (
-                root / "stones" / "resume-master" / "resources" /
-                "web-projection.v18.json",
+                root / "stones" / "resume-master" / "resources" / "web-projection.v18.json",
                 "json",
             ),
             "web-cases": (
@@ -180,8 +172,7 @@ def verify(root: Path) -> dict[str, Any]:
                 "json",
             ),
             "multidimensional-cases": (
-                root / "stones" / "web-design-pro" / "tests" /
-                "multidimensional-cases.json",
+                root / "stones" / "web-design-pro" / "tests" / "multidimensional-cases.json",
                 "json",
             ),
             "html": (
@@ -213,46 +204,40 @@ def verify(root: Path) -> dict[str, Any]:
     required_links = web_projection.get("required_links", [])
     source_digest = digest(resume_data) if resume_data else ""
     projection_source_digest = web_projection.get("apex_logic_resume_digest")
-    source_digest_marker = (
-        f'name="glaciereq-resume-source-sha256" content="{source_digest}"'
-    )
+    source_digest_marker = f'name="glaciereq-resume-source-sha256" content="{source_digest}"'
     declared_case_checks = _declared_case_checks(cases_data, html, css)
 
     checks = {
         "resources_present": not missing,
         "resources_parse": not errors,
-        "gauntlet_digest_matches": bool(plan) and (
+        "gauntlet_digest_matches": bool(plan)
+        and (
             gauntlet.get("verification", {}).get("loadout_digest") == plan.digest
-            or gauntlet.get("verification", {}).get("candidate_extension", {}).get("loadout_digest") == plan.digest
+            or gauntlet.get("verification", {}).get("candidate_extension", {}).get("loadout_digest")
+            == plan.digest
         ),
         "facts_invariant": resume_data.get("facts_invariant") is True,
         "artifact_hashes_well_formed": hashes_well_formed,
         "artifact_identities_match": artifact_identities_match,
-        "zero_script_budget": (
-            design_system.get("budgets", {}).get("client_scripts") == 0
-        ),
-        "zero_tracker_budget": (
-            design_system.get("budgets", {}).get("trackers") == 0
-        ),
+        "zero_script_budget": (design_system.get("budgets", {}).get("client_scripts") == 0),
+        "zero_tracker_budget": (design_system.get("budgets", {}).get("trackers") == 0),
         "html_script_free": "<script" not in html.lower(),
         "semantic_landmarks": all(
-            marker in html.lower()
-            for marker in ("<header", "<main", "<section", "<footer")
+            marker in html.lower() for marker in ("<header", "<main", "<section", "<footer")
         ),
         "responsive_css": all(
             marker in css for marker in ("@media", "grid-template-columns", "clamp(")
         ),
-        "accessibility_markers": (
-            ":focus-visible" in css and "prefers-reduced-motion" in css
-        ),
+        "accessibility_markers": (":focus-visible" in css and "prefers-reduced-motion" in css),
         "web_projection_declared": (
             web_projection.get("schema") == "glaciereq.resume-web-projection.v1"
-            and isinstance(required_text, list) and bool(required_text)
-            and isinstance(required_links, list) and bool(required_links)
+            and isinstance(required_text, list)
+            and bool(required_text)
+            and isinstance(required_links, list)
+            and bool(required_links)
         ),
         "web_projection_bound_to_apex_logic": (
-            isinstance(projection_source_digest, str)
-            and projection_source_digest == source_digest
+            isinstance(projection_source_digest, str) and projection_source_digest == source_digest
         ),
         "web_content_consistent": (
             isinstance(required_text, list)

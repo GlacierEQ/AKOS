@@ -224,12 +224,8 @@ def test_pdf_metadata_uses_source_author() -> None:
 def test_verifier_rejects_executable_or_remote_scripts() -> None:
     from career_intelligence.builder import _has_only_json_ld_script
 
-    assert _has_only_json_ld_script(
-        '<script type="application/ld+json">{"name":"Casey"}</script>'
-    )
-    assert not _has_only_json_ld_script(
-        '<script>alert(1)</script><p>application/ld+json</p>'
-    )
+    assert _has_only_json_ld_script('<script type="application/ld+json">{"name":"Casey"}</script>')
+    assert not _has_only_json_ld_script("<script>alert(1)</script><p>application/ld+json</p>")
     assert not _has_only_json_ld_script(
         '<script type="application/ld+json" src="https://example.com/data.js"></script>'
     )

@@ -34,7 +34,9 @@ class LiveMemoryTests(unittest.TestCase):
                 LiveMemoryBridge.from_env()
 
     def test_moonshot_probe_uses_official_models_endpoint(self):
-        transport = FakeTransport([(200, {"x-request-id": "req-1"}, b'{"object":"list","data":[]}')])
+        transport = FakeTransport(
+            [(200, {"x-request-id": "req-1"}, b'{"object":"list","data":[]}')]
+        )
         client = MoonshotClient(api_key="secret", transport=transport)
         result = client.probe()
         method, url, headers, body, _ = transport.calls[0]

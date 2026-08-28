@@ -3,9 +3,9 @@
 
 Validates the structure, types, and schema of the AKOS_MANIFEST.yaml file.
 """
+
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 
@@ -44,7 +44,9 @@ def verify_manifest(manifest_path: Path) -> bool:
         required_keys = ["version", "operator", "governance"]
         for key in required_keys:
             if key not in data:
-                print(f"VERIFICATION FAILURE: Missing required manifest key '{key}'", file=sys.stderr)
+                print(
+                    f"VERIFICATION FAILURE: Missing required manifest key '{key}'", file=sys.stderr
+                )
                 return False
         return True
     except Exception as e:

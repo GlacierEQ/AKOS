@@ -38,7 +38,9 @@ def score_ats_text(
     requested = set(analysis.requested_skill_ids)
     matched = {item.skill_id for item in analysis.matched_skills if item.score > 0}
     keyword_coverage = 1.0 if not requested else len(requested & matched) / len(requested)
-    base_score = round(70 * sum(common_checks.values()) / len(common_checks) + 30 * keyword_coverage)
+    base_score = round(
+        70 * sum(common_checks.values()) / len(common_checks) + 30 * keyword_coverage
+    )
 
     reports: list[dict[str, Any]] = []
     for system in systems:
@@ -50,7 +52,9 @@ def score_ats_text(
         if not common_checks["has_experience"]:
             warnings.append("standard experience heading was not detected")
         if keyword_coverage < 0.5 and requested:
-            warnings.append("less than half of requested ontology skills have apex_logic evidence matches")
+            warnings.append(
+                "less than half of requested ontology skills have apex_logic evidence matches"
+            )
         reports.append(
             {
                 "id": system["id"],

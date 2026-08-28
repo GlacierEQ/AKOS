@@ -71,15 +71,9 @@ def test_graph_can_rank_compound_system_above_individual_nodes():
 
 def test_unlocked_target_capability_counts_as_objective_coverage():
     result = graph()
-    objective = PossibilityObjective(
-        capability_weights={"agentic-execution": 1.0}
-    )
+    objective = PossibilityObjective(capability_weights={"agentic-execution": 1.0})
     candidates = result.search_compositions(objective, max_size=2)
-    composition = next(
-        item
-        for item in candidates
-        if item.node_ids == ("mesh", "reasoner")
-    )
+    composition = next(item for item in candidates if item.node_ids == ("mesh", "reasoner"))
     assert composition.objective_coverage == 1.0
     assert composition.objective_capabilities == ("agentic-execution",)
     assert "agentic-execution" in composition.capability_union
@@ -114,17 +108,14 @@ def test_relational_potential_preserves_low_standalone_synergy_node():
             unlocked_capabilities=frozenset({"target"}),
         )
     )
-    objective = PossibilityObjective(
-        capability_weights={"base": 1.0, "decoy": 0.9, "target": 2.0}
-    )
+    objective = PossibilityObjective(capability_weights={"base": 1.0, "decoy": 0.9, "target": 2.0})
     candidates = result.search_compositions(
         objective,
         max_size=2,
         node_limit=2,
     )
     assert any(
-        item.node_ids == ("anchor", "latent")
-        and item.objective_coverage == round(3.0 / 3.9, 6)
+        item.node_ids == ("anchor", "latent") and item.objective_coverage == round(3.0 / 3.9, 6)
         for item in candidates
     )
 
@@ -137,9 +128,7 @@ def test_search_returns_entire_bounded_space_before_pareto_selection():
             CapabilityNode("c", CapabilityNodeKind.MODEL, frozenset({"c"})),
         ]
     )
-    objective = PossibilityObjective(
-        capability_weights={"a": 3.0, "b": 2.0, "c": 1.0}
-    )
+    objective = PossibilityObjective(capability_weights={"a": 3.0, "b": 2.0, "c": 1.0})
     candidates = result.search_compositions(
         objective,
         max_size=2,
@@ -172,9 +161,7 @@ def test_pareto_frontier_preserves_distinct_tradeoff_specialists():
             synergy=-0.4,
         )
     )
-    objective = PossibilityObjective(
-        capability_weights={"reasoning": 1.0, "execution": 1.0}
-    )
+    objective = PossibilityObjective(capability_weights={"reasoning": 1.0, "execution": 1.0})
     candidates = result.search_compositions(objective, max_size=2)
     frontier = result.pareto_frontier(candidates)
     assert {item.node_ids for item in frontier} == {

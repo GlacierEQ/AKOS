@@ -11,7 +11,11 @@ from career_intelligence.persona_council import run_persona_council
 from career_intelligence.personas import load_reader_profiles, resolve_reader_profile
 from career_intelligence.platform_builder import build_career_platform, verify_career_platform
 from career_intelligence.resources_index import build_resource_index
-from career_intelligence.skill_ontology import alias_index, extract_requested_skills, load_skill_ontology
+from career_intelligence.skill_ontology import (
+    alias_index,
+    extract_requested_skills,
+    load_skill_ontology,
+)
 
 
 @pytest.fixture()
@@ -34,23 +38,45 @@ def graph_data() -> dict[str, object]:
             "summary": "Builds deterministic Python and TypeScript agent infrastructure.",
             "method": ["observe", "bound authority", "build", "verify"],
         },
-        "proof": [{
-            "id": "proof-runtime",
-            "label": "Agent Runtime",
-            "evidence_state": "TEST_VERIFIED",
-            "claim": "24 of 24 tests passed for a deterministic Python runtime with CI/CD receipts.",
-            "metrics": {"tests_passed": 24, "tests_total": 24},
-        }],
-        "experience": [{
-            "organization": "Example Systems",
-            "role": "Applied AI Systems Builder",
-            "location": "Honolulu, Hawaii",
-            "start": "2025",
-            "end": None,
-            "highlights": ["Built Python, TypeScript, MCP, GitHub Actions, Docker, and Postgres systems."],
-        }],
-        "capabilities": {"primary_technology": ["Python", "TypeScript", "MCP", "GitHub Actions", "Docker", "Postgres"]},
-        "selected_systems": [{"name": "Agent Runtime", "state": "TEST_VERIFIED", "evidence": "24/24 tests.", "boundary": "No production claim."}],
+        "proof": [
+            {
+                "id": "proof-runtime",
+                "label": "Agent Runtime",
+                "evidence_state": "TEST_VERIFIED",
+                "claim": "24 of 24 tests passed for a deterministic Python runtime with CI/CD receipts.",
+                "metrics": {"tests_passed": 24, "tests_total": 24},
+            }
+        ],
+        "experience": [
+            {
+                "organization": "Example Systems",
+                "role": "Applied AI Systems Builder",
+                "location": "Honolulu, Hawaii",
+                "start": "2025",
+                "end": None,
+                "highlights": [
+                    "Built Python, TypeScript, MCP, GitHub Actions, Docker, and Postgres systems."
+                ],
+            }
+        ],
+        "capabilities": {
+            "primary_technology": [
+                "Python",
+                "TypeScript",
+                "MCP",
+                "GitHub Actions",
+                "Docker",
+                "Postgres",
+            ]
+        },
+        "selected_systems": [
+            {
+                "name": "Agent Runtime",
+                "state": "TEST_VERIFIED",
+                "evidence": "24/24 tests.",
+                "boundary": "No production claim.",
+            }
+        ],
         "education": [{"institution": "University of Hawaii", "program": "Bachelor of Science"}],
         "artifacts": [],
         "evidence_limits": ["No production claim."],
@@ -71,7 +97,10 @@ class FakeBuild:
 
 def fake_resume_builder(source: Path, output_dir: Path, *, target: object) -> FakeBuild:
     output_dir.mkdir(parents=True, exist_ok=True)
-    text = "Casey Example\ncasey@example.com\n8085550100\n\nEXPERIENCE\nApplied AI Systems Builder\n\nSKILLS\nPython TypeScript MCP GitHub Actions Docker Postgres\n\nEDUCATION\nBachelor of Science\n" + "x" * 600
+    text = (
+        "Casey Example\ncasey@example.com\n8085550100\n\nEXPERIENCE\nApplied AI Systems Builder\n\nSKILLS\nPython TypeScript MCP GitHub Actions Docker Postgres\n\nEDUCATION\nBachelor of Science\n"
+        + "x" * 600
+    )
     payloads = {
         "resume.txt": text,
         "resume.md": "# Casey Example\n",
@@ -99,23 +128,44 @@ def fake_resume_verifier(output_dir: Path) -> dict[str, object]:
     return {"state": "VERIFIED" if ok else "FAILED"}
 
 
-def test_resources_cover_reader_skill_and_connector_contracts(graph_data: dict[str, object], tmp_path: Path) -> None:
+def test_resources_cover_reader_skill_and_connector_contracts(
+    graph_data: dict[str, object], tmp_path: Path
+) -> None:
     profiles = load_reader_profiles()
     ontology = load_skill_ontology()
     aliases = alias_index(ontology)
-    assert {"principal-engineer", "cto", "technical-recruiter", "government-reviewer", "startup-founder"} <= profiles.keys()
+    assert {
+        "principal-engineer",
+        "cto",
+        "technical-recruiter",
+        "government-reviewer",
+        "startup-founder",
+    } <= profiles.keys()
     assert resolve_reader_profile("Principal Engineer").id == "principal-engineer"
     assert aliases["py"] == "python" and aliases["postgresql"] == "postgres"
-    assert {"python", "postgres", "cicd"} <= set(extract_requested_skills("Py PostgreSQL CI/CD", ontology))
+    assert {"python", "postgres", "cicd"} <= set(
+        extract_requested_skills("Py PostgreSQL CI/CD", ontology)
+    )
     evidence = tmp_path / "evidence.txt"
     evidence.write_text("evidence", encoding="utf-8")
     index = build_resource_index(graph_data, local_paths=[evidence])
     assert index["local_resources"][0]["state"] == "INDEXED_LOCAL"
-    assert index["execution"] == {"live_connector_queries": 0, "external_writes": 0, "authorization_required": True}
+    assert index["execution"] == {
+        "live_connector_queries": 0,
+        "external_writes": 0,
+        "authorization_required": True,
+    }
 
 
 def test_job_analysis_is_evidence_bound(graph_data: dict[str, object]) -> None:
-    result = job_analysis_to_dict(analyze_job(graph_data, target_role="Principal AI Engineer", audience="principal-engineer", job_text="Python TypeScript MCP Kubernetes"))
+    result = job_analysis_to_dict(
+        analyze_job(
+            graph_data,
+            target_role="Principal AI Engineer",
+            audience="principal-engineer",
+            job_text="Python TypeScript MCP Kubernetes",
+        )
+    )
     assert "python" in result["requested_skill_ids"]
     assert "kubernetes" in result["missing_skill_ids"]
     assert result["salary_market_state"] == "UNAVAILABLE_WITHOUT_LIVE_MARKET_DATA"
@@ -127,7 +177,10 @@ def test_persona_council_runs_all_experts(graph_data: dict[str, object]) -> None
         target_role="Principal Engineer",
         job_analysis={"missing_skill_ids": []},
         ats_report={"common_checks": {"structure": True}},
-        portfolio_reports={"accessibility": {"checks": {"semantic_landmarks": True}}, "seo": {"checks": {"open_graph": True}}},
+        portfolio_reports={
+            "accessibility": {"checks": {"semantic_landmarks": True}},
+            "seo": {"checks": {"open_graph": True}},
+        },
     )
     assert report["state"] == "PASSED" and len(report["passes"]) == 15
 
@@ -145,7 +198,9 @@ def build(source: Path, output: Path):
     )
 
 
-def test_platform_build_is_complete_verified_and_deterministic(source: Path, tmp_path: Path) -> None:
+def test_platform_build_is_complete_verified_and_deterministic(
+    source: Path, tmp_path: Path
+) -> None:
     first = build(source, tmp_path / "one")
     second = build(source, tmp_path / "two")
     verification = verify_career_platform(first.output_dir, resume_verifier=fake_resume_verifier)
@@ -157,7 +212,9 @@ def test_platform_build_is_complete_verified_and_deterministic(source: Path, tmp
     assert all(verification["resume_variants"].values())
 
 
-def test_platform_verifier_detects_tampering_and_undeclared_files(source: Path, tmp_path: Path) -> None:
+def test_platform_verifier_detects_tampering_and_undeclared_files(
+    source: Path, tmp_path: Path
+) -> None:
     output = tmp_path / "platform"
     build(source, output)
     (output / "profiles/linkedin.md").write_text("tampered", encoding="utf-8")
@@ -187,7 +244,9 @@ def test_resource_index_marks_mid_read_failure_unavailable(
 
     evidence = tmp_path / "evidence.txt"
     evidence.write_text("evidence", encoding="utf-8")
-    monkeypatch.setattr(resource_module, "sha256_file", lambda _: (_ for _ in ()).throw(OSError("gone")))
+    monkeypatch.setattr(
+        resource_module, "sha256_file", lambda _: (_ for _ in ()).throw(OSError("gone"))
+    )
     record = build_resource_index(graph_data, local_paths=[evidence])["local_resources"][0]
     assert record["state"] == "UNAVAILABLE"
     assert record["reason"] == "file became inaccessible during indexing"

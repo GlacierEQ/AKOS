@@ -46,16 +46,12 @@ def test_three_stone_loadout_is_deterministic() -> None:
 
 
 def test_apex_logic_resume_preserves_invariants_and_artifact_identities() -> None:
-    data = load_json(
-        "stones/resume-master/resources/casey-barton.resume-master.v18.json"
-    )
+    data = load_json("stones/resume-master/resources/casey-barton.resume-master.v18.json")
     assert data["facts_invariant"] is True
     assert data["identity"]["name"] == "Casey Del Carpio Barton"
     assert any(item["metrics"].get("tests_total") == 69 for item in data["proof"])
     assert len(data["artifacts"]) == 5
-    projection = load_json(
-        "stones/resume-master/resources/web-projection.v18.json"
-    )
+    projection = load_json("stones/resume-master/resources/web-projection.v18.json")
     assert projection["apex_logic_resume_digest"] == digest(data)
     assert projection["required_text"]
     assert projection["required_links"]
@@ -95,32 +91,16 @@ def test_declared_web_resources_exist() -> None:
 
 
 def test_web_template_is_apex_logic_script_free_semantic_and_responsive() -> None:
-    html = (
-        ROOT / "stones/web-design-pro/templates/index.html"
-    ).read_text(encoding="utf-8")
-    css = (
-        ROOT / "stones/web-design-pro/templates/styles.css"
-    ).read_text(encoding="utf-8")
-    resume_data = load_json(
-        "stones/resume-master/resources/casey-barton.resume-master.v18.json"
-    )
-    projection = load_json(
-        "stones/resume-master/resources/web-projection.v18.json"
-    )
-    source_marker = (
-        f'name="glaciereq-resume-source-sha256" content="{digest(resume_data)}"'
-    )
+    html = (ROOT / "stones/web-design-pro/templates/index.html").read_text(encoding="utf-8")
+    css = (ROOT / "stones/web-design-pro/templates/styles.css").read_text(encoding="utf-8")
+    resume_data = load_json("stones/resume-master/resources/casey-barton.resume-master.v18.json")
+    projection = load_json("stones/resume-master/resources/web-projection.v18.json")
+    source_marker = f'name="glaciereq-resume-source-sha256" content="{digest(resume_data)}"'
     assert source_marker in html
     assert "<script" not in html.lower()
-    assert all(
-        tag in html.lower() for tag in ("<header", "<main", "<section", "<footer")
-    )
-    assert all(
-        marker in html for marker in projection["required_text"]
-    )
-    assert all(
-        marker in html for marker in projection["required_links"]
-    )
+    assert all(tag in html.lower() for tag in ("<header", "<main", "<section", "<footer"))
+    assert all(marker in html for marker in projection["required_text"])
+    assert all(marker in html for marker in projection["required_links"])
     assert "Skip to content" in html
     assert ":focus-visible" in css
     assert "prefers-reduced-motion" in css

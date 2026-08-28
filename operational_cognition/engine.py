@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from hashlib import sha256
-from typing import Iterable, Mapping, Sequence
 
 
 class EvidenceClass(str, Enum):
@@ -133,7 +133,7 @@ class OperatorIntentBinding:
     goal: str
     expected_outcome: str
     content_hash: str
-    bound_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    bound_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     @classmethod
     def bind(
@@ -177,7 +177,7 @@ class Claim:
     evidence_class: EvidenceClass
     source_ref: str | None = None
     actor: str | None = None
-    recorded_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     @property
     def is_active_allegation(self) -> bool:
@@ -390,15 +390,11 @@ class AdvanceReceipt:
 
         missing_criteria = TOP_TIER_QUALITY_CRITERIA - set(self.criteria)
         if missing_criteria:
-            blockers.append(
-                "quality_criteria_missing:" + ",".join(sorted(missing_criteria))
-            )
+            blockers.append("quality_criteria_missing:" + ",".join(sorted(missing_criteria)))
 
         unknown_criteria = set(self.criteria) - TOP_TIER_QUALITY_CRITERIA
         if unknown_criteria:
-            blockers.append(
-                "quality_criteria_unknown:" + ",".join(sorted(unknown_criteria))
-            )
+            blockers.append("quality_criteria_unknown:" + ",".join(sorted(unknown_criteria)))
 
         for name in sorted(TOP_TIER_QUALITY_CRITERIA & set(self.criteria)):
             blockers.extend(self.criteria[name].blockers(name, authoritative_refs))
@@ -431,7 +427,7 @@ class PhaseReceipt:
     content_hash: str | None = None
     verified: bool = False
     persisted: bool = False
-    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    timestamp: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 @dataclass(frozen=True)
@@ -441,7 +437,7 @@ class ArtifactReceipt:
     result: str
     content_hash: str | None = None
     location: str | None = None
-    timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    timestamp: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 @dataclass(frozen=True)
@@ -490,9 +486,7 @@ class CognitionRecord:
 
         prior = [PIPELINE_ORDER[phase] for phase in self.phase_receipts]
         if prior and PIPELINE_ORDER[receipt.phase] < max(prior):
-            raise ValueError(
-                f"pipeline regression: {receipt.phase.value} follows a later phase"
-            )
+            raise ValueError(f"pipeline regression: {receipt.phase.value} follows a later phase")
         self.phase_receipts[receipt.phase] = receipt
 
     def record_artifact(self, receipt: ArtifactReceipt) -> None:
@@ -501,13 +495,13 @@ class CognitionRecord:
 
         prior = [ARTIFACT_ORDER[stage] for stage in self.artifact_receipts]
         if prior and ARTIFACT_ORDER[receipt.stage] < max(prior):
-            raise ValueError(
-                f"artifact regression: {receipt.stage.value} follows a later stage"
-            )
+            raise ValueError(f"artifact regression: {receipt.stage.value} follows a later stage")
         self.artifact_receipts[receipt.stage] = receipt
 
     def record_advance(self, receipt: AdvanceReceipt) -> None:
-        expected_revision = 1 if not self.advance_receipts else self.advance_receipts[-1].revision + 1
+        expected_revision = (
+            1 if not self.advance_receipts else self.advance_receipts[-1].revision + 1
+        )
         if receipt.revision != expected_revision:
             raise ValueError(
                 f"advance receipt revision must be {expected_revision}, got {receipt.revision}"
@@ -538,11 +532,7 @@ class CognitionRecord:
         ledger = self.phase_receipts.get(PipelinePhase.LEDGER)
         handoff = self.phase_receipts.get(PipelinePhase.HANDOFF)
         return bool(
-            ledger
-            and ledger.persisted
-            and ledger.artifact
-            and handoff
-            and handoff.persisted
+            ledger and ledger.persisted and ledger.artifact and handoff and handoff.persisted
         )
 
 
@@ -567,11 +557,16 @@ class OperationalCognitionEngine:
             return None
 
         top = ranked[0]
-        return top if top.score(
-            target_system=work.target_system,
-            operation=work.operation,
-            source_kind=work.source_kind,
-        ) >= 0 else None
+        return (
+            top
+            if top.score(
+                target_system=work.target_system,
+                operation=work.operation,
+                source_kind=work.source_kind,
+            )
+            >= 0
+            else None
+        )
 
     def decide(
         self,
@@ -606,10 +601,7 @@ class OperationalCognitionEngine:
                 ),
             )
 
-        if (
-            record.work.operation in WRITE_OPERATIONS
-            and not record.work.operator_authorized
-        ):
+        if record.work.operation in WRITE_OPERATIONS and not record.work.operator_authorized:
             return Decision(
                 state=DecisionState.BLOCKED,
                 reason="write_not_authorized",
@@ -617,18 +609,12 @@ class OperationalCognitionEngine:
                 exact_blocker="operator authorization is required for target-system mutation",
             )
 
-        if (
-            record.work.operation in SENSITIVE_OPERATIONS
-            and not record.work.explicit_approval
-        ):
+        if record.work.operation in SENSITIVE_OPERATIONS and not record.work.explicit_approval:
             return Decision(
                 state=DecisionState.BLOCKED,
                 reason="explicit_approval_required",
                 capability=capability.name,
-                exact_blocker=(
-                    f"explicit approval is required for "
-                    f"{record.work.operation.value}"
-                ),
+                exact_blocker=(f"explicit approval is required for {record.work.operation.value}"),
             )
 
         execute = record.phase_receipts.get(PipelinePhase.EXECUTE)
@@ -800,9 +786,7 @@ def completion_summary(
             "preserved": record.work.intent_binding_error() is None,
         },
         "advance": None if advance is None else _serialize_advance(advance),
-        "advance_history": [
-            _serialize_advance(receipt) for receipt in record.advance_receipts
-        ],
+        "advance_history": [_serialize_advance(receipt) for receipt in record.advance_receipts],
         "claims": [
             {
                 "text": claim.text,
@@ -814,10 +798,6 @@ def completion_summary(
             }
             for claim in record.claims
         ],
-        "phase_receipts": [
-            receipt.phase.value for receipt in record.phase_receipts.values()
-        ],
-        "artifact_stages": [
-            receipt.stage.value for receipt in record.artifact_receipts.values()
-        ],
+        "phase_receipts": [receipt.phase.value for receipt in record.phase_receipts.values()],
+        "artifact_stages": [receipt.stage.value for receipt in record.artifact_receipts.values()],
     }

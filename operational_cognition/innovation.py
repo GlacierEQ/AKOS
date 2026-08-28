@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Iterable, Mapping
 
 
 class FrontierMaturity(str, Enum):
@@ -215,13 +215,10 @@ class MaximumCoherentAdvanceEngine:
             blockers.append("experimental_path_not_reversible_enough")
 
         weighted_gain = sum(
-            candidate.gain.as_dict()[name] * weight
-            for name, weight in p.gain_weights.items()
+            candidate.gain.as_dict()[name] * weight for name, weight in p.gain_weights.items()
         )
         score = (
-            weighted_gain
-            * candidate.evidence_confidence
-            * _MATURITY_FACTOR[candidate.maturity]
+            weighted_gain * candidate.evidence_confidence * _MATURITY_FACTOR[candidate.maturity]
             + p.boundary_bonus * candidate.boundary_fit
             + p.novelty_bonus * candidate.novelty
             - p.risk_penalty * candidate.regression_risk
@@ -254,10 +251,10 @@ class MaximumCoherentAdvanceEngine:
 
         selected = coherent[0]
         maturity = selected.candidate.maturity
-        if (
-            selected.score >= self.policy.implementation_threshold
-            and maturity in {FrontierMaturity.STABLE, FrontierMaturity.SECURITY}
-        ):
+        if selected.score >= self.policy.implementation_threshold and maturity in {
+            FrontierMaturity.STABLE,
+            FrontierMaturity.SECURITY,
+        }:
             return InnovationDecision(
                 InnovationAction.IMPLEMENT,
                 selected,
@@ -281,8 +278,8 @@ class MaximumCoherentAdvanceEngine:
 
 def frontier_age_days(candidate: FrontierCandidate, *, now: datetime | None = None) -> float:
     candidate.validate()
-    current = now or datetime.now(timezone.utc)
+    current = now or datetime.now(UTC)
     published = datetime.fromisoformat(candidate.published_at.replace("Z", "+00:00"))
     if published.tzinfo is None:
-        published = published.replace(tzinfo=timezone.utc)
-    return max(0.0, (current - published.astimezone(timezone.utc)).total_seconds() / 86400.0)
+        published = published.replace(tzinfo=UTC)
+    return max(0.0, (current - published.astimezone(UTC)).total_seconds() / 86400.0)

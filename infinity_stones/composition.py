@@ -28,9 +28,7 @@ def compose_loadout(
     for manifest in selected:
         conflict = selected_set & set(manifest.incompatible_stones)
         if conflict:
-            raise ManifestError(
-                f"{manifest.id} is incompatible with {', '.join(sorted(conflict))}"
-            )
+            raise ManifestError(f"{manifest.id} is incompatible with {', '.join(sorted(conflict))}")
 
     upgrade_ids = tuple(manifest.id for manifest in selected_upgrades)
     if len(set(upgrade_ids)) != len(upgrade_ids):
@@ -50,26 +48,12 @@ def compose_loadout(
             if stone.compatible_upgrades and upgrade.id not in stone.compatible_upgrades:
                 raise ManifestError(f"{stone.id} does not permit upgrade {upgrade.id}")
 
-    laws = _ordered_unique(
-        law
-        for manifest in selected
-        for law in manifest.governing_laws
-    )
+    laws = _ordered_unique(law for manifest in selected for law in manifest.governing_laws)
     invariants = _ordered_unique(
-        invariant
-        for upgrade in selected_upgrades
-        for invariant in upgrade.invariants
+        invariant for upgrade in selected_upgrades for invariant in upgrade.invariants
     )
-    forbidden = _ordered_unique(
-        item
-        for manifest in selected
-        for item in manifest.forbidden
-    )
-    outputs = _ordered_unique(
-        output
-        for manifest in selected
-        for output in manifest.outputs
-    )
+    forbidden = _ordered_unique(item for manifest in selected for item in manifest.forbidden)
+    outputs = _ordered_unique(output for manifest in selected for output in manifest.outputs)
     precedence = (
         "kernel-constitution",
         *selected_ids,

@@ -11,9 +11,9 @@ from .models import (
 from .projections import (
     ProjectionLayer,
     StoneProjection,
+    apex_logic_stone_payload,
     build_projection,
     build_projection_bundle,
-    apex_logic_stone_payload,
 )
 from .psysoc_x import calibrate
 from .registry import StoneRegistry
@@ -27,9 +27,9 @@ __all__ = [
     "StoneProjection",
     "StoneRegistry",
     "UpgradeManifest",
+    "apex_logic_stone_payload",
     "build_projection",
     "build_projection_bundle",
     "calibrate",
-    "apex_logic_stone_payload",
     "compose_loadout",
 ]

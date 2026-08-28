@@ -17,8 +17,7 @@ from infinity_stones.registry import StoneRegistry
 
 def _projection_receipt(registry: StoneRegistry) -> dict[str, object]:
     bundles = [
-        build_projection_bundle(registry.stones[stone_id])
-        for stone_id in sorted(registry.stones)
+        build_projection_bundle(registry.stones[stone_id]) for stone_id in sorted(registry.stones)
     ]
     receipt: dict[str, object] = {
         "schema": "glaciereq.infinity-stone-projection-receipt.v1",

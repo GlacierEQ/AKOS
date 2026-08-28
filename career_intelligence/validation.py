@@ -38,7 +38,12 @@ def _https_url(value: Any) -> bool:
     if not _string(value):
         return False
     parsed = urlparse(value)
-    return parsed.scheme == "https" and bool(parsed.netloc) and not parsed.username and not parsed.password
+    return (
+        parsed.scheme == "https"
+        and bool(parsed.netloc)
+        and not parsed.username
+        and not parsed.password
+    )
 
 
 def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
@@ -48,7 +53,9 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
     if data.get("schema") != "glaciereq.resume-master.v1":
         issues.append(ValidationIssue("schema", "SCHEMA", "unsupported resume-master schema"))
     if data.get("facts_invariant") is not True:
-        issues.append(ValidationIssue("facts_invariant", "INVARIANT", "facts_invariant must be true"))
+        issues.append(
+            ValidationIssue("facts_invariant", "INVARIANT", "facts_invariant must be true")
+        )
 
     identity = data.get("identity")
     if not isinstance(identity, dict):
@@ -96,7 +103,9 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
             if not _string(proof_id):
                 issues.append(ValidationIssue(f"{prefix}.id", "REQUIRED", "proof id is required"))
             elif proof_id in seen_ids:
-                issues.append(ValidationIssue(f"{prefix}.id", "DUPLICATE", "proof id must be unique"))
+                issues.append(
+                    ValidationIssue(f"{prefix}.id", "DUPLICATE", "proof id must be unique")
+                )
             else:
                 seen_ids.add(proof_id)
             state = item.get("evidence_state")
@@ -107,9 +116,13 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
                     )
                 )
             if not _string(item.get("label")):
-                issues.append(ValidationIssue(f"{prefix}.label", "REQUIRED", "proof label is required"))
+                issues.append(
+                    ValidationIssue(f"{prefix}.label", "REQUIRED", "proof label is required")
+                )
             if not _string(item.get("claim")):
-                issues.append(ValidationIssue(f"{prefix}.claim", "REQUIRED", "proof claim is required"))
+                issues.append(
+                    ValidationIssue(f"{prefix}.claim", "REQUIRED", "proof claim is required")
+                )
 
     experience = data.get("experience")
     if not isinstance(experience, list) or not experience:
@@ -132,16 +145,12 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
                 or not all(_string(value) for value in highlights)
             ):
                 issues.append(
-                    ValidationIssue(
-                        f"{prefix}.highlights", "REQUIRED", "highlights are required"
-                    )
+                    ValidationIssue(f"{prefix}.highlights", "REQUIRED", "highlights are required")
                 )
 
     capabilities = data.get("capabilities")
     if not isinstance(capabilities, dict) or not capabilities:
-        issues.append(
-            ValidationIssue("capabilities", "REQUIRED", "capability groups are required")
-        )
+        issues.append(ValidationIssue("capabilities", "REQUIRED", "capability groups are required"))
     else:
         for key, values in capabilities.items():
             if (
@@ -183,15 +192,11 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
         for index, item in enumerate(selected_systems):
             prefix = f"selected_systems[{index}]"
             if not isinstance(item, dict):
-                issues.append(
-                    ValidationIssue(prefix, "TYPE", "selected system must be an object")
-                )
+                issues.append(ValidationIssue(prefix, "TYPE", "selected system must be an object"))
                 continue
             for key in ("name", "state", "evidence", "boundary"):
                 if not _string(item.get(key)):
-                    issues.append(
-                        ValidationIssue(f"{prefix}.{key}", "REQUIRED", "missing value")
-                    )
+                    issues.append(ValidationIssue(f"{prefix}.{key}", "REQUIRED", "missing value"))
 
     cross_domain = data.get("cross_domain_foundation", [])
     if not isinstance(cross_domain, list):
@@ -212,9 +217,7 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
                 continue
             for key in ("domain", "record"):
                 if not _string(item.get(key)):
-                    issues.append(
-                        ValidationIssue(f"{prefix}.{key}", "REQUIRED", "missing value")
-                    )
+                    issues.append(ValidationIssue(f"{prefix}.{key}", "REQUIRED", "missing value"))
 
     artifacts = data.get("artifacts")
     if not isinstance(artifacts, list) or not artifacts:
@@ -257,9 +260,7 @@ def validate_graph(graph: CareerGraph) -> tuple[ValidationIssue, ...]:
     limits = data.get("evidence_limits")
     if not isinstance(limits, list) or not limits or not all(_string(item) for item in limits):
         issues.append(
-            ValidationIssue(
-                "evidence_limits", "REQUIRED", "evidence limits must remain explicit"
-            )
+            ValidationIssue("evidence_limits", "REQUIRED", "evidence limits must remain explicit")
         )
 
     return tuple(issues)

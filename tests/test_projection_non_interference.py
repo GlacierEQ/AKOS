@@ -36,7 +36,10 @@ def test_machine_contract_preserves_rich_state_without_freezing_implementation()
     assert contract["operator_objective_precedence"] is True
     assert contract["capability_donor_preservation"] is True
     assert "current_selection_remains_challengeable" in invariants
-    assert "implementation_may_change_for_verified_improvement_without_first_proving_a_defect" in invariants
+    assert (
+        "implementation_may_change_for_verified_improvement_without_first_proving_a_defect"
+        in invariants
+    )
     assert contract["projection_rule"]["projection_may_silently_overwrite_implementation"] is False
     assert contract["projection_rule"]["projection_may_force_implementation_narrowing"] is False
 

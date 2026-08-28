@@ -107,12 +107,9 @@ def build_projection_bundle(manifest: StoneManifest) -> dict[str, Any]:
     """Build all four projections and bind them to one apex_logic digest."""
 
     projections = {
-        layer.value: build_projection(manifest, layer).as_dict()
-        for layer in ProjectionLayer
+        layer.value: build_projection(manifest, layer).as_dict() for layer in ProjectionLayer
     }
-    apex_logic_digests = {
-        projection["apex_logic_digest"] for projection in projections.values()
-    }
+    apex_logic_digests = {projection["apex_logic_digest"] for projection in projections.values()}
     if len(apex_logic_digests) != 1:
         raise ValueError("projection apex_logic digests diverged")
     return {

@@ -49,7 +49,9 @@ class KimiMemoryAdapterTests(unittest.TestCase):
             self.adapter.import_records([self.raw], store, source_uri="file:///kimi.json")
             changed = dict(self.raw)
             changed["content"] = "Changed content."
-            receipt = self.adapter.import_records([changed], store, source_uri="file:///kimi.json")[0]
+            receipt = self.adapter.import_records([changed], store, source_uri="file:///kimi.json")[
+                0
+            ]
             self.assertEqual(receipt.disposition, ImportDisposition.DRIFTED)
             self.assertEqual(len(store.records_path.read_text(encoding="utf-8").splitlines()), 1)
             self.assertTrue(store.drift_path.exists())
@@ -57,7 +59,9 @@ class KimiMemoryAdapterTests(unittest.TestCase):
     def test_rejects_empty_record(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             store = JsonlMemoryStore(Path(tmp))
-            receipt = self.adapter.import_records([{"id": "empty"}], store, source_uri="file:///kimi.json")[0]
+            receipt = self.adapter.import_records(
+                [{"id": "empty"}], store, source_uri="file:///kimi.json"
+            )[0]
             self.assertEqual(receipt.disposition, ImportDisposition.REJECTED)
             self.assertFalse(store.records_path.exists())
 

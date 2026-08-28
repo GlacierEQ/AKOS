@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from enum import Enum
 from itertools import combinations
-from typing import Iterable, Mapping
 
 
 class CapabilityNodeKind(str, Enum):
@@ -186,9 +186,7 @@ class PossibilityGraph:
         frontier: list[CompositionCandidate] = []
         for candidate in items:
             if not any(
-                self._dominates(other, candidate)
-                for other in items
-                if other is not candidate
+                self._dominates(other, candidate) for other in items if other is not candidate
             ):
                 frontier.append(candidate)
         frontier.sort(key=self._candidate_sort_key)
@@ -265,17 +263,12 @@ class PossibilityGraph:
                 synergy += edge.synergy
                 unlocked.update(edge.unlocked_capabilities)
 
-        base_capabilities = frozenset().union(
-            *(node.capabilities for node in nodes)
-        )
+        base_capabilities = frozenset().union(*(node.capabilities for node in nodes))
         capability_union = base_capabilities | frozenset(unlocked)
-        objective_capabilities = tuple(
-            sorted(set(objective.capability_weights) & capability_union)
-        )
+        objective_capabilities = tuple(sorted(set(objective.capability_weights) & capability_union))
         objective_total = sum(objective.capability_weights.values())
         covered_power = sum(
-            objective.capability_weights[capability]
-            for capability in objective_capabilities
+            objective.capability_weights[capability] for capability in objective_capabilities
         )
         objective_coverage = covered_power / objective_total
 
@@ -284,12 +277,10 @@ class PossibilityGraph:
             for name in objective.strength_weights
         }
         strength_power = sum(
-            objective.strength_weights[name] * value
-            for name, value in strengths.items()
+            objective.strength_weights[name] * value for name, value in strengths.items()
         )
         boundary_match = bool(
-            objective.boundary
-            and any(objective.boundary in node.boundaries for node in nodes)
+            objective.boundary and any(objective.boundary in node.boundaries for node in nodes)
         )
         boundary_power = 0.15 if boundary_match else 0.0
 
@@ -310,9 +301,7 @@ class PossibilityGraph:
             synergy=round(synergy, 6),
             unlocked_capabilities=tuple(sorted(unlocked)),
             capability_union=tuple(sorted(capability_union)),
-            source_refs=tuple(
-                sorted({node.source_ref for node in nodes if node.source_ref})
-            ),
+            source_refs=tuple(sorted({node.source_ref for node in nodes if node.source_ref})),
         )
 
     @staticmethod
@@ -328,8 +317,7 @@ class PossibilityGraph:
         candidate_strengths = dict(candidate.strength_vector)
 
         strengths_no_worse = all(
-            other_strengths.get(name, 0.0) >= value
-            for name, value in candidate_strengths.items()
+            other_strengths.get(name, 0.0) >= value for name, value in candidate_strengths.items()
         )
         no_worse = (
             other_caps.issuperset(candidate_caps)
@@ -384,8 +372,6 @@ class PossibilityGraph:
             for name, weight in objective.strength_weights.items()
         )
         boundary_bonus = (
-            0.15
-            if objective.boundary and objective.boundary in node.boundaries
-            else 0.0
+            0.15 if objective.boundary and objective.boundary in node.boundaries else 0.0
         )
         return capability_score + strength_score + boundary_bonus

@@ -89,9 +89,7 @@ class ReceiptPlugin:
         }
 
     def nodeids(self, outcome: str) -> list[str]:
-        return sorted(
-            nodeid for nodeid, observed in self.outcomes.items() if observed == outcome
-        )
+        return sorted(nodeid for nodeid, observed in self.outcomes.items() if observed == outcome)
 
 
 def atomic_write_json(path: Path, payload: dict[str, object]) -> None:
@@ -221,11 +219,7 @@ def verify_repository(
     elif tests_run <= 0:
         receipt["conclusion"] = "UNVERIFIED"
         receipt["reason"] = "pytest executed no tests"
-    elif (
-        exit_code != pytest.ExitCode.OK
-        or summary["failed"]
-        or summary["error"]
-    ):
+    elif exit_code != pytest.ExitCode.OK or summary["failed"] or summary["error"]:
         receipt["conclusion"] = "FAILED"
         receipt["reason"] = "pytest reported one or more failed or errored tests"
     else:

@@ -53,10 +53,7 @@ def test_apex_logic_estate_schema_identity_and_root_shape() -> None:
         assert isinstance(required, list) and required
         assert len(required) == len(set(required))
         assert set(required) <= set(schema["properties"])
-        expected_id = (
-            "https://github.com/GlacierEQ/AKOS/schemas/apex_logic/"
-            f"{name}.schema.json"
-        )
+        expected_id = f"https://github.com/GlacierEQ/AKOS/schemas/apex_logic/{name}.schema.json"
         assert schema["$id"] == expected_id
 
 

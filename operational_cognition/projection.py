@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import FrozenSet
 
 
 class ChangeClass(str, Enum):
@@ -24,14 +23,14 @@ RepairClass = ChangeClass
 class CapabilityPlanes:
     """Keep rich APEX, implementation, evidence, projection, and target state distinct."""
 
-    apex_logic_claims: FrozenSet[str]
-    implemented_claims: FrozenSet[str]
-    verified_claims: FrozenSet[str]
-    projected_claims: FrozenSet[str]
-    target_claims: FrozenSet[str] = frozenset()
-    selected_claims: FrozenSet[str] = frozenset()
-    challenger_claims: FrozenSet[str] = frozenset()
-    capability_donor_claims: FrozenSet[str] = frozenset()
+    apex_logic_claims: frozenset[str]
+    implemented_claims: frozenset[str]
+    verified_claims: frozenset[str]
+    projected_claims: frozenset[str]
+    target_claims: frozenset[str] = frozenset()
+    selected_claims: frozenset[str] = frozenset()
+    challenger_claims: frozenset[str] = frozenset()
+    capability_donor_claims: frozenset[str] = frozenset()
 
     def __post_init__(self) -> None:
         for field_name in (
@@ -60,10 +59,10 @@ class CapabilityPlanes:
         if not self.capability_donor_claims.issubset(self.apex_logic_claims):
             raise ValueError("capability donor claims must be represented in APEX capability state")
 
-    def with_projection(self, claims: FrozenSet[str]) -> "CapabilityPlanes":
+    def with_projection(self, claims: frozenset[str]) -> CapabilityPlanes:
         return self._replace(projected_claims=claims)
 
-    def with_verified(self, claims: FrozenSet[str]) -> "CapabilityPlanes":
+    def with_verified(self, claims: frozenset[str]) -> CapabilityPlanes:
         return self._replace(
             verified_claims=claims,
             projected_claims=self.projected_claims.intersection(claims),
@@ -71,11 +70,11 @@ class CapabilityPlanes:
 
     def with_selection(
         self,
-        selected: FrozenSet[str],
+        selected: frozenset[str],
         *,
-        challengers: FrozenSet[str] | None = None,
-        donors: FrozenSet[str] | None = None,
-    ) -> "CapabilityPlanes":
+        challengers: frozenset[str] | None = None,
+        donors: frozenset[str] | None = None,
+    ) -> CapabilityPlanes:
         return self._replace(
             selected_claims=selected,
             challenger_claims=self.challenger_claims if challengers is None else challengers,
@@ -85,11 +84,11 @@ class CapabilityPlanes:
     def with_implementation(
         self,
         *,
-        apex_logic_claims: FrozenSet[str],
-        implemented_claims: FrozenSet[str],
-        verified_claims: FrozenSet[str] | None = None,
-        target_claims: FrozenSet[str] | None = None,
-    ) -> "CapabilityPlanes":
+        apex_logic_claims: frozenset[str],
+        implemented_claims: frozenset[str],
+        verified_claims: frozenset[str] | None = None,
+        target_claims: frozenset[str] | None = None,
+    ) -> CapabilityPlanes:
         verified = self.verified_claims if verified_claims is None else verified_claims
         return self._replace(
             apex_logic_claims=apex_logic_claims,
@@ -99,7 +98,7 @@ class CapabilityPlanes:
             target_claims=self.target_claims if target_claims is None else target_claims,
         )
 
-    def _replace(self, **changes: FrozenSet[str]) -> "CapabilityPlanes":
+    def _replace(self, **changes: frozenset[str]) -> CapabilityPlanes:
         values = {
             "apex_logic_claims": self.apex_logic_claims,
             "implemented_claims": self.implemented_claims,
@@ -189,12 +188,20 @@ def assert_apex_evolution(
     directive = classify_change(change_class)
 
     if not directive.mutate_target and after.target_claims != before.target_claims:
-        raise ValueError("change altered protected target claims without an APEX target/architecture class")
+        raise ValueError(
+            "change altered protected target claims without an APEX target/architecture class"
+        )
 
-    if not directive.mutate_apex_logic_source and after.apex_logic_claims != before.apex_logic_claims:
+    if (
+        not directive.mutate_apex_logic_source
+        and after.apex_logic_claims != before.apex_logic_claims
+    ):
         raise ValueError("change altered APEX capability state without a source/upgrade class")
 
-    if not directive.mutate_implementation and after.implemented_claims != before.implemented_claims:
+    if (
+        not directive.mutate_implementation
+        and after.implemented_claims != before.implemented_claims
+    ):
         raise ValueError("change altered implementation outside an implementation-capable class")
 
     # Projection and metadata fixes may narrow claims, but never erase richer capability.
@@ -226,7 +233,9 @@ def assert_apex_evolution(
     }:
         preserved = after.apex_logic_claims | after.target_claims
         if not before.verified_claims.issubset(preserved):
-            raise ValueError("upgrade erased a previously verified capability from APEX and target state")
+            raise ValueError(
+                "upgrade erased a previously verified capability from APEX and target state"
+            )
         if not before.capability_donor_claims.issubset(
             after.capability_donor_claims | after.apex_logic_claims
         ):

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Iterable, Mapping
 
 from .innovation import (
     FrontierCandidate,
@@ -102,12 +102,10 @@ class APEXAdvanceEngine:
         experiment_ranked = [
             ranked
             for ranked in base_decision.ranked
-            if ranked.candidate.candidate_id != direct_id
-            and self._potential_power(ranked) > 0.0
+            if ranked.candidate.candidate_id != direct_id and self._potential_power(ranked) > 0.0
         ]
         experiments = tuple(
-            self._directive(ranked)
-            for ranked in experiment_ranked[: self.experiment_limit]
+            self._directive(ranked) for ranked in experiment_ranked[: self.experiment_limit]
         )
 
         if base_decision.action is InnovationAction.HOLD and experiments:
@@ -150,9 +148,7 @@ class APEXAdvanceEngine:
         if "insufficient_boundary_fit" in blockers:
             objectives.append("prototype alternate adapters and boundary placements")
         if "regression_risk_above_limit" in blockers:
-            objectives.append(
-                "run fault-injected shadow comparison with zero production authority"
-            )
+            objectives.append("run fault-injected shadow comparison with zero production authority")
         if "experimental_path_not_reversible_enough" in blockers:
             objectives.append(
                 "construct a disposable simulator, fork, emulator, or isolated harness"

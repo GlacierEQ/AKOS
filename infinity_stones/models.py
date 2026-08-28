@@ -19,9 +19,11 @@ def _require_nonempty_string(value: Any, field_name: str) -> str:
 def _string_tuple(value: Any, field_name: str) -> tuple[str, ...]:
     if value is None:
         return ()
-    invalid_item = any(
-        not isinstance(item, str) or not item.strip() for item in value
-    ) if isinstance(value, list) else True
+    invalid_item = (
+        any(not isinstance(item, str) or not item.strip() for item in value)
+        if isinstance(value, list)
+        else True
+    )
     if not isinstance(value, list) or invalid_item:
         raise ManifestError(f"{field_name} must be a list of non-empty strings")
     return tuple(item.strip() for item in value)
@@ -58,9 +60,10 @@ class StoneManifest:
         boundaries = data.get("boundaries", {})
         composition = data.get("composition", {})
         interfaces = data.get("interfaces", {})
-        if any(not isinstance(section, dict) for section in (
-            activation, capabilities, judgment, boundaries, composition, interfaces
-        )):
+        if any(
+            not isinstance(section, dict)
+            for section in (activation, capabilities, judgment, boundaries, composition, interfaces)
+        ):
             raise ManifestError("manifest sections must be objects")
 
         manifest = cls(

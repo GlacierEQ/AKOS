@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Evaluate whether an APEX challenger has enough bound evidence for promotion review."""
+
 from __future__ import annotations
 
 import argparse
@@ -13,13 +14,17 @@ EVIDENCE_SCHEMA = "glaciereq.apex-challenger-evidence.v1"
 
 
 def _stable(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def review(contract: dict[str, Any], capability: str, evidence: dict[str, Any]) -> dict[str, Any]:
     if evidence.get("schema") != EVIDENCE_SCHEMA:
         raise ValueError(f"evidence schema must be {EVIDENCE_SCHEMA}")
-    challengers = [row for row in contract.get("challengers", []) if row.get("capability") == capability]
+    challengers = [
+        row for row in contract.get("challengers", []) if row.get("capability") == capability
+    ]
     if not challengers:
         raise ValueError(f"no challenger registered for capability {capability}")
     if len(challengers) > 1:
@@ -54,7 +59,8 @@ def review(contract: dict[str, Any], capability: str, evidence: dict[str, Any]) 
         errors.append("semantic-loss review requires human resolution")
 
     current_selection = [
-        row for row in contract.get("selection", {}).get("capabilities", [])
+        row
+        for row in contract.get("selection", {}).get("capabilities", [])
         if row.get("capability") == capability
     ]
     body = {

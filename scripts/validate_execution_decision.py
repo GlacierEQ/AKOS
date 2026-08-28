@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Strict, dependency-free enforcement for AKOS decisive execution records."""
+
 from __future__ import annotations
 
 import json
@@ -11,9 +12,21 @@ VERBS = {"change", "commit", "repair", "organize", "verify", "send", "explain"}
 STATES = {"planned", "blocked", "executed", "verified", "failed"}
 VERIFY = {"verified", "not_run", "blocked", "failed"}
 PERSISTENCE = {"detailed_record", "machine_record", "append_only_record", "source_or_backlog"}
-PROGRESS_MODES = {"bounded_action", "blocked_with_path", "executed", "verification_only", "failed_with_recovery"}
-PLACEHOLDER = re.compile(r"(?:Name the actual|State the |What this supports|path-or-id|YYYY(?:MMDD|)|Choose one evidence-supported|none\.)", re.I)
-PASSIVE_SUBSTITUTES = re.compile(r"(?:inventory only|review only|status report|backlog item|create a note|will consider|propose(?:d)? only|prepare(?:d)? only)", re.I)
+PROGRESS_MODES = {
+    "bounded_action",
+    "blocked_with_path",
+    "executed",
+    "verification_only",
+    "failed_with_recovery",
+}
+PLACEHOLDER = re.compile(
+    r"(?:Name the actual|State the |What this supports|path-or-id|YYYY(?:MMDD|)|Choose one evidence-supported|none\.)",
+    re.I,
+)
+PASSIVE_SUBSTITUTES = re.compile(
+    r"(?:inventory only|review only|status report|backlog item|create a note|will consider|propose(?:d)? only|prepare(?:d)? only)",
+    re.I,
+)
 BLOCKER_LABELS = ("constraint=", "nearest_workable_path=", "unchanged_state=", "next_action=")
 
 
@@ -34,7 +47,10 @@ def validate_progress(path: Path, progress: object, *, status: str, next_action:
         invalid(path, "progress is required and must be an object")
     required = {"mode", "owner", "evidence_target", "next_action", "retry_or_escalation"}
     if set(progress) != required:
-        invalid(path, "progress requires exactly mode, owner, evidence_target, next_action, and retry_or_escalation")
+        invalid(
+            path,
+            "progress requires exactly mode, owner, evidence_target, next_action, and retry_or_escalation",
+        )
     for field in required - {"mode"}:
         required_text(path, progress[field], f"progress.{field}")
     if progress["mode"] not in PROGRESS_MODES:
@@ -43,7 +59,10 @@ def validate_progress(path: Path, progress: object, *, status: str, next_action:
         invalid(path, "progress.next_action must exactly match top-level next_action")
     if status == "blocked" and progress["mode"] != "blocked_with_path":
         invalid(path, "blocked action requires progress.mode=blocked_with_path")
-    if status in {"executed", "verified"} and progress["mode"] not in {"executed", "verification_only"}:
+    if status in {"executed", "verified"} and progress["mode"] not in {
+        "executed",
+        "verification_only",
+    }:
         invalid(path, "executed/verified action requires executed or verification_only progress")
     if status == "failed" and progress["mode"] != "failed_with_recovery":
         invalid(path, "failed action requires progress.mode=failed_with_recovery")
@@ -60,11 +79,36 @@ def validate(path: Path) -> None:
         invalid(path, f"cannot read JSON: {exc}")
     if not isinstance(record, dict):
         invalid(path, "top-level value must be an object")
-    required = {"record_id", "updated_at", "operative_verb", "target", "authority", "constraints", "decision", "rationale", "action_status", "actual_work", "evidence", "verification", "next_action", "persistence", "progress"}
+    required = {
+        "record_id",
+        "updated_at",
+        "operative_verb",
+        "target",
+        "authority",
+        "constraints",
+        "decision",
+        "rationale",
+        "action_status",
+        "actual_work",
+        "evidence",
+        "verification",
+        "next_action",
+        "persistence",
+        "progress",
+    }
     missing = sorted(required - record.keys())
     if missing:
         invalid(path, "missing required fields: " + ", ".join(missing))
-    for field in ("record_id", "updated_at", "target", "authority", "decision", "rationale", "actual_work", "next_action"):
+    for field in (
+        "record_id",
+        "updated_at",
+        "target",
+        "authority",
+        "decision",
+        "rationale",
+        "actual_work",
+        "next_action",
+    ):
         required_text(path, record[field], field)
     if record["operative_verb"] not in VERBS:
         invalid(path, "operative_verb is invalid")
@@ -92,8 +136,11 @@ def validate(path: Path) -> None:
     for field in ("method", "result"):
         required_text(path, verification.get(field), f"verification.{field}")
     persistence = record["persistence"]
-    if not isinstance(persistence, dict) or not PERSISTENCE <= persistence.keys():
-        invalid(path, "persistence requires detailed_record, machine_record, append_only_record, and source_or_backlog")
+    if not isinstance(persistence, dict) or not persistence.keys() >= PERSISTENCE:
+        invalid(
+            path,
+            "persistence requires detailed_record, machine_record, append_only_record, and source_or_backlog",
+        )
     for field in PERSISTENCE:
         required_text(path, persistence[field], f"persistence.{field}")
     status, vstatus = record["action_status"], verification["status"]
@@ -104,7 +151,10 @@ def validate(path: Path) -> None:
         if not isinstance(blocker, str) or not blocker.strip():
             invalid(path, "blocked action requires blocker")
         if any(label not in blocker.lower() for label in BLOCKER_LABELS):
-            invalid(path, "blocker must state constraint, nearest_workable_path, unchanged_state, and next_action")
+            invalid(
+                path,
+                "blocker must state constraint, nearest_workable_path, unchanged_state, and next_action",
+            )
         if vstatus != "blocked":
             invalid(path, "blocked action requires verification.status=blocked")
     if status in {"executed", "verified"} and vstatus != "verified":
@@ -113,7 +163,9 @@ def validate(path: Path) -> None:
         invalid(path, "failed action requires failed or blocked verification")
     if status != "planned" and record["next_action"].strip().lower() in {"none", "n/a", "na"}:
         invalid(path, "non-planned action requires a concrete next_action")
-    validate_progress(path, record["progress"], status=status, next_action=record["next_action"].strip())
+    validate_progress(
+        path, record["progress"], status=status, next_action=record["next_action"].strip()
+    )
 
 
 def main(argv: list[str]) -> int:

@@ -1,4 +1,5 @@
 """AKOS client for the GlacierEQ governed computer execution kernel."""
+
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +7,8 @@ import json
 import time
 import urllib.error
 import urllib.request
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 INVOCATION_SCHEMA = "glaciereq.computer-kernel.invocation.v1"
 RECEIPT_SCHEMA = "glaciereq.computer-kernel.receipt.v1"

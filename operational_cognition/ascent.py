@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Iterable, Mapping
 
 from .ceiling import (
     AscentTarget,
@@ -34,15 +34,11 @@ class AscentExperiment:
                 "node_ids": list(self.composition.node_ids),
                 "score": self.composition.score,
                 "objective_coverage": self.composition.objective_coverage,
-                "objective_capabilities": list(
-                    self.composition.objective_capabilities
-                ),
+                "objective_capabilities": list(self.composition.objective_capabilities),
                 "strength_vector": dict(self.composition.strength_vector),
                 "boundary_match": self.composition.boundary_match,
                 "synergy": self.composition.synergy,
-                "unlocked_capabilities": list(
-                    self.composition.unlocked_capabilities
-                ),
+                "unlocked_capabilities": list(self.composition.unlocked_capabilities),
                 "capability_union": list(self.composition.capability_union),
                 "source_refs": list(self.composition.source_refs),
             },
@@ -75,9 +71,7 @@ class AscentPortfolio:
         return {
             "schema": "glaciereq.akos.apex-ascent-portfolio.v1",
             "ceiling": self.ceiling.as_dict(),
-            "dimensions_in_motion": [
-                item.value for item in self.dimensions_in_motion
-            ],
+            "dimensions_in_motion": [item.value for item in self.dimensions_in_motion],
             "experiments": [item.as_dict() for item in self.experiments],
             "unresolved_targets": [
                 {
@@ -98,9 +92,7 @@ class AscentPolicy:
     baseline_obligation: str = (
         "benchmark the candidate against the strongest current implementation"
     )
-    composition_obligation: str = (
-        "measure emergent gain against each component in isolation"
-    )
+    composition_obligation: str = "measure emergent gain against each component in isolation"
     preservation_obligation: str = (
         "preserve every non-dominated prior capability during the experiment"
     )
@@ -217,6 +209,7 @@ class ApexAscentEngine:
         unlocked: set[str] = set()
 
         while remaining and len(selected) < self.policy.candidates_per_target:
+
             def diversity_key(
                 candidate: CompositionCandidate,
             ) -> tuple[float, float, float, int, tuple[str, ...]]:
@@ -225,13 +218,8 @@ class ApexAscentEngine:
                     for capability in candidate.objective_capabilities
                     if capability not in covered
                 )
-                new_unlocks = len(
-                    set(candidate.unlocked_capabilities) - unlocked
-                )
-                novelty = (
-                    new_capability_power
-                    + objective.unlock_weight * new_unlocks
-                )
+                new_unlocks = len(set(candidate.unlocked_capabilities) - unlocked)
+                novelty = new_capability_power + objective.unlock_weight * new_unlocks
                 return (
                     novelty,
                     candidate.score,

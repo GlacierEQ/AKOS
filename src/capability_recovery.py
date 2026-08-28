@@ -1,5 +1,7 @@
 """Mechanism-first recovery path: evidence informs readiness, not possibility."""
+
 from dataclasses import dataclass
+
 
 @dataclass(frozen=True)
 class Candidate:
@@ -8,6 +10,7 @@ class Candidate:
     expected_effect: float
     permission: bool = False
     rollback: bool = False
+
 
 def admit(candidate: Candidate) -> str:
     if not candidate.permission or not candidate.rollback:

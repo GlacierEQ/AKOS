@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 import pytest
 
 from operational_cognition.computer_kernel_client import (
-    ComputerKernelClient,
-    ComputerKernelError,
     INVOCATION_SCHEMA,
     RECEIPT_SCHEMA,
+    ComputerKernelClient,
+    ComputerKernelError,
     receipt_sha256,
 )
 

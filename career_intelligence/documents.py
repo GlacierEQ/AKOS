@@ -30,10 +30,7 @@ def _paragraph_xml(text: str, *, style: str | None = None) -> str:
     properties = f'<w:pPr><w:pStyle w:val="{style}"/></w:pPr>' if style else ""
     if not text:
         return f"<w:p>{properties}</w:p>"
-    return (
-        f"<w:p>{properties}<w:r><w:t xml:space=\"preserve\">"
-        f"{escape(text)}</w:t></w:r></w:p>"
-    )
+    return f'<w:p>{properties}<w:r><w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>'
 
 
 def render_docx(text: str, *, title: str, creator: str) -> bytes:
@@ -60,7 +57,7 @@ def render_docx(text: str, *, title: str, creator: str) -> bytes:
         '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" '
         'w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>'
     ).encode("utf-8")
-    styles = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    styles = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
     <w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="20"/></w:rPr>
@@ -73,8 +70,8 @@ def render_docx(text: str, *, title: str, creator: str) -> bytes:
     <w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>
     <w:rPr><w:b/><w:sz w:val="24"/></w:rPr>
   </w:style>
-</w:styles>'''
-    content_types = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+</w:styles>"""
+    content_types = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
@@ -82,17 +79,17 @@ def render_docx(text: str, *, title: str, creator: str) -> bytes:
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
   <Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
   <Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
-</Types>'''
-    root_rels = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+</Types>"""
+    root_rels = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
   <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
-</Relationships>'''
-    document_rels = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+</Relationships>"""
+    document_rels = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
-</Relationships>'''
+</Relationships>"""
     core = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
@@ -100,15 +97,15 @@ def render_docx(text: str, *, title: str, creator: str) -> bytes:
         'xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
         f"<dc:title>{escape(title)}</dc:title><dc:creator>{escape(creator)}</dc:creator>"
-        '<cp:lastModifiedBy>AKOS Career Intelligence</cp:lastModifiedBy>'
+        "<cp:lastModifiedBy>AKOS Career Intelligence</cp:lastModifiedBy>"
         '<dcterms:created xsi:type="dcterms:W3CDTF">2026-08-06T00:00:00Z</dcterms:created>'
         '<dcterms:modified xsi:type="dcterms:W3CDTF">2026-08-06T00:00:00Z</dcterms:modified>'
         "</cp:coreProperties>"
     ).encode("utf-8")
-    app = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    app = b"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
   <Application>AKOS Career Intelligence</Application><AppVersion>1.0</AppVersion>
-</Properties>'''
+</Properties>"""
     entries = {
         "[Content_Types].xml": content_types,
         "_rels/.rels": root_rels,
@@ -162,10 +159,14 @@ def render_pdf(text: str, *, title: str, author: str) -> bytes:
             break_long_words=False,
             break_on_hyphens=False,
         ) or [""]
-        lines.extend([prefix + wrapped[0], *[("  " if prefix else "") + item for item in wrapped[1:]]])
+        lines.extend(
+            [prefix + wrapped[0], *[("  " if prefix else "") + item for item in wrapped[1:]]]
+        )
 
     lines_per_page = 49
-    pages = [lines[index : index + lines_per_page] for index in range(0, len(lines), lines_per_page)] or [[]]
+    pages = [
+        lines[index : index + lines_per_page] for index in range(0, len(lines), lines_per_page)
+    ] or [[]]
     font_object = 3
     objects: dict[int, bytes] = {}
     page_ids = [4 + index * 2 for index in range(len(pages))]
@@ -186,9 +187,7 @@ def render_pdf(text: str, *, title: str, author: str) -> bytes:
             f"/Resources << /Font << /F1 {font_object} 0 R >> >> /Contents {content_id} 0 R >>"
         ).encode("ascii")
         objects[content_id] = (
-            f"<< /Length {len(stream)} >>\nstream\n".encode("ascii")
-            + stream
-            + b"\nendstream"
+            f"<< /Length {len(stream)} >>\nstream\n".encode("ascii") + stream + b"\nendstream"
         )
 
     info_id = max(objects) + 1

@@ -58,9 +58,7 @@ def test_artifact_lifecycle_is_complete_and_ordered() -> None:
 def test_repository_workflows_are_read_only_verification_only() -> None:
     workflow_root = ROOT / ".github" / "workflows"
     workflows = sorted(
-        path
-        for path in workflow_root.iterdir()
-        if path.suffix.lower() in {".yml", ".yaml"}
+        path for path in workflow_root.iterdir() if path.suffix.lower() in {".yml", ".yaml"}
     )
     assert workflows, "AKOS should own repository-local verification workflows"
 
@@ -119,8 +117,7 @@ def test_repository_workflows_are_read_only_verification_only() -> None:
                         f"checkout credentials must not persist: {path}"
                     )
                     assert "repository" not in options, (
-                        "verification workflows must not checkout "
-                        f"another repository: {path}"
+                        f"verification workflows must not checkout another repository: {path}"
                     )
         assert checkout_steps or reusable_jobs, (
             f"workflow establishes neither local checkout nor trusted reusable verification: {path}"
@@ -279,9 +276,7 @@ def test_progress_excellence_and_operator_authority_are_machine_bound() -> None:
     assert promotion["authoritative_mutation_validation"] == "required"
 
     law = (ROOT / "APEX_PROGRESS_EXCELLENCE_AUTHORITY.md").read_text(encoding="utf-8")
-    agent_contract = (ROOT / "contracts/AKOS-AGENT-CONTRACT-001.md").read_text(
-        encoding="utf-8"
-    )
+    agent_contract = (ROOT / "contracts/AKOS-AGENT-CONTRACT-001.md").read_text(encoding="utf-8")
     assert "PROGRESS -> EXCELLENCE -> PROOF -> GOVERNANCE" in law
     assert "EXCELLENCE` has one accepted completion level: `top_tier`" in law
     assert "Authority is a decision-rights contract, not a status hierarchy." in law

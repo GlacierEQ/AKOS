@@ -55,4 +55,7 @@ def test_apex_projection_evolution_allows_proactive_upgrade_without_defect_gate(
     assert changes["architecture_upgrade"]["mutation_allowed"] is True
     assert changes["selection_defect"]["mutation_allowed"] is True
     assert "current_selection_remains_challengeable" in contract["required_invariants"]
-    assert "freeze_a_working_implementation_only_because_it_was_selected_earlier" in contract["forbidden_transforms"]
+    assert (
+        "freeze_a_working_implementation_only_because_it_was_selected_earlier"
+        in contract["forbidden_transforms"]
+    )

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import Enum
-from typing import Iterable
 
 
 class BranchDisposition(str, Enum):
@@ -346,9 +346,7 @@ class BranchRetirementGate:
             safe_to_retire=not missing,
             provider_deletion_allowed=False,
             exact_blocker=(
-                None
-                if not missing
-                else "branch retirement blocked: " + ", ".join(missing)
+                None if not missing else "branch retirement blocked: " + ", ".join(missing)
             ),
             missing_requirements=tuple(missing),
         )
@@ -365,9 +363,7 @@ BranchExtinctionGate = BranchRetirementGate
 def summarize_decisions(decisions: Iterable[StrandDecision]) -> dict[str, object]:
     items = tuple(decisions)
     counts = {
-        disposition.value: sum(
-            1 for item in items if item.disposition == disposition
-        )
+        disposition.value: sum(1 for item in items if item.disposition == disposition)
         for disposition in BranchDisposition
     }
     return {

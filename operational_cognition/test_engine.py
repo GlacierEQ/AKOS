@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from operational_cognition.engine import (
+    TOP_TIER_QUALITY_CRITERIA,
     AdvanceReceipt,
     ArtifactReceipt,
     ArtifactStage,
@@ -10,8 +11,8 @@ from operational_cognition.engine import (
     CognitionRecord,
     DecisionState,
     EvidenceClass,
-    OperationClass,
     OperationalCognitionEngine,
+    OperationClass,
     OperatorIntentBinding,
     PhaseReceipt,
     PipelinePhase,
@@ -20,7 +21,6 @@ from operational_cognition.engine import (
     QualityDisposition,
     QualityLevel,
     SourceKind,
-    TOP_TIER_QUALITY_CRITERIA,
     WorkItem,
     completion_summary,
     route_source,
@@ -221,9 +221,7 @@ class OperationalCognitionTests(unittest.TestCase):
         self.assertEqual(decision.reason, "operator_authority_violation")
 
     def test_irreversible_action_requires_explicit_approval(self):
-        record = CognitionRecord(
-            work(operation=OperationClass.MUTATE_IRREVERSIBLE)
-        )
+        record = CognitionRecord(work(operation=OperationClass.MUTATE_IRREVERSIBLE))
         decision = self.engine.decide(record, [capability()])
         self.assertEqual(decision.reason, "explicit_approval_required")
 
@@ -327,9 +325,7 @@ class OperationalCognitionTests(unittest.TestCase):
         work_item = work()
         record = CognitionRecord(work_item)
         record_verified_execution(record)
-        record.record_advance(
-            top_tier_receipt(work_item, quality_level=QualityLevel.BASELINE)
-        )
+        record.record_advance(top_tier_receipt(work_item, quality_level=QualityLevel.BASELINE))
         decision = self.engine.decide(record, [capability()])
         self.assertEqual(decision.reason, "progress_or_excellence_below_top_tier")
         self.assertIn("quality_level_below_top_tier", decision.next_action)
@@ -347,9 +343,7 @@ class OperationalCognitionTests(unittest.TestCase):
         work_item = work()
         record = CognitionRecord(work_item)
         record_verified_execution(record)
-        record.record_advance(
-            top_tier_receipt(work_item, evidence_refs=(EXECUTION_RECEIPT,))
-        )
+        record.record_advance(top_tier_receipt(work_item, evidence_refs=(EXECUTION_RECEIPT,)))
         decision = self.engine.decide(record, [capability()])
         self.assertIn("authoritative_validation_evidence_missing", decision.next_action)
 
@@ -366,9 +360,7 @@ class OperationalCognitionTests(unittest.TestCase):
         work_item = work()
         record = CognitionRecord(work_item)
         record_verified_execution(record)
-        record.record_advance(
-            top_tier_receipt(work_item, known_stronger_path_ignored=True)
-        )
+        record.record_advance(top_tier_receipt(work_item, known_stronger_path_ignored=True))
         decision = self.engine.decide(record, [capability()])
         self.assertIn("known_stronger_feasible_path_ignored", decision.next_action)
 

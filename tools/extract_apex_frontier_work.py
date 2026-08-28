@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Convert APEX target frontiers and challengers into deterministic engineering work items."""
+
 from __future__ import annotations
 
 import argparse
@@ -12,7 +13,9 @@ SCHEMA = "glaciereq.apex-frontier-work.v1"
 
 
 def _stable(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
@@ -26,7 +29,7 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
         for challenger in challengers:
             items.append(
                 {
-                    "work_id": f"challenge::{challenger.get('repository','unknown')}::{capability}",
+                    "work_id": f"challenge::{challenger.get('repository', 'unknown')}::{capability}",
                     "kind": "CHALLENGER_ADVANCEMENT",
                     "capability": capability,
                     "repository": challenger.get("repository"),
@@ -44,7 +47,7 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
                 continue
             items.append(
                 {
-                    "work_id": f"frontier::{target.get('repository','unknown')}::{capability}",
+                    "work_id": f"frontier::{target.get('repository', 'unknown')}::{capability}",
                     "kind": "TARGET_FRONTIER_ADVANCEMENT",
                     "capability": capability,
                     "repository": target.get("repository"),

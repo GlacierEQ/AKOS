@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate APEX capability-evolution contracts with zero external dependencies."""
+
 from __future__ import annotations
 
 import argparse
@@ -150,8 +151,14 @@ def validate_contract(payload: dict[str, Any]) -> list[str]:
                     seen.add(capability)
                 for key in ("implementation_refs", "evidence_refs"):
                     refs = row.get(key)
-                    if not isinstance(refs, list) or not refs or not all(isinstance(ref, str) and ref for ref in refs):
-                        errors.append(f"selection.capabilities[{index}].{key} must contain references")
+                    if (
+                        not isinstance(refs, list)
+                        or not refs
+                        or not all(isinstance(ref, str) and ref for ref in refs)
+                    ):
+                        errors.append(
+                            f"selection.capabilities[{index}].{key} must contain references"
+                        )
                 if not isinstance(row.get("reason"), str) or len(row["reason"].strip()) < 3:
                     errors.append(f"selection.capabilities[{index}].reason is required")
         fitness = selection.get("fitness_dimensions")
@@ -188,7 +195,10 @@ def validate_contract(payload: dict[str, Any]) -> list[str]:
             errors.append("lineage.verified_checkpoints must be a list")
         if not isinstance(lineage.get("migration"), dict):
             errors.append("lineage.migration must be an object")
-        if not isinstance(lineage.get("recovery_rule"), str) or not lineage["recovery_rule"].strip():
+        if (
+            not isinstance(lineage.get("recovery_rule"), str)
+            or not lineage["recovery_rule"].strip()
+        ):
             errors.append("lineage.recovery_rule is required")
     else:
         errors.append("lineage must be an object")

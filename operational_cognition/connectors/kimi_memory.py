@@ -13,17 +13,18 @@ import argparse
 import hashlib
 import json
 import os
+from collections.abc import Iterable, Mapping, MutableMapping, Sequence
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from pathlib import Path
-from typing import Any, Iterable, Mapping, MutableMapping, Sequence
+from typing import Any
 
 _CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
 def _apex_logic_json(value: Any) -> str:
@@ -45,7 +46,7 @@ def _crockford_26(raw: bytes) -> str:
 
 
 def _stable_id(source_system: str, source_object_id: str) -> str:
-    seed = f"{source_system}\0{source_object_id}".encode("utf-8")
+    seed = f"{source_system}\0{source_object_id}".encode()
     token = _crockford_26(hashlib.sha256(seed).digest())
     return f"CBR-CONNECTOR_OBJECT-{token}"
 
@@ -214,7 +215,9 @@ class JsonlMemoryStore:
         index: dict[str, Mapping[str, Any]] = {}
         if not self.records_path.exists():
             return index
-        for line_number, line in enumerate(self.records_path.read_text(encoding="utf-8").splitlines(), start=1):
+        for line_number, line in enumerate(
+            self.records_path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
             if not line.strip():
                 continue
             value = json.loads(line)
@@ -294,9 +297,17 @@ class KimiMemoryAdapter:
         if not source_object_id:
             source_object_id = _sha256_text(_apex_logic_json(raw))[:24]
 
-        created_at = _coerce_text(_first(raw, "created_at", "createdAt", "timestamp", "date")) or imported_at or _utc_now()
-        updated_at = _coerce_text(_first(raw, "updated_at", "updatedAt", "modified_at")) or created_at
-        title = _coerce_text(_first(raw, "title", "name", "subject")) or content.splitlines()[0][:120]
+        created_at = (
+            _coerce_text(_first(raw, "created_at", "createdAt", "timestamp", "date"))
+            or imported_at
+            or _utc_now()
+        )
+        updated_at = (
+            _coerce_text(_first(raw, "updated_at", "updatedAt", "modified_at")) or created_at
+        )
+        title = (
+            _coerce_text(_first(raw, "title", "name", "subject")) or content.splitlines()[0][:120]
+        )
         content_sha256 = _sha256_text(content)
         apex_logic_id = _stable_id("kimi", source_object_id)
 
@@ -314,7 +325,8 @@ class KimiMemoryAdapter:
             "raw_metadata": {
                 key: value
                 for key, value in raw.items()
-                if key not in {"content", "memory", "text", "body", "summary", "message", "messages"}
+                if key
+                not in {"content", "memory", "text", "body", "summary", "message", "messages"}
             },
         }
 
@@ -356,11 +368,13 @@ class KimiMemoryAdapter:
         dry_run: bool = False,
         run_id: str | None = None,
     ) -> list[ImportReceipt]:
-        run = run_id or f"KIMI-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+        run = run_id or f"KIMI-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
         receipts: list[ImportReceipt] = []
 
         for raw in raw_records:
-            source_object_id = _coerce_text(_first(raw, "id", "memory_id", "conversation_id", "uuid")) or "derived"
+            source_object_id = (
+                _coerce_text(_first(raw, "id", "memory_id", "conversation_id", "uuid")) or "derived"
+            )
             try:
                 record = self.normalize(
                     raw,
@@ -424,7 +438,9 @@ class KimiMemoryAdapter:
                 existing_sha256=existing_sha if isinstance(existing_sha, str) else None,
                 persisted_path=path,
                 occurred_at=_utc_now(),
-                reason="silent overwrite blocked" if disposition is ImportDisposition.DRIFTED else None,
+                reason="silent overwrite blocked"
+                if disposition is ImportDisposition.DRIFTED
+                else None,
             )
             if not dry_run:
                 store.append_receipt(receipt)
@@ -458,7 +474,11 @@ def _cmd_import(args: argparse.Namespace) -> int:
         owner=args.owner,
         dry_run=args.dry_run,
     )
-    print(json.dumps({"summary": _summary(receipts), "receipts": [r.to_dict() for r in receipts]}, indent=2))
+    print(
+        json.dumps(
+            {"summary": _summary(receipts), "receipts": [r.to_dict() for r in receipts]}, indent=2
+        )
+    )
     return 0 if not any(r.disposition is ImportDisposition.REJECTED for r in receipts) else 2
 
 
@@ -469,7 +489,9 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Import Kimi memory exports into an AKOS JSONL projection")
+    parser = argparse.ArgumentParser(
+        description="Import Kimi memory exports into an AKOS JSONL projection"
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     import_parser = subparsers.add_parser("import", help="Normalize and import JSON/JSONL records")

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Plan an objective against an APEX estate capability graph without inventing rank."""
+
 from __future__ import annotations
 
 import argparse
@@ -13,14 +14,18 @@ PLAN_SCHEMA = "glaciereq.apex-objective-plan.v1"
 
 
 def _stable(value: Any) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode(
+        "utf-8"
+    )
 
 
 def _route_indicators(node: dict[str, Any]) -> dict[str, int]:
     selections = node.get("selections", [])
     return {
         "selected_route_count": len(selections),
-        "selected_implementation_ref_count": sum(len(row.get("implementation_refs", [])) for row in selections),
+        "selected_implementation_ref_count": sum(
+            len(row.get("implementation_refs", [])) for row in selections
+        ),
         "selected_evidence_ref_count": sum(len(row.get("evidence_refs", [])) for row in selections),
         "known_limit_count": sum(len(row.get("known_limits", [])) for row in selections),
         "challenger_count": len(node.get("challengers", [])),
@@ -79,8 +84,12 @@ def plan_objective(graph: dict[str, Any], objective: dict[str, Any]) -> dict[str
         }
         rows.append(row)
 
-        providers = sorted({entry.get("repository") for entry in selections if entry.get("repository")})
-        donor_repositories = sorted({entry.get("repository") for entry in donors if entry.get("repository")})
+        providers = sorted(
+            {entry.get("repository") for entry in selections if entry.get("repository")}
+        )
+        donor_repositories = sorted(
+            {entry.get("repository") for entry in donors if entry.get("repository")}
+        )
         if len(providers) > 1 or (providers and donor_repositories):
             composition_candidates.append(
                 {

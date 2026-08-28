@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 from operational_cognition.engine import (
+    TOP_TIER_QUALITY_CRITERIA,
     AdvanceReceipt,
     ProgressDelta,
     QualityCriterionAssessment,
     QualityDisposition,
     QualityLevel,
-    TOP_TIER_QUALITY_CRITERIA,
 )
 
 INTENT_HASH = "a" * 64

@@ -87,14 +87,10 @@ class AspirationAssessment:
         return {
             AspirationState.VISION: AspirationAction.REFINE_TARGET,
             AspirationState.IMPLEMENTATION_GAP: AspirationAction.BUILD_TOWARD_TARGET,
-            AspirationState.EXPERIMENTAL_PATH: (
-                AspirationAction.EXPERIMENT_AND_RECOMBINE
-            ),
+            AspirationState.EXPERIMENTAL_PATH: (AspirationAction.EXPERIMENT_AND_RECOMBINE),
             AspirationState.IMPLEMENTED: AspirationAction.VERIFY_IMPLEMENTATION,
             AspirationState.VERIFIED: AspirationAction.PRESERVE_VERIFIED,
-            AspirationState.CURRENT_PATH_BLOCKED: (
-                AspirationAction.REROUTE_AROUND_BLOCKER
-            ),
+            AspirationState.CURRENT_PATH_BLOCKED: (AspirationAction.REROUTE_AROUND_BLOCKER),
         }[self.state]
 
     @property
@@ -144,13 +140,9 @@ class DeploymentCalibration:
             return
 
         if not self.implementation_ref:
-            raise ValueError(
-                "external current-capability claim requires implementation_ref"
-            )
+            raise ValueError("external current-capability claim requires implementation_ref")
         if not self.verification_ref:
-            raise ValueError(
-                "external current-capability claim requires verification_ref"
-            )
+            raise ValueError("external current-capability claim requires verification_ref")
 
     @property
     def publishable(self) -> bool:

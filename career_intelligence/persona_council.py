@@ -66,25 +66,23 @@ def run_persona_council(
                     "finding": "One or more transparent ATS structure checks failed.",
                 }
             )
-        if "semantic structure" in checks and not portfolio_reports.get(
-            "accessibility", {}
-        ).get("checks", {}).get("semantic_landmarks", False):
-            findings.append(
-                {"severity": "BLOCKING", "finding": "Semantic landmarks check failed."}
-            )
-        if "metadata" in checks and not portfolio_reports.get("seo", {}).get(
+        if "semantic structure" in checks and not portfolio_reports.get("accessibility", {}).get(
             "checks", {}
-        ).get("open_graph", False):
-            findings.append(
-                {"severity": "BLOCKING", "finding": "OpenGraph metadata check failed."}
-            )
+        ).get("semantic_landmarks", False):
+            findings.append({"severity": "BLOCKING", "finding": "Semantic landmarks check failed."})
+        if "metadata" in checks and not portfolio_reports.get("seo", {}).get("checks", {}).get(
+            "open_graph", False
+        ):
+            findings.append({"severity": "BLOCKING", "finding": "OpenGraph metadata check failed."})
         passes.append(
             {
                 "persona_id": persona["id"],
                 "role": persona["role"],
                 "checks": persona.get("checks", []),
                 "findings": findings,
-                "state": "PASSED" if not any(item["severity"] == "BLOCKING" for item in findings) else "FAILED",
+                "state": "PASSED"
+                if not any(item["severity"] == "BLOCKING" for item in findings)
+                else "FAILED",
             }
         )
     blocking = [

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from math import exp
-from typing import Iterable, Mapping, Sequence
 
 
 class AdaptationReason(str, Enum):
@@ -30,7 +30,7 @@ class AdaptationAction(str, Enum):
 @dataclass(frozen=True)
 class RuntimeSignal:
     capability: str
-    observed_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    observed_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     healthy: bool = True
     latency_ms: float = 0.0
     success_rate: float = 1.0
@@ -119,7 +119,7 @@ class AdaptationReceipt:
     decision: AdaptationDecision
     signal_count: int
     policy_fingerprint: str
-    recorded_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    recorded_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
     def as_dict(self) -> Mapping[str, object]:
         return {
@@ -308,8 +308,7 @@ class DynamicAdjustmentEngine:
         policy = self.policy
         activity_interval = int(
             policy.base_interval_seconds
-            - activity_pressure
-            * (policy.base_interval_seconds - policy.minimum_interval_seconds)
+            - activity_pressure * (policy.base_interval_seconds - policy.minimum_interval_seconds)
         )
         failure_backoff = min(
             policy.maximum_backoff_seconds,
@@ -329,9 +328,7 @@ class DynamicAdjustmentEngine:
         signals: Sequence[RuntimeSignal],
         current_capability: str,
     ) -> AdaptationReason:
-        current = next(
-            signal for signal in signals if signal.capability == current_capability
-        )
+        current = next(signal for signal in signals if signal.capability == current_capability)
         if current.rate_limited:
             return AdaptationReason.RATE_LIMITED
         if not current.healthy or current.success_rate < 0.5:

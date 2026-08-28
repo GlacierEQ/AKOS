@@ -127,9 +127,7 @@ def render_json_ld(graph: CareerGraph) -> str:
         "sameAs": [identity["github"]],
         "homeLocation": {"@type": "Place", "name": identity["location"]},
         "jobTitle": identity["role_labels"],
-        "knowsAbout": sorted(
-            {value for values in graph.capabilities.values() for value in values}
-        ),
+        "knowsAbout": sorted({value for values in graph.capabilities.values() for value in values}),
         "alumniOf": [
             {"@type": "EducationalOrganization", "name": item["institution"]}
             for item in graph.education
@@ -147,13 +145,13 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
 
     proof_cards = "".join(
         f'<article class="proof-card"><p class="eyebrow">{esc(item["evidence_state"])}</p>'
-        f'<h3>{esc(item["label"])}</h3><p>{esc(item["claim"])}</p></article>'
+        f"<h3>{esc(item['label'])}</h3><p>{esc(item['claim'])}</p></article>"
         for item in proof
     )
     experience = "".join(
         f'<article class="experience"><header><div><h3>{esc(item["role"])}</h3>'
-        f'<p>{esc(item["organization"])} · {esc(item["location"])}</p></div>'
-        f'<time>{esc(_period(item["start"], item.get("end")))}</time></header><ul>'
+        f"<p>{esc(item['organization'])} · {esc(item['location'])}</p></div>"
+        f"<time>{esc(_period(item['start'], item.get('end')))}</time></header><ul>"
         + "".join(f"<li>{esc(highlight)}</li>" for highlight in item["highlights"])
         + "</ul></article>"
         for item in graph.experience
@@ -177,7 +175,7 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
     if view is not None:
         target_note = (
             f'<p class="target-note">Target view: {esc(view.target.role)} · '
-            f'{esc(view.target.audience)} · deterministic match score {view.score}/100</p>'
+            f"{esc(view.target.audience)} · deterministic match score {view.score}/100</p>"
         )
 
     return f"""<!doctype html>
@@ -185,11 +183,11 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{esc(graph.positioning['summary'])}">
-  <meta property="og:title" content="{esc(identity['display_name'])} — Applied AI Systems Architect">
-  <meta property="og:description" content="{esc(graph.positioning['headline'])}">
+  <meta name="description" content="{esc(graph.positioning["summary"])}">
+  <meta property="og:title" content="{esc(identity["display_name"])} — Applied AI Systems Architect">
+  <meta property="og:description" content="{esc(graph.positioning["headline"])}">
   <meta property="og:type" content="profile">
-  <title>{esc(identity['display_name'])} — Evidence-Bound Systems</title>
+  <title>{esc(identity["display_name"])} — Evidence-Bound Systems</title>
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">{json_ld}</script>
 </head>
@@ -202,10 +200,10 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
     </nav>
     <div id="top" class="hero-grid">
       <div>
-        <p class="eyebrow">{' · '.join(esc(item) for item in identity['role_labels'])}</p>
-        <h1>{esc(identity['display_name'])}</h1>
-        <p class="lede">{esc(graph.positioning['headline'])}</p>
-        <p class="summary">{esc(graph.positioning['summary'])}</p>
+        <p class="eyebrow">{" · ".join(esc(item) for item in identity["role_labels"])}</p>
+        <h1>{esc(identity["display_name"])}</h1>
+        <p class="lede">{esc(graph.positioning["headline"])}</p>
+        <p class="summary">{esc(graph.positioning["summary"])}</p>
         {target_note}
         <div class="actions">
           <a class="button primary" href="resume.pdf">Download PDF</a>
@@ -214,9 +212,9 @@ def render_html(graph: CareerGraph, view: TargetedView | None = None) -> str:
         </div>
       </div>
       <aside aria-label="Contact">
-        <p>{esc(identity['location'])}</p>
-        <a href="mailto:{esc(identity['email'])}">{esc(identity['email'])}</a>
-        <a href="{esc(identity['github'])}">GitHub</a>
+        <p>{esc(identity["location"])}</p>
+        <a href="mailto:{esc(identity["email"])}">{esc(identity["email"])}</a>
+        <a href="{esc(identity["github"])}">GitHub</a>
       </aside>
     </div>
   </header>

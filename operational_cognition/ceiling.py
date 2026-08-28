@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Iterable, Mapping
 
 
 class PowerDimension(str, Enum):
@@ -111,9 +111,7 @@ class CeilingPolicy:
             "irreversible": (
                 "build a disposable replica or simulator before touching durable state"
             ),
-            "unknown_compatibility": (
-                "build an adapter laboratory and compatibility matrix"
-            ),
+            "unknown_compatibility": ("build an adapter laboratory and compatibility matrix"),
             "performance_unknown": "run representative load and latency races",
             "security_unknown": "run adversarial and fault-injection harnesses",
             "architecture_conflict": (
@@ -160,13 +158,9 @@ class CeilingEngine:
         consolidated = self._consolidate(items)
 
         targets = [
-            self._target(item)
-            for item in consolidated
-            if item.gap >= self.policy.minimum_gap
+            self._target(item) for item in consolidated if item.gap >= self.policy.minimum_gap
         ]
-        targets.sort(
-            key=lambda item: (-item.priority, -item.gap, item.dimension.value)
-        )
+        targets.sort(key=lambda item: (-item.priority, -item.gap, item.dimension.value))
         selected = tuple(targets[: self.policy.portfolio_width])
 
         unrealized_power = round(sum(item.gap for item in consolidated), 6)
@@ -214,20 +208,13 @@ class CeilingEngine:
     def _target(self, item: CeilingObservation) -> AscentTarget:
         p = self.policy
         leverage_multiplier = 1.0 + p.leverage_weight * item.leverage
-        confidence_multiplier = (
-            1.0 - p.confidence_weight + p.confidence_weight * item.confidence
-        )
+        confidence_multiplier = 1.0 - p.confidence_weight + p.confidence_weight * item.confidence
         unlock_multiplier = 1.0 + p.unlock_bonus * len(item.unlocks)
         priority = round(
-            item.gap
-            * leverage_multiplier
-            * confidence_multiplier
-            * unlock_multiplier,
+            item.gap * leverage_multiplier * confidence_multiplier * unlock_multiplier,
             6,
         )
-        obligations = tuple(
-            self._obligation(constraint) for constraint in item.constraints
-        )
+        obligations = tuple(self._obligation(constraint) for constraint in item.constraints)
         return AscentTarget(
             dimension=item.dimension,
             gap=item.gap,

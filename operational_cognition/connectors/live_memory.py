@@ -3,6 +3,7 @@
 Secrets are read only from environment variables. No credential value is ever
 written to a receipt or returned by the CLI.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -12,17 +13,20 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Callable, Mapping, MutableMapping, Sequence
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Callable, Mapping, MutableMapping, Sequence
+from typing import Any
 from zoneinfo import ZoneInfo
 
-Transport = Callable[[str, str, Mapping[str, str], bytes | None, float], tuple[int, Mapping[str, str], bytes]]
+Transport = Callable[
+    [str, str, Mapping[str, str], bytes | None, float], tuple[int, Mapping[str, str], bytes]
+]
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
 def _apex_logic_json(value: Any) -> str:
@@ -128,7 +132,9 @@ class BearerJsonClient:
         if body is not None:
             headers["Content-Type"] = "application/json"
 
-        status, response_headers, response_body = self.transport(method, url, headers, body, self.timeout)
+        status, response_headers, response_body = self.transport(
+            method, url, headers, body, self.timeout
+        )
         response_sha = _sha256_bytes(response_body)
         request_id = (
             response_headers.get("x-request-id")
@@ -173,7 +179,7 @@ class MoonshotClient(BearerJsonClient):
     model: str = "kimi-k3"
 
     @classmethod
-    def from_env(cls, *, transport: Transport = urllib_transport) -> "MoonshotClient":
+    def from_env(cls, *, transport: Transport = urllib_transport) -> MoonshotClient:
         return cls(
             api_key=_require_env("MOONSHOT_API_KEY"),
             base_url=os.getenv("MOONSHOT_BASE_URL", "https://api.moonshot.ai").strip(),
@@ -200,7 +206,9 @@ class MoonshotClient(BearerJsonClient):
             "reasoning_effort": reasoning_effort,
             "max_completion_tokens": max_completion_tokens,
         }
-        return self._request("POST", "/v1/chat/completions", payload=payload, operation="chat_completion")
+        return self._request(
+            "POST", "/v1/chat/completions", payload=payload, operation="chat_completion"
+        )
 
 
 @dataclass
@@ -212,12 +220,13 @@ class MemoryPluginClient(BearerJsonClient):
     user_timezone: str = "Pacific/Honolulu"
 
     @classmethod
-    def from_env(cls, *, transport: Transport = urllib_transport) -> "MemoryPluginClient":
+    def from_env(cls, *, transport: Transport = urllib_transport) -> MemoryPluginClient:
         return cls(
             api_key=_require_env("MEMORY_PLUGIN_API_KEY"),
             base_url=os.getenv("MEMORY_PLUGIN_BASE_URL", "https://www.memoryplugin.com").strip(),
             source=os.getenv("AKOS_MEMORY_SOURCE", "akos-kimi").strip() or "akos-kimi",
-            user_timezone=os.getenv("USER_TIMEZONE", "Pacific/Honolulu").strip() or "Pacific/Honolulu",
+            user_timezone=os.getenv("USER_TIMEZONE", "Pacific/Honolulu").strip()
+            or "Pacific/Honolulu",
             transport=transport,
         )
 
@@ -258,7 +267,9 @@ class MemoryPluginClient(BearerJsonClient):
         if not clean:
             raise ValueError("Memory text cannot be empty")
         if prepend_date:
-            date_value = date_override or datetime.now(ZoneInfo(self.user_timezone)).date().isoformat()
+            date_value = (
+                date_override or datetime.now(ZoneInfo(self.user_timezone)).date().isoformat()
+            )
             if not clean.startswith(f"{date_value} "):
                 clean = f"{date_value} - {clean}"
         payload: dict[str, Any] = {"text": clean, "source": self.source}
@@ -273,8 +284,11 @@ class LiveMemoryBridge:
     memoryplugin: MemoryPluginClient
 
     @classmethod
-    def from_env(cls, *, transport: Transport = urllib_transport) -> "LiveMemoryBridge":
-        return cls(MoonshotClient.from_env(transport=transport), MemoryPluginClient.from_env(transport=transport))
+    def from_env(cls, *, transport: Transport = urllib_transport) -> LiveMemoryBridge:
+        return cls(
+            MoonshotClient.from_env(transport=transport),
+            MemoryPluginClient.from_env(transport=transport),
+        )
 
     def probe(self) -> dict[str, Any]:
         moonshot = self.moonshot.probe()
@@ -315,7 +329,9 @@ class LiveMemoryBridge:
         elif isinstance(data, Sequence) and not isinstance(data, (str, bytes, bytearray)):
             memory_texts.extend(str(item).strip() for item in data if str(item).strip())
 
-        context = "\n\n".join(f"- {text}" for text in memory_texts) or "- No relevant memory returned."
+        context = (
+            "\n\n".join(f"- {text}" for text in memory_texts) or "- No relevant memory returned."
+        )
         messages = [
             {
                 "role": "system",
@@ -338,10 +354,12 @@ class LiveMemoryBridge:
         }
 
 
-def write_receipt(receipt_dir: str | os.PathLike[str], payload: Mapping[str, Any], *, prefix: str) -> str:
+def write_receipt(
+    receipt_dir: str | os.PathLike[str], payload: Mapping[str, Any], *, prefix: str
+) -> str:
     root = Path(receipt_dir)
     root.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     digest = hashlib.sha256(_apex_logic_json(payload).encode("utf-8")).hexdigest()[:12]
     path = root / f"{prefix}-{timestamp}-{digest}.json"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -416,7 +434,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise AssertionError(args.command)
 
     receipt_path = write_receipt(args.receipt_dir, payload, prefix=args.command)
-    print(json.dumps({"result": payload, "receipt_path": receipt_path}, indent=2, ensure_ascii=False))
+    print(
+        json.dumps({"result": payload, "receipt_path": receipt_path}, indent=2, ensure_ascii=False)
+    )
     return 0
 
 

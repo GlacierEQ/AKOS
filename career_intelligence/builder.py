@@ -68,7 +68,11 @@ def _has_only_json_ld_script(html_text: str) -> bool:
     inspector = _ScriptInspector()
     inspector.feed(html_text)
     inspector.close()
-    return len(inspector.scripts) == 1 and inspector.scripts[0].get("type", "").casefold() == "application/ld+json" and "src" not in inspector.scripts[0]
+    return (
+        len(inspector.scripts) == 1
+        and inspector.scripts[0].get("type", "").casefold() == "application/ld+json"
+        and "src" not in inspector.scripts[0]
+    )
 
 
 def _publish_directory(temporary: Path, output_dir: Path) -> None:
@@ -358,7 +362,9 @@ def verify_package(output_dir: Path) -> dict[str, Any]:
         "responsive_css": "@media (max-width: 760px)" in css_text and "clamp(" in css_text,
         "print_css": "@media print" in css_text,
         "focus_css": ":focus-visible" in css_text,
-        "zero_trackers": not any(token in html_text.casefold() for token in forbidden_tracker_tokens),
+        "zero_trackers": not any(
+            token in html_text.casefold() for token in forbidden_tracker_tokens
+        ),
         "no_remote_css": "@import" not in css_text.casefold()
         and "http://" not in css_text.casefold()
         and "https://" not in css_text.casefold(),

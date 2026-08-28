@@ -21,9 +21,10 @@ import pathlib
 import sys
 import urllib.error
 import urllib.request
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
-UTC = dt.timezone.utc
+UTC = dt.UTC
 
 
 class FinisherError(RuntimeError):
@@ -351,9 +352,7 @@ def load_config(path: pathlib.Path) -> tuple[Policy, list[Target]]:
         allow_apply=bool(policy_raw.get("allow_apply", False)),
         max_actions_per_run=max(1, int(policy_raw.get("max_actions_per_run", 1))),
         allow_no_checks=bool(policy_raw.get("allow_no_checks", True)),
-        freeze_new_work_when_ready=bool(
-            policy_raw.get("freeze_new_work_when_ready", True)
-        ),
+        freeze_new_work_when_ready=bool(policy_raw.get("freeze_new_work_when_ready", True)),
         stale_days=max(1, int(policy_raw.get("stale_days", 14))),
         output_dir=str(policy_raw.get("output_dir", "finisher/out")),
     )
@@ -441,7 +440,9 @@ def write_outputs(policy: Policy, decisions: list[Decision], actions: list[dict[
             f"{decision.next_action} | [{decision.snapshot.repo}#{decision.snapshot.pr}]"
             f"({decision.snapshot.url}) | {blockers} |"
         )
-    lines.extend(["", "## Rule", "", "Finish before expansion. Completion requires a GitHub receipt."])
+    lines.extend(
+        ["", "## Rule", "", "Finish before expansion. Completion requires a GitHub receipt."]
+    )
     (out / "FINISH_QUEUE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -524,11 +525,7 @@ def main(argv: list[str] | None = None) -> int:
                 sort_keys=True,
             )
         )
-        if (
-            args.command == "gate"
-            and policy.freeze_new_work_when_ready
-            and finishable
-        ):
+        if args.command == "gate" and policy.freeze_new_work_when_ready and finishable:
             print(
                 "FINISHER_GATE: finishable work exists; expansion is blocked until closure.",
                 file=sys.stderr,

@@ -18,7 +18,6 @@ from operational_cognition.topology import (
     SystemRole,
 )
 
-
 ALL_OPERATIONS = frozenset(OperationClass)
 
 
@@ -44,9 +43,7 @@ def work(target_system: str = "github_actions.private_workload_ci") -> WorkItem:
 
 def apex_logic_snapshot(
     *,
-    execution_systems: frozenset[str] = frozenset(
-        {"github_actions.private_workload_ci"}
-    ),
+    execution_systems: frozenset[str] = frozenset({"github_actions.private_workload_ci"}),
     include_control: bool = True,
     include_execution: bool = True,
     include_receipt: bool = True,
