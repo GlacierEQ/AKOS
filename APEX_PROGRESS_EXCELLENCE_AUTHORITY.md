@@ -149,3 +149,8 @@ CONTEXT
 A green gate is evidence. A merge is a state transition. A manifest is a record. None is the mission.
 
 The mission is maximum coherent progress executed with top-tier quality under Casey's authority.
+
+
+## Verification non-sovereignty
+
+This document is governed by [AKOS-LAW-022](./specs/AKOS-LAW-022_VERIFICATION_NON_SOVEREIGNTY.md): verification and completion predicates constrain truth labels, not all forward execution. A failed optional provider, receipt, projection, or checkpoint creates scoped degraded/repair state unless the specific operation has no valid route. Machine-generated proof state has no global veto authority.
