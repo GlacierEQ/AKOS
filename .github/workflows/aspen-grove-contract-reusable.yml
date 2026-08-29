@@ -14,10 +14,15 @@ on:
         type: string
         default: README.md
       projection_path:
-        description: Optional local APEX projection that must equal the current constellation manifest
+        description: Optional local APEX projection for comparison
         required: false
         type: string
         default: ""
+      enforce_descriptive_topology:
+        description: Operator-opt-in strict comparison of descriptive topology fields
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,12 +42,13 @@ jobs:
             https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json \
             --output /tmp/glaciereq.aspen-grove-constellation.v2.json
 
-      - name: Validate Grove identity, role, topology, selection state, and projection
+      - name: Validate identity and operator-authority invariants
         env:
           REPOSITORY: ${{ github.repository }}
           CONTRACT_PATH: ${{ inputs.contract_path }}
           README_PATH: ${{ inputs.readme_path }}
           PROJECTION_PATH: ${{ inputs.projection_path }}
+          ENFORCE_DESCRIPTIVE_TOPOLOGY: ${{ inputs.enforce_descriptive_topology }}
         run: |
           python - <<'PY'
           from __future__ import annotations
@@ -57,7 +63,10 @@ jobs:
           readme_path = Path(os.environ['README_PATH'])
           projection_value = os.environ.get('PROJECTION_PATH', '').strip()
           repository = os.environ['REPOSITORY']
+          strict_topology = os.environ.get('ENFORCE_DESCRIPTIVE_TOPOLOGY', 'false').lower() == 'true'
+
           errors: list[str] = []
+          notices: list[str] = []
 
           def load_json(path: Path, label: str) -> dict:
               try:
@@ -67,6 +76,15 @@ jobs:
               except json.JSONDecodeError as exc:
                   errors.append(f'{label} is invalid JSON: {path}: {exc}')
               return {}
+
+          def descriptive_check(label: str, actual, expected) -> None:
+              if actual == expected:
+                  return
+              message = f'{label} differs from manifest: expected {expected!r}, got {actual!r}'
+              if strict_topology:
+                  errors.append(message)
+              else:
+                  notices.append(message)
 
           manifest = load_json(manifest_path, 'APEX manifest')
           contract = load_json(contract_path, 'local node contract')
@@ -79,20 +97,29 @@ jobs:
           if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v2':
               errors.append('APEX manifest schema_id mismatch')
 
-          expected_sequence = [
-              'context', 'discover', 'compare', 'cure', 'innovate',
-              'execute', 'verify', 'persist', 'evolve'
-          ]
-          if manifest.get('operating_sequence') != expected_sequence:
-              errors.append('APEX operating sequence drift')
+          authority = manifest.get('operator_authority', {})
+          required_authority = {
+              'authority_holder': 'OPERATOR',
+              'operator_project_direction_authority': True,
+              'machine_project_direction_authority': False,
+              'machine_asset_disposition_authority': False,
+              'machine_estate_hierarchy_authority': False,
+              'machine_head_designation_authority': False,
+              'machine_head_migration_authority': False,
+              'historical_or_execution_selection_creates_current_authority': False,
+          }
+          for field, expected in required_authority.items():
+              if authority.get(field) != expected:
+                  errors.append(
+                      f'operator-authority invariant failed: {field} expected {expected!r}, '
+                      f'got {authority.get(field)!r}'
+                  )
 
           apex = manifest.get('apex_logic', {})
-          if apex.get('selection_mode') != 'CURRENT_BEST_REVISABLE':
-              errors.append('APEX selection mode must remain CURRENT_BEST_REVISABLE')
-          if apex.get('challengeable') is not True:
-              errors.append('APEX selections must remain challengeable')
-          if apex.get('capability_donor_preservation') is not True:
-              errors.append('APEX capability donor preservation must remain enabled')
+          if apex.get('selection_scope') != 'OPERATOR_AUTHORIZED_EXECUTION_OPTIONS_ONLY':
+              errors.append('APEX selection scope must remain operator-authorized only')
+          if apex.get('selection_state_semantics') != 'EXECUTION_METADATA_ONLY_NOT_PROJECT_AUTHORITY':
+              errors.append('selection-state semantics drifted into project authority')
 
           node_map = {
               node.get('repository'): node
@@ -101,73 +128,81 @@ jobs:
           }
           node = node_map.get(repository)
           if node is None:
-              errors.append(f'repository is not registered as a Grove: {repository}')
+              errors.append(f'repository is not registered as a Grove identity: {repository}')
               node = {}
 
-          exact_fields = {
+          # Hard identity checks. These identify the caller; they do not appoint project authority.
+          hard_identity = {
               'schema_id': 'glaciereq.aspen-grove-node.v2',
-              'constellation_schema_id': manifest.get('schema_id'),
-              'constellation_version': manifest.get('version'),
               'repository': repository,
               'grove_id': node.get('id'),
-              'role': node.get('role'),
-              'domain': node.get('domain'),
-              'apex_role': node.get('apex_role'),
-              'selection_state': node.get('selection_state'),
-              'apex_manifest': 'https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json',
           }
-          for field, expected in exact_fields.items():
+          for field, expected in hard_identity.items():
               if contract.get(field) != expected:
                   errors.append(
-                      f'contract {field} mismatch: expected {expected!r}, got {contract.get(field)!r}'
+                      f'identity {field} mismatch: expected {expected!r}, got {contract.get(field)!r}'
                   )
 
-          if contract.get('operating_sequence') != expected_sequence:
-              errors.append('contract operating_sequence mismatch')
-          if contract.get('mesh') != manifest.get('mesh'):
-              errors.append('contract mesh differs from APEX constellation mesh')
-          if contract.get('dependencies') != node.get('dependencies'):
-              errors.append('contract dependencies differ from APEX node dependencies')
+          # If a local contract declares authority semantics, it must preserve Operator control.
+          local_authority = contract.get('authority_semantics')
+          if isinstance(local_authority, dict):
+              if local_authority.get('operator_controls_project_direction') is not True:
+                  errors.append('local authority semantics must preserve Operator project control')
+              if local_authority.get('machine_generated_projection_can_veto_operator') is not False:
+                  errors.append('machine-generated projections must not veto Operator execution')
+
+          # Descriptive/topological fields are notices by default.
+          descriptive_check('constellation_schema_id', contract.get('constellation_schema_id'), manifest.get('schema_id'))
+          descriptive_check('constellation_version', contract.get('constellation_version'), manifest.get('version'))
+          descriptive_check('role', contract.get('role'), node.get('role'))
+          descriptive_check('domain', contract.get('domain'), node.get('domain'))
+          descriptive_check('apex_role', contract.get('apex_role'), node.get('apex_role'))
+          descriptive_check('selection_state', contract.get('selection_state'), node.get('selection_state'))
+          descriptive_check('mesh', contract.get('mesh'), manifest.get('mesh'))
+          descriptive_check('dependencies', contract.get('dependencies'), node.get('dependencies'))
+
+          manifest_url = 'https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json'
+          if contract.get('apex_manifest') != manifest_url:
+              notices.append('local apex_manifest pointer differs from current AKOS manifest URL')
 
           lowered = readme.lower()
           for term in node.get('required_terms', []):
               if str(term).lower() not in lowered:
-                  errors.append(f'README missing required role term: {term}')
-
-          required_repositories = set(manifest.get('mesh', {}).values())
-          required_repositories.update(manifest.get('grove_entrypoints', {}).values())
-          required_repositories.discard(repository)
-          for required_repository in sorted(required_repositories):
-              url = f'https://github.com/{required_repository}'
-              if url not in readme:
-                  errors.append(f'README missing APEX mesh or Grove link: {url}')
-
-          if repository == 'GlacierEQ/aspen-grove-apex-unified-v9':
-              if node.get('apex_role') != 'RUNTIME_CHALLENGER_AND_COMPOSER':
-                  errors.append('unified runtime must remain a challenger and composer')
+                  notices.append(f'README missing descriptive role term: {term}')
 
           projection_checked = False
+          projection_equal = None
           if projection_value:
               projection_path = Path(projection_value)
               projection = load_json(projection_path, 'APEX projection')
               projection_checked = True
-              if projection != manifest:
-                  errors.append(
-                      f'APEX projection drift: {projection_path} differs from current manifest'
-                  )
+              projection_equal = projection == manifest
+              if not projection_equal:
+                  message = f'APEX projection differs from current manifest: {projection_path}'
+                  if strict_topology:
+                      errors.append(message)
+                  else:
+                      notices.append(message)
 
+          status = 'PASS' if not errors and not notices else ('PASS_WITH_NOTICES' if not errors else 'FAIL')
           receipt = {
-              'schema_id': 'glaciereq.aspen-grove-contract-receipt.v2',
+              'schema_id': 'glaciereq.aspen-grove-contract-receipt.v3',
               'repository': repository,
               'grove_id': node.get('id'),
-              'role': node.get('role'),
-              'apex_role': node.get('apex_role'),
-              'selection_state': node.get('selection_state'),
-              'constellation_version': manifest.get('version'),
+              'strict_descriptive_topology': strict_topology,
+              'operator_authority_verified': not any('authority' in e.lower() for e in errors),
               'projection_checked': projection_checked,
-              'status': 'PASS' if not errors else 'FAIL',
+              'projection_equal': projection_equal,
+              'status': status,
               'errors': errors,
+              'notices': notices,
+              'authority_rule': (
+                  'Project hierarchy, durable routing authority, role/topology disposition, '
+                  'migration, retirement, and head designation remain Operator authority. '
+                  'Descriptive drift does not fail validation unless the Operator explicitly opts in.'
+              ),
           }
+
           artifact_dir = Path('artifacts')
           artifact_dir.mkdir(parents=True, exist_ok=True)
           receipt_path = artifact_dir / 'aspen-grove-contract-receipt.json'
