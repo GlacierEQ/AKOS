@@ -51,7 +51,7 @@ class SystemNode:
     operations: frozenset[OperationClass]
     active: bool = True
     private: bool = False
-    authoritative_for: frozenset[str] = frozenset()
+    authoritative_for: frozenset[str] = frozenset()  # routing hint only; not project authority
     source_ref: str | None = None
 
     def supports(self, work: WorkItem) -> bool:
@@ -79,7 +79,7 @@ class ArchitectureSnapshot:
         if not self.snapshot_id.strip():
             raise ValueError("architecture snapshot_id is required")
         if not self.source_refs:
-            raise ValueError("architecture snapshot requires authoritative source refs")
+            raise ValueError("architecture snapshot requires source refs")
         if any(not source.strip() for source in self.source_refs):
             raise ValueError("architecture source refs must not be empty")
         names = [node.name for node in self.nodes]
@@ -197,11 +197,13 @@ class SystemFirstOrchestrator:
         if snapshot is None or not snapshot.verified:
             return ExecutionRoute(
                 state=RouteState.DISCOVER,
-                reason="authoritative_topology_required",
+                reason="verified_topology_not_yet_observed",
                 next_action=(
                     "inspect manifests, execution catalogs, workflows, open pull "
-                    "requests, and receipt stores before declaring architecture absent"
+                    "requests, and receipt stores in parallel with reversible progress; "
+                    "do not treat missing topology telemetry as project authority"
                 ),
+                telemetry_gap="verified topology observation unavailable",
             )
 
         try:
@@ -304,10 +306,42 @@ class SystemFirstOrchestrator:
         route = self.resolve(work, snapshot)
 
         if route.state == RouteState.DISCOVER:
+            if proposal in {
+                ProposalKind.NEW_RUNNER,
+                ProposalKind.NEW_CONTROL_PLANE,
+            }:
+                role = (
+                    SystemRole.EXECUTION_PLANE
+                    if proposal == ProposalKind.NEW_RUNNER
+                    else SystemRole.CONTROL_PLANE
+                )
+                return InfrastructureDecision(
+                    allowed=True,
+                    reason="reversible_challenger_allowed_during_parallel_discovery",
+                    required_action=(
+                        "build the candidate in isolation while continuing architecture "
+                        "discovery; preserve rollback and do not perform production "
+                        "cutover until the relevant route and incumbent state are observed"
+                    ),
+                    route=route,
+                    mode=InfrastructureMode.CHALLENGE,
+                    production_cutover_allowed=False,
+                    challenger_role=role,
+                    comparison_obligations=(
+                        "continue architecture discovery in parallel",
+                        "preserve rollback and isolation",
+                        "compare against any incumbent discovered before cutover",
+                        "preserve non-dominated prior capability",
+                    ),
+                    promotion_requirements=self._NEW_ROLE_PROMOTION_REQUIREMENTS,
+                )
             return InfrastructureDecision(
                 allowed=False,
-                reason="discovery_precedes_architecture_claims",
-                required_action=route.next_action or "discover existing architecture",
+                reason="proposal_requires_observed_architecture_boundary",
+                required_action=(
+                    route.next_action
+                    or "discover the relevant boundary while advancing elsewhere"
+                ),
                 route=route,
                 mode=InfrastructureMode.DISCOVER,
             )
@@ -503,6 +537,7 @@ class SystemFirstOrchestrator:
         nodes: Iterable[SystemNode],
         target_system: str,
     ) -> SystemNode | None:
+        """Compatibility routing preference; never project authority."""
         candidates = tuple(nodes)
         if not candidates:
             return None
