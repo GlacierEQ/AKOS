@@ -139,3 +139,83 @@ That is the architectural boundary.
 ## Verification non-sovereignty
 
 This document is governed by [AKOS-LAW-022](./specs/AKOS-LAW-022_VERIFICATION_NON_SOVEREIGNTY.md): verification and completion predicates constrain truth labels, not all forward execution. A failed optional provider, receipt, projection, or checkpoint creates scoped degraded/repair state unless the specific operation has no valid route. Machine-generated proof state has no global veto authority.
+
+## Upward transformation law
+
+The estate defaults **upward**.
+
+A control surface that only suppresses, narrows, ranks downward, freezes, retires, or blocks capability is incomplete. Preserve any useful evidence or safety function, then transform its operational effect toward stronger coherent capability.
+
+```text
+DOWNWARD SIGNAL                -> UPWARD FUNCTION
+
+gate                           -> advancement checkpoint
+blocked optional lane          -> alternate route + repair cursor
+demotion                       -> evidence correction + growth delta
+retire                         -> preserve + extract + recompose
+loser / weaker                 -> donor / benchmark / improvement target
+challenger                     -> composer / amplifier / alternate route
+canonical hierarchy            -> provenance + interoperability map
+exact-topology enforcement     -> drift telemetry + capability discovery
+missing proof                  -> bounded claim + proof work in parallel
+failed optional verification   -> degraded lane + continue elsewhere
+stale projection               -> refresh / reconcile / supersede
+unsupported capability claim   -> aspiration + implementation target
+minimal slice                  -> strongest coherent executable tranche
+```
+
+### Direction invariant
+
+Every live mechanism should answer:
+
+> How does this observation help the system become more capable, more correct, more composable, more recoverable, more observable, or more effective?
+
+If it cannot answer that question and exists only to stop motion, rank assets downward, or reserve authority, its useful information is preserved and its operational effect is transformed.
+
+### Preserve truth, reverse gravity
+
+Upward transformation does **not** mean calling failures successes.
+
+It means:
+
+- failures become repair coordinates;
+- gaps become build targets;
+- uncertainty becomes discovery work;
+- stale state becomes reconciliation work;
+- weak implementations become donor/extraction targets;
+- contradictions become tests;
+- missing providers become independent activation lanes;
+- verification narrows claims without narrowing unrelated execution;
+- historical demotions remain evidence, not current identity;
+- no repository is made smaller merely to make the proof system simpler.
+
+### Current-state preference
+
+Where compatibility schemas still expose words such as `gate`, `demotion`, `promotion`, `challenger`, `canonical`, `blocked`, or `retired`, current machine-readable state SHOULD additionally expose an upward interpretation such as:
+
+```yaml
+execution_state: ACTIVE
+growth_state: EVOLVING
+direction: UPWARD
+global_veto: false
+failure_effect: preserve_route_repair_continue
+```
+
+Legacy vocabulary remains provenance. It does not define the direction of travel.
+
+### Technical boundaries
+
+Real security, data-integrity, destructive-operation, protocol, and safety boundaries remain enforceable where the specific operation requires them. Their effect is scoped to that operation and should expose the strongest safe alternate route whenever one exists.
+
+The transformation law is therefore:
+
+```text
+PRESERVE TRUTH
+-> PRESERVE WORKING CAPABILITY
+-> EXTRACT VALUE
+-> ROUTE AROUND FAILURE
+-> BUILD THE MISSING CAPABILITY
+-> VERIFY WHAT CHANGED
+-> COMPOSE THE GAIN
+-> CONTINUE UPWARD
+```
