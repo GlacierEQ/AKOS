@@ -113,16 +113,40 @@ class SystemFirstTopologyTests(unittest.TestCase):
     def setUp(self):
         self.orchestrator = SystemFirstOrchestrator()
 
-    def test_unverified_or_missing_topology_requires_discovery(self):
+    def test_unverified_or_missing_topology_is_discovery_telemetry_not_authority(self):
         route = self.orchestrator.resolve(work(), None)
         self.assertEqual(route.state, RouteState.DISCOVER)
-        self.assertEqual(route.reason, "authoritative_topology_required")
+        self.assertEqual(route.reason, "verified_topology_not_yet_observed")
+        self.assertIn("parallel with reversible progress", route.next_action)
+        self.assertEqual(
+            route.telemetry_gap,
+            "verified topology observation unavailable",
+        )
 
         route = self.orchestrator.resolve(
             work(),
             apex_logic_snapshot(verified=False),
         )
         self.assertEqual(route.state, RouteState.DISCOVER)
+
+    def test_reversible_runner_can_advance_while_topology_discovery_continues(self):
+        decision = self.orchestrator.evaluate_proposal(
+            work(),
+            None,
+            ProposalKind.NEW_RUNNER,
+        )
+        self.assertTrue(decision.allowed)
+        self.assertEqual(decision.mode, InfrastructureMode.CHALLENGE)
+        self.assertEqual(
+            decision.reason,
+            "reversible_challenger_allowed_during_parallel_discovery",
+        )
+        self.assertFalse(decision.production_cutover_allowed)
+        self.assertIn("continuing architecture discovery", decision.required_action)
+        self.assertIn(
+            "continue architecture discovery in parallel",
+            decision.comparison_obligations,
+        )
 
     def test_existing_public_execution_route_is_resolved(self):
         route = self.orchestrator.resolve(work(), apex_logic_snapshot())
