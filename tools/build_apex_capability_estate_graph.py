@@ -86,11 +86,18 @@ def merge_recovered_topology(
         )
         existing_head = family.get("head_repository")
         if existing_head and routing_head and existing_head != routing_head:
-            raise ValueError(
-                f"family {family_id} head conflict between capability contracts "
-                f"({existing_head}) and recovered topology ({routing_head})"
-            )
-        if routing_head:
+            family.setdefault("routing_candidates", [])
+            family["routing_candidates"] = sorted(set(
+                [str(existing_head), str(routing_head), *family["routing_candidates"]]
+            ))
+            family.setdefault("topology_notices", []).append({
+                "kind": "ROUTING_CANDIDATE_DIVERGENCE",
+                "contract_route": existing_head,
+                "recovered_route": routing_head,
+                "effect": "compare_compose_reconcile_continue",
+                "global_veto": False,
+            })
+        elif routing_head:
             family["head_repository"] = routing_head
 
         family["recovery_status"] = recovered.get("status")
@@ -193,11 +200,27 @@ def build_graph(
             if routing["role"] == "HEAD":
                 existing = family.get("head_repository")
                 if existing and existing != repository:
-                    raise ValueError(f"family {family_id} declares multiple heads: {existing}, {repository}")
-                family["head_repository"] = repository
-                family["mastered_routing_capabilities"] = sorted(set(routing.get("mastered_capabilities", [])))
-                family["routable_capabilities"] = sorted(set(routing.get("routable_capabilities", [])))
-                family["invocation_surfaces"] = sorted(set(routing.get("invocation_surfaces", [])))
+                    family.setdefault("routing_candidates", [])
+                    family["routing_candidates"] = sorted(set(
+                        [str(existing), repository, *family["routing_candidates"]]
+                    ))
+                    family.setdefault("topology_notices", []).append({
+                        "kind": "MULTIPLE_ROUTING_CANDIDATES",
+                        "candidates": family["routing_candidates"],
+                        "effect": "benchmark_compose_reconcile_continue",
+                        "global_veto": False,
+                    })
+                else:
+                    family["head_repository"] = repository
+                family["mastered_routing_capabilities"] = sorted(set(
+                    family.get("mastered_routing_capabilities", []) + routing.get("mastered_capabilities", [])
+                ))
+                family["routable_capabilities"] = sorted(set(
+                    family.get("routable_capabilities", []) + routing.get("routable_capabilities", [])
+                ))
+                family["invocation_surfaces"] = sorted(set(
+                    family.get("invocation_surfaces", []) + routing.get("invocation_surfaces", [])
+                ))
 
         for selection in contract["selection"]["capabilities"]:
             node(selection["capability"])["selections"].append(
@@ -254,14 +277,18 @@ def build_graph(
         "capability_count": len(normalized_capabilities),
         "capabilities": normalized_capabilities,
         "invariants": {
-            "family_heads_are_routing_and_composition_masters": True,
+            "family_head_labels_are_compatibility_routing_metadata": True,
+            "multiple_routing_candidates_are_valid_discovery_state": True,
+            "routing_conflicts_create_composition_work_not_global_veto": True,
             "routing_privilege_does_not_create_capability_truth_privilege": True,
             "stable_family_ingress_is_compatible_with_revisable_head_implementation": True,
             "selection_is_capability_scoped_below_family_routing": True,
             "recovered_family_topology_is_preserved_without_fabricating_heads": True,
             "selections_remain_challengeable": True,
             "capability_donors_are_preserved": True,
-            "targets_remain_visible_until_realized_replaced_or_explicitly_retired": True,
+            "targets_remain_visible_until_realized_replaced_or_superseded_with_value_preserved": True,
+            "direction": "UPWARD",
+            "global_veto": False,
         },
     }
     return {**body, "graph_sha256": hashlib.sha256(_stable(body)).hexdigest()}
@@ -330,6 +357,7 @@ def main() -> int:
     parser.add_argument("--family-topology", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--strict-semantic-loss", action="store_true", help="Return nonzero when semantic loss is detected for an explicitly strict comparison.")
     args = parser.parse_args()
 
     topology = load_family_topology(args.family_topology) if args.family_topology else None
@@ -346,7 +374,15 @@ def main() -> int:
         print(rendered, end="")
 
     if graph.get("semantic_loss_check", {}).get("requires_review"):
-        return 2
+        graph["semantic_loss_check"]["effect"] = "preserve_review_repair_compose_continue"
+        graph["semantic_loss_check"]["global_veto"] = False
+        rendered = json.dumps(graph, indent=2, sort_keys=True) + "\n"
+        if args.output:
+            args.output.write_text(rendered, encoding="utf-8")
+        else:
+            print(rendered, end="")
+        if args.strict_semantic_loss:
+            return 2
     return 0
 
 
