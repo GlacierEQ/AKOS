@@ -134,3 +134,8 @@ If instead the mechanism mainly makes AKOS the entity that must grant permission
 No repository-wide loyalty test is required.
 
 That is the architectural boundary.
+
+
+## Verification non-sovereignty
+
+This document is governed by [AKOS-LAW-022](./specs/AKOS-LAW-022_VERIFICATION_NON_SOVEREIGNTY.md): verification and completion predicates constrain truth labels, not all forward execution. A failed optional provider, receipt, projection, or checkpoint creates scoped degraded/repair state unless the specific operation has no valid route. Machine-generated proof state has no global veto authority.
