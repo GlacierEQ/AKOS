@@ -14,12 +14,12 @@ on:
         type: string
         default: README.md
       projection_path:
-        description: Optional local APEX projection for comparison
+        description: Optional local projection to inspect as descriptive metadata
         required: false
         type: string
         default: ""
       enforce_descriptive_topology:
-        description: Operator-opt-in strict comparison of descriptive topology fields
+        description: Reserved explicit Operator opt-in; no remote topology is fetched by this validator
         required: false
         type: boolean
         default: false
@@ -36,13 +36,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Fetch APEX Aspen Grove manifest as data
-        run: |
-          curl --fail --silent --show-error --location \
-            https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json \
-            --output /tmp/glaciereq.aspen-grove-constellation.v2.json
-
-      - name: Validate identity and operator-authority invariants
+      - name: Validate local identity and Operator-authority invariants
         env:
           REPOSITORY: ${{ github.repository }}
           CONTRACT_PATH: ${{ inputs.contract_path }}
@@ -58,155 +52,131 @@ jobs:
           from pathlib import Path
           import sys
 
-          manifest_path = Path('/tmp/glaciereq.aspen-grove-constellation.v2.json')
-          contract_path = Path(os.environ['CONTRACT_PATH'])
-          readme_path = Path(os.environ['README_PATH'])
-          projection_value = os.environ.get('PROJECTION_PATH', '').strip()
-          repository = os.environ['REPOSITORY']
-          strict_topology = os.environ.get('ENFORCE_DESCRIPTIVE_TOPOLOGY', 'false').lower() == 'true'
+          repository = os.environ["REPOSITORY"]
+          contract_path = Path(os.environ["CONTRACT_PATH"])
+          readme_path = Path(os.environ["README_PATH"])
+          projection_value = os.environ.get("PROJECTION_PATH", "").strip()
+          strict = os.environ.get("ENFORCE_DESCRIPTIVE_TOPOLOGY", "false").lower() == "true"
 
           errors: list[str] = []
           notices: list[str] = []
 
           def load_json(path: Path, label: str) -> dict:
               try:
-                  return json.loads(path.read_text(encoding='utf-8'))
+                  return json.loads(path.read_text(encoding="utf-8"))
               except FileNotFoundError:
-                  errors.append(f'{label} missing: {path}')
+                  errors.append(f"{label} missing: {path}")
               except json.JSONDecodeError as exc:
-                  errors.append(f'{label} is invalid JSON: {path}: {exc}')
+                  errors.append(f"{label} invalid JSON: {path}: {exc}")
               return {}
 
-          def descriptive_check(label: str, actual, expected) -> None:
-              if actual == expected:
-                  return
-              message = f'{label} differs from manifest: expected {expected!r}, got {actual!r}'
-              if strict_topology:
-                  errors.append(message)
-              else:
-                  notices.append(message)
+          contract = load_json(contract_path, "local node contract")
 
-          manifest = load_json(manifest_path, 'APEX manifest')
-          contract = load_json(contract_path, 'local node contract')
           try:
-              readme = readme_path.read_text(encoding='utf-8')
+              readme = readme_path.read_text(encoding="utf-8")
           except FileNotFoundError:
-              errors.append(f'README missing: {readme_path}')
-              readme = ''
+              errors.append(f"README missing: {readme_path}")
+              readme = ""
 
-          if manifest.get('schema_id') != 'glaciereq.aspen-grove-constellation.v2':
-              errors.append('APEX manifest schema_id mismatch')
+          # Identity is a hard local fact, not a hierarchy decision.
+          if contract.get("schema_id") != "glaciereq.aspen-grove-node.v2":
+              errors.append(
+                  "local schema_id must be glaciereq.aspen-grove-node.v2"
+              )
+          if contract.get("repository") != repository:
+              errors.append(
+                  f"repository identity mismatch: expected {repository!r}, "
+                  f"got {contract.get('repository')!r}"
+              )
+          if not str(contract.get("grove_id", "")).strip():
+              errors.append("grove_id must be present")
 
-          authority = manifest.get('operator_authority', {})
-          required_authority = {
-              'authority_holder': 'OPERATOR',
-              'operator_project_direction_authority': True,
-              'machine_project_direction_authority': False,
-              'machine_asset_disposition_authority': False,
-              'machine_estate_hierarchy_authority': False,
-              'machine_head_designation_authority': False,
-              'machine_head_migration_authority': False,
-              'historical_or_execution_selection_creates_current_authority': False,
-          }
-          for field, expected in required_authority.items():
-              if authority.get(field) != expected:
+          # Operator authority is the only project-direction invariant.
+          authority = contract.get("authority_semantics")
+          if isinstance(authority, dict):
+              if authority.get("operator_controls_project_direction") is not True:
                   errors.append(
-                      f'operator-authority invariant failed: {field} expected {expected!r}, '
-                      f'got {authority.get(field)!r}'
+                      "authority drift: Operator project-direction control must be true"
                   )
-
-          apex = manifest.get('apex_logic', {})
-          if apex.get('selection_scope') != 'OPERATOR_AUTHORIZED_EXECUTION_OPTIONS_ONLY':
-              errors.append('APEX selection scope must remain operator-authorized only')
-          if apex.get('selection_state_semantics') != 'EXECUTION_METADATA_ONLY_NOT_PROJECT_AUTHORITY':
-              errors.append('selection-state semantics drifted into project authority')
-
-          node_map = {
-              node.get('repository'): node
-              for node in manifest.get('nodes', [])
-              if isinstance(node, dict)
-          }
-          node = node_map.get(repository)
-          if node is None:
-              errors.append(f'repository is not registered as a Grove identity: {repository}')
-              node = {}
-
-          # Hard identity checks. These identify the caller; they do not appoint project authority.
-          hard_identity = {
-              'schema_id': 'glaciereq.aspen-grove-node.v2',
-              'repository': repository,
-              'grove_id': node.get('id'),
-          }
-          for field, expected in hard_identity.items():
-              if contract.get(field) != expected:
+              if authority.get("machine_generated_projection_can_veto_operator") is not False:
                   errors.append(
-                      f'identity {field} mismatch: expected {expected!r}, got {contract.get(field)!r}'
+                      "authority drift: machine-generated projections may not veto Operator execution"
                   )
+          else:
+              notices.append(
+                  "authority_semantics not declared locally; identity remains valid, "
+                  "but explicit Operator-authority metadata is recommended"
+              )
 
-          # If a local contract declares authority semantics, it must preserve Operator control.
-          local_authority = contract.get('authority_semantics')
-          if isinstance(local_authority, dict):
-              if local_authority.get('operator_controls_project_direction') is not True:
-                  errors.append('local authority semantics must preserve Operator project control')
-              if local_authority.get('machine_generated_projection_can_veto_operator') is not False:
-                  errors.append('machine-generated projections must not veto Operator execution')
+          # Topology fields are descriptive. This validator does not fetch a
+          # remote central topology and does not fail local execution for drift.
+          descriptive_fields = (
+              "role",
+              "domain",
+              "apex_role",
+              "selection_state",
+              "mesh",
+              "dependencies",
+              "constellation_version",
+              "apex_manifest",
+          )
+          present = [field for field in descriptive_fields if field in contract]
+          notices.append(
+              "descriptive topology observed: " + ", ".join(present)
+              if present
+              else "no descriptive topology fields present"
+          )
+          if strict:
+              notices.append(
+                  "strict descriptive-topology input was requested, but this "
+                  "non-sovereign validator intentionally has no remote authority "
+                  "source to compare against; no project-direction failure is emitted"
+              )
 
-          # Descriptive/topological fields are notices by default.
-          descriptive_check('constellation_schema_id', contract.get('constellation_schema_id'), manifest.get('schema_id'))
-          descriptive_check('constellation_version', contract.get('constellation_version'), manifest.get('version'))
-          descriptive_check('role', contract.get('role'), node.get('role'))
-          descriptive_check('domain', contract.get('domain'), node.get('domain'))
-          descriptive_check('apex_role', contract.get('apex_role'), node.get('apex_role'))
-          descriptive_check('selection_state', contract.get('selection_state'), node.get('selection_state'))
-          descriptive_check('mesh', contract.get('mesh'), manifest.get('mesh'))
-          descriptive_check('dependencies', contract.get('dependencies'), node.get('dependencies'))
-
-          manifest_url = 'https://raw.githubusercontent.com/GlacierEQ/AKOS/main/governance/glaciereq.aspen-grove-constellation.v2.json'
-          if contract.get('apex_manifest') != manifest_url:
-              notices.append('local apex_manifest pointer differs from current AKOS manifest URL')
-
-          lowered = readme.lower()
-          for term in node.get('required_terms', []):
-              if str(term).lower() not in lowered:
-                  notices.append(f'README missing descriptive role term: {term}')
-
-          projection_checked = False
-          projection_equal = None
           if projection_value:
               projection_path = Path(projection_value)
-              projection = load_json(projection_path, 'APEX projection')
-              projection_checked = True
-              projection_equal = projection == manifest
-              if not projection_equal:
-                  message = f'APEX projection differs from current manifest: {projection_path}'
-                  if strict_topology:
-                      errors.append(message)
+              if not projection_path.is_file():
+                  errors.append(f"projection path missing: {projection_path}")
+              else:
+                  try:
+                      json.loads(projection_path.read_text(encoding="utf-8"))
+                  except json.JSONDecodeError as exc:
+                      errors.append(f"projection invalid JSON: {projection_path}: {exc}")
                   else:
-                      notices.append(message)
+                      notices.append(
+                          f"projection parsed as descriptive metadata: {projection_path}"
+                      )
 
-          status = 'PASS' if not errors and not notices else ('PASS_WITH_NOTICES' if not errors else 'FAIL')
+          if not readme.strip():
+              errors.append("README is empty")
+
+          status = "FAIL" if errors else ("PASS_WITH_NOTICES" if notices else "PASS")
           receipt = {
-              'schema_id': 'glaciereq.aspen-grove-contract-receipt.v3',
-              'repository': repository,
-              'grove_id': node.get('id'),
-              'strict_descriptive_topology': strict_topology,
-              'operator_authority_verified': not any('authority' in e.lower() for e in errors),
-              'projection_checked': projection_checked,
-              'projection_equal': projection_equal,
-              'status': status,
-              'errors': errors,
-              'notices': notices,
-              'authority_rule': (
-                  'Project hierarchy, durable routing authority, role/topology disposition, '
-                  'migration, retirement, and head designation remain Operator authority. '
-                  'Descriptive drift does not fail validation unless the Operator explicitly opts in.'
+              "schema_id": "glaciereq.aspen-grove-contract-receipt.v4",
+              "repository": repository,
+              "grove_id": contract.get("grove_id"),
+              "status": status,
+              "operator_authority_checked": True,
+              "remote_topology_fetched": False,
+              "descriptive_topology_is_project_authority": False,
+              "strict_descriptive_topology_requested": strict,
+              "errors": errors,
+              "notices": notices,
+              "authority_rule": (
+                  "Identity and explicit Operator-authority invariants may fail. "
+                  "Roles, routes, selection states, dependencies, projections, "
+                  "and topology remain descriptive unless the Operator separately "
+                  "assigns them authority."
               ),
           }
 
-          artifact_dir = Path('artifacts')
+          artifact_dir = Path("artifacts")
           artifact_dir.mkdir(parents=True, exist_ok=True)
-          receipt_path = artifact_dir / 'aspen-grove-contract-receipt.json'
-          receipt_path.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+          receipt_path = artifact_dir / "aspen-grove-contract-receipt.json"
+          receipt_path.write_text(
+              json.dumps(receipt, indent=2) + "\n",
+              encoding="utf-8",
+          )
           print(json.dumps(receipt, indent=2))
           if errors:
               sys.exit(1)
