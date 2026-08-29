@@ -111,3 +111,8 @@ PERSISTENCE -> WHAT CAN BE RECOVERED
 ```
 
 None of the latter three may silently become project-direction authority.
+
+
+## Verification non-sovereignty
+
+This document is governed by [AKOS-LAW-022](./AKOS-LAW-022_VERIFICATION_NON_SOVEREIGNTY.md): verification and completion predicates constrain truth labels, not all forward execution. A failed optional provider, receipt, projection, or checkpoint creates scoped degraded/repair state unless the specific operation has no valid route. Machine-generated proof state has no global veto authority.
