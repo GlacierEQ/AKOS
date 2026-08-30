@@ -4,11 +4,12 @@
 [![AKOS Integrity Gate](https://github.com/GlacierEQ/AKOS/actions/workflows/integrity.yml/badge.svg)](https://github.com/GlacierEQ/AKOS/actions/workflows/integrity.yml)
 [![Infinity Stone Forge](https://github.com/GlacierEQ/AKOS/actions/workflows/infinity-stones.yml/badge.svg)](https://github.com/GlacierEQ/AKOS/actions/workflows/infinity-stones.yml)
 
-**Version:** `0.7.0`  
+**Version:** `0.9.0`  
 **APEX LOGIC repository:** `GlacierEQ/AKOS`  
 **Verification state:** `VERIFIED` at evidence level `TEST` for the recorded repository-local scope  
 **Verified matrix:** Python `3.11`, `3.12`, and `3.13`  
-**Promotion basis:** `118/118` full AKOS tests, `10/10` focused Forge tests, and `4/4` PSYSOC-X calibration cases on tested revision `5b960219635fcd95a9a98a2d7c1bfc5d19111c84`
+**Pinned promotion:** `118/118` full AKOS tests, `10/10` focused Forge tests, and `4/4` PSYSOC-X calibration cases on revision `5b960219635fcd95a9a98a2d7c1bfc5d19111c84`  
+**This checkout:** `346` collected, `345` passed, `1` skipped, `0` failed (`artifacts/ci/test-receipt.json`, evidence schema `glaciereq.akos.test-receipt.v1`)
 
 AKOS is a framework for architecture, evidence, operating practice, and optional reference implementations across interconnected engineering systems. It offers inspectable contracts and executable examples without becoming an authority over people, objectives, or peer repositories. It is a support framework, not an enforcement layer.
 
@@ -220,7 +221,7 @@ The repository receipt schema is `glaciereq.akos.test-receipt.v1`. The Forge rec
 | README four-act and portability contract | Passed |
 | Focused Forge behavior | 10/10 passed per interpreter |
 | PSYSOC-X calibration cases | 4/4 passed per interpreter |
-| Exhaustive repository behavior | 118/118 passed per interpreter at the tested promotion revision |
+| Exhaustive repository behavior | Pinned promotion 118/118 at `5b960219…`; this checkout 345 passed / 346 collected / 1 skipped |
 | Workflow authority contract | Passed; exact read-only, secretless, local verification only |
 | Nervous-system and Aspen Grove contracts | Passed |
 | Adversarial integrity + Git anchor | Passed |
