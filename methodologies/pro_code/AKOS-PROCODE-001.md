@@ -1,10 +1,10 @@
 # AKOS-PROCODE-001 — Pro-Code Methodology
 
 APEX LOGIC ID: AKOS-PROCODE-001  
-Version: 0.4.0  
+Version: 0.5.0  
 Status: Active Draft  
 Created: 2026-07-04  
-Updated: 2026-08-23  
+Updated: 2026-08-30  
 Repository: GlacierEQ/AKOS  
 Path: methodologies/pro_code/AKOS-PROCODE-001.md  
 Depends On: AKOS-LAW-001, AKOS-CK-001, AKOS-COM-001, AKOS-META-001, AKOS-EPISTEME-001
@@ -106,6 +106,99 @@ Bind Intent
 
 `cleanup` is not a standalone excellence objective. Cleanup is justified only when it increases function, reliability, maintainability, security, performance, epistemic clarity, or future evolution leverage without losing useful capability.
 
+## Implementation Quality Contract
+
+The repository-level implementation instructions are `AGENTS.md`. They are part of Pro-Code execution for coding work in AKOS.
+
+Pro-Code does not accept “tests passed” as a complete quality argument. For every material code change, evaluate the implementation against these dimensions:
+
+| Dimension | Required evidence |
+|---|---|
+| Correctness | Behavior and edge cases match the intended contract. |
+| State integrity | Invalid or ambiguous states are prevented, typed, rejected, or explicitly represented. |
+| Failure semantics | Retry, degrade, recover, compensate, or terminate behavior is intentional. |
+| Architecture | Responsibilities, dependencies, and boundaries remain understandable and evolvable. |
+| Test strength | Tests exercise the mechanism, boundaries, regressions, and meaningful failures. |
+| Security | Trust boundaries, permissions, secrets, input, paths, and side effects are handled deliberately. |
+| Observability | Material execution and failure state can be diagnosed without guesswork. |
+| Performance | Hot/unbounded paths avoid accidental algorithmic or remote-call waste; claims are measured when material. |
+| Maintainability | Names, types, modules, and comments expose intent rather than hide it. |
+| Operational completeness | The natural integration/build/run path is actually usable. |
+| Epistemic integrity | Claims about behavior do not exceed what execution, readback, and source evidence establish. |
+| Innovation delta | The change improves the ceiling when a stronger feasible design is available inside scope. |
+
+### Hard implementation rules
+
+1. **No placeholder completion.** A claimed execution path may not terminate in stubs, fake success, decorative adapters, `pass`, or required-function `TODO` behavior.
+2. **No suppression-as-repair.** Do not solve defects by broad lint/type/test ignores, weakened assertions, swallowed exceptions, or disabling validation.
+3. **No hidden state.** Meaningful state transitions must be represented where engineers can reason about them.
+4. **No accidental contracts.** Stable cross-module/provider boundaries require intentional types, schemas, protocols, or validation.
+5. **No fake corroboration.** Duplicate tests, mirrors, generated summaries, or repeated wrappers do not create independent proof.
+6. **No generic abstraction tax.** Helpers and layers must add domain meaning, reuse, isolation, testability, or composition leverage.
+7. **No unbounded failure loops.** Remote retries require timeout, bound, idempotency, and terminal behavior.
+8. **No destructive convenience.** Migrations, overwrite paths, cleanup, and replacement must preserve required state or provide an explicit recovery path.
+9. **No claim ahead of runtime.** Documentation and completion language follow demonstrated behavior.
+10. **No refactor for novelty.** Change structure when it materially improves the selected capability, not merely because another style is preferred.
+
+### Strong-code preference
+
+When multiple implementations are correct, prefer the one that:
+
+```text
+makes invariants obvious
++ minimizes illegal states
++ reduces hidden coupling
++ exposes failure clearly
++ preserves useful capability
++ composes cleanly
++ is cheap to test
++ is cheap to operate
++ is easy to extend
+- accidental complexity
+- semantic ambiguity
+- fragile global state
+- duplicated responsibility
+```
+
+### Test strength ladder
+
+```text
+syntax/import
+-> unit behavior
+-> boundary/invalid input
+-> regression
+-> failure/recovery
+-> integration
+-> exact runtime/readback
+-> adversarial/property/performance proof where material
+```
+
+Not every change needs every level. The proof depth must match the claim and blast radius.
+
+### Review order
+
+Review code in this order:
+
+```text
+CORRECTNESS
+-> STATE / DATA INTEGRITY
+-> FAILURE + RECOVERY
+-> SECURITY
+-> ARCHITECTURE
+-> TEST QUALITY
+-> OBSERVABILITY
+-> PERFORMANCE
+-> MAINTAINABILITY
+-> DOCUMENTATION
+-> INNOVATION DELTA
+```
+
+Formatting and stylistic preference do not outrank correctness, state integrity, or architecture.
+
+### Done means working
+
+A coding tranche is complete only when the intended mechanism exists in the real path, applicable repository checks pass, known high-impact regressions are resolved, and the implementation can be explained and continued without reconstructing hidden assumptions.
+
 ## Elite Build Standard
 
 Elite AKOS engineering means:
@@ -174,7 +267,7 @@ Repository/branch retirement is outside Pro-Code automatic execution and require
 ```json
 {
   "spec": "AKOS-PROCODE-001",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "active_draft",
   "identity": "PRO-CODE ELITE HUMANIZED ENGINEERED INNOVATION CODE + ELITE EPISTEMOLOGY",
   "direction": "MAXIMUM_COHERENT_ADVANCE",
@@ -183,6 +276,10 @@ Repository/branch retirement is outside Pro-Code automatic execution and require
   "minimum_viable_scope_default": false,
   "cleanup_as_primary_objective": false,
   "epistemic_integrity_required": true,
+  "implementation_quality_contract": "AGENTS.md",
+  "placeholder_completion_allowed": false,
+  "suppression_as_repair_allowed": false,
+  "refactor_for_novelty_allowed": false,
   "duplicate_lineage_is_corroboration": false,
   "unknown_is_false": false,
   "contradictions_preserved": true,
