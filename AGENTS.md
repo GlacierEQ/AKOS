@@ -316,3 +316,8 @@ Style comes after correctness and architecture, not before them.
 If it works but cannot survive failure, change, or inspection, it is not finished.  
 If it passes checks by suppressing reality, it is not quality.  
 Build the strongest coherent implementation that can be explained, exercised, repaired, and trusted.**
+
+## JACK CASEBUILDER KNOWLEDGE BINDING
+
+For legal-case construction, use `JACK_CASEBUILDER_KNOWLEDGE_BINDING.md`. Jack's fact, actor, event, allegation, element, contradiction, harm, defense, and discovery objects remain proof-bound. Unknown actor identity creates a Doe actor plus acquisition target; it does not erase the supported occurrence. AKOS determines what is known; OPERATOR determines how that knowledge is used.
+
