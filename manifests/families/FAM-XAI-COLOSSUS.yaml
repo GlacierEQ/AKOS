@@ -1,9 +1,9 @@
 apex_logic_id: FAM-XAI-COLOSSUS
 name: xAI Colossus Family
-version: 0.2.0
+version: 0.3.0
 status: active_reconciled
 created_at: "2026-07-04"
-updated_at: "2026-08-24"
+updated_at: "2026-08-31"
 owner: GlacierEQ
 
 purpose: >
@@ -57,6 +57,57 @@ repositories:
   - xai-colossus-cooling-alpha
   - xai-colossus-cooling-omega
 
+observed_repository_inventory:
+  observed_at: "2026-08-31"
+  method: authenticated_github_repository_search_plus_existing_family_manifest
+  direct_colossus_name_count: 37
+  direct_colossus_named:
+    - Pro-Colossus
+    - Z-BACKUP-mastermind-colossus
+    - colossus-build-blueprint
+    - colossus-gateway
+    - colossus-realignment
+    - colossus-training-flux
+    - colossus-trinity
+    - colossus2-realignment
+    - godmind-colossus-gateway
+    - xai-colossus-2
+    - xai-colossus-build
+    - xai-colossus-community
+    - xai-colossus-community-alpha
+    - xai-colossus-community-omega
+    - xai-colossus-cooling
+    - xai-colossus-cooling-alpha
+    - xai-colossus-cooling-omega
+    - xai-colossus-energy
+    - xai-colossus-energy-alpha
+    - xai-colossus-energy-omega
+    - xai-colossus-microcode
+    - xai-colossus-microcode-alpha
+    - xai-colossus-microcode-omega
+    - xai-colossus-nanosphere
+    - xai-colossus-nanosphere-alpha
+    - xai-colossus-nanosphere-omega
+    - xai-colossus-nexus-alpha
+    - xai-colossus-nexus-omega
+    - xai-colossus-security
+    - xai-colossus-security-alpha
+    - xai-colossus-security-omega
+    - xai-colossus-servers
+    - xai-colossus-servers-alpha
+    - xai-colossus-servers-omega
+    - xai-colossus-waterplant
+    - xai-colossus-waterplant-alpha
+    - xai-colossus-waterplant-omega
+  declared_family_adjacent:
+    - Pro-xAI
+    - xai-colossal-cooling
+    - xai-legal-intelligence
+  inventory_rule: >
+    Name discovery does not itself promote a repository into active specialist
+    membership. Preserve every observed repository, then classify role,
+    successor/donor/challenger status, and routing surface from source evidence.
+
 contracts:
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
@@ -64,11 +115,12 @@ contracts:
 
 metadata:
   confidence: high_for_head_relationship
-  review_status: reconciled_head_relationship
+  review_status: reconciled_head_relationship_plus_live_repository_inventory
   routing_and_capability_truth_are_separate: true
   specialist_capability_inventory_complete: false
 
 next_actions:
+  - classify all 40 observed/declaratively adjacent repositories by active specialist, challenger, donor, backup, successor, or historical role
   - inventory Pro-xAI child routing and invocation surfaces
   - inventory Pro-Colossus infrastructure specialist surfaces
   - bind receipt-level family composition without flattening child repositories
