@@ -82,3 +82,40 @@ One event proves one event. Pattern objects require verified common mechanisms a
 TURN EVERY MATERIAL EVENT INTO A PROPOSITION THAT CAN BE PROVEN, ATTACKED, STRENGTHENED, AND USED.
 
 AKOS supplies the proof-bound knowledge state. OPERATOR decides how that state is used.
+
+
+## Jack V3 knowledge binding — 2026-08-30 HST
+
+The active Jack machine is:
+
+- execution state: `GlacierEQ/apex-legal-case/case-master/casebuilder/CASEBUILDER_STATE.json`
+- schema: `glaciereq.jack-casebuilder.v3`
+- CASEBRAIN bridge: `GlacierEQ/SUPERLUMINAL_CASE_MATRIX/CASEBRAIN_V3/src/adapters/jack-casebuilder-bridge.ts`
+- CASEBRAIN schema mirror: `CASEBRAIN_V3/schemas/jack-casebuilder-v3.schema.json`
+
+AKOS recognizes the additional first-class objects:
+`KNOWLEDGE_EVIDENCE`, `MENTAL_STATE_EVIDENCE`, `CAUSATION`, `DAMAGE`, `ALLEGATION_SUPPORT_CHAIN`, `ALLEGATION_COLLISION`, and `HARDENING_TARGET`.
+
+### Truth separation
+
+Jack proof tier and lifecycle state are operational metadata, not truth classes.
+
+- `TIER_1_DIRECTLY_PROVEN` does not turn the allegation itself into an established fact.
+- `PLEADING_READY` does not establish liability.
+- `REFERRAL_READY` does not establish an offense, ethical violation, or administrative violation.
+- graph density and cross-source convergence strengthen evidentiary support but do not replace element analysis.
+
+CASEBRAIN truth classes remain the acceptance boundary. The Jack-to-CASEBRAIN adapter maps live allegations to `LEGAL_HYPOTHESIS`, terminally disproved allegations to `REJECTED`, and superseded allegations to `SUPERSEDED`. Facts are classified from their own fact-state evidence.
+
+### Referential integrity
+
+Before Jack state is accepted into the knowledge plane, every allegation reference must resolve to the corresponding first-class fact, element, contradiction, knowledge, causation, harm, defense, rebuttal, discovery, remedy, accountability, and hardening object.
+
+Dangling references fail closed.
+
+### Empty lanes
+
+An empty mental-state lane is valid. AKOS must prefer `0 source-bound mental-state objects` over invented motive or intent.
+
+Acceptance receipt:
+`CASEBUILDER_LIFECYCLE_DOES_NOT_PROMOTE_TRUTH_CLASS`.
