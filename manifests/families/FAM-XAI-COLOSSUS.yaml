@@ -1,127 +1,304 @@
 apex_logic_id: FAM-XAI-COLOSSUS
 name: xAI Colossus Family
-version: 0.3.0
-status: active_reconciled
+version: 0.4.0
+status: active_classified
 created_at: "2026-07-04"
-updated_at: "2026-08-31"
+updated_at: "2026-09-09"
 owner: GlacierEQ
 
 purpose: >
-  Route the xAI and Colossus infrastructure-organism family through explicit
-  strategic and infrastructure heads while preserving specialist repositories
-  as independent capability masters.
+  Route the xAI and Colossus infrastructure-organism family through sourced
+  strategic and infrastructure heads while preserving every specialist,
+  challenger, donor, experiment, backup, and recovery surface that may carry
+  unique capability.
 
 akos_role: infrastructure_organism_family
-primary_layers:
-  - Genome
-  - Pillar
-  - Gene
-  - Runtime
-  - Synapse
+selection_mode: CURRENT_BEST_REVISABLE
 
 routing:
   current_head: GlacierEQ/Pro-xAI
   head_role: ROUTING_COMPOSITION_MASTER
-  selection_state: CURRENT_HEAD_REVISABLE
   stable_ingress: true
   capability_truth_privilege: false
   implementation_revisable: true
-  confidence: high_source_declared
-  rationale: >
-    Pro-xAI explicitly describes itself as the master Pro-tier hub for the xAI,
-    Colossus, and Grok ecosystem and identifies Pro-Colossus beneath it as the
-    infrastructure flagship and registry layer.
+  source: GlacierEQ/Pro-xAI:README.md@98cbc5bb1cd86a60294714080c904d528d168d6a
+  machine_contract: GlacierEQ/Pro-xAI:machine/family-routing.json@94142857cfb03462e707a67a5af30434db00853d
   subfamily_heads:
     - repository: GlacierEQ/Pro-Colossus
       scope: colossus_infrastructure
       role: ROUTING_COMPOSITION_MASTER
       capability_truth_privilege: false
       implementation_revisable: true
-      confidence: high_source_declared
+      source: GlacierEQ/Pro-Colossus:README.md@9723e522f21c8c426692aa9278d3b748ec7f03fb
+      machine_contract: GlacierEQ/Pro-Colossus:machine/family-routing.json@986184d6c25e8fd11e6551c679518c63171e3754
 
-repositories:
-  - Pro-xAI
-  - Pro-Colossus
-  - xai-colossus-security
-  - xai-legal-intelligence
-  - xai-colossus-nanosphere
-  - xai-colossus-waterplant
-  - xai-colossus-servers
-  - xai-colossal-cooling
-  - xai-colossus-community
-  - xai-colossus-cooling
-  - xai-colossus-build
-  - xai-colossus-microcode
-  - xai-colossus-2
-  - xai-colossus-energy
-  - xai-colossus-cooling-alpha
-  - xai-colossus-cooling-omega
+classification_policy:
+  routing_status_does_not_create_capability_truth: true
+  alpha_omega_are_preserved_complementary_strands: true
+  weak_evidence_reduces_claim_confidence_not_capability_preservation: true
+  backups_and_historical_surfaces_remain_recovery_donors: true
+  name_discovery_does_not_create_active_membership: true
 
-observed_repository_inventory:
-  observed_at: "2026-08-31"
-  method: authenticated_github_repository_search_plus_existing_family_manifest
+repository_classification:
+  - repository: GlacierEQ/Pro-xAI
+    role: HEAD
+    domain: STRATEGIC_XAI_COLOSSUS_ROUTING
+    confidence: HIGH_SOURCE_DECLARED
+    disposition: ACTIVE_STABLE_INGRESS_REVISABLE_IMPLEMENTATION
+  - repository: GlacierEQ/Pro-Colossus
+    role: SUBHEAD
+    domain: COLOSSUS_INFRASTRUCTURE_ROUTING
+    confidence: HIGH_SOURCE_DECLARED
+    disposition: ACTIVE_INFRASTRUCTURE_INGRESS_REVISABLE_IMPLEMENTATION
+  - repository: GlacierEQ/xai-colossus-2
+    role: INTEGRATED_RUNTIME_CHALLENGER_COMPOSER
+    domain: MULTI_SUBSYSTEM_ORCHESTRATION
+    confidence: HIGH_SOURCE_IMPLEMENTED
+    disposition: PRESERVE_AND_CHALLENGE_SUBHEAD_COMPOSITION
+    source: GlacierEQ/xai-colossus-2:README.md@ddedae5525a693bc0894a7b8bd7e54a3be34c537
+
+  - repository: GlacierEQ/xai-colossus-build
+    role: ACTIVE_SPECIALIST_REVIEW_REQUIRED
+    domain: SITE_BUILD_GEOTECH_STRUCTURAL
+    confidence: MEDIUM_SOURCE_DECLARED
+    disposition: PRESERVE_IMPLEMENTATION_AND_REVIEW_PROJECTION
+  - repository: GlacierEQ/xai-colossus-cooling
+    role: ACTIVE_SPECIALIST
+    domain: THERMAL_COOLING
+    confidence: HIGH_BOUNDED_TEST_EVIDENCE
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-energy
+    role: ACTIVE_SPECIALIST
+    domain: ENERGY_POWER_MODELING
+    confidence: HIGH_BOUNDED_FAMILY_TEST_EVIDENCE
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-servers
+    role: ACTIVE_SPECIALIST
+    domain: SERVER_PLACEMENT_COMPUTE
+    confidence: HIGH_BOUNDED_TEST_EVIDENCE
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-microcode
+    role: ACTIVE_SPECIALIST_REVIEW_REQUIRED
+    domain: FIRMWARE_MICROCODE
+    confidence: MEDIUM_IMPLEMENTATION_PRESENT_PROJECTION_REVIEW
+    disposition: PRESERVE_IMPLEMENTATION_AND_REVIEW_OPERATIONAL_CLAIMS
+  - repository: GlacierEQ/xai-colossus-security
+    role: ACTIVE_SPECIALIST
+    domain: SECURITY_POLICY_RESPONSE
+    confidence: HIGH_SOURCE_AND_BEHAVIORAL_TESTS
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-waterplant
+    role: ACTIVE_SPECIALIST
+    domain: WATER_PROCESS_MODELING
+    confidence: MEDIUM_HIGH_SOURCE_PRESENT
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-nanosphere
+    role: ACTIVE_SPECIALIST
+    domain: NANOFLUID_MATERIAL_MODELING
+    confidence: HIGH_SOURCE_AND_BEHAVIORAL_TESTS
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-colossus-community
+    role: ACTIVE_SPECIALIST
+    domain: COMMUNITY_ENVIRONMENTAL_GOVERNANCE
+    confidence: HIGH_SOURCE_DECLARED
+    disposition: CURRENT_SPECIALIST_REVISABLE
+  - repository: GlacierEQ/xai-legal-intelligence
+    role: ACTIVE_SPECIALIST
+    domain: XAI_LEGAL_REGULATORY_INTELLIGENCE
+    confidence: HIGH_FAMILY_SOURCE_DECLARED
+    disposition: DIRECT_STRATEGIC_HEAD_ROUTE
+  - repository: GlacierEQ/colossus-training-flux
+    role: ACTIVE_SPECIALIST
+    domain: TRAINING_CAPACITY_GANG_SCHEDULING
+    confidence: HIGH_NATIVE_PROOF_SURFACE
+    disposition: CURRENT_SPECIALIST_REVISABLE
+    source: GlacierEQ/colossus-training-flux:README.md@dfa0887f7b9c4c79cb43dd643aff290d388e029a
+  - repository: GlacierEQ/colossus-gateway
+    role: ACTIVE_INTEGRATION_SPECIALIST
+    domain: MCP_STDIO_TOOL_ROUTING
+    confidence: HIGH_BUILD_TEST_SURFACE
+    disposition: CURRENT_GATEWAY_SPECIALIST_REVISABLE
+    source: GlacierEQ/colossus-gateway:README.md@655c74f3eb190c445ba3a0f166541bdf73e5d5ef
+
+  - repository: GlacierEQ/xai-colossal-cooling
+    role: SPECIALIST_CHALLENGER_DONOR
+    domain: BOUNDED_COOLING_SCENARIO_MODEL
+    confidence: HIGH_TEST_BOUNDARY
+    disposition: PRESERVE_AS_COOLING_ALTERNATIVE_AND_DONOR
+    source: GlacierEQ/xai-colossal-cooling:README.md@e270946e0ab2ed17fe48661e4daac9fafe2d3d47
+  - repository: GlacierEQ/godmind-colossus-gateway
+    role: INTEGRATION_ROUTER_CHALLENGER_DONOR
+    domain: AGENT_ROUTING_CONNECTOR_PROBES
+    confidence: HIGH_SOURCE_IMPLEMENTED
+    disposition: PRESERVE_CROSS_FAMILY_ROUTING_MECHANISMS
+    source: GlacierEQ/godmind-colossus-gateway:README.md@3870a7f83853f8ceccadce2fafd535dbd7312a01
+  - repository: GlacierEQ/colossus-trinity
+    role: EXPERIMENTAL_TRINITY_BUNDLE_DONOR
+    domain: GATEKEEPER_GATEWAY_KEYMASTER
+    confidence: MEDIUM_SOURCE_TREE_NO_ROOT_CONTRACT
+    disposition: PRESERVE_AND_REQUIRE_COMPONENT_PROOF_BEFORE_PROMOTION
+  - repository: GlacierEQ/colossus-build-blueprint
+    role: ARCHITECTURE_INTEGRATION_DONOR
+    domain: CROSS_DISCIPLINE_BUILD_INTERFACES
+    confidence: MEDIUM_ARCHITECTURE_SOURCE
+    disposition: PRESERVE_INTERFACE_DESIGN_REVIEW_PROJECTION
+    source: GlacierEQ/colossus-build-blueprint:README.md@ba04e2fdd814ef54ac7fb7d7c5c90e8e9cfbc65f
+  - repository: GlacierEQ/colossus-realignment
+    role: DESIGN_GOVERNANCE_CHALLENGER
+    domain: INFRASTRUCTURE_REALIGNMENT_AND_RISK
+    confidence: HIGH_DESIGN_SOURCE
+    disposition: PRESERVE_AS_DESIGN_AND_GOVERNANCE_CHALLENGER
+    source: GlacierEQ/colossus-realignment:README.md@85c30bcdcc4cbe83cdc57e4005ad1b9771eeb70e
+  - repository: GlacierEQ/colossus2-realignment
+    role: DESIGN_GOVERNANCE_CHALLENGER
+    domain: NEXT_GENERATION_REALIGNMENT
+    confidence: MEDIUM_DESIGN_SOURCE
+    disposition: PRESERVE_AS_V2_CHALLENGER
+    source: GlacierEQ/colossus2-realignment:README.md@314c9c1725099d150bc959c31d32a7a259dd879c
+  - repository: GlacierEQ/Z-BACKUP-mastermind-colossus
+    role: BACKUP_RECOVERY_DONOR
+    domain: HISTORICAL_MASTERMIND_ORCHESTRATION
+    confidence: HIGH_LINEAGE_LOW_CURRENT_CLAIM_CONFIDENCE
+    disposition: PRESERVE_UNIQUE_ORCHESTRATION_LINEAGE_DO_NOT_ROUTE_AS_ACTIVE_RUNTIME
+    source: GlacierEQ/Z-BACKUP-mastermind-colossus:README.md@61f86dce00cff1dd47588da98733fe22803b05e5
+
+  - repository: GlacierEQ/xai-colossus-cooling-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: COOLING_REQUIREMENT_ENVELOPE
+    confidence: HIGH_BOUNDED_PRODUCT
+    disposition: PRESERVE_COMPLEMENTARY_SPECIALIST
+    source: README.md@269baeaf0bccb5769d39560c4164dde246d3f3e3
+  - repository: GlacierEQ/xai-colossus-cooling-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: COOLING_RESPONSE_POLICY
+    confidence: HIGH_BOUNDED_PRODUCT
+    disposition: PRESERVE_COMPLEMENTARY_SPECIALIST
+    source: README.md@09685acac3769f9d0faa9f5ff111d6b13f05b1e2
+  - repository: GlacierEQ/xai-colossus-energy-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: POWER_BUDGET_LOAD_ADMISSION
+    confidence: HIGH_BOUNDED_PRODUCT
+    disposition: PRESERVE_COMPLEMENTARY_SPECIALIST
+    source: README.md@06ad8d3e6a0e1fbc31aefbf16b617ad10414bfc9
+  - repository: GlacierEQ/xai-colossus-energy-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: MODELED_LOAD_SHED_POLICY
+    confidence: HIGH_BOUNDED_PRODUCT_REPAIRED
+    disposition: PRESERVE_COMPLEMENTARY_SPECIALIST_AND_VERIFY_REPAIRED_HEAD
+    source: README.md@67c3fd8b09dffe442dbcb8c695cb2219d21b7fa6
+  - repository: GlacierEQ/xai-colossus-security-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: ELECTROMAGNETIC_SHIELDING_MODEL
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_EXPERIMENTAL_SPECIALIST_CHALLENGER
+    source: README.md@d04bb68d47e37d594dfab1ac9fbd8946bf88c19e
+  - repository: GlacierEQ/xai-colossus-security-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: SCIF_INTERLOCK_RF_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_DONOR_DO_NOT_PROMOTE_OPERATIONAL_AUTHORITY
+    source: README.md@13ce57fa16ed1a777dd583d63c5bce9b873a81bc
+  - repository: GlacierEQ/xai-colossus-servers-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: TOPOLOGY_OPTICAL_PHYSICS
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_ANALYTICAL_DONOR
+    source: README.md@d494177e3cd7c52d879a0dd076a36a882a33b8b7
+  - repository: GlacierEQ/xai-colossus-servers-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: HEALTH_TELEMETRY_ROUTING_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RUNTIME_CHALLENGER_REQUIRE_PROOF
+    source: README.md@a4d212b6c4eae9cf3fb4e74195e99100bf48831b
+  - repository: GlacierEQ/xai-colossus-microcode-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: FIRMWARE_STRUCTURAL_CHECKS
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_ANALYTICAL_DONOR
+    source: README.md@67c24e1661e422f2d5c9ea15c7d8debb87b4c1ba
+  - repository: GlacierEQ/xai-colossus-microcode-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: HOTPATCH_RUNTIME_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RUNTIME_CHALLENGER_REQUIRE_PROOF
+    source: README.md@bfdfde7243867508ba992eb8b0744d9ce3f7f016
+  - repository: GlacierEQ/xai-colossus-nanosphere-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: COLLOIDAL_KINETICS_MODEL
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_ANALYTICAL_DONOR
+    source: README.md@b1d89425a8336aa730443f13aa56e272d73edc70
+  - repository: GlacierEQ/xai-colossus-nanosphere-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: STABILITY_LOOP_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RESPONSE_CHALLENGER_REQUIRE_PROOF
+    source: README.md@90ce143e8711b2e0042484d6f200eb85e3d8a06e
+  - repository: GlacierEQ/xai-colossus-community-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: ENVIRONMENTAL_DISTRICT_HEATING_MODEL
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_ANALYTICAL_DONOR
+    source: README.md@ef922b0e1970fe14ac1ddf80a6dd7b373a8742b4
+  - repository: GlacierEQ/xai-colossus-community-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: REPORTING_HEAT_DISTRIBUTION_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RESPONSE_CHALLENGER_REQUIRE_PROOF
+    source: README.md@4490078889fde5865acb3203a0ec1d13df068e7b
+  - repository: GlacierEQ/xai-colossus-waterplant-alpha
+    role: ALPHA_ANALYTICAL_STRAND
+    domain: FILTRATION_ZLD_PHYSICS
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_ANALYTICAL_DONOR
+    source: README.md@4cccfc88b05658ada70433cffa326d03b6f7d071
+  - repository: GlacierEQ/xai-colossus-waterplant-omega
+    role: OMEGA_RESPONSE_RUNTIME_STRAND
+    domain: DOSING_DISTILLATION_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RESPONSE_CHALLENGER_REQUIRE_PROOF
+    source: README.md@5569ba74f5d35f9d18a064e1bc06b3a17e53608e
+  - repository: GlacierEQ/xai-colossus-nexus-alpha
+    role: CROSS_DOMAIN_ANALYTICAL_CHALLENGER
+    domain: MULTI_SYSTEM_CORRELATION
+    confidence: MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_COMPOSITION_DONOR
+    source: README.md@a2c0318e639f7d0b4366c0306b12f89ca5e18d86
+  - repository: GlacierEQ/xai-colossus-nexus-omega
+    role: CROSS_DOMAIN_RUNTIME_CHALLENGER
+    domain: CENTRAL_ORCHESTRATION_EXPERIMENT
+    confidence: LOW_MEDIUM_THIN_SOURCE
+    disposition: PRESERVE_RUNTIME_DONOR_DO_NOT_DISPLACE_VERIFIED_HEADS
+    source: README.md@6311d785cabbd95fea222512c56333a40370e151
+
+inventory:
+  total_classified_repositories: 40
   direct_colossus_name_count: 37
-  direct_colossus_named:
-    - Pro-Colossus
-    - Z-BACKUP-mastermind-colossus
-    - colossus-build-blueprint
-    - colossus-gateway
-    - colossus-realignment
-    - colossus-training-flux
-    - colossus-trinity
-    - colossus2-realignment
-    - godmind-colossus-gateway
-    - xai-colossus-2
-    - xai-colossus-build
-    - xai-colossus-community
-    - xai-colossus-community-alpha
-    - xai-colossus-community-omega
-    - xai-colossus-cooling
-    - xai-colossus-cooling-alpha
-    - xai-colossus-cooling-omega
-    - xai-colossus-energy
-    - xai-colossus-energy-alpha
-    - xai-colossus-energy-omega
-    - xai-colossus-microcode
-    - xai-colossus-microcode-alpha
-    - xai-colossus-microcode-omega
-    - xai-colossus-nanosphere
-    - xai-colossus-nanosphere-alpha
-    - xai-colossus-nanosphere-omega
-    - xai-colossus-nexus-alpha
-    - xai-colossus-nexus-omega
-    - xai-colossus-security
-    - xai-colossus-security-alpha
-    - xai-colossus-security-omega
-    - xai-colossus-servers
-    - xai-colossus-servers-alpha
-    - xai-colossus-servers-omega
-    - xai-colossus-waterplant
-    - xai-colossus-waterplant-alpha
-    - xai-colossus-waterplant-omega
-  declared_family_adjacent:
-    - Pro-xAI
-    - xai-colossal-cooling
-    - xai-legal-intelligence
-  inventory_rule: >
-    Name discovery does not itself promote a repository into active specialist
-    membership. Preserve every observed repository, then classify role,
-    successor/donor/challenger status, and routing surface from source evidence.
+  family_adjacent_source_declared_count: 3
+  observed_at: "2026-09-09"
+  discovery_method: authenticated_github_repository_search_plus_source_contract_reconciliation
+  family_adjacent_source_declared:
+    - GlacierEQ/Pro-xAI
+    - GlacierEQ/xai-colossal-cooling
+    - GlacierEQ/xai-legal-intelligence
+
+known_active_repairs:
+  - repository: GlacierEQ/xai-colossus-energy-omega
+    issue: README_CONFLICT_MARKERS_AND_CONTRADICTORY_PUBLIC_CLAIMS
+    repair_commit: 67c3fd8b09dffe442dbcb8c695cb2219d21b7fa6
+    verification: GITHUB_ACTIONS_RUN_34397500216_PENDING_AT_CLASSIFICATION_WRITE
+  - repository: GlacierEQ/xai-colossus-energy
+    issue: FAMILY_VERIFIER_PINS_PREVIOUS_ALPHA_OMEGA_HEADS
+    action: REPIN_ONLY_AFTER_CURRENT_ALPHA_OMEGA_PROOF
 
 contracts:
   - AKOS-REPO-CONTRACT-001
   - AKOS-PROCODE-001
   - AKOS-AFR-001
 
-metadata:
-  confidence: high_for_head_relationship
-  review_status: reconciled_head_relationship_plus_live_repository_inventory
-  routing_and_capability_truth_are_separate: true
-  specialist_capability_inventory_complete: false
-
 next_actions:
-  - classify all 40 observed/declaratively adjacent repositories by active specialist, challenger, donor, backup, successor, or historical role
-  - inventory Pro-xAI child routing and invocation surfaces
-  - inventory Pro-Colossus infrastructure specialist surfaces
-  - bind receipt-level family composition without flattening child repositories
-  - identify challengers and donors from implementation evidence
+  - close Energy Omega exact-head proof and update parent Energy integration pin only if current strands pass
+  - install receipt-level Pro-Colossus multi-specialist composition proof
+  - verify Pro-xAI and Pro-Colossus routing contracts through repository-native tests
+  - bind the classified family into the APEX estate graph and semantic-loss checks
+  - continue capability extraction for thin-evidence Alpha/Omega strands before promotion
