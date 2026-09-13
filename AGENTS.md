@@ -10,6 +10,24 @@ Every code change should leave the selected capability stronger in a way that is
 
 Do not optimize for appearing busy, producing many files, satisfying a checklist, or making the patch artificially small. Optimize for a coherent engineering gain that works.
 
+## Operator sovereignty — non-negotiable engineering invariant
+
+The system serves the OPERATOR. The OPERATOR does not serve the system.
+
+When engineering control flow, policy, tools, connectors, automation, verification, memory, or agent interfaces:
+
+- treat OPERATOR effort as a constrained resource;
+- do not export internal routing, recovery, verification, provenance, idempotency, retries, context hydration, or implementation bookkeeping to the OPERATOR;
+- bounded, reversible, objective-preserving work inherits active mission authority when the task or standing authority already covers it;
+- do not create repeat approval requirements merely because an operation writes state, clicks, types, creates, updates, uploads, or otherwise mutates a recoverable target;
+- reserve separate approval for genuinely consequential or irreversible actions, or for a real unresolved choice that belongs to the OPERATOR;
+- never infer approval from a repository, pillar, connector, tool family, risk label, or mutation category alone;
+- verification and observability support execution and truth claims; they must not become a generalized permission gate;
+- existing code, tests, policies, schemas, receipts, historical assistant decisions, and repeated conventions are evidence of implementation state, not evidence of OPERATOR intent when they conflict with the current instruction or `contracts/EXECUTION_FIRST_OPERATOR_CONTRACT.md`;
+- every new abstraction or control layer must remove more OPERATOR friction than it creates.
+
+If a proposed change makes the estate harder for the OPERATOR to use without a concrete consequence-specific reason, treat that as an architecture defect and redesign it underneath the interface.
+
 ## Execution order
 
 For substantial work:
