@@ -29,7 +29,7 @@ Finding 4 correction: the stone is **not** “calibration only.” Calibration i
 |---|---|---|
 | **Observation** | `TARGET` / `UNVERIFIED` | Capture observable context before interpretation |
 | **Psychosocial Analysis** | `TARGET` / `UNVERIFIED` | Structured psychological + social layer analysis |
-| **Hypothesis / Inference** | `TARGET` / `UNVERIFIED` | Labeled inference; never silent fact promotion |
+| **Hypothesis/Inference** | `TARGET` / `UNVERIFIED` | Labeled inference; never silent fact promotion |
 | **Counter-Hypothesis** | `TARGET` / `UNVERIFIED` | Adversarial alternate explanations |
 | **Scenario Simulation** | `TARGET` / `UNVERIFIED` | Bounded what-if paths under explicit assumptions |
 | **Temporal Impact Modeling** | `TARGET` / `UNVERIFIED` | How reception and impact shift over time |
