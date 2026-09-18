@@ -1,15 +1,91 @@
 {
   "schema": "glaciereq.infinity-stone.v1",
-  "status": "VERIFIED",
+  "status": "PARENT_TARGET_WITH_VERIFIED_CHILD",
+  "AMBITION_FIRST": true,
+  "GENIUS": true,
   "identity": {
     "id": "stone-psysoc-x",
     "name": "PSYSOC-X",
-    "version": "0.1.0",
-    "domain": "psychosocial-reasoning-and-human-calibration"
+    "version": "0.2.0-TARGET",
+    "domain": "psychosocial-reasoning-and-human-calibration",
+    "parent_role": "psychosocial reasoning estate",
+    "child_surface": "calibration"
+  },
+  "ontology": {
+    "ORIGINAL_INTENT": "Full psychosocial reasoning stone — Observation through Perspective Simulation plus Calibration",
+    "DEVELOPMENT_TARGET": "Implement parent CORE_TRIO modules as typed, testable, dignity-bound engines",
+    "CURRENT_IMPLEMENTATION": "Calibration engine plus parent TARGET stubs and module map",
+    "CURRENT_VERIFIED_SURFACE": "Calibration calibrate() with repository-local TEST cases",
+    "PUBLIC_CLAIM_SURFACE": "No human-prediction or fleet PUBLIC_CLAIM without receipts"
+  },
+  "parent_tree": {
+    "label": "CORE_TRIO",
+    "finding": "Finding 4 — do not collapse parent into Calibration-only child",
+    "capabilities": [
+      {
+        "id": "observation",
+        "name": "Observation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Capture observable context before interpretation"
+      },
+      {
+        "id": "psychosocial_analysis",
+        "name": "Psychosocial Analysis",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Structured psychological and social layer analysis"
+      },
+      {
+        "id": "hypothesis_inference",
+        "name": "Hypothesis/Inference",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Labeled inference without silent fact promotion"
+      },
+      {
+        "id": "counter_hypothesis",
+        "name": "Counter-Hypothesis",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Adversarial alternate explanations"
+      },
+      {
+        "id": "scenario_simulation",
+        "name": "Scenario Simulation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Bounded what-if paths under explicit assumptions"
+      },
+      {
+        "id": "temporal_impact_modeling",
+        "name": "Temporal Impact Modeling",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "How reception and impact shift over time"
+      },
+      {
+        "id": "perspective_simulation",
+        "name": "Perspective Simulation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "owns": "Multi-viewpoint reception without identity theft"
+      },
+      {
+        "id": "calibration",
+        "name": "Calibration",
+        "status": "VERIFIED",
+        "runtime": "IMPLEMENTED",
+        "owns": "Deterministic presentation guidance from explicit audience context",
+        "evidence_level": "TEST",
+        "child_only": true
+      }
+    ]
   },
   "purpose": {
     "owns": [
-      "calibrating presentation from explicit audience and decision context",
+      "parent psychosocial reasoning tree (TARGET)",
+      "calibrating presentation from explicit audience and decision context (VERIFIED child)",
       "sequencing logic for attention, skepticism, emotional weight, and cognitive load",
       "contextual humor selection",
       "dignity-preserving interpretation boundaries"
@@ -19,16 +95,18 @@
       "hidden-trait inference",
       "fact determination",
       "evidence promotion",
-      "covert persuasion or vulnerability exploitation"
+      "covert persuasion or vulnerability exploitation",
+      "fake runtime for parent TARGET modules"
     ]
   },
   "activation": {
     "aliases": [
       "PSYSOC-X",
       "psysoc x",
-      "human calibration stone"
+      "human calibration stone",
+      "psychosocial reasoning stone"
     ],
-    "core_law": "Understand human reception without exploiting human vulnerability."
+    "core_law": "Understand human reception without exploiting human vulnerability. Ambition leads; typed truth supports; Calibration is the verified child — not the whole parent."
   },
   "capabilities": {
     "skills": [
@@ -39,14 +117,19 @@
       "emotional-weight-calibration",
       "logic-order-optimization",
       "memory-anchor-design",
-      "dignity-preservation"
+      "dignity-preservation",
+      "observation-before-interpretation",
+      "counter-hypothesis-discipline",
+      "scenario-and-perspective-simulation",
+      "temporal-impact-modeling"
     ],
     "protocols": [
       "observe-before-interpretation",
       "explicit-context-only",
       "evidence-before-persuasion",
       "progressive-disclosure",
-      "humor-with-consequence-awareness"
+      "humor-with-consequence-awareness",
+      "parent-target-never-collapsed-into-child"
     ]
   },
   "judgment": {
@@ -55,7 +138,8 @@
       "Use psychological insight to improve clarity and dignity, never to exploit vulnerability.",
       "Humor must earn its place through context, consequence, and audience fit.",
       "The sequence of truth may change; the truth itself may not.",
-      "Preserve reader agency and material uncertainty."
+      "Preserve reader agency and material uncertainty.",
+      "Never freeze parent aspiration to match Calibration floor."
     ],
     "priority_order": [
       "truth",
@@ -76,7 +160,10 @@
       "emotional weight",
       "evidence strength",
       "privacy state",
-      "desired action"
+      "desired action",
+      "observable facts (TARGET Observation)",
+      "time horizon (TARGET Temporal Impact)",
+      "viewpoint set (TARGET Perspective Simulation)"
     ],
     "outputs": [
       "human-resonance-profile",
@@ -87,7 +174,8 @@
       "skepticism-response",
       "memory-anchor",
       "dignity-controls",
-      "warnings"
+      "warnings",
+      "parent module map status (TARGET stubs)"
     ],
     "tools": [
       "none-required-for-deterministic-calibration"
@@ -100,7 +188,9 @@
       "using fear, shame, grief, dependency, or confusion as leverage",
       "converting probable motive into asserted fact",
       "using humor where privacy, trauma, or critical stakes require restraint",
-      "altering evidence status or factual provenance"
+      "altering evidence status or factual provenance",
+      "present-tense VERIFIED claims for parent TARGET modules without runtime proof",
+      "collapsing parent CORE_TRIO into Calibration-only identity"
     ],
     "human_control_required": [
       "high-stakes publication",
@@ -111,7 +201,8 @@
     "truth_requirements": [
       "Helix or repository-native evidence remains authoritative",
       "uncertainty must remain visible",
-      "presentation guidance cannot promote a claim"
+      "presentation guidance cannot promote a claim",
+      "parent TARGET docs are allowed; only Calibration may use present-tense VERIFIED runtime language"
     ]
   },
   "composition": {
@@ -136,6 +227,8 @@
   },
   "verification": {
     "evidence_level": "TEST",
+    "verified_child": "calibration",
+    "parent_runtime": "UNVERIFIED",
     "tested_revision": "5b960219635fcd95a9a98a2d7c1bfc5d19111c84",
     "python_matrix": [
       "3.11",
@@ -153,7 +246,7 @@
       "tests/test_psysoc_x.py",
       "stones/psysoc-x/tests/cases.json"
     ],
-    "status_rule": "VERIFIED only for the repository-local TEST scope recorded in the promotion receipt; new composition compatibility remains candidate until exact-head verification",
+    "status_rule": "VERIFIED only for Calibration child repository-local TEST scope; parent CORE_TRIO remains TARGET/UNVERIFIED until exact-head runtime proof",
     "receipt": "receipts/2026-08-02_psysoc-x_v0.1.0_promotion.json",
     "candidate_composition_extension": "resume-master-psysoc-x-web-design-pro"
   }

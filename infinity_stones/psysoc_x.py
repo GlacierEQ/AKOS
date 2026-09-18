@@ -1,16 +1,104 @@
-"""Deterministic human-calibration engine for the PSYSOC-X stone."""
+"""PSYSOC-X — parent psychosocial reasoning stone + VERIFIED Calibration child.
+
+Parent CORE_TRIO (TARGET / UNVERIFIED stubs — no fake runtime):
+  Observation, Psychosocial Analysis, Hypothesis/Inference, Counter-Hypothesis,
+  Scenario Simulation, Temporal Impact Modeling, Perspective Simulation.
+
+Child (VERIFIED at repository-local TEST):
+  calibrate() — deterministic human-calibration engine.
+"""
 
 from __future__ import annotations
 
+from typing import Any
+
 from .models import AudienceContext, CalibrationProfile
+
+# Parent module map — doctrine + stubs only. Status TARGET/UNVERIFIED.
+# Do not invent runtime behavior here; genius builds these next.
+PARENT_MODULE_MAP: dict[str, dict[str, Any]] = {
+    "observation": {
+        "name": "Observation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Capture observable context before interpretation",
+    },
+    "psychosocial_analysis": {
+        "name": "Psychosocial Analysis",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Structured psychological and social layer analysis",
+    },
+    "hypothesis_inference": {
+        "name": "Hypothesis/Inference",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Labeled inference without silent fact promotion",
+    },
+    "counter_hypothesis": {
+        "name": "Counter-Hypothesis",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Adversarial alternate explanations",
+    },
+    "scenario_simulation": {
+        "name": "Scenario Simulation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Bounded what-if paths under explicit assumptions",
+    },
+    "temporal_impact_modeling": {
+        "name": "Temporal Impact Modeling",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "How reception and impact shift over time",
+    },
+    "perspective_simulation": {
+        "name": "Perspective Simulation",
+        "status": "TARGET",
+        "runtime": "UNVERIFIED",
+        "entry": None,
+        "owns": "Multi-viewpoint reception without identity theft",
+    },
+    "calibration": {
+        "name": "Calibration",
+        "status": "VERIFIED",
+        "runtime": "IMPLEMENTED",
+        "entry": "calibrate",
+        "owns": "Deterministic presentation guidance from explicit audience context",
+        "child_surface": True,
+    },
+}
+
+REQUIRED_PARENT_CAPABILITIES: tuple[str, ...] = (
+    "Observation",
+    "Psychosocial Analysis",
+    "Hypothesis/Inference",
+    "Counter-Hypothesis",
+    "Scenario Simulation",
+    "Temporal Impact Modeling",
+    "Perspective Simulation",
+    "Calibration",
+)
+
+
+def parent_module_map() -> dict[str, dict[str, Any]]:
+    """Return the parent CORE_TRIO module map (TARGET stubs + VERIFIED Calibration)."""
+    return {key: dict(value) for key, value in PARENT_MODULE_MAP.items()}
 
 
 def calibrate(context: AudienceContext) -> CalibrationProfile:
     """Translate explicit audience context into bounded presentation guidance.
 
-    This function does not infer diagnoses, vulnerabilities, protected traits, or
-    hidden psychological attributes. It calibrates presentation only from the
-    caller-supplied decision context.
+    VERIFIED child surface. This function does not infer diagnoses, vulnerabilities,
+    protected traits, or hidden psychological attributes. It calibrates presentation
+    only from the caller-supplied decision context.
     """
 
     high_stakes = context.stakes in {"high", "critical"}
