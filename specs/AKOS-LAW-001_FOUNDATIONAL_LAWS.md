@@ -354,6 +354,28 @@ MUTATION
 
 Similar names do not imply duplication. Overlap does not imply subordination. Runtime fitness does not imply project worth. Tool access does not imply authority.
 
+## LAW-021 — Dependency Ownership / No Responsibility Inversion
+
+A missing dependency must be assigned to its actual owner before it can block execution.
+
+AKOS classifies unresolved dependencies as:
+
+- `WORKER_EXECUTABLE` — available tools/runtime can perform the action;
+- `RECOVERABLE_STATE` — durable state already contains the needed information;
+- `PROVIDER_OR_CUSTODIAN_CONTROLLED` — an external institution, service, database, repository, records custodian, agency, court, employer, carrier, vendor, or other controller owns the information/action;
+- `OPERATOR_ONLY` — only the Operator can legitimately perform or decide it;
+- `HARD_EXTERNAL` — no authorized route can presently change it.
+
+`OPERATOR_ONLY` is narrow. It includes genuinely unresolved strategic direction, personal signature/attestation/consent, MFA or inaccessible secrets, inherently physical acts, or unrecoverable firsthand facts strictly required for the exact transition.
+
+It does **not** include missing institutional records, internal identifiers, backend metadata, provider routing state, audit logs, third-party responses, repository state, machine-performable work, or facts the system could recover from existing sources.
+
+A dependency blocks only the edge that depends on it. Independent mission fronts continue.
+
+The worker bears the burden of proving `OPERATOR_ONLY`. Convenience, uncertainty, incomplete retrieval, provider opacity, or a failed first route do not transfer responsibility to the Operator.
+
+For evidence work, missing corroboration limits truth-state promotion; it does not erase firsthand evidence or prohibit parallel acquisition, analysis, drafting, recovery, or execution.
+
 ## Machine Summary
 
 ```json
