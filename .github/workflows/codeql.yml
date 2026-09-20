@@ -9,7 +9,7 @@ on:
 jobs:
   analyze:
     name: Analyze
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, glaciereq-box]
     permissions:
       security-events: write
       actions: read
