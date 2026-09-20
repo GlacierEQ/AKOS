@@ -25,3 +25,7 @@ jobs:
           languages: ${{ matrix.language }}
       - uses: github/codeql-action/autobuild@v3
       - uses: github/codeql-action/analyze@v3
+        with:
+          # Private repos without Advanced Security cannot upload to the Security tab.
+          # Keep analysis in CI; pair with security-scan.yml for secret/SAST gates.
+          upload: never
