@@ -4,42 +4,75 @@
   "default_mode": "read_only",
   "connectors": {
     "github": {
-      "authority": "engineering_canon",
       "write_policy": "branch_or_explicit_commit",
-      "stores": ["schemas", "migrations", "adapters", "prompts", "tests", "adrs", "automation"],
-      "receipt_required": true
+      "stores": [
+        "schemas",
+        "migrations",
+        "adapters",
+        "prompts",
+        "tests",
+        "adrs",
+        "automation"
+      ],
+      "receipt_required": true,
+      "role": "engineering_source"
     },
     "supabase": {
-      "authority": "operational_truth",
       "write_policy": "migration_only",
-      "stores": ["apex_logic_objects", "relationships", "crosswalks", "sync_receipts", "verification_events"],
+      "stores": [
+        "apex_logic_objects",
+        "relationships",
+        "crosswalks",
+        "sync_receipts",
+        "verification_events"
+      ],
       "project_status": "unprovisioned",
-      "receipt_required": true
+      "receipt_required": true,
+      "role": "operational_data_store"
     },
     "notion": {
-      "authority": "human_projection",
       "write_policy": "projection_only",
-      "stores": ["dashboards", "review_views", "decision_logs", "connector_health"],
-      "forbidden": ["authoritative_evidence_bytes", "untracked_truth_copy"],
-      "receipt_required": true
+      "stores": [
+        "dashboards",
+        "review_views",
+        "decision_logs",
+        "connector_health"
+      ],
+      "forbidden": [
+        "authoritative_evidence_bytes",
+        "untracked_truth_copy"
+      ],
+      "receipt_required": true,
+      "role": "review_projection_surface"
     },
     "clickup": {
-      "authority": "execution_state",
       "write_policy": "task_and_comment_projection",
-      "stores": ["tasks", "approvals", "blockers", "delivery_status"],
-      "receipt_required": true
+      "stores": [
+        "tasks",
+        "approvals",
+        "blockers",
+        "delivery_status"
+      ],
+      "receipt_required": true,
+      "role": "execution_state_projection"
     },
     "google_drive": {
-      "authority": "evidence_storage",
       "write_policy": "no_mutation_without_approval",
-      "stores": ["originals", "approved_derivatives"],
-      "receipt_required": true
+      "stores": [
+        "originals",
+        "approved_derivatives"
+      ],
+      "receipt_required": true,
+      "role": "evidence_storage"
     },
     "dropbox": {
-      "authority": "evidence_storage",
       "write_policy": "no_mutation_without_approval",
-      "stores": ["originals", "approved_derivatives"],
-      "receipt_required": true
+      "stores": [
+        "originals",
+        "approved_derivatives"
+      ],
+      "receipt_required": true,
+      "role": "evidence_storage"
     }
   },
   "global_invariants": {
@@ -48,6 +81,11 @@
     "sha256_required_for_evidence": true,
     "human_gate_for_destructive_actions": true,
     "conflicts_preserved": true,
-    "projections_are_nonapex_logic": true
-  }
+    "projections_are_nonapex_logic": true,
+    "connector_roles_create_project_authority": false,
+    "project_direction_follows_operator": true
+  },
+  "project_direction_authority": "OPERATOR",
+  "machine_project_direction_authority": false,
+  "connector_authority_semantics": "technical_data_responsibility_only"
 }
