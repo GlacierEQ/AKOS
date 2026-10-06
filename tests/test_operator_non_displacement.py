@@ -237,3 +237,21 @@ def test_active_machine_surfaces_cannot_reintroduce_retired_authority_semantics(
     assert historical["historical_snapshot"] is True
     assert historical["current_state_source_of_truth"] is False
     assert historical["superseded_by"] == "audits/akos_mutiny_judgments.d/C09_machine_runtime_remediation_20261006.json"
+
+
+def test_casebrain_connector_registry_uses_typed_roles_not_project_authority() -> None:
+    registry = json.loads(read("config/casebrain-connectors.json"))
+    assert registry["project_direction_authority"] == "OPERATOR"
+    assert registry["connector_authority_semantics"] == "technical_data_responsibility_only"
+    assert registry["connectors"]["github"]["role"] == "engineering_source"
+    assert registry["connectors"]["supabase"]["role"] == "operational_data_store"
+    assert "authority" not in registry["connectors"]["github"]
+    assert "authority" not in registry["connectors"]["supabase"]
+    assert registry["global_invariants"]["connector_roles_create_project_authority"] is False
+
+
+def test_historical_casebrain_target_selection_cannot_be_read_as_current_authority() -> None:
+    ledger = read("ledger/2026-07-15_CASEBRAIN_VERIFIED_TARGET_SELECTION.md")
+    assert "Historical selection record" in ledger
+    assert "does not establish current project-direction authority" in ledger
+    assert "Current machine-readable connector roles are defined by" in ledger
