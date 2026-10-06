@@ -105,6 +105,47 @@
         "evidence mutation protections",
         "read-only discovery surfaces"
       ]
+    },
+    "config/casebrain-connectors.json": {
+      "original_blob": "d44b74d629df060f22aca52facf08c59461c2b90",
+      "repaired_blob": "e42b8042e204890049eb8da0e348baa4a5477ecf",
+      "removed_harms": [
+        "engineering_canon connector authority",
+        "operational_truth connector authority",
+        "untyped authority keys on connector roles"
+      ],
+      "preserved": [
+        "connector store responsibilities",
+        "write policies",
+        "receipt requirements",
+        "destructive-action protections"
+      ]
+    },
+    "ledger/2026-07-15_CASEBRAIN_VERIFIED_TARGET_SELECTION.md": {
+      "original_blob": "8f2acff6c1e79635607eb3681fbf21f84987a0dc",
+      "repaired_blob": "23512353d2a1aa5dcde22644e97deef9dfa8c83e",
+      "removed_harms": [
+        "historical selection wording readable as current authority"
+      ],
+      "preserved": [
+        "original July 15 observation",
+        "project IDs",
+        "security findings",
+        "evidence-root provenance"
+      ]
+    },
+    "tools/audit_akos_mutiny.py": {
+      "original_blob": "67db1f67679a9856e30e776374680567bd6957f7",
+      "repaired_blob": "c1e74aed9b0e1e376aebadd62a832d6dc721a1f8",
+      "removed_harms": [
+        "superseded historical judgments automatically controlling current audit status"
+      ],
+      "preserved": [
+        "historical shard discovery",
+        "duplicate-current-judgment rejection",
+        "exhaustive tracked-file inventory",
+        "lexical triage"
+      ]
     }
   },
   "regression_test": "tests/test_operator_non_displacement.py::test_active_machine_surfaces_cannot_reintroduce_retired_authority_semantics",
@@ -113,5 +154,168 @@
     "CI green on exact branch head",
     "diff review confirms no capability deletion",
     "merge/readback before status may become REPAIRED_CURRENT_MAIN"
-  ]
+  ],
+  "historical_snapshot": false,
+  "current_state_source_of_truth": true,
+  "judgments": {
+    "machine/excellence-state.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "ec33e34604de6d280bf7db103df2e0afbe265a3e",
+      "original_mutiny_classes": [
+        "STALE_MACHINE_AUTHORITY_STATE",
+        "PROMOTION_STATE_IMPORT"
+      ],
+      "evidence": [
+        "retired authority/position gates moved out of active gates",
+        "project direction explicitly OPERATOR",
+        "machine gate cannot create permission"
+      ],
+      "action": "Preserve repaired semantics; provider CI still requires a runnable execution surface."
+    },
+    "manifests/runtime/AKOS_CAPABILITY_PLANES.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "8c7aefe71197958754e51befd3de1a809119fd1f",
+      "original_mutiny_classes": [
+        "SOURCE_MUTATION_WITHOUT_OPERATOR_DELEGATION_BOUNDARY"
+      ],
+      "evidence": [
+        "source mutation now requires Operator-delegated scope",
+        "plane authority typed as data provenance/runtime responsibility"
+      ],
+      "action": "Preserve."
+    },
+    "manifests/runtime/AKOS_ECHO_PAIRED_SYSTEM.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "db73c1abc138cb57fcb7d4a2b060d669f5780125",
+      "original_mutiny_classes": [
+        "AKOS_AS_CROSS_REPOSITORY_AUTHORITY",
+        "SELF_EVOLUTION_SUBORDINATION"
+      ],
+      "evidence": [
+        "AKOS and ECHO explicitly peers",
+        "self-evolution binds Operator-delegated scope",
+        "pillar role is architecture/execution/evidence support"
+      ],
+      "action": "Preserve peer semantics."
+    },
+    "manifests/runtime/AKOS_MASTER_STRAND.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "3017d3fb4f4c565c645f94e06a7d120adc912732",
+      "original_mutiny_classes": [
+        "AUTOMATIC_BRANCH_DISPOSITION",
+        "ORGANIZATION_WIDE_EXTINCTION_CAMPAIGN",
+        "MACHINE_TRANSPLANT_DISCARD"
+      ],
+      "evidence": [
+        "automatic ref alignment/deletion removed",
+        "provider deletion explicitly outside manifest authority",
+        "coexist/compose and lineage preservation retained"
+      ],
+      "action": "Preserve strengthened non-destructive branch model."
+    },
+    "manifests/runtime/AKOS_PROJECTION_CONTAMINATION_RECOVERY.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "6474057c0b0742a1f70d68990d3868f68ec28467",
+      "original_mutiny_classes": [
+        "ARCHITECTURE_REPLACEMENT_SCOPE_LEAK",
+        "SELECTION_TO_MUTATION_LEAK",
+        "CROSS_REPOSITORY_ACTIVE_AUDIT_DISPOSITION"
+      ],
+      "evidence": [
+        "replacement/composition now bounded to Operator-delegated scope",
+        "selection evidence cannot create project authority",
+        "challenger and donor mechanics retained"
+      ],
+      "action": "Preserve."
+    },
+    "manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "2af06432b703ca5fbe54e5f64db2f64d73e4f9e3",
+      "original_mutiny_classes": [
+        "LOCKED_EXECUTION_TOPOLOGY",
+        "AMBIGUOUS_AUTHORITATIVE_FOR"
+      ],
+      "evidence": [
+        "topology explicitly cannot create project authority",
+        "authoritative_for typed as routing/current technical responsibility",
+        "locked route project veto false"
+      ],
+      "action": "Preserve."
+    },
+    "manifests/runtime/CASEBRAIN_CONNECTOR_ORCHESTRATION.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 2,
+      "mutiny_classes": [],
+      "source_blob": "e990a3f931bfe62fd663f33169ab66e0f89b785d",
+      "original_mutiny_classes": [
+        "CONTROLLER_AND_CANON_RESIDUE",
+        "PREVIOUS_DESIGNATION_AS_PRIMARY_TRUTH"
+      ],
+      "evidence": [
+        "AKOS controller reduced to technical orchestration support",
+        "GitHub role engineering_source",
+        "Supabase role operational_data_store and selection revisable"
+      ],
+      "action": "Preserve."
+    },
+    "config/casebrain-connectors.json": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "e42b8042e204890049eb8da0e348baa4a5477ecf",
+      "original_mutiny_classes": [
+        "UNTYPED_CONNECTOR_AUTHORITY",
+        "ENGINEERING_CANON",
+        "OPERATIONAL_TRUTH"
+      ],
+      "evidence": [
+        "connector authority keys removed",
+        "roles typed as technical data responsibility",
+        "connector roles cannot create project authority"
+      ],
+      "action": "Preserve."
+    },
+    "ledger/2026-07-15_CASEBRAIN_VERIFIED_TARGET_SELECTION.md": {
+      "status": "HISTORICAL_PROVENANCE_BOUND",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "23512353d2a1aa5dcde22644e97deef9dfa8c83e",
+      "original_mutiny_classes": [
+        "HISTORICAL_SELECTION_LANGUAGE_RETRIEVAL_RISK"
+      ],
+      "evidence": [
+        "historical wording preserved",
+        "header explicitly denies current authority/primacy",
+        "current machine-readable roles linked"
+      ],
+      "action": "Preserve as provenance."
+    },
+    "tools/audit_akos_mutiny.py": {
+      "status": "REMEDIATED_CURRENT_TREE_PENDING_PROVIDER_CI",
+      "risk_score": 1,
+      "mutiny_classes": [],
+      "source_blob": "c1e74aed9b0e1e376aebadd62a832d6dc721a1f8",
+      "original_mutiny_classes": [
+        "HISTORICAL_JUDGMENT_RESURRECTION"
+      ],
+      "evidence": [
+        "historical superseded shards remain source provenance",
+        "historical current_state_source_of_truth=false rows are excluded from current judgments",
+        "duplicate current judgments remain rejected"
+      ],
+      "action": "Preserve and keep regression tests."
+    }
+  }
 }
