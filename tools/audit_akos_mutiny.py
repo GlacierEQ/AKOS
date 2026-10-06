@@ -132,14 +132,24 @@ def load_judgments() -> tuple[dict[str, dict[str, Any]], list[str]]:
     merged: dict[str, dict[str, Any]] = {}
     sources: list[str] = []
     for path in paths:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        is_historical = (
+            isinstance(payload, dict)
+            and payload.get("historical_snapshot") is True
+            and payload.get("current_state_source_of_truth") is False
+        )
         rows = _load_judgment_file(path)
+        sources.append(str(path))
+        if is_historical:
+            # Preserve the shard as audit provenance, but never let a superseded
+            # snapshot re-convict repaired current files.
+            continue
         for repo_path, judgment in rows.items():
             if repo_path in merged:
                 raise ValueError(
                     f"duplicate semantic judgment for {repo_path!r}; first source already loaded, duplicate in {path}"
                 )
             merged[repo_path] = {**judgment, "judgment_source": str(path)}
-        sources.append(str(path))
     return merged, sources
 
 
