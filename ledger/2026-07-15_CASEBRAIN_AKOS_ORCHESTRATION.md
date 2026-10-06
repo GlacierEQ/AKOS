@@ -1,5 +1,7 @@
 # CASEBRAIN AKOS Orchestration Audit — 2026-07-15
 
+> **Historical record.** This audit preserves the July 15 orchestration language and observations. It does not establish current project-direction authority, sole-governor status, source primacy, or a permanent connector hierarchy. Current CASEBRAIN connector roles are typed technical responsibilities under Operator direction.
+
 ## Decision
 
 AKOS is the sole orchestration and governance control plane for CASEBRAIN connector operations.
