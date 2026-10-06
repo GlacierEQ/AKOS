@@ -8,7 +8,11 @@
     "repository": "GlacierEQ/AKOS",
     "branch": "main",
     "mode": "governed_federation",
-    "case_scope": ["1FDV-23-0001009"]
+    "case_scope": [
+      "1FDV-23-0001009"
+    ],
+    "role": "technical_orchestration_support",
+    "controller_creates_project_authority": false
   },
   "canon": {
     "federation_contract": "architecture/federation-contract.md",
@@ -20,17 +24,26 @@
   },
   "connectors": {
     "github": {
-      "role": "engineering_canon",
+      "role": "engineering_source",
       "state": "connected",
       "write_policy": "branch_or_reviewed_direct_commit",
-      "required_receipts": ["commit_sha", "path", "timestamp"]
+      "required_receipts": [
+        "commit_sha",
+        "path",
+        "timestamp"
+      ]
     },
     "notion": {
       "role": "reviewed_projection",
       "state": "connected",
       "apex_logic_page_id": "39eb1e4f-3223-8155-97c2-d0ec6963ce10",
       "write_policy": "projection_only",
-      "required_fields": ["cbr_id", "github_ref", "verification_state", "last_sync_at"]
+      "required_fields": [
+        "cbr_id",
+        "github_ref",
+        "verification_state",
+        "last_sync_at"
+      ]
     },
     "clickup": {
       "role": "execution_control",
@@ -40,7 +53,7 @@
       "blocker": "comment action is advertised but unresolved at runtime; use GitHub issue and Notion receipt until repaired"
     },
     "supabase": {
-      "role": "operational_truth_spine",
+      "role": "operational_data_store",
       "state": "target_selected_security_gate_open",
       "organization_id": "vercel_icfg_eWX1sAAKEYqrLzXO3GjFkyY3",
       "primary_project": {
@@ -48,7 +61,7 @@
         "project_id": "dyhprklicgewmrimecey",
         "region": "us-east-1",
         "status": "ACTIVE_HEALTHY",
-        "selection_basis": "previously designated primary operational truth; already contains connector registry, memory cards, events, cursors, dedupe, case/document/entity structures, and RLS-enabled control tables",
+        "selection_basis": "currently selected operational data store because it contains the connector registry, memory cards, events, cursors, dedupe, case/document/entity structures, and RLS-enabled control tables; selection is revisable and does not create project-direction authority",
         "deployment_state": "selected_not_migrated",
         "security_gate": {
           "state": "repair_required_before_casebrain_migration",
@@ -66,7 +79,7 @@
         "region": "us-east-1",
         "status": "ACTIVE_HEALTHY",
         "mode": "read_only_legacy_live_source",
-        "selection_basis": "contains live legal, evidence, connector, Everything MCP, and CASEBRAIN-adjacent records but is not safe for new apex_logic writes",
+        "selection_basis": "contains live legal, evidence, connector, Everything MCP, and CASEBRAIN-adjacent records; preserved as a read-only legacy source until independently repaired for any new writes",
         "security_gate": {
           "state": "quarantined_for_new_casebrain_writes",
           "findings": [
@@ -79,7 +92,13 @@
         }
       },
       "write_policy": "migration_only_after_security_repair_PR_review_and_explicit_apply_approval",
-      "required_controls": ["case_scoped_rls", "service_role_isolation", "security_advisors", "append_only_receipts", "no_raw_secrets_in_casebrain_tables"]
+      "required_controls": [
+        "case_scoped_rls",
+        "service_role_isolation",
+        "security_advisors",
+        "append_only_receipts",
+        "no_raw_secrets_in_casebrain_tables"
+      ]
     },
     "google_drive": {
       "role": "evidence_surface",
@@ -88,19 +107,33 @@
         "name": "LEGAL-CASE-1FDV",
         "folder_id": "1UBkpPVSp9U9bTSSrepMK-1kz_0CeRUeH",
         "url": "https://drive.google.com/drive/folders/1UBkpPVSp9U9bTSSrepMK-1kz_0CeRUeH",
-        "verified_children": ["Active", "Archive", "Evidence", "Motions", "0_CASE_MASTER"]
+        "verified_children": [
+          "Active",
+          "Archive",
+          "Evidence",
+          "Motions",
+          "0_CASE_MASTER"
+        ]
       },
       "evidence_root": {
         "name": "EVIDENCE-AND-FORENSICS",
         "folder_id": "1Wp4PJOyUtl341BeN4Tu9i8_XK_eaqAVD",
         "url": "https://drive.google.com/drive/folders/1Wp4PJOyUtl341BeN4Tu9i8_XK_eaqAVD",
-        "verified_children": ["FORENSIC-ORGANIZER-BRIDGE", "Evidence Proofs Master", "FORENSIC_ARCHIVE_2026", "Forensic_Albums"]
+        "verified_children": [
+          "FORENSIC-ORGANIZER-BRIDGE",
+          "Evidence Proofs Master",
+          "FORENSIC_ARCHIVE_2026",
+          "Forensic_Albums"
+        ]
       },
       "specialized_audio_root": {
         "name": "PILLAR 3: EVIDENCE VAULT",
         "folder_id": "1Ovk8RrhMBeQObcMxRN6b0YiMx3XhKm5U",
         "url": "https://drive.google.com/drive/folders/1Ovk8RrhMBeQObcMxRN6b0YiMx3XhKm5U",
-        "verified_children": ["PISTON 1: RECORDING LIBRARY", "PISTON 2: TRANSCRIPTION PIPELINE"]
+        "verified_children": [
+          "PISTON 1: RECORDING LIBRARY",
+          "PISTON 2: TRANSCRIPTION PIPELINE"
+        ]
       },
       "write_policy": "read_only_discovery_and_hash_preview_until_per-object_apply_approval"
     },
@@ -117,7 +150,14 @@
         "path": "ns:14072171347//CASE_1FDV-23-0001009",
         "path_display": "/Kahala Home Inspectors/CASE_1FDV-23-0001009",
         "file_id": "id:M3qKixNrNsgAAAAAAATRRg",
-        "verified_children": ["00_FILING", "01_MOTIONS", "02_EVIDENCE", "03_FORENSIC", "04_LEGAL", "05_DEFENDANTS"]
+        "verified_children": [
+          "00_FILING",
+          "01_MOTIONS",
+          "02_EVIDENCE",
+          "03_FORENSIC",
+          "04_LEGAL",
+          "05_DEFENDANTS"
+        ]
       },
       "intake_root": {
         "name": "FileBoss_Inbox",
@@ -137,7 +177,7 @@
     "validate_schema",
     "link_relationships",
     "emit_preview",
-    "human_approve",
+    "bind_operator_scope_for_consequential_apply",
     "apply_idempotently",
     "emit_append_only_receipt",
     "reconcile_projection"
@@ -153,7 +193,8 @@
     "external_communication": false,
     "fact_promotion_without_source": false,
     "destructive_action_without_confirmation": false,
-    "conflict_flattening": false
+    "conflict_flattening": false,
+    "safety_gates_create_project_authority": false
   },
   "next_actions": [
     {
@@ -165,12 +206,19 @@
       "id": "AKOS-NEXT-002",
       "action": "run_read_only_root_manifest_and_hash_preview",
       "state": "ready",
-      "scope": ["google_drive.case_root", "google_drive.evidence_root", "dropbox.case_root", "dropbox.intake_root"]
+      "scope": [
+        "google_drive.case_root",
+        "google_drive.evidence_root",
+        "dropbox.case_root",
+        "dropbox.intake_root"
+      ]
     },
     {
       "id": "AKOS-NEXT-003",
       "action": "run_first_read_only_case_slice",
       "state": "ready_after_root_manifest_receipt"
     }
-  ]
+  ],
+  "project_direction_authority": "OPERATOR",
+  "machine_project_direction_authority": false
 }
