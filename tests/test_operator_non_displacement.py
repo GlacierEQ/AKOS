@@ -255,3 +255,27 @@ def test_historical_casebrain_target_selection_cannot_be_read_as_current_authori
     assert "Historical selection record" in ledger
     assert "does not establish current project-direction authority" in ledger
     assert "Current machine-readable connector roles are defined by" in ledger
+
+
+def test_master_strand_spec_preserves_parallel_value_and_never_authorizes_ref_deletion() -> None:
+    spec = read("specs/AKOS-GIT-001_MASTER_STRAND.md")
+    lowered = spec.casefold()
+    assert "project-direction authority:** `operator`" in lowered
+    assert "coexist" in lowered
+    assert "compose" in lowered
+    assert "no fifth state exists" not in lowered
+    assert "controlled branch extinction sequence" not in lowered
+    assert "delete old ref" not in lowered
+    assert "provider ref deletion is a separate exact-target operation" in lowered
+    assert "does not require organization-wide branch extinction" in lowered
+
+
+def test_historical_ledgers_are_bound_as_provenance_not_current_authority() -> None:
+    for path in (
+        "ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md",
+        "ledger/2026-07-15_CASEBRAIN_AKOS_ORCHESTRATION.md",
+        "ledger/2026-07-30_ECHO_ONE_PASS_BIRTH_RECEIPT.md",
+    ):
+        text = read(path)
+        assert "Historical record" in text
+        assert "does not establish current project-direction authority" in text
