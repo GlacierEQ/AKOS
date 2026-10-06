@@ -1,5 +1,7 @@
 # CASEBRAIN Verified Target Selection — 2026-07-15
 
+> **Historical selection record.** This file preserves the July 15 observation and wording for provenance. It does not establish current project-direction authority, permanent source primacy, or a non-revisable data-store hierarchy. Current machine-readable connector roles are defined by `config/casebrain-connectors.json` and `manifests/runtime/CASEBRAIN_CONNECTOR_ORCHESTRATION.json` under Operator direction and current provider evidence.
+
 Mode: read-only inspection; no evidence mutation; no Supabase migration applied.
 
 ## Supabase
