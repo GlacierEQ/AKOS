@@ -92,7 +92,7 @@ jobs:
         run: |
           python tools/extract_apex_frontier_work.py \
             --graph artifacts/apex-capability-estate-graph.json \
-            --objective objectives/four-domain-research-composition.v1.json \
+            --objective-plan artifacts/four-domain-research-composition.plan.json \
             --output artifacts/apex-frontier-work.json
 
       - name: Verify graph family and objective invariants and emit run receipt

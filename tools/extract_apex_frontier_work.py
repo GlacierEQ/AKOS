@@ -128,7 +128,7 @@ def extract_work(
                     "execution_authorized": False,
                     "next_action": prefix_action + (
                         "advance this objective-bound capability by verified capability gain, dependency unlock and preservation of strengths; compare existing mechanisms, bind evidence, and continue authorized objective-bound work"
-                        if scoped else "inspect candidate proof and preserve lineage; do not treat an estate target as an Operator outcome"
+                        if scoped else "inspect candidate proof and preserve lineage; do not treat an estate target as a bound mission"
                     ),
                 }
             )
