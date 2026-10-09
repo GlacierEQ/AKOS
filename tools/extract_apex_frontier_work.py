@@ -81,7 +81,7 @@ def extract_work(graph: dict[str, Any], objective: dict[str, Any]) -> dict[str, 
                     "selected_route_exists": bool(selections),
                     "challenger_exists": bool(challengers),
                     "objective_id": objective_id,
-                    "next_action": "advance this objective-bound capability by verified gain, dependency unlock, and preservation of strengths; compare existing mechanisms, bind provenance, and continue through authorized objective-bound work, never unscoped estate targets",
+                    "next_action": "advance this objective-bound capability by verified capability gain, dependency unlock, and preservation of strengths; compare existing mechanisms, bind provenance, and continue through authorized objective-bound work, never unscoped estate targets",
                 }
             )
 
