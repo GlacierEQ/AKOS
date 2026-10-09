@@ -56,7 +56,9 @@ def extract_work(
     else:
         requests = None  # Explicit discovery only, never implicit mission authority.
 
-    if requests is not None:
+    if objective is not None or objective_plan is not None:
+        if requests is None:
+            raise ValueError("objective must specify required_capabilities")
         if not isinstance(objective_id, str) or not objective_id.strip():
             raise ValueError("nonempty objective_id is required")
         if not isinstance(requests, list) or not requests:
