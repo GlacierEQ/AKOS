@@ -15,10 +15,36 @@ def _stable(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
-def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
+def extract_work(graph: dict[str, Any], objective: dict[str, Any]) -> dict[str, Any]:
+    """Emit only work explicitly bound to the requested Operator objective."""
+    if not isinstance(objective, dict) or objective.get("schema") != "glaciereq.apex-objective.v1":
+        raise ValueError("valid bound Operator objective is required")
+    objective_id = objective.get("objective_id")
+    requests = objective.get("required_capabilities")
+    if not isinstance(objective_id, str) or not objective_id.strip():
+        raise ValueError("nonempty objective_id is required")
+    if not isinstance(requests, list) or not requests:
+        raise ValueError("objective must specify required_capabilities")
+    requested: set[str] = set()
+    required: set[str] = set()
+    for request in requests:
+        if not isinstance(request, dict) or not isinstance(request.get("capability"), str):
+            raise ValueError("invalid requested capability")
+        capability = request["capability"].strip()
+        if not capability:
+            raise ValueError("empty requested capability")
+        requested.add(capability)
+        if request.get("required", True):
+            required.add(capability)
     items: list[dict[str, Any]] = []
     capabilities = graph.get("capabilities", {})
+    if not isinstance(capabilities, dict):
+        raise ValueError("capability graph must contain a capabilities object")
     for capability, node in sorted(capabilities.items()):
+        if capability not in requested:
+            continue
+        if not isinstance(node, dict):
+            raise ValueError(f"invalid capability entry: {capability}")
         selections = node.get("selections", [])
         challengers = node.get("challengers", [])
         targets = node.get("targets", [])
@@ -34,7 +60,8 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
                     "source_refs": challenger.get("source_refs", []),
                     "proof_required": challenger.get("promotion_requires", []),
                     "selected_route_exists": bool(selections),
-                    "next_action": "implement or strengthen missing proof, benchmark against current selected route, preserve donor differences, then issue promotion-review receipt",
+                    "objective_id": objective_id,
+                    "next_action": "for the bound Operator objective, implement or strengthen missing proof for this capability, benchmark against current selected route, preserve donor differences, issue promotion-review receipt, and continue other authorized objective-bound work",
                 }
             )
 
@@ -53,7 +80,8 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
                     "note": target.get("note", ""),
                     "selected_route_exists": bool(selections),
                     "challenger_exists": bool(challengers),
-                    "next_action": "build the strongest coherent proof-bearing implementation by verified capability gain, dependency unlock, and preservation of existing strengths; compare against existing mechanisms, bind evidence without erasing target lineage, and continue through reachable work toward the Operator outcome",
+                    "objective_id": objective_id,
+                    "next_action": "advance this objective-bound capability by verified gain, dependency unlock, and preservation of strengths; compare existing mechanisms, bind provenance, and continue through authorized objective-bound work, never unscoped estate targets",
                 }
             )
 
@@ -76,9 +104,14 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
     body = {
         "schema": SCHEMA,
         "estate_graph_sha256": graph.get("graph_sha256"),
+        "objective_id": objective_id,
+        "objective_sha256": hashlib.sha256(_stable(objective)).hexdigest(),
+        "requested_capabilities": sorted(requested),
+        "unmapped_required_capabilities": sorted(required - set(capabilities)),
+        "objective_constraints": list(objective.get("constraints", [])),
         "item_count": len(items),
         "items": items,
-        "rule": "frontier work advances capability and proof; it does not convert aspiration into a current claim until evidence is bound",
+        "rule": "generate work only for the bound Operator objective and its explicitly requested capabilities; neither a graph target nor a local tool operation authorizes expansion or certifies completion",
     }
     return {**body, "work_queue_sha256": hashlib.sha256(_stable(body)).hexdigest()}
 
@@ -86,10 +119,12 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--graph", required=True, type=Path)
+    parser.add_argument("--objective", required=True, type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     graph = json.loads(args.graph.read_text(encoding="utf-8"))
-    result = extract_work(graph)
+    objective = json.loads(args.objective.read_text(encoding="utf-8"))
+    result = extract_work(graph, objective)
     rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

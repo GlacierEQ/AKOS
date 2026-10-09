@@ -92,8 +92,20 @@ def test_objective_planner_blocks_required_frontier_gap() -> None:
     assert plan["capabilities"][0]["state"] == "TARGET_FRONTIER_GAP"
 
 
+def frontier_objective() -> dict:
+    return {
+        "schema": "glaciereq.apex-objective.v1",
+        "objective_id": "o-frontier",
+        "required_capabilities": [
+            {"capability": "cap-a", "priority": "P0", "required": True},
+            {"capability": "cap-frontier", "priority": "P1", "required": True},
+        ],
+        "constraints": ["retain donor mechanisms"],
+    }
+
+
 def test_frontier_extractor_prioritizes_challenger_and_target_work() -> None:
-    work = frontier.extract_work(estate_graph())
+    work = frontier.extract_work(estate_graph(), frontier_objective())
     kinds = {row["kind"] for row in work["items"]}
     assert kinds == {"CHALLENGER_ADVANCEMENT", "TARGET_FRONTIER_ADVANCEMENT"}
     assert any(row["capability"] == "cap-a" and row["proof_required"] for row in work["items"])
@@ -166,8 +178,8 @@ def test_challenger_cannot_bypass_semantic_loss_review() -> None:
 
 def test_frontier_generator_keeps_lineage_and_uses_outcome_driven_continuation() -> None:
     graph = estate_graph()
-    first = frontier.extract_work(graph)
-    second = frontier.extract_work(graph)
+    first = frontier.extract_work(graph, frontier_objective())
+    second = frontier.extract_work(graph, frontier_objective())
     assert first == second
     assert first["estate_graph_sha256"] == graph["graph_sha256"]
     target = next(row for row in first["items"] if row["kind"] == "TARGET_FRONTIER_ADVANCEMENT")
@@ -177,7 +189,10 @@ def test_frontier_generator_keeps_lineage_and_uses_outcome_driven_continuation()
     assert target["state"] == "UNVERIFIED_TARGET"
     assert "smallest complete" not in target["next_action"]
     assert "verified capability gain" in target["next_action"]
-    assert "continue through reachable work" in target["next_action"]
+    assert "objective-bound" in target["next_action"]
+    assert target["objective_id"] == "o-frontier"
+    assert first["requested_capabilities"] == ["cap-a", "cap-frontier"]
+    assert first["objective_constraints"] == ["retain donor mechanisms"]
 
 
 def test_frontier_plan_binding_limits_work_to_explicit_capabilities() -> None:
@@ -244,3 +259,32 @@ def test_frontier_preserves_objective_source_hash_and_deterministic_replay() -> 
     assert first == second
     assert first["objective_plan_sha256"] == plan["plan_sha256"]
     assert first["estate_graph_sha256"] == graph["graph_sha256"]
+
+
+def test_frontier_does_not_emit_unrequested_graph_targets() -> None:
+    objective = frontier_objective()
+    objective["required_capabilities"] = [{"capability": "cap-a", "priority": "P0"}]
+    work = frontier.extract_work(estate_graph(), objective)
+    assert work["requested_capabilities"] == ["cap-a"]
+    assert all(item["capability"] == "cap-a" for item in work["items"])
+    assert not any(item["capability"] == "cap-frontier" for item in work["items"])
+
+
+def test_frontier_fails_closed_without_real_objective() -> None:
+    import pytest
+    with pytest.raises(ValueError, match="bound Operator objective"):
+        frontier.extract_work(estate_graph(), {})
+    with pytest.raises(ValueError, match="required_capabilities"):
+        frontier.extract_work(estate_graph(), {
+            "schema": "glaciereq.apex-objective.v1", "objective_id": "empty"
+        })
+
+
+def test_frontier_retains_unmapped_required_capability_as_gap() -> None:
+    objective = frontier_objective()
+    objective["required_capabilities"].append({
+        "capability": "missing-capability", "priority": "P0", "required": True
+    })
+    work = frontier.extract_work(estate_graph(), objective)
+    assert work["unmapped_required_capabilities"] == ["missing-capability"]
+    assert work["objective_id"] == "o-frontier"
