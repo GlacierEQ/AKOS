@@ -178,3 +178,69 @@ def test_frontier_generator_keeps_lineage_and_uses_outcome_driven_continuation()
     assert "smallest complete" not in target["next_action"]
     assert "verified capability gain" in target["next_action"]
     assert "continue through reachable work" in target["next_action"]
+
+
+def test_frontier_plan_binding_limits_work_to_explicit_capabilities() -> None:
+    graph = estate_graph()
+    objective = {
+        "schema": planner.OBJECTIVE_SCHEMA,
+        "objective_id": "mission-exact",
+        "description": "Complete every authorized capability of the composed mission.",
+        "required_capabilities": [
+            {"capability": "cap-frontier", "priority": "P0", "required": True},
+        ],
+    }
+    plan = planner.plan_objective(graph, objective)
+    work = frontier.extract_work(graph, objective_plan=plan)
+    assert work["objective_id"] == "mission-exact"
+    assert work["objective_bound"] is True
+    assert work["item_count"] == 1
+    assert {item["capability"] for item in work["items"]} == {"cap-frontier"}
+    assert "mission-exact" in work["items"][0]["next_action"]
+    assert "operator objective" not in work["items"][0]["next_action"].lower()
+
+
+def test_unbound_frontier_is_capability_discovery_not_invented_operator_mission() -> None:
+    graph = estate_graph()
+    work = frontier.extract_work(graph)
+    assert work["objective_bound"] is False
+    assert work["item_count"] == 2
+    for item in work["items"]:
+        assert "Operator outcome" not in item["next_action"]
+        assert item["capability"] in item["next_action"]
+
+
+def test_frontier_rejects_plan_from_different_estate_revision() -> None:
+    graph = estate_graph()
+    objective = {
+        "schema": planner.OBJECTIVE_SCHEMA,
+        "objective_id": "mission-exact",
+        "required_capabilities": [
+            {"capability": "cap-frontier", "priority": "P0", "required": True}
+        ],
+    }
+    plan = planner.plan_objective(graph, objective)
+    plan["estate_graph_sha256"] = "mismatched"
+    try:
+        frontier.extract_work(graph, objective_plan=plan)
+    except ValueError as exc:
+        assert "estate graph" in str(exc)
+    else:
+        raise AssertionError("mismatched objective graph was accepted")
+
+
+def test_frontier_preserves_objective_source_hash_and_deterministic_replay() -> None:
+    graph = estate_graph()
+    objective = {
+        "schema": planner.OBJECTIVE_SCHEMA,
+        "objective_id": "mission-exact",
+        "required_capabilities": [
+            {"capability": "cap-frontier", "priority": "P0", "required": True}
+        ],
+    }
+    plan = planner.plan_objective(graph, objective)
+    first = frontier.extract_work(graph, objective_plan=plan)
+    second = frontier.extract_work(graph, objective_plan=plan)
+    assert first == second
+    assert first["objective_plan_sha256"] == plan["plan_sha256"]
+    assert first["estate_graph_sha256"] == graph["graph_sha256"]
