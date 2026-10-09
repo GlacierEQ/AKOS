@@ -92,6 +92,7 @@ jobs:
         run: |
           python tools/extract_apex_frontier_work.py \
             --graph artifacts/apex-capability-estate-graph.json \
+            --objective-plan artifacts/four-domain-research-composition.plan.json \
             --output artifacts/apex-frontier-work.json
 
       - name: Verify graph family and objective invariants and emit run receipt
@@ -180,6 +181,15 @@ jobs:
               errors.append('first four-domain objective unexpectedly contains required gaps')
           if frontier.get('item_count', 0) < 1:
               errors.append('frontier extraction produced no engineering opportunities')
+          if frontier.get('objective_id') != plan.get('objective_id'):
+              errors.append('frontier work is not bound to the selected Operator objective')
+          if frontier.get('unmapped_required_capabilities'):
+              errors.append('unmapped required objective capabilities: ' + ', '.join(frontier['unmapped_required_capabilities']))
+          if set(frontier.get('requested_capabilities', [])) != {
+              request['capability']
+              for request in json.loads(Path('objectives/four-domain-research-composition.v1.json').read_text(encoding='utf-8'))['required_capabilities']
+          }:
+              errors.append('frontier work lost requested capability scope')
 
           artifacts = {
               'estate_graph': graph_path,
