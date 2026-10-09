@@ -53,7 +53,7 @@ def extract_work(graph: dict[str, Any]) -> dict[str, Any]:
                     "note": target.get("note", ""),
                     "selected_route_exists": bool(selections),
                     "challenger_exists": bool(challengers),
-                    "next_action": "build the smallest complete proof-bearing implementation that materially advances this capability, compare against existing mechanisms, and bind evidence without erasing target lineage",
+                    "next_action": "build the strongest coherent proof-bearing implementation by verified capability gain, dependency unlock, and preservation of existing strengths; compare against existing mechanisms, bind evidence without erasing target lineage, and continue through reachable work toward the Operator outcome",
                 }
             )
 

@@ -163,3 +163,18 @@ def test_challenger_cannot_bypass_semantic_loss_review() -> None:
     result = reviewer.review(challenger_contract(), "cap-a", evidence)
     assert result["status"] == "NOT_READY"
     assert "semantic-loss review requires human resolution" in result["errors"]
+
+def test_frontier_generator_keeps_lineage_and_uses_outcome_driven_continuation() -> None:
+    graph = estate_graph()
+    first = frontier.extract_work(graph)
+    second = frontier.extract_work(graph)
+    assert first == second
+    assert first["estate_graph_sha256"] == graph["graph_sha256"]
+    target = next(row for row in first["items"] if row["kind"] == "TARGET_FRONTIER_ADVANCEMENT")
+    assert target["repository"] == "GlacierEQ/c"
+    assert target["origin"] == "design"
+    assert target["note"] == "future work"
+    assert target["state"] == "UNVERIFIED_TARGET"
+    assert "smallest complete" not in target["next_action"]
+    assert "verified capability gain" in target["next_action"]
+    assert "continue through reachable work" in target["next_action"]
