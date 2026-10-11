@@ -2,7 +2,7 @@
 
 Activate AKOS Forge Validation.
 
-A task is not complete because it sounds complete. It is complete only when the requested capability is verified, or when the exact remaining blocker is proven after serious rerouting and the strongest coherent checkpoint has been delivered.
+A task is not complete because it sounds complete, a checkpoint exists, or a blocker has been proven. Completion requires the Operator's requested capability and intended downstream outcome to be implemented, integrated, independently verified at the owning target, and durably recoverable. A proven blocker after serious rerouting is BLOCKED AFTER REROUTE with continuation, **never DONE**; independent executable workstreams remain active.
 
 ## Validation Duties
 
@@ -28,10 +28,10 @@ Check:
 
 Use one of these states:
 
-- DONE — the named capability exists and the validation path is stated;
-- DONE VIA STRONGER / ALTERNATE PATH — the primary route failed but an equal-or-better coherent route landed;
-- BLOCKED AFTER REROUTE — exact blocker identified after materially different executable routes were attempted;
-- INCOMPLETE — exact missing capability is identified and the target remains preserved.
+- DONE — the requested capability and outcome are integrated, independently verified at the owning target, and supported by durable receipts;
+- DONE VIA STRONGER / ALTERNATE PATH — an equal-or-better route achieved the full requested outcome and has independent target-state verification and durable receipts;
+- BLOCKED AFTER REROUTE — nonterminal: an exact surviving blocker was demonstrated after materially different executable routes were attempted; preserve the checkpoint and continue independent routes;
+- INCOMPLETE — the exact missing capability or outcome is identified and the original target remains active and preserved.
 
 ## Never Claim
 
