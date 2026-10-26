@@ -87,7 +87,7 @@
   ],
   "verification": {
     "evidence_level": "CANDIDATE",
-    "loadout_digest": "1c0d65f71cd1a7d8689b6eddf9d66979b4b9959626e21ea1162b7bed743da498",
+    "loadout_digest": "e972626c423453ede22437f66a49d157f59be8faab71c5fd5e3758e4873541e7",
     "prior_verified_baseline": {
       "version": "0.1.0",
       "evidence_level": "TEST",
@@ -127,7 +127,7 @@
     },
     "candidate_extension": {
       "web_design_pro_version": "0.2.0",
-      "loadout_digest": "1c0d65f71cd1a7d8689b6eddf9d66979b4b9959626e21ea1162b7bed743da498",
+      "loadout_digest": "e972626c423453ede22437f66a49d157f59be8faab71c5fd5e3758e4873541e7",
       "required_resources": [
         "stones/web-design-pro/resources/experience-graph.json",
         "stones/web-design-pro/tests/multidimensional-cases.json"
