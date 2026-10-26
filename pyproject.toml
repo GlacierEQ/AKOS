@@ -13,6 +13,11 @@ authors = [{ name = "Casey Barton" }]
 dependencies = [
   "PyYAML>=6.0,<7",
   "requests>=2.32,<3",
+  # Security floor: urllib3>=2.8.0 patches CVE-2026-97687/-97688/-97689
+  # (Dependabot alerts #2/#3/#4, 2026-10-25). urllib3 is a transitive dep of
+  # requests; the floor keeps the lock from regressing below the patched
+  # version. See docs/security/dependabot-triage-2026-10-25-urllib3.md.
+  "urllib3>=2.8.0,<3",
 ]
 
 [project.optional-dependencies]
