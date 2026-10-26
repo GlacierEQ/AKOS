@@ -323,7 +323,7 @@ status:
     - evidence promotion by a stone or presentation engine
   unverified_scope:
     - external connectors not exercised by repository-local tests
-    - deployment, performance, reliability, and scale outside GitHub Actions
+    - deployment, performance, reliability, and scale beyond repository-local verification (execution path: self-hosted runner; receipt: local verification)
     - clinical, diagnostic, or therapeutic validity
     - hidden-trait or motive prediction
     - planned stones stone-elite-pro-builder and stone-juggernaut-jack
