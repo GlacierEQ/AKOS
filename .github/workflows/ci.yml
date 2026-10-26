@@ -101,6 +101,9 @@ jobs:
 
       - name: Upload AKOS verification evidence
         if: ${{ always() && hashFiles('artifacts/ci/**/*') != '' }}
+        # Evidence upload is best-effort: the account artifact-storage quota
+        # is full, and a blocked upload must not fail a passing verification.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: akos-verification-py${{ matrix.python-version }}
