@@ -91,8 +91,19 @@ jobs:
       - name: Run exhaustive pytest collection and require a positive count
         run: akos-verify --output artifacts/ci/test-receipt.json
 
+      - name: Enforce coverage threshold locally with coverage.py
+        # Replaces Codecov (removed 2026-10-25). No external service: coverage.py
+        # measures the same test surface akos-verify runs and fails under 80%.
+        run: |
+          python -m coverage run -m pytest -q --disable-warnings --rootdir . \
+            .integrity operational_cognition finisher tests
+          python -m coverage report
+
       - name: Upload AKOS verification evidence
         if: ${{ always() && hashFiles('artifacts/ci/**/*') != '' }}
+        # Evidence upload is best-effort: the account artifact-storage quota
+        # is full, and a blocked upload must not fail a passing verification.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: akos-verification-py${{ matrix.python-version }}

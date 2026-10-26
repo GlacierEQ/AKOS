@@ -24,6 +24,9 @@ dependencies = [
 dev = [
   "pytest>=9.0.3",
   "ruff>=0.9,<1",
+  # Local coverage gate (replaces Codecov, removed 2026-10-25): coverage.py
+  # enforces the threshold in CI with no external service.
+  "coverage>=7",
 ]
 
 [project.scripts]
@@ -42,6 +45,39 @@ include = [
   "infinity_stones*",
   "career_intelligence*",
 ]
+
+[tool.coverage.run]
+# Local-only coverage gate: no external service (Codecov removed 2026-10-25).
+# Measured over the same test surface akos-verify runs (TEST_ROOTS).
+source = [
+  "operational_cognition",
+  "finisher",
+  "scripts",
+  "career_intelligence",
+  "infinity_stones",
+  "src",
+  "tools",
+]
+omit = [
+  "*/test_*.py",
+  "*/tests/*",
+  # Standalone script entry points: executed as separate processes by other
+  # workflows / console scripts, never imported by the pytest suite, so a
+  # pytest-run measurement can only ever read 0% for them. They are exercised
+  # (and lint/compile-checked) by their owning workflows instead.
+  "scripts/operate.py",
+  "scripts/apex_logic_purge.py",
+  "scripts/validate_execution_decision.py",
+  "scripts/verify_stones.py",
+  "tools/audit_akos_mutiny.py",
+  "career_intelligence/cli.py",
+  "career_intelligence/gauntlet_cli.py",
+  "career_intelligence/__main__.py",
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
 
 [tool.pytest.ini_options]
 addopts = "-q"

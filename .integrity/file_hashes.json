@@ -1,12 +1,11 @@
 {
   "repo": "AKOS",
   "algorithm": "sha256",
-  "file_count": 167,
+  "file_count": 166,
   "hashes": {
     "SPECIFICATION.md": "ecd7463dd7cd8e2407441c2f69589d20505c307d84b5731851f9d0c2229ee91c",
     "GROK_SWARM_BRIDGE.md": "8c0d486eead20a16f36c03cecb56315d75555e0d4981d526ba5cbfcb066afd71",
     "CI_RETRIGGER": "da461c2c0194d73ab83a3786cd04540fe851a40506aa5e08964753327ad65c2a",
-    "render.yaml": "6752527e8c2f30bc934ac0f09d2742f5c2a06bc2a1f6e8dc5801ec1fe515366a",
     "REPOS.md": "4f19c4b58b5e2a3cd3e6274d3837853e4a1d0f6d266b91c9cdc9e6f243ea404d",
     "pytest.ini": "208b30babdc5b44f46974ebe09260502b942968879c30013771c28db80ec5de6",
     "IDENTITY.md": "df85a08a4e7b167ed2d668f6ebca15249a7c9ba92d0f742e6ae037d8ca357bee",
