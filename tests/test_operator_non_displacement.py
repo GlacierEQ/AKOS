@@ -20,10 +20,12 @@ def test_machine_authority_contract_keeps_project_direction_human() -> None:
     assert "CONTROL_DEMONSTRATION_FRAME" in authority["historical_role_aliases"]
 
 
-def test_manifest_describes_execution_support_not_cross_repo_sovereignty() -> None:
+def test_manifest_describes_framework_support_not_cross_repo_sovereignty() -> None:
     manifest = read("AKOS_MANIFEST.yaml")
     assert "project_direction_authority: OPERATOR" in manifest
-    assert "akos_role: architecture_execution_support" in manifest
+    # bef7f28 recalibrated AKOS from execution support to framework +
+    # optional reference implementation; the role value changed with it.
+    assert "akos_role: architecture_framework_and_optional_reference_implementation" in manifest
     assert "machine_project_direction_authority: false" in manifest
     assert "selection_never_becomes_sovereignty" in manifest
     assert "topology_never_becomes_authority" in manifest
@@ -79,16 +81,22 @@ def test_agent_contract_cannot_launder_authority_through_permissions_or_persiste
 
 
 def test_governance_describes_execution_without_originating_authority() -> None:
+    # baa8fa8 rewrote GOVERNANCE.md as a framework charter; the old sentences
+    # are gone. The same design intent is now stated in the charter's own
+    # words: AKOS supports decisions, never outranks them, and no record
+    # creates project authority merely by existing.
     governance = read("GOVERNANCE.md")
-    lowered = governance.casefold()
-    assert "Connected-system permissions and repository permissions/protections determine the technical execution path" in governance
-    assert "they do not create project direction" in governance
-    assert "Persistence, validation, or later retrieval of the contract does not create new authority" in governance
-    assert "None originates project-direction authority independently of the Operator" in governance
-    assert "not sources of project permission" in lowered
-    assert "do not appoint AKOS as the release authority for peer repositories" in governance
-    assert "universal cross-repository" in lowered
-    assert "repository authority" not in lowered
+    assert "It is a framework charter, not a superior governance authority" in governance
+    assert (
+        "It does not govern Casey, appoint authorities, issue legal decisions,"
+        " or control peer repositories" in governance
+    )
+    assert "AKOS supports those decisions; it does not outrank them" in governance
+    assert "cannot create project authority merely by existing" in governance
+    assert "convert technical access into permission or direction" in governance
+    assert "act as an enforcement layer over people or peer repositories" in governance
+    assert "they are not a universal enforcement mechanism" in governance
+    assert "replace human, legal, product, or repository authority" in governance
 
 
 def test_operator_protocol_is_reference_not_cross_repo_governance() -> None:
@@ -173,5 +181,8 @@ def test_repaired_judgments_preserve_history_without_permanent_conviction() -> N
 
 def test_protection_scope_does_not_turn_into_a_new_execution_gate() -> None:
     manifest = read("AKOS_MANIFEST.yaml")
-    assert "validator_scope: execution_record_truthfulness_not_project_permission" in manifest
+    # bef7f28 reworded the validator scope from execution-record truthfulness
+    # to local implementation-record quality; the scope still excludes
+    # project permission.
+    assert "validator_scope: local_implementation_record_quality_not_project_permission" in manifest
     assert "governance_may_block_safe_authorized_progress_for_process_only: false" in manifest

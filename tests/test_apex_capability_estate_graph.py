@@ -184,19 +184,30 @@ def test_recovered_topology_and_capability_contract_merge_when_heads_agree() -> 
     assert len([row for row in family["members"] if row["repository"] == "GlacierEQ/recovered-head"]) == 1
 
 
-def test_conflicting_recovered_and_contract_heads_are_rejected() -> None:
+def test_conflicting_recovered_and_contract_heads_become_routing_candidates() -> None:
+    # 1ab2886: a topology conflict is composition telemetry, not a rejection.
+    # Both heads are kept as routing candidates with a divergence notice;
+    # the contract head stays, no global veto is raised.
     conflicting = with_family(
         contract("GlacierEQ/other-head", "family-routing", "router"),
         "recovered-family",
         "HEAD",
         "GlacierEQ/other-head",
     )
-    try:
-        builder_module.build_graph([conflicting], recovered_topology())
-    except ValueError as exc:
-        assert "head conflict" in str(exc)
-    else:
-        raise AssertionError("conflicting recovered and capability-contract heads were accepted")
+    graph = builder_module.build_graph([conflicting], recovered_topology())
+    family = graph["families"]["recovered-family"]
+    assert family["head_repository"] == "GlacierEQ/other-head"
+    assert family["routing_candidates"] == ["GlacierEQ/other-head", "GlacierEQ/recovered-head"]
+    assert {
+        "kind": "ROUTING_CANDIDATE_DIVERGENCE",
+        "contract_route": "GlacierEQ/other-head",
+        "recovered_route": "GlacierEQ/recovered-head",
+        "effect": "compare_compose_reconcile_continue",
+        "global_veto": False,
+    } in family["topology_notices"]
+    assert graph["invariants"]["routing_conflicts_create_composition_work_not_global_veto"] is True
+    assert graph["invariants"]["multiple_routing_candidates_are_valid_discovery_state"] is True
+    assert graph["invariants"]["global_veto"] is False
 
 
 def test_semantic_loss_guard_detects_lost_capability_and_donor() -> None:

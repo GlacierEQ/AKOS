@@ -118,27 +118,36 @@ def test_valid_family_head_passes() -> None:
 def test_family_head_has_routing_not_truth_privilege() -> None:
     payload = family_head_contract()
     payload["family_routing"]["capability_truth_privilege"] = True
-    assert "family_routing.capability_truth_privilege must be false" in validate_contract(payload)
+    # cfb512d kept the rejection, reworded the message: routing metadata is
+    # non-sovereign, so a truth-privilege claim is still refused.
+    assert "family routing may not create capability truth privilege" in validate_contract(payload)
 
 
-def test_family_head_requires_composition_mastery() -> None:
+def test_family_head_does_not_require_composition_mastery() -> None:
+    # cfb512d: HEAD labels are compatibility metadata only; no mandatory
+    # capability bundle is required. A head missing one mastered capability
+    # is valid composition/discovery state, not a contract violation.
     payload = family_head_contract()
     payload["family_routing"]["mastered_capabilities"].remove("multi-member-composition")
-    errors = validate_contract(payload)
-    assert any("family HEAD missing routing mastery" in error for error in errors)
+    assert validate_contract(payload) == []
 
 
-def test_family_head_must_route_to_itself() -> None:
+def test_family_head_label_does_not_require_self_designation() -> None:
+    # cfb512d: HEAD labels do not require self-designation. A head naming a
+    # different repository is valid routing metadata, reconciled by the
+    # estate graph rather than rejected by the validator.
     payload = family_head_contract()
     payload["family_routing"]["head_repository"] = "GlacierEQ/other"
-    assert "family HEAD must name itself as head_repository" in validate_contract(payload)
+    assert validate_contract(payload) == []
 
 
-def test_non_head_cannot_self_appoint_as_head() -> None:
+def test_non_head_label_may_name_itself_as_routing_head() -> None:
+    # cfb512d: role labels are compatibility metadata only and do not enforce
+    # self-designation rules. Multiple routing candidates are valid
+    # composition/discovery state, reconciled by the estate graph.
     payload = family_head_contract()
     payload["family_routing"]["role"] = "SPECIALIST"
-    errors = validate_contract(payload)
-    assert "non-HEAD family member may not name itself as head_repository" in errors
+    assert validate_contract(payload) == []
 
 
 def test_non_challengeable_selection_fails() -> None:
@@ -159,11 +168,13 @@ def test_projection_cannot_overwrite_intent_or_target() -> None:
     assert "projection may not overwrite intent or target" in validate_contract(payload)
 
 
-def test_retired_freeze_contract_is_rejected() -> None:
+def test_retired_freeze_contract_string_is_not_rejected() -> None:
+    # cfb512d removed the retired-token / retired-contract string scan from
+    # the validator: legacy contract strings are compatibility data, not a
+    # rejection trigger. Only a `governance_authority` key is still refused.
     payload = valid_contract()
     payload["apex"]["contract"] = "governance/projection_non_interference.v1.json"
-    errors = validate_contract(payload)
-    assert any("retired freeze contract" in error for error in errors)
+    assert validate_contract(payload) == []
 
 
 def test_selected_capability_requires_evidence_and_implementation_refs() -> None:
