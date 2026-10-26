@@ -18,7 +18,7 @@ Builds the operating layer between model capability and dependable outcomes: exp
 ## Experience
 
 ### GlacierEQ — Founder / Applied AI Systems Builder
-**Honolulu, Hawaii · January 2025–Present**
+**Honolulu, Hawaii · 2023–Present**
 
 - Design and implement evidence-bound systems spanning agent orchestration, application intelligence, document and evidence pipelines, memory and continuity, infrastructure governance, and human-machine interfaces.
 - Convert ambiguous architecture into typed contracts, runnable slices, deterministic tests, explicit refusal behavior, machine-readable facts, and reviewable completion receipts.
