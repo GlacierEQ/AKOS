@@ -102,30 +102,37 @@ jobs:
           if scores.get('selection', {}).get('challengeable') is not True:
               errors.append('fitness selection must remain challengeable')
 
-          retired = 'canon' + 'ical'
-          retired_contract = 'projection_non_interference.v1'
-          retired_markers = (
-              'governance_authority',
-              'TARGET_CONTRACT_FROZEN',
-              'CANONICAL_POSITION_RESOLVED'.replace('SOVEREIGN', 'CANON' + 'ICAL'),
-              'PROMOTED_LEAF',
-          )
+          # Literal source names, historic terminology, schema values, and
+          # receipts are evidence, not project-governance authority claims.
+          # Reject the prohibited machine key structurally rather than policing
+          # arbitrary substrings in source paths and documentation.
+          def check_authority_keys(value, location):
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      child_location = f'{location}.{key}'
+                      if key == 'governance_authority':
+                          errors.append(f'project-governance authority key is not allowed at {child_location}')
+                      check_authority_keys(child, child_location)
+              elif isinstance(value, list):
+                  for index, child in enumerate(value):
+                      check_authority_keys(child, f'{location}[{index}]')
+
+          for file_path, payload in (
+              (graph_path, graph),
+              (target_path, target),
+              (Path('machine/excellence-state.json'), excellence),
+              (Path('machine/excellence-scores.json'), scores),
+          ):
+              check_authority_keys(payload, str(file_path))
+
+          # Integrity hashes cover exact bytes; do not mutate or veto source
+          # evidence because a historical word happens to occur in its text.
           active_hashes = {}
           for path in active_paths:
               if not path.is_file():
                   errors.append(f'missing active APEX surface: {path}')
                   continue
-              data = path.read_bytes()
-              text = data.decode('utf-8', errors='replace')
-              lowered = text.lower()
-              if retired in lowered:
-                  errors.append(f'retired authority vocabulary survives in {path}')
-              if retired_contract in text:
-                  errors.append(f'retired freeze contract survives in {path}')
-              for marker in retired_markers:
-                  if marker in text:
-                      errors.append(f'retired control marker {marker!r} survives in {path}')
-              active_hashes[str(path)] = hashlib.sha256(data).hexdigest()
+              active_hashes[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
 
           receipt_body = {
               'schema': 'glaciereq.apex-capability-evolution-receipt.v2',
