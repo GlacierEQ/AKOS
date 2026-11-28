@@ -36,12 +36,12 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Set up Node.js 24 LTS
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
           cache: npm
@@ -56,13 +56,20 @@ jobs:
       - name: Build production container from locked workspace
         run: docker build --file runtime/Dockerfile --tag akos-runtime:${{ github.sha }} .
 
-      - name: Smoke-test container health
+      - name: Smoke-test container health and auth gate
         run: |
-          docker run --detach --rm --name akos-runtime-ci -p 8787:8787 akos-runtime:${{ github.sha }}
+          SMOKE_API_KEY="$(node -e "console.log(require('node:crypto').randomBytes(24).toString('hex'))")"
+          docker run --detach --rm --name akos-runtime-ci \
+            -e AKOS_RUNTIME_API_KEY="$SMOKE_API_KEY" \
+            -p 8787:8787 akos-runtime:${{ github.sha }}
           trap 'docker stop akos-runtime-ci >/dev/null 2>&1 || true' EXIT
           for attempt in $(seq 1 20); do
             if curl --fail --silent http://127.0.0.1:8787/health >/tmp/akos-health.json; then
               cat /tmp/akos-health.json
+              unauth_code="$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST http://127.0.0.1:8787/execute -H 'content-type: application/json' -d '{}')"
+              test "$unauth_code" = "401"
+              auth_code="$(curl --silent --output /dev/null --write-out '%{http_code}' -X POST http://127.0.0.1:8787/execute -H "authorization: Bearer $SMOKE_API_KEY" -H 'content-type: application/json' -d '{"title":"Smoke","content":"Container check","sourcePointer":"user:ci"}')"
+              test "$auth_code" = "200"
               exit 0
             fi
             sleep 1

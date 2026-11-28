@@ -42,6 +42,7 @@ promotion_gates:
   - G2_identity_safe
   - G3_provenance_classified
   - G4_verification_classified
+  - G4_verification_authority
   - G6_legal_safe
   - G7_idempotency_safe
 
@@ -76,8 +77,12 @@ connector_boundary:
   live_external_writes: false
 
 security:
+  execute_api_key_authentication: required_fail_closed
+  default_bind_host: 127.0.0.1
+  verification_authority: trusted_adapter_or_hmac_receipt_required
   raw_secret_persistence: prohibited
   secret_output: fingerprint_only
+  quarantine_envelope: allowlisted_redacted_metadata
   mutable_pointer_verification: prohibited
   court_facing_unverified_artifacts: prohibited
 

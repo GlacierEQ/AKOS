@@ -43,6 +43,44 @@ export type SourceClass =
   | "user_submission"
   | "unknown";
 
+export interface VerificationReceipt {
+  verifierId: string;
+  sourceClass: SourceClass;
+  sourcePointer: string;
+  contentSha256: string;
+  issuedAt: string;
+  signature: string;
+}
+
+export interface VerifiedSourceResolution {
+  verified: boolean;
+  normalizedContentSha256: string;
+  sourceBytesSha256?: string | undefined;
+  verifierId?: string | undefined;
+}
+
+export interface SourceVerificationAdapter {
+  verifySource(params: {
+    sourceClass: SourceClass;
+    sourcePointer: string;
+    normalizedContent: string;
+    normalizedContentSha256: string;
+  }): VerifiedSourceResolution | null | undefined;
+}
+
+export type SourceAdapterRegistry =
+  | Partial<Record<SourceClass, SourceVerificationAdapter>>
+  | readonly SourceVerificationAdapter[];
+
+export interface PipelineExecutionOptions {
+  sourceAdapters?: SourceAdapterRegistry | undefined;
+  verificationSecret?: string | undefined;
+}
+
+export interface AkosServerOptions extends PipelineExecutionOptions {
+  apiKey?: string | undefined;
+}
+
 export interface AkosObject {
   objectId: string;
   pillar: Pillar;
@@ -73,12 +111,13 @@ export interface PipelineInput {
   sourcePointer: string;
   sourceClass?: SourceClass;
   verificationStatus?: VerificationStatus;
+  verificationReceipt?: VerificationReceipt;
   objectType?: string;
   caseId?: string;
   eventDate?: string;
   pillarHint?: Pillar;
-  actors?: string[];
-  tags?: string[];
+  actors?: readonly string[];
+  tags?: readonly string[];
   courtFacing?: boolean;
 }
 

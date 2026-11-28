@@ -15,6 +15,7 @@ RUN npm --workspace @glaciereq/akos-runtime run ci
 FROM node:24-alpine AS runtime
 
 ENV NODE_ENV=production
+ENV HOST=0.0.0.0
 ENV PORT=8787
 
 WORKDIR /app

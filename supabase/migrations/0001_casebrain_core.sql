@@ -41,9 +41,11 @@ create table if not exists public.source_objects (
   time_end_ms bigint check (time_end_ms is null or time_end_ms >= 0),
   extraction_method text,
   is_original boolean not null default false,
-  created_at timestamptz not null default now(),
-  unique(source_system, source_uri, coalesce(sha256, ''))
+  created_at timestamptz not null default now()
 );
+
+create unique index if not exists source_objects_system_uri_sha256_uidx
+  on public.source_objects (source_system, source_uri, coalesce(sha256, ''));
 
 create table if not exists public.object_relationships (
   id uuid primary key default gen_random_uuid(),
@@ -66,9 +68,11 @@ create table if not exists public.connector_crosswalk (
   projection_version integer not null default 1,
   payload_hash text not null,
   last_synced_at timestamptz not null default now(),
-  unique(connector, remote_object_id),
-  unique(casebrain_id, connector, coalesce(remote_parent_id, ''))
+  unique(connector, remote_object_id)
 );
+
+create unique index if not exists connector_crosswalk_cb_conn_parent_uidx
+  on public.connector_crosswalk (casebrain_id, connector, coalesce(remote_parent_id, ''));
 
 create table if not exists public.sync_receipts (
   id uuid primary key default gen_random_uuid(),
@@ -92,6 +96,7 @@ create table if not exists public.sync_receipts (
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = pg_catalog, public
 as $$
 begin
   new.updated_at = now();
