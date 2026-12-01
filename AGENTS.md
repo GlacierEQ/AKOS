@@ -30,7 +30,9 @@ If a proposed change makes the estate harder for the OPERATOR to use without a c
 
 ## Execution order
 
-For substantial work:
+Every turn reads current context, invokes the actual Sequential Thinking capability, takes intelligent authorized action, and writes meaningful resulting context with readback. Brief replies, follow-ups, routine work and resumed work share this foundation. Recover Casey's original instructions, corrections, relevant history, existing work and current owning-source state. Preserve meaningful memory proactively; Casey need not request remembering, and concision is not the memory goal.
+
+For code changes, carry that foundation through this engineering sequence:
 
 ```text
 READ
