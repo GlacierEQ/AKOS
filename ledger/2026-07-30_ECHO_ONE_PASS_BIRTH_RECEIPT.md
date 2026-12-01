@@ -1,5 +1,7 @@
 # ECHO One-Pass Birth Receipt
 
+> **Historical record.** This receipt preserves the July 30 ECHO build and verification state. It does not establish current project-direction authority or an AKOS-over-ECHO hierarchy. AKOS and ECHO are current peer systems; compatibility and evidence contracts do not make either repository the project authority of the other.
+
 Date: 2026-07-30
 APEX LOGIC ECHO identity: `SYS-ECHO-001`
 Full name: Engine for Continuity, History, and Orchestration

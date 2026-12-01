@@ -8,28 +8,68 @@
   "planes": {
     "apex_logic": {
       "authority": "source",
-      "contains": ["identity", "lineage", "original_intent", "architecture", "capability_definitions", "design_constraints"]
+      "contains": [
+        "identity",
+        "lineage",
+        "original_intent",
+        "architecture",
+        "capability_definitions",
+        "design_constraints"
+      ]
     },
     "implementation": {
       "authority": "operative_artifacts",
-      "contains": ["implemented", "experimental", "partial", "prototype", "integration_scaffolding"]
+      "contains": [
+        "implemented",
+        "experimental",
+        "partial",
+        "prototype",
+        "integration_scaffolding"
+      ]
     },
     "evidence": {
       "authority": "receipts_and_observations",
-      "contains": ["asserted", "observed", "provider_receipt", "verified", "persisted"]
+      "contains": [
+        "asserted",
+        "observed",
+        "provider_receipt",
+        "verified",
+        "persisted"
+      ]
     },
     "projection": {
       "authority": "derived_only",
-      "contains": ["audience_claims", "qualifications", "redactions", "sanitized_views"],
+      "contains": [
+        "audience_claims",
+        "qualifications",
+        "redactions",
+        "sanitized_views"
+      ],
       "may_overwrite_source": false
     },
     "target": {
       "authority": "explicit_future_state",
-      "contains": ["intended_capability", "research_direction", "unbuilt_architecture", "next_integration", "performance_target"]
+      "contains": [
+        "intended_capability",
+        "research_direction",
+        "unbuilt_architecture",
+        "next_integration",
+        "performance_target"
+      ]
     }
   },
   "legacy_compatibility": {
-    "capability_state_ladder": ["declared", "discovered", "connected", "authenticated", "authorized", "invoked", "returned", "verified", "persisted"],
+    "capability_state_ladder": [
+      "declared",
+      "discovered",
+      "connected",
+      "authenticated",
+      "authorized",
+      "invoked",
+      "returned",
+      "verified",
+      "persisted"
+    ],
     "reinterpretation": "connection_and_evidence_lifecycle_only",
     "must_not_mean": "complete_description_of_capability_or_product_state"
   },
@@ -42,16 +82,30 @@
     "authority_defect_can_change_source": false,
     "missing_proof_may_reduce_projection": true,
     "missing_proof_may_erase_implementation": false,
-    "missing_proof_may_erase_target": false
+    "missing_proof_may_erase_target": false,
+    "source_mutation_requires_operator_delegated_scope": true,
+    "repair_policy_creates_project_authority": false,
+    "technical_evidence_may_challenge_factual_claims": true
   },
   "evolution": {
     "verification_is_checkpoint_not_ceiling": true,
-    "post_verification_frontiers": ["broader_tests", "integration", "hardening", "performance", "deployment", "research", "target_realization"],
+    "post_verification_frontiers": [
+      "broader_tests",
+      "integration",
+      "hardening",
+      "performance",
+      "deployment",
+      "research",
+      "target_realization"
+    ],
     "verified_checkpoint_is_preserved_when_advancing": true
   },
   "implementation": {
     "runtime": "operational_cognition/projection.py",
     "contract": "governance/projection_non_interference.v1.json",
     "tests": "tests/test_projection_non_interference.py"
-  }
+  },
+  "project_direction_authority": "OPERATOR",
+  "machine_project_direction_authority": false,
+  "plane_authority_semantics": "typed_data_provenance_and_runtime_responsibility_only"
 }

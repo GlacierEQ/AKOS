@@ -22,11 +22,11 @@
     "persist_lineage_recovery_and_evolution_receipts"
   ],
   "change_policy": {
-    "SOURCE_DEFECT": "preserve corrected behavior and carry valuable prior intent forward unless separately invalidated",
-    "IMPLEMENTATION_UPGRADE": "allow proactive implementation improvement with objective fit, gain accounting, verification, lineage, and recovery",
-    "ARCHITECTURE_UPGRADE": "allow structural replacement or composition after challenger comparison, compatibility analysis, verification, and recovery planning",
-    "TARGET_ADVANCE": "implement preserved target architecture when feasible and valuable",
-    "SELECTION_DEFECT": "replace or compose the current route when evidence shows a challenger is stronger for the objective",
+    "SOURCE_DEFECT": "repair verified source defects within the active Operator objective and delegated mutation scope while preserving valuable prior intent and capability unless independently invalidated",
+    "IMPLEMENTATION_UPGRADE": "execute proactive implementation improvement within Operator-delegated scope when objective fit, gain accounting, verification, lineage, and recovery are satisfied",
+    "ARCHITECTURE_UPGRADE": "recommend or execute structural replacement/composition only within Operator-delegated scope after challenger comparison, compatibility analysis, verification, and recovery planning",
+    "TARGET_ADVANCE": "implement preserved target architecture when feasible, valuable, and within Operator-delegated scope",
+    "SELECTION_DEFECT": "recommend replacement or execute composition only within Operator-delegated scope when evidence shows a challenger is stronger; selection evidence cannot create project authority",
     "PROOF_DEFECT": "repair evidence first while preserving capability; implementation may also improve to strengthen observability or reproducibility",
     "PROJECTION_DEFECT": "repair the projection without forcing richer implementation to shrink",
     "METADATA_DEFECT": "repair metadata independently unless broader improvement is also justified"
@@ -71,7 +71,7 @@
     "repository": "GlacierEQ/spacex-telemetry",
     "status": "DISCOVERY_PENDING",
     "classification": "UNCLASSIFIED",
-    "next_action": "compare prior and current heads, preserve proven fixes, restore any projection-driven losses, inventory unique donor mechanisms, evaluate challengers, and advance the strongest verified implementation rather than merely restoring the past"
+    "next_action": "compare prior and current heads, preserve proven fixes, restore projection-driven losses, inventory unique donor mechanisms, evaluate challengers, and advance the strongest verified implementation only within the current Operator objective and delegated mutation scope"
   },
   "compiler_migration": {
     "status": "ACTIVE",
@@ -87,5 +87,12 @@
       "unique capability donors remain available for composition"
     ]
   },
-  "completion_rule": "Recovery is complete only when affected losses are restored, proven fixes are preserved, the current route is compared against meaningful challengers, unique donor mechanisms are accounted for, projections remain evidence-bounded, and the system is left stronger and still evolvable."
+  "completion_rule": "Recovery is complete only when affected losses are restored, proven fixes are preserved, meaningful challengers are compared, unique donor mechanisms are accounted for, projections remain evidence-bounded, and the system is stronger and evolvable without converting selection, evidence, or recovery machinery into project authority.",
+  "operator_scope": {
+    "project_direction_authority": "OPERATOR",
+    "machine_selection_creates_replacement_authority": false,
+    "cross_repository_mutation_requires_operator_delegated_scope": true,
+    "reversible_improvement_within_delegated_scope_may_execute": true,
+    "factual_evidence_may_challenge_claims_without_creating_project_authority": true
+  }
 }

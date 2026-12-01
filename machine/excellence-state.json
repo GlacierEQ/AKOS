@@ -33,12 +33,6 @@
     "PROOF_RECEIPT_BOUND": {
       "status": "PENDING"
     },
-    "AUTHORITY_BOUND": {
-      "status": "PENDING"
-    },
-    "APEX_LOGIC_POSITION_RESOLVED": {
-      "status": "PENDING"
-    },
     "EVOLUTION_CURSOR_DEFINED": {
       "status": "PASS",
       "at": "2026-08-10T06:12Z",
@@ -48,7 +42,7 @@
   "history": [],
   "contract_ref": "machine/target-contract.json",
   "scores_ref": "machine/excellence-scores.json",
-  "evolution_cursor": "next:apex_logic_position_only_if_estate_role_resolved",
+  "evolution_cursor": "next:strongest_coherent_verified_advance_under_operator_objective",
   "wave": {
     "id": "ELITE-ESTATE-SCHEMA-MIGRATE-2026-08-10",
     "proof_ok": false,
@@ -78,6 +72,19 @@
     "mode": "enrichment",
     "stoppers_forbidden": true,
     "promotion_ladder_forbidden": true,
-    "note": "Helix PROMOTED/demoted ladder retired; checks enrich only."
+    "note": "Helix PROMOTED/demoted ladder retired; checks enrich only.",
+    "project_direction_authority": "OPERATOR",
+    "machine_gate_creates_permission": false
+  },
+  "project_direction_authority": "OPERATOR",
+  "machine_state_creates_project_authority": false,
+  "historical_retired_gates": {
+    "AUTHORITY_BOUND": {
+      "status": "PENDING"
+    },
+    "APEX_LOGIC_POSITION_RESOLVED": {
+      "status": "PENDING"
+    },
+    "semantics": "preserved history only; these retired gate names do not control execution, selection, or project direction"
   }
 }

@@ -1,5 +1,7 @@
 # GlacierEQ Master Strand Consolidation Receipt
 
+> **Historical record.** This receipt preserves the July 24 branch-consolidation model and its then-current tooling observations. It does not establish current project-direction authority, automatic branch retirement, ref alignment, or provider deletion authority. Current Master Strand semantics are defined by `specs/AKOS-GIT-001_MASTER_STRAND.md`, `operational_cognition/master_strand.py`, and the current runtime manifest under Operator direction.
+
 **Date:** 2026-07-24  
 **APEX LOGIC ID:** `AKOS-GIT-001`  
 **APEX LOGIC repository:** `GlacierEQ/AKOS`  

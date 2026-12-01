@@ -7,13 +7,14 @@
   "operator_model": "single_operator_private_repositories",
   "apex_logic_working_face": "default_branch",
   "preferred_default_branch": "main",
-  "branch_default": "forbidden",
-  "pull_request_default": "forbidden",
+  "branch_default": "operator_and_repository_constraint_dependent",
+  "pull_request_default": "operator_and_repository_constraint_dependent",
   "nonapex_logic_branch_states": [
-    "absorb",
+    "coexist",
+    "compose",
     "transplant",
     "quarantine",
-    "discard"
+    "superseded_with_preserved_lineage"
   ],
   "master_strand": {
     "alpha": [
@@ -35,21 +36,21 @@
   },
   "branch_extinction_sequence": [
     "inventory",
-    "compare_against_apex_logic_mainline",
+    "compare_against_current_primary_and_specialist_peers",
     "identify_unique_function",
     "classify_ownership",
-    "resolve_disposition",
-    "verify_destination_mainline",
+    "recommend_or_execute_only_within_operator_delegated_scope",
+    "verify_destination_or_coexistence_state",
     "record_receipt_and_lineage",
-    "close_associated_pr",
-    "align_old_ref_to_apex_logic_head",
-    "delete_old_ref"
+    "preserve_drained_lineage_pointer"
   ],
   "dispositions": {
-    "absorb": "integrate valuable function into the current repository apex_logic mainline",
-    "transplant": "move valuable function to the apex_logic mainline of the correct repository",
-    "quarantine": "preserve exact lineage outside the active face when unsafe or untrusted",
-    "discard": "remove duplicate, superseded, empty, bot-noise, or rejected work after proof"
+    "coexist": "preserve independently valuable or unresolved work as a peer capability source",
+    "compose": "combine non-dominated capability only when the resulting route is stronger and verified",
+    "transplant": "move valuable function to the correct repository while preserving source lineage and rollback",
+    "quarantine": "preserve exact lineage outside the active execution path when unsafe or untrusted",
+    "superseded": "retire lifecycle status only after unique value, equivalence, lineage, and Operator-delegated retirement scope are established",
+    "discard": "DEPRECATED compatibility label only; this manifest never authorizes provider deletion or unscoped disposal"
   },
   "anti_patterns": [
     "indefinite_branch_storage",
@@ -62,11 +63,11 @@
     "keeping_function_in_wrong_repository"
   ],
   "deletion_gate": [
-    "unique_value_is_verified_on_destination_or_rejected_with_reason",
-    "source_sha_is_preserved",
-    "destination_or_disposition_receipt_exists",
-    "obsolete_ref_is_aligned",
-    "provider_deletion_is_confirmed"
+    "provider_ref_deletion_is_not_authorized_by_this_manifest",
+    "unique_value_is_verified_on_destination_or_proven_absent",
+    "source_sha_and_lineage_are_preserved",
+    "operator_delegated_ref_retirement_scope_is_present",
+    "provider_deletion_requires_a_separate_exact_target_operation"
   ],
   "implementation": {
     "spec": "specs/AKOS-GIT-001_MASTER_STRAND.md",
@@ -74,5 +75,9 @@
     "tests": "operational_cognition/test_master_strand.py",
     "ledger": "ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md"
   },
-  "truth_boundary": "the architecture is implemented; organization-wide branch consolidation is in progress and is not complete until every owned repository and non-default ref has a disposition and provider-confirmed final state"
+  "truth_boundary": "the architecture is implemented as an inventory, comparison, composition, and lineage-preservation system; it does not require organization-wide branch extinction or disposition, and only the Operator can direct project-level retirement or provider ref deletion",
+  "project_direction_authority": "OPERATOR",
+  "machine_asset_disposition_authority": false,
+  "branch_inventory_creates_disposition_authority": false,
+  "provider_ref_deletion_authorized_by_manifest": false
 }

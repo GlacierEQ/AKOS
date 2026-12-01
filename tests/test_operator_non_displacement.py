@@ -186,3 +186,107 @@ def test_protection_scope_does_not_turn_into_a_new_execution_gate() -> None:
     # project permission.
     assert "validator_scope: local_implementation_record_quality_not_project_permission" in manifest
     assert "governance_may_block_safe_authorized_progress_for_process_only: false" in manifest
+
+
+def test_active_machine_surfaces_cannot_reintroduce_retired_authority_semantics() -> None:
+    excellence = json.loads(read("machine/excellence-state.json"))
+    assert excellence["project_direction_authority"] == "OPERATOR"
+    assert excellence["machine_state_creates_project_authority"] is False
+    assert "AUTHORITY_BOUND" not in excellence["gates"]
+    assert "APEX_LOGIC_POSITION_RESOLVED" not in excellence["gates"]
+    assert excellence["gate_policy"]["promotion_ladder_forbidden"] is True
+    assert "estate_role_resolved" not in excellence["evolution_cursor"]
+
+    planes = json.loads(read("manifests/runtime/AKOS_CAPABILITY_PLANES.json"))
+    assert planes["project_direction_authority"] == "OPERATOR"
+    assert planes["plane_authority_semantics"] == "typed_data_provenance_and_runtime_responsibility_only"
+    assert planes["repair_policy"]["source_mutation_requires_operator_delegated_scope"] is True
+    assert planes["repair_policy"]["repair_policy_creates_project_authority"] is False
+
+    echo = json.loads(read("manifests/runtime/AKOS_ECHO_PAIRED_SYSTEM.json"))
+    assert echo["project_direction_authority"] == "OPERATOR"
+    assert echo["machine_project_direction_authority"] is False
+    assert echo["peer_relation"] == "AKOS_AND_ECHO_ARE_PEERS"
+    assert echo["pillar"]["role"] == "architecture_execution_support_and_evidence"
+    assert "self_evolution_requires_akos_authority" not in echo["invariants"]
+    assert "self_evolution_requires_operator_delegated_scope" in echo["invariants"]
+
+    strand = json.loads(read("manifests/runtime/AKOS_MASTER_STRAND.json"))
+    assert strand["project_direction_authority"] == "OPERATOR"
+    assert strand["machine_asset_disposition_authority"] is False
+    assert strand["provider_ref_deletion_authorized_by_manifest"] is False
+    assert "delete_old_ref" not in strand["branch_extinction_sequence"]
+    assert "align_old_ref_to_apex_logic_head" not in strand["branch_extinction_sequence"]
+    assert "every owned repository and non-default ref has a disposition" not in strand["truth_boundary"]
+
+    recovery = json.loads(read("manifests/runtime/AKOS_PROJECTION_CONTAMINATION_RECOVERY.json"))
+    scope = recovery["operator_scope"]
+    assert scope["project_direction_authority"] == "OPERATOR"
+    assert scope["machine_selection_creates_replacement_authority"] is False
+    assert scope["cross_repository_mutation_requires_operator_delegated_scope"] is True
+    assert "operator-delegated scope" in recovery["change_policy"]["ARCHITECTURE_UPGRADE"]
+    assert "operator-delegated scope" in recovery["change_policy"]["SELECTION_DEFECT"]
+
+    topology = json.loads(read("manifests/runtime/AKOS_SYSTEM_TOPOLOGY.json"))
+    assert topology["project_direction_authority"] == "OPERATOR"
+    assert topology["topology_creates_project_authority"] is False
+    assert topology["authoritative_for_semantics"] == "routing_preference_and_current_technical_responsibility_only"
+    assert topology["locked_routes_semantics"] == "observed_preferred_routes_not_project_vetoes"
+    for route in topology["locked_routes"]:
+        assert route["project_veto"] is False
+        assert "does not govern project direction" in route["rule"]
+
+    casebrain = json.loads(read("manifests/runtime/CASEBRAIN_CONNECTOR_ORCHESTRATION.json"))
+    assert casebrain["project_direction_authority"] == "OPERATOR"
+    assert casebrain["controller"]["role"] == "technical_orchestration_support"
+    assert casebrain["controller"]["controller_creates_project_authority"] is False
+    assert casebrain["connectors"]["github"]["role"] == "engineering_source"
+    assert casebrain["connectors"]["supabase"]["role"] == "operational_data_store"
+    assert "primary operational truth" not in casebrain["connectors"]["supabase"]["primary_project"]["selection_basis"]
+
+    historical = json.loads(read("audits/akos_mutiny_judgments.d/C07_machine_runtime.json"))
+    assert historical["historical_snapshot"] is True
+    assert historical["current_state_source_of_truth"] is False
+    assert historical["superseded_by"] == "audits/akos_mutiny_judgments.d/C09_machine_runtime_remediation_20261006.json"
+
+
+def test_casebrain_connector_registry_uses_typed_roles_not_project_authority() -> None:
+    registry = json.loads(read("config/casebrain-connectors.json"))
+    assert registry["project_direction_authority"] == "OPERATOR"
+    assert registry["connector_authority_semantics"] == "technical_data_responsibility_only"
+    assert registry["connectors"]["github"]["role"] == "engineering_source"
+    assert registry["connectors"]["supabase"]["role"] == "operational_data_store"
+    assert "authority" not in registry["connectors"]["github"]
+    assert "authority" not in registry["connectors"]["supabase"]
+    assert registry["global_invariants"]["connector_roles_create_project_authority"] is False
+
+
+def test_historical_casebrain_target_selection_cannot_be_read_as_current_authority() -> None:
+    ledger = read("ledger/2026-07-15_CASEBRAIN_VERIFIED_TARGET_SELECTION.md")
+    assert "Historical selection record" in ledger
+    assert "does not establish current project-direction authority" in ledger
+    assert "Current machine-readable connector roles are defined by" in ledger
+
+
+def test_master_strand_spec_preserves_parallel_value_and_never_authorizes_ref_deletion() -> None:
+    spec = read("specs/AKOS-GIT-001_MASTER_STRAND.md")
+    lowered = spec.casefold()
+    assert "project-direction authority:** `operator`" in lowered
+    assert "coexist" in lowered
+    assert "compose" in lowered
+    assert "no fifth state exists" not in lowered
+    assert "controlled branch extinction sequence" not in lowered
+    assert "delete old ref" not in lowered
+    assert "provider ref deletion is a separate exact-target operation" in lowered
+    assert "does not require organization-wide branch extinction" in lowered
+
+
+def test_historical_ledgers_are_bound_as_provenance_not_current_authority() -> None:
+    for path in (
+        "ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md",
+        "ledger/2026-07-15_CASEBRAIN_AKOS_ORCHESTRATION.md",
+        "ledger/2026-07-30_ECHO_ONE_PASS_BIRTH_RECEIPT.md",
+    ):
+        text = read(path)
+        assert "Historical record" in text
+        assert "does not establish current project-direction authority" in text

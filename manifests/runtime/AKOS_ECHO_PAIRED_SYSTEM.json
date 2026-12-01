@@ -6,7 +6,7 @@
   "pillar": {
     "apex_logic_id": "SYS-AKOS-001",
     "repository": "GlacierEQ/AKOS",
-    "role": "governance_truth_authority_evidence",
+    "role": "architecture_execution_support_and_evidence",
     "state": "repository_observed"
   },
   "piston": {
@@ -24,7 +24,7 @@
   "operating_cycle": [
     "remember",
     "reconcile",
-    "authorize",
+    "bind_operator_scope",
     "route",
     "execute",
     "receipt",
@@ -45,7 +45,11 @@
     "evidence_bound_capability_claims",
     "append_preserving_history",
     "authority_bound_dynamic_routing",
-    "self_evolution_requires_akos_authority",
-    "dual_sided_contract_verification"
-  ]
+    "dual_sided_contract_verification",
+    "self_evolution_requires_operator_delegated_scope",
+    "peer_systems_cannot_create_project_authority_over_each_other"
+  ],
+  "project_direction_authority": "OPERATOR",
+  "machine_project_direction_authority": false,
+  "peer_relation": "AKOS_AND_ECHO_ARE_PEERS"
 }

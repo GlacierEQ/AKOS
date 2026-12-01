@@ -1,6 +1,10 @@
 {
   "schema": "glaciereq.akos-mutiny-judgment-shard.v1",
   "chunk": "C07",
+  "historical_snapshot": true,
+  "current_state_source_of_truth": false,
+  "superseded_by": "audits/akos_mutiny_judgments.d/C09_machine_runtime_remediation_20261006.json",
+  "readback_rule": "Use this shard as preserved 2026-08-20 evidence only. Current disposition must be taken from the superseding remediation shard and current source blobs.",
   "source_head": "c2a6c8a7389fba19428dbd45e8b924f6320812ba",
   "judgments": {
     "machine/capabilities.json": {"status":"SEMANTIC_CLEAN","risk_score":2,"mutiny_classes":[],"source_blob":"921b0c30a456b89be791200117ca5d2414f71317","evidence":["records capability and evidence planes only","contains no hierarchy, disposal, or authority grant"],"reviewed_at":"2026-08-20","action":"Preserve."},

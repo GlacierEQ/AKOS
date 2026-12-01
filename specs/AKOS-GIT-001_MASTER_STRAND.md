@@ -1,40 +1,46 @@
 # AKOS-GIT-001 — Master Strand Repository Architecture
 
 **Status:** active draft  
-**Version:** 0.1.1  
+**Version:** 0.2.0  
 **Owner:** GlacierEQ / AKOS  
-**Effective:** 2026-07-24
+**Effective:** 2026-10-06  
+**Project-direction authority:** `OPERATOR`
 
-## Prime rule
+## Purpose
 
-For a single-operator GlacierEQ repository, the default branch is the visible working face and the APEX LOGIC living system.
+Master Strand is an inventory, comparison, composition, lineage, and integration discipline. It exists to keep valuable work visible and usable without turning a branch classifier, repository topology, score, receipt, or verification result into project authority.
 
-Branches are not alternate realities, waiting rooms, or long-term storage. A non-default branch is only a temporary ingestion surface whose unique value must be resolved into one of four outcomes:
+The default branch is normally the visible working face of a repository. That makes it a strong integration surface, not a machine-created sovereign source. A non-default branch may be temporary, specialized, experimental, upstream-tracking, release-oriented, or independently valuable.
 
-1. **ABSORB** — integrate the functional improvement into the repository's APEX LOGIC mainline.
-2. **TRANSPLANT** — move the improvement to the APEX LOGIC mainline of the repository where it actually belongs.
-3. **QUARANTINE** — preserve the exact commit and reason outside the active working face when the content is unsafe, secret-bearing, synthetic, corrupt, or not yet trustworthy.
-4. **DISCARD** — remove a duplicate, superseded, empty, bot-noise, or nonfunctional branch after proving it contains no unique retained value.
+## Core law
 
-No fifth state exists. There is no indefinite “maybe later” branch.
+Recover before recreating. Continue before reconstructing. Compound before replacing.
+
+A branch or implementation is never disposable merely because it is non-default, old, divergent, hard to merge, or currently unselected. Before any lifecycle retirement, determine its unique capability, purpose, provenance, external references, and strongest destination or coexistence role.
+
+Current selection is revisable. Verification is a checkpoint, not a ceiling. A machine recommendation may guide execution inside delegated scope but cannot create repository-disposition authority.
+
+## Branch states
+
+The useful state model is open rather than extinction-oriented:
+
+1. **ACTIVE** — the repository's current visible working face.
+2. **COEXIST** — independently useful or unresolved work remains available as a peer/specialist source.
+3. **COMPOSE** — non-dominated capabilities should be combined and verified.
+4. **TRANSPLANT** — a capability belongs in another repository or package; preserve the source ref while moving the function.
+5. **QUARANTINE** — preserve exact lineage while keeping unsafe, secret-bearing, corrupt, or untrusted content out of the active route.
+6. **SUPERSEDED** — lifecycle retirement may be appropriate only after unique value, functional equivalence, lineage preservation, and Operator-delegated retirement scope are established.
+7. **BLOCKED** — an unresolved destination, proof gap, or technical constraint prevents the local lifecycle operation while unrelated progress continues.
+
+No state implicitly authorizes provider deletion.
 
 ## Master Strand
 
-The APEX LOGIC default branch is the **Master Strand**:
+The visible working face should make accepted, currently selected capability easy to find and operate, while the wider repository preserves the information needed to challenge or improve that selection.
 
-- all real logic is visible there;
-- all accepted power is runnable there;
-- all verified improvements are integrated there;
-- all provenance and rollback points are recorded there;
-- all system readers and agents treat it as the current truth.
+The strand carries both:
 
-For AKOS and operator-owned GlacierEQ repositories, `main` is the preferred APEX LOGIC name. Repositories inherited from upstream may temporarily retain another default branch only until their role and migration path are explicitly resolved.
-
-## Alpha–Omega Double Helix
-
-Every accepted capability is promoted as a paired strand:
-
-### Alpha strand — Function
+### Alpha — Function
 
 - executable logic;
 - schemas and interfaces;
@@ -42,131 +48,124 @@ Every accepted capability is promoted as a paired strand:
 - operational configuration;
 - user-visible capability.
 
-### Omega strand — Truth and continuity
+### Omega — Continuity
 
 - source commit and origin repository;
-- author and timestamp;
-- provider receipt;
-- verification result;
+- author and timestamp where available;
+- provider receipts;
+- verification results;
 - hashes and artifact locations;
-- supersession and rollback path;
-- destination decision.
+- supersession or coexistence rationale;
+- rollback and recovery paths;
+- destination or peer-role decision when one has actually been made.
 
-Function without provenance is unstable. Provenance without functioning code is archival only. The Master Strand carries both.
+Function without provenance is fragile. Provenance without usable function is archival. Strong engineering keeps both without forcing all value into one physical ref.
 
-## Pillars and pistons
+## Pillars, pistons, and peers
 
-**Pillars** are stable repository responsibilities: policy, memory, execution, evidence, interface, orchestration, research, or domain-specific service.
+Repository responsibilities and bounded capabilities are architectural descriptions, not hierarchy.
 
-**Pistons** are bounded capabilities that create working power.
+A capability may be:
 
-A piston is placed where it strengthens the correct pillar:
+- integrated into the current repository when that clearly strengthens its responsibility;
+- composed with the current implementation when both hold non-dominated strengths;
+- transplanted when another repository is a better technical home;
+- retained as a specialist peer when consolidation would destroy useful separation;
+- quarantined when execution risk is not yet resolved;
+- retired only under explicit Operator-delegated lifecycle scope and evidence that valuable capability and lineage survive.
 
-- when it improves the current repository's core responsibility, absorb it here;
-- when it is valuable but belongs to another repository, transplant it there;
-- when it duplicates an existing stronger piston, preserve lineage and discard the weaker duplicate;
-- when it crosses repository boundaries, extract a reusable package or contract rather than copying uncontrolled versions.
+Repository-count reduction and branch-count reduction are not success metrics.
 
-Repository consolidation is functional, not merely numerical. Fewer repositories and branches are valuable only when the surviving architecture becomes clearer, stronger, and easier to operate.
-
-## Controlled branch extinction sequence
+## Comparison and integration sequence
 
 ```text
 INVENTORY
-→ COMPARE AGAINST APEX LOGIC MAINLINE
-→ IDENTIFY UNIQUE FUNCTION
-→ CLASSIFY OWNERSHIP
-→ ABSORB / TRANSPLANT / QUARANTINE / DISCARD
-→ VERIFY DESTINATION MAINLINE
-→ RECORD RECEIPT AND LINEAGE
-→ CLOSE ASSOCIATED PR
-→ ALIGN OLD REF TO APEX LOGIC HEAD
-→ DELETE OLD REF
+→ RECOVER INTENT, LINEAGE, AND UNIQUE CAPABILITY
+→ COMPARE CURRENT PRIMARY, SPECIALIST PEERS, AND CREDIBLE CHALLENGERS
+→ CLASSIFY COEXIST / COMPOSE / TRANSPLANT / QUARANTINE / SUPERSEDE-CANDIDATE
+→ EXECUTE ONLY INSIDE OPERATOR-DELEGATED SCOPE
+→ VERIFY CAPABILITY, REGRESSIONS, LINEAGE, AND RECOVERY
+→ RECORD RECEIPTS AND CURRENT SELECTION
+→ KEEP THE NEXT CHALLENGE / EVOLUTION CURSOR OPEN
 ```
 
-Deletion is the final operation, never the first.
+A local inability to perform one lifecycle action changes route or sequencing. It does not create an organization-wide stop and does not broaden machine authority.
 
 ## Conflict rule
 
-A merge conflict does not preserve a branch indefinitely and does not justify blindly overwriting the mainline.
+A merge conflict is evidence of divergence, not proof that one side should disappear.
 
-When the functional delta is valuable but the branch cannot merge cleanly:
+When useful work cannot merge cleanly:
 
-1. identify the exact valuable files, commits, tests, interfaces, and behavior;
-2. reapply that delta directly to the correct APEX LOGIC mainline;
-3. verify the resulting behavior;
-4. record the source branch and commit as lineage;
-5. align and delete the obsolete branch.
-
-The function survives. The hidden alternate reality does not.
+1. identify exact files, behavior, tests, interfaces, intent, and provenance on both sides;
+2. compare non-dominated strengths;
+3. reconstruct or compose the strongest compatible result on an appropriate reversible work surface;
+4. verify behavior and regressions;
+5. preserve the source refs and lineage regardless of which implementation is currently selected;
+6. leave specialist behavior independently available when composition would erase useful separation.
 
 ## Repository destination rule
 
-A capability belongs in the repository whose declared responsibility, interfaces, data ownership, and operational lifecycle best match that capability.
+A capability's technical home should be chosen from evidence about responsibility, interfaces, data/security boundaries, execution environment, maintenance cost, reusability, and Operator objective.
 
-Destination selection must consider:
+Destination analysis may recommend a move. Cross-repository mutation still requires the active Operator objective and delegated execution scope. A repository, contract, topology, score, or prior designation cannot manufacture that delegation.
 
-- APEX LOGIC purpose;
-- existing interfaces and dependencies;
-- data and security boundaries;
-- execution plane;
-- operator workflow;
-- duplication risk;
-- long-term maintenance cost;
-- whether extraction creates a reusable shared package.
+## Bot, dependency, release, and experimental branches
 
-A branch is never kept merely because the correct destination has not yet been considered. The exact blocker and candidate destinations must be recorded.
+Automated and generated branches are evaluated by effect, not category.
 
-## Bot and dependency branches
+- A compatible security fix can be integrated after verification.
+- A superseded dependency update can remain a historical source while a stronger update is selected.
+- Conflicting updates can be compared or composed.
+- A major-version experiment can coexist until compatibility is understood.
+- Release metadata may be regenerated from the selected implementation without erasing the historical release ref.
+- An experimental branch may remain a specialist capability donor even when it is not the current production route.
 
-Automated update branches are not automatically valuable and are not automatically discarded.
+## Lifecycle retirement gate
 
-They are evaluated by effect:
+Lifecycle retirement is distinct from provider ref deletion.
 
-- security fix with compatible tests: absorb;
-- superseded by a newer update: discard the older branch;
-- conflicting duplicate update sets: select one coherent upgrade path;
-- unverified major-version jump: quarantine or reconstruct on main with explicit verification;
-- release metadata that reflects already-integrated function: write the correct metadata directly to main and discard the release branch.
+A branch may be classified as **SUPERSEDED** only when:
 
-## Branch extinction gate
+- unique value is preserved or proven absent;
+- replacement/equivalence is verified for the capabilities being retired;
+- lineage remains recoverable;
+- the Operator has delegated the retirement decision for that scope.
 
-A branch may be deleted only when one of these is true:
-
-1. its unique functional delta is verified on the correct destination mainline;
-2. its head is already reachable from the destination mainline;
-3. its remaining delta is documented as duplicate, superseded, unsafe, corrupt, or intentionally rejected;
-4. its exact commit SHA and disposition receipt have been preserved.
-
-The gate returns an exact blocker when deletion is unsafe.
+Even when those conditions pass, **provider ref deletion is a separate exact-target operation**. This specification, its runtime, a CI pass, a receipt, or a classifier does not authorize deletion.
 
 ## Pull-request rule
 
-Pull requests are not the APEX LOGIC work surface for a single-operator repository.
+Pull requests and branches are repository-appropriate work surfaces, not forbidden categories.
 
-Existing PRs are treated as branch discovery records. Their functional content is resolved into the Master Strand, then the PR is closed or marked merged. A new PR or temporary branch is permitted only by operator direction or when a bounded verification/review gate is required before APEX LOGIC integration; it must be resolved promptly after the gate completes.
+Use direct integration, a PR, a temporary branch, an isolated worktree, or another reversible path according to the Operator objective, repository protections, collaboration/review needs, and technical constraints. Do not make PR existence or absence a proxy for project authority or completeness.
 
-## Organization-wide objective
+## Estate objective
 
-The GlacierEQ estate converges toward:
+The GlacierEQ estate should converge toward:
 
-- one visible APEX LOGIC mainline per active repository;
-- explicit repository responsibilities;
-- shared contracts instead of copied drift;
-- no branch with unique unintegrated progress;
-- no stale PR preserving hidden work;
-- no release or bot branch outranking the working face;
-- receipts proving where every retained capability went.
+- clear current working faces;
+- recoverable intent and lineage;
+- explicit repository responsibilities without hierarchy laundering;
+- strong composition across specialized peers;
+- no hidden unique progress;
+- no stale machine state silently outranking current evidence or Operator direction;
+- evidence-backed current selections that remain challengeable;
+- safe retirement only where valuable prior capability survives.
+
+It **does not require organization-wide branch extinction** or a disposition for every ref as a condition of forward progress.
 
 ## Machine implementation
 
 - Runtime: `operational_cognition/master_strand.py`
 - Tests: `operational_cognition/test_master_strand.py`
 - Manifest: `manifests/runtime/AKOS_MASTER_STRAND.json`
-- Consolidation ledger: `ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md`
+- Historical consolidation ledger: `ledger/2026-07-24_MASTER_STRAND_CONSOLIDATION.md`
+
+Compatibility names such as historical "extinction" classes may remain only where callers still depend on them. Their current semantics must resolve to non-destructive retirement analysis and may never authorize provider deletion.
 
 ## Truth boundary
 
-This specification governs consolidation. It does not claim the entire GlacierEQ branch estate is already merged or deleted.
+This specification governs AKOS-local inventory, comparison, composition, lineage, and lifecycle analysis. It does not govern peer repositories, does not make `main` universally mandatory, does not create cross-repository disposition authority, and does not make a successful verification result a project permission.
 
-Completion requires an inventory of every owned repository and non-default ref, a recorded disposition for each unique branch, verified destination commits, closed PRs, and provider-confirmed branch deletion or an exact tooling blocker.
+Only the Operator changes project direction or delegates project-level retirement. Technical evidence may prove facts, expose defects, and constrain what can truthfully be claimed; it does not become a competing project authority.
