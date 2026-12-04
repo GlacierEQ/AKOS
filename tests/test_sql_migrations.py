@@ -66,25 +66,32 @@ def _run_postgres_docker_verification(migration_files: list[Path]) -> None:
     )
     try:
         ready = False
-        for _ in range(30):
+        consecutive_ok = 0
+        for _ in range(60):
             probe = subprocess.run(
                 [
                     "docker",
                     "exec",
                     container_name,
-                    "pg_isready",
+                    "psql",
                     "-U",
                     "postgres",
                     "-d",
                     "casebrain_bootstrap",
+                    "-c",
+                    "SELECT 1;",
                 ],
                 capture_output=True,
                 text=True,
                 check=False,
             )
             if probe.returncode == 0:
-                ready = True
-                break
+                consecutive_ok += 1
+                if consecutive_ok >= 2:
+                    ready = True
+                    break
+            else:
+                consecutive_ok = 0
             time.sleep(0.5)
         assert ready, "postgres:16-alpine container did not become ready"
 

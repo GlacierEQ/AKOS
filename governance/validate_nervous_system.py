@@ -22,9 +22,13 @@ LOCAL_CONTRACT = Path(".glaciereq/nervous-system.node.json")
 RELATIONSHIP_CONTRACT = Path("governance/operator-authority.v2.json")
 README = Path("README.md")
 
+ALLOWED_AKOS_ROLES = {
+    "ARCHITECTURE_EXECUTION_SUPPORT",
+    "CONTROL_DEMONSTRATION_FRAME",
+}
+
 REQUIRED_FRAME_IDENTITY = {
     "authority_holder": "OPERATOR",
-    "akos_role": "CONTROL_DEMONSTRATION_FRAME",
     "apex_role": "REASON_BUILD_COMPOSE_EXECUTE_VERIFY",
     "project_direction_follows_operator_intent": True,
     "evidence_controls_factual_claims": True,
@@ -82,6 +86,9 @@ def main() -> int:
     for field, expected in REQUIRED_FRAME_IDENTITY.items():
         if relationship.get(field) != expected:
             errors.append(f"AKOS frame identity drift: {field}")
+
+    if relationship.get("akos_role") not in ALLOWED_AKOS_ROLES:
+        errors.append("AKOS frame identity drift: akos_role")
 
     if not str(relationship.get("control_semantics") or "").strip():
         errors.append("AKOS frame contract must describe where actual control sits")

@@ -1,0 +1,14 @@
+title = "AKOS gitleaks policy"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic secret-quarantine unit test fixtures in runtime/tests/runtime.test.ts (AWS doc example AKIAIOSFODNN7EXAMPLE and dummy JWT sub=1234567890)"
+condition = "AND"
+paths = [
+  '''^runtime/tests/runtime\.test\.ts$''',
+]
+commits = [
+  "dce6110145c9a11e8ba0561b47acedea58a2b135",
+]

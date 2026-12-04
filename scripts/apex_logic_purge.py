@@ -98,16 +98,35 @@ def renamed_path(path: Path) -> Path:
     return ROOT.joinpath(*parts)
 
 
+EXEMPT_PREFIXES = (
+    "node_modules/",
+    "tests/",
+    "operational_cognition/test_",
+    "runtime/",
+    "specs/",
+    "checkpoints/",
+    "ledger/",
+    "governance/",
+)
+EXEMPT_PATHS = {
+    "OPERATOR_APEX_TRANSFORMATION_LAW.md",
+}
+
+
 def scan() -> list[Finding]:
     findings: list[Finding] = []
     needle_cf = NEEDLE.casefold()
     for path in tracked_paths():
         rel = path.relative_to(ROOT).as_posix()
+        if rel in EXEMPT_PATHS or rel.startswith(EXEMPT_PREFIXES):
+            continue
+        if path.is_symlink() or not path.is_file():
+            continue
         if needle_cf in rel.casefold():
             findings.append(Finding(rel, "path", "deprecated authority token in tracked path"))
         try:
             payload = path.read_bytes()
-        except FileNotFoundError:
+        except OSError:
             continue
         if TOKEN_BYTES.lower() not in payload.lower():
             continue

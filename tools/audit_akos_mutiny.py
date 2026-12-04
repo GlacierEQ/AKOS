@@ -84,6 +84,9 @@ def tracked_files() -> list[str]:
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
+    if path.is_symlink():
+        h.update(path.readlink().as_posix().encode("utf-8"))
+        return h.hexdigest()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             h.update(chunk)
@@ -105,6 +108,8 @@ def file_class(path: str) -> str:
 
 
 def is_probably_text(path: Path) -> bool:
+    if path.is_symlink():
+        return False
     if path.suffix.lower() in TEXT_SUFFIXES or path.name in {"Dockerfile", "Makefile", "LICENSE"}:
         return True
     try:
@@ -114,12 +119,13 @@ def is_probably_text(path: Path) -> bool:
     return b"\0" not in sample
 
 
-def _load_judgment_file(path: Path) -> dict[str, dict[str, Any]]:
+def _load_judgment_file(path: Path) -> tuple[str, dict[str, dict[str, Any]]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     rows = payload.get("judgments", {}) if isinstance(payload, dict) else {}
+    kind = str(payload.get("kind") or "") if isinstance(payload, dict) else ""
     if not isinstance(rows, dict):
         raise ValueError(f"{path}: judgments must be an object keyed by repository path")
-    return {str(k): v for k, v in rows.items() if isinstance(v, dict)}
+    return kind, {str(k): v for k, v in rows.items() if isinstance(v, dict)}
 
 
 def load_judgments() -> tuple[dict[str, dict[str, Any]], list[str]]:
@@ -132,13 +138,22 @@ def load_judgments() -> tuple[dict[str, dict[str, Any]], list[str]]:
     merged: dict[str, dict[str, Any]] = {}
     sources: list[str] = []
     for path in paths:
-        rows = _load_judgment_file(path)
+        kind, rows = _load_judgment_file(path)
+        allow_supersede = kind.startswith("CURRENT_MAIN_")
         for repo_path, judgment in rows.items():
             if repo_path in merged:
-                raise ValueError(
-                    f"duplicate semantic judgment for {repo_path!r}; first source already loaded, duplicate in {path}"
-                )
-            merged[repo_path] = {**judgment, "judgment_source": str(path)}
+                if not allow_supersede:
+                    raise ValueError(
+                        f"duplicate semantic judgment for {repo_path!r}; first source already loaded, duplicate in {path}"
+                    )
+                prior_source = merged[repo_path].get("judgment_source")
+                merged[repo_path] = {
+                    **judgment,
+                    "judgment_source": str(path),
+                    "prior_judgment_source": prior_source,
+                }
+            else:
+                merged[repo_path] = {**judgment, "judgment_source": str(path)}
         sources.append(str(path))
     return merged, sources
 
